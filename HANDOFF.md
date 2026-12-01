@@ -72,3 +72,4 @@
 1. 接手開場：「請用 gdrive 讀取我 Google 雲端硬碟 `Antigravity/python-ai-architect` 資料夾內最新的交接檔（本檔），或直接抓 GitHub `youtingyeh/python-ai-architect` 最新 `main`，接續專案。」
 2. **使用者不會讓兩個 AI 同時運作**：輪到你時，代表前一個 AI 的額度已用完，直接從 GitHub 最新版接著做；發現前一位的錯誤，確認後直接修正。
 3. **算力保護**：完成階段性修改、或察覺額度快用完前，**優先**把最新交接檔、`study-data.js` 與專案壓縮包同步到 Google Drive `Antigravity/python-ai-architect`。
+- 2026-12-01 全站檢查：21 項測試通過、CI 正常；逐一核對 1,037 處「第 N 課」交叉引用，修正 5 處（w28、w30、q3 的自我引用，w10 把「重試」誤指第 49 課改為第 22 課，ms-lesson-00 的「第 00 課」改為「對應課程的第 00 課」）；抽查新課 DOI（Willow、Aurora、Ocelot、6100 原子）皆正確。GitHub 寄來的 886dd03 失敗通知是 11/27 的中途草稿版本，已被後續成功部署取代，無需處理。
