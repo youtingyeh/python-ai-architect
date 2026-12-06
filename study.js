@@ -209,7 +209,48 @@ function list(){
   if($('#ai-count'))$('#ai-count').textContent=`AI 主線：${aiDone} / ${aiLessons.length} 課 · 後續工程延伸：${engDone} / ${engLessons.length} 課`;
   $('#progress').value=n;
 }
+// The case reader reuses the six lesson sections. Its practice questions are
+// independent of the graded quizzes, saved reading position and progress export.
+const caseLessons=lessons.filter(l=>l.caseQuiz&&Number.isInteger(l.caseIndex));
+function showCase(l){
+  current=l;
+  const i=caseLessons.indexOf(l),[title,body]=l.sections[l.caseIndex],q=l.caseQuiz;
+  const next=caseLessons[i+1],prev=caseLessons[i-1];
+  $('#lesson').innerHTML=`
+    <div class="meta-row"><span class="track-badge ai">Agent 實作案例 · ${i+1} / ${caseLessons.length}</span>
+      <span class="meta">本段約 ${Math.max(1,Math.round(body.length/300))} 分鐘 · 教學情境與數據均為假設</span></div>
+    <h2>${esc(title)}</h2>
+    <nav class="case-nav ref-links" aria-label="錯題導讀案例">
+      ${caseLessons.map((c,k)=>`<a href="#case-${c.id}" ${c===l?'aria-current="step"':''}>${k+1}. ${esc(c.caseQuiz.label)}</a>`).join('')}
+    </nav>
+    <div class="lesson-prose">${termify(fmt(body),new Set())}</div>
+    <section class="quiz" id="case-practice">
+      <h3>換個情境試試看</h3>
+      <p class="muted">選一項就能看解析，可重選。這題不計入原課成績。</p>
+      <fieldset><legend>${fmt(q.prompt)}</legend>
+        ${q.options.map((o,k)=>`<label><input type="radio" name="case-answer" value="${k}"> <span>${fmt(o)}</span></label>`).join('')}
+        <div id="case-result" role="status" aria-live="polite"></div>
+      </fieldset>
+    </section>
+    <nav class="controls" aria-label="案例換頁">
+      ${prev?`<a href="#case-${prev.id}">← ${esc(prev.caseQuiz.label)}</a>`:''}
+      <a href="#${l.id}">閱讀第 ${lessons.indexOf(l)+1} 課全文</a>
+      ${next?`<a class="button-link" href="#case-${next.id}">下一段：${esc(next.caseQuiz.label)} →</a>`:'<a href="#quiz">回到自我測驗區</a>'}
+    </nav>
+    <details class="resources"><summary>本段參考資料（選讀）</summary>
+      <div class="ref-links">${l.refs.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div>
+    </details>`;
+  $('#case-practice').addEventListener('change',e=>{
+    if(e.target.name!=='case-answer')return;
+    const ok=Number(e.target.value)===q.answer,output=$('#case-result');
+    output.className='feedback'+(ok?'':' wrong');
+    output.innerHTML=`<b>${ok?'✓ 答對':'再想一下'} · 正確答案：${fmt(q.options[q.answer])}</b><p>${fmt(q.explanation)}</p>`;
+  });
+  hidePop();list();
+}
 function show(id){
+  const part=caseLessons.find(l=>'case-'+l.id===id);
+  if(part)return showCase(part);
   if(id==='quiz')return showQuizHub();
   if(id&&id.startsWith('quiz-')&&lessons.some(l=>l.id===id.slice(5)))return showQuiz(id.slice(5));
   current=lessons.find(l=>l.id===id)||lessons[0];
@@ -240,6 +281,7 @@ function show(id){
     </div>
     ${GLOSS.size?'<p class="term-tip">💡 文中有<span class="term-demo">虛線底線</span>的詞，點一下可以看白話解釋。</p>':''}
     ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(fmt(p),used)}</div><button type="button" data-bookmark="${k}" class="${r.bookmark===k&&k>0?'bookmark-active':''}">${r.bookmark===k&&k>0?'✓ 目前閱讀書籤':'記錄讀到這裡'}</button></section>`).join('')}
+    ${l.caseQuiz?`<p class="time"><a href="#case-${l.id}">錯題導讀｜${esc(l.caseQuiz.label)}：試做本段選擇題，或接著讀跨課案例 →</a></p>`:''}
     ${l.codeNotice?`<p class="code-notice">範例限制：${esc(l.codeNotice)}</p>`:''}
     ${l.example?`<section class="lesson-section example-box" id="lesson-example"><h3>範例與逐步解說</h3><p class="section-hint">請先閱讀下方範例並思考每一段的輸入、狀態變化與輸出，再逐條核對下方的拆解說明：</p><pre><code>${esc(l.example)}</code></pre><h4>逐步拆解與關鍵細節</h4><ol class="walkthrough-list">${l.walkthrough.map(t=>'<li>'+fmt(t)+'</li>').join('')}</ol></section>`:''}
     ${l.solution?`<details class="solution-box" id="lesson-solution" open><summary>進一步看完整解法與進階實作範本（不用提交作業）</summary><pre><code>${esc(l.solution)}</code></pre></details>`:''}
@@ -277,6 +319,7 @@ function showQuizHub(){
   const ai=lessons.filter(l=>!isEngineering(l)),eng=lessons.filter(isEngineering);
   $('#lesson').innerHTML=`<div class="lesson-header"><div class="meta-row"><span class="track-badge quiz">🧠 自我測驗區</span></div>
     <h2>讀完了？挑一課考考自己</h2>
+    <p><a href="#case-ext-project-choice">跨課練習：設計一張有用的錯題複習卡（六段案例，逐題看解析，不計分）</a></p>
     <p>每課 3 題情境選擇題，答完立即顯示正確答案與詳解；全部答對就會在課程列表打勾。測驗是選做的——還沒讀完的課也可以先試試看，答錯了再回去讀。</p>
     <p class="muted">AI 主線已通過 ${ai.filter(passed).length} / ${ai.length} 課 · 工程延伸已通過 ${eng.filter(passed).length} / ${eng.length} 課</p></div>
     <h3>AI 主線（第 1～${ai.length} 課）</h3><ol class="quiz-hub">${ai.map(row).join('')}</ol>
@@ -364,5 +407,6 @@ window.addEventListener('hashchange',()=>{
   else{$('#lesson').scrollIntoView?.({block:'start'});}
 });
 show(location.hash.slice(1)||state.last);
+if(location.hash.startsWith('#case-'))$('#lesson').scrollIntoView?.({block:'start'});
 if($('#quiz-hub-btn'))$('#quiz-hub-btn').onclick=()=>{location.hash='quiz';};
 })();

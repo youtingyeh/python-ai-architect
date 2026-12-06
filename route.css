@@ -186,3 +186,18 @@ summary{cursor:pointer}
 .prose-code{margin:14px 0;padding:16px 18px;border-radius:10px;background:#141e24;color:#edf4fa;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .prose-quote{margin:14px 0;padding:12px 18px;border-left:4px solid #185c91;background:#f4f8fc;border-radius:0 8px 8px 0;color:#1e3545;white-space:pre-line}
 button.bookmark-active{background:#e7f3ec;border-color:#2f6b25;color:#21521a}
+.case-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;padding:16px 20px;margin-bottom:22px;border-left:4px solid #4a3a8a;background:#f3f0fb;border-radius:0 10px 10px 0;font-size:15px}
+.case-entry strong{font-size:18px;color:#392b72}
+.case-nav.ref-links{gap:7px;margin-bottom:24px}
+.case-nav a[aria-current=step]{background:#113f67;color:white;border-color:#113f67}
+#case-practice fieldset{min-inline-size:0}
+#lesson:has(.case-nav){scroll-margin-top:120px;overflow-wrap:anywhere}
+@media(max-width:1320px){
+  body:has(.case-nav) header.site-header{position:static}
+  #lesson:has(.case-nav){scroll-margin-top:12px}
+}
+@media(max-width:600px){
+  .case-nav.ref-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-nav a{padding:7px 8px;text-align:center}
+  #case-practice fieldset{padding:14px 10px}
+}

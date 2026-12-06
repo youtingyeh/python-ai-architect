@@ -89,3 +89,41 @@ test('quiz hub lists every lesson; term tooltips, code blocks, quotes, and math 
   assert.ok(d.querySelectorAll('.lesson-prose pre.prose-code').length>0);
   assert.ok(d.querySelectorAll('.lesson-prose blockquote.prose-quote').length>0);
 });
+
+test('case-study practice reuses lesson text and leaves the reading bookmark and graded quiz intact',()=>{
+  const {window,ctx,d,saved}=boot();
+  const go=hash=>{ctx.location.hash=hash;window.dispatchEvent(new window.Event('hashchange'));};
+  const key='python-ai-reading-v1';
+  d.querySelector('[data-bookmark="2"]').click();
+  const original=window.STUDY[0];
+  go('#quiz-'+original.id);
+  original.quiz.forEach((q,i)=>{
+    const radio=d.querySelector(`[name=q${i}][value="${q.answer}"]`);
+    radio.checked=true;
+    radio.dispatchEvent(new window.Event('change',{bubbles:true}));
+  });
+  d.querySelector('#quiz').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));
+  assert.match(d.querySelector('#result').textContent,/本課已通過/);
+  const before=saved[key];
+  go(d.querySelector('.case-entry a').getAttribute('href'));
+  const steps=[...d.querySelectorAll('.case-nav a')].map(a=>a.getAttribute('href'));
+  assert.equal(new Set(steps).size,6);
+  for(const [i,hash] of steps.entries()){
+    const lesson=window.STUDY.find(l=>'#case-'+l.id===hash);
+    assert.equal(d.querySelector('.case-nav [aria-current="step"]').getAttribute('href'),hash);
+    assert.equal(d.querySelector('#lesson h2').textContent,lesson.sections[lesson.caseIndex][0]);
+    const q=lesson.caseQuiz;
+    assert.equal(d.querySelectorAll('#case-practice input').length,4);
+    for(const k of [(q.answer+1)%4,q.answer]){
+      const option=d.querySelector(`[name=case-answer][value="${k}"]`);
+      option.checked=true;
+      option.dispatchEvent(new window.Event('change',{bubbles:true}));
+      assert.equal(d.querySelector('#case-result').classList.contains('wrong'),k!==q.answer);
+      assert.equal(d.querySelector('#case-result p').textContent,q.explanation);
+    }
+    if(i+1<steps.length)go(d.querySelector('.controls .button-link').getAttribute('href'));
+  }
+  assert.equal(saved[key],before);
+  go('#quiz-'+original.id);
+  assert.match(d.querySelector('#result').textContent,/本課已通過/);
+});

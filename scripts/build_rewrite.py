@@ -13,11 +13,15 @@ gloss=[];seen=set()
 byid={l['id']:l for l in L}
 for f in sorted(glob.glob(f'{root}/rewrite/*.txt')):
     lid=os.path.basename(f)[:-4];txt=open(f,encoding='utf8').read()
-    blocks=re.split(r'^@(section|term)[ \t]*(.*)$',txt,flags=re.M)
+    blocks=re.split(r'^@(section|case|term)[ \t]*(.*)$',txt,flags=re.M)
     secs=[]
     for i in range(1,len(blocks),3):
         k,a,b=blocks[i],blocks[i+1].strip(),re.sub(r'\n{3,}','\n\n',blocks[i+2].strip())
-        if k=='section': secs.append([a,b])
+        if k in ('section','case'):
+            if k=='case':
+                assert 'caseIndex' not in byid[lid],f'{lid}: duplicate case'
+                byid[lid]['caseIndex']=len(secs)
+            secs.append([a,b])
         elif k=='term':
             norm=re.sub(r'（.*?）|\(.*?\)','',a).strip()
             norm_key=norm.lower()
@@ -30,6 +34,7 @@ for f in sorted(glob.glob(f'{root}/rewrite/*.txt')):
     if lid in byid:
         byid[lid]['sections']=secs
 for l in L:
+    assert ('caseIndex' in l)==('caseQuiz' in l),f"{l['id']}: pair the case with its practice question"
     l["quizVersion"] = hashlib.sha256(json.dumps(l["quiz"], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
 for i,l in enumerate(L):
     deep=sum(len(h)+len(p) for h,p in l['sections'])+len(''.join(l['walkthrough']))
