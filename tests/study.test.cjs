@@ -1,8 +1,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{parseHTML}=require('linkedom');
 function boot(){const {window}=parseHTML(fs.readFileSync('study.html','utf8')),saved={};for(const id of ['stage','search'])Object.defineProperty(window.document.querySelector('#'+id),'value',{value:'',writable:true});const ctx={window,document:window.document,location:{hash:''},localStorage:{getItem:()=>null,setItem:(k,v)=>saved[k]=v},Blob,URL,setTimeout,confirm:()=>true};vm.createContext(ctx);for(const n of ['study-data.js','glossary.js','study.js'])vm.runInContext(fs.readFileSync(n,'utf8'),ctx);return {window,ctx,saved,d:window.document};}
-test('all 110 reading lessons render with AI-first order, 30-minute reading depth, examples, and valid questions',()=>{
+test('all 114 reading lessons render with AI-first order, 30-minute reading depth, examples, and valid questions',()=>{
   const {window,ctx,d}=boot();
-  assert.equal(window.STUDY.length,110);
+  assert.equal(window.STUDY.length,114);
   // First 47 lessons must be the AI track, lessons 48..80 must be w1..w33, 81..86 the AI security & quantum extension w37..w42, and 87..110 the quantum computing track q1..q24
   for(let i=0;i<47;i++){
     assert.ok(!/^w([1-9]|[12][0-9]|3[0-3])$/.test(window.STUDY[i].id),`Lesson ${i+1} (${window.STUDY[i].id}) should be AI track`);
@@ -12,12 +12,13 @@ test('all 110 reading lessons render with AI-first order, 30-minute reading dept
   }
   for(let i=80;i<86;i++){
     assert.equal(window.STUDY[i].id,'w'+(i-43),`Lesson ${i+1} should be AI security & quantum extension`);
-    assert.equal(window.STUDY[i].track,'eng');
+    assert.equal(window.STUDY[i].track,i<84?'ai':'quantum');
   }
   for(let i=86;i<110;i++){
     assert.equal(window.STUDY[i].id,'q'+(i-85),`Lesson ${i+1} should be quantum computing track`);
-    assert.equal(window.STUDY[i].track,'eng');
+    assert.equal(window.STUDY[i].track,'quantum');
   }
+  assert.deepEqual(Array.from(window.STUDY.slice(110),l=>l.id),['lean1','lean2','lean3','lean4']);
   let count=0;
   for(const l of window.STUDY){
     ctx.location.hash='#'+l.id;
@@ -47,7 +48,7 @@ test('all 110 reading lessons render with AI-first order, 30-minute reading dept
     const quizHtml=Array.from(d.querySelectorAll('.quiz')).map(el=>el.innerHTML.replace(/<code[\s\S]*?<\/code>/g,'')).join(' ');
     assert.equal(/\\[a-zA-Z]+|\$[^$\n]+\$|\$|\{,\}|```/.test(quizHtml),false,`Lesson ${l.id} quiz has unrendered math, {,}, raw $, or raw code fence`);
   }
-  assert.ok(count>=240);
+  assert.equal(count,342);
 });
 test('grading provides explanation and changing answer invalidates passed state',()=>{
   const {window,ctx,d,saved}=boot();
@@ -76,7 +77,7 @@ test('quiz hub lists every lesson; term tooltips, code blocks, quotes, and math 
   const {window,ctx,d}=boot();
   ctx.location.hash='#quiz';
   window.dispatchEvent(new window.Event('hashchange'));
-  assert.equal(d.querySelectorAll('.quiz-hub a').length,110);
+  assert.equal(d.querySelectorAll('.quiz-hub a').length,114);
   ctx.location.hash='#ext-tensor';
   window.dispatchEvent(new window.Event('hashchange'));
   assert.ok(d.querySelectorAll('.lesson-prose .term').length>0);
@@ -126,4 +127,58 @@ test('case-study practice reuses lesson text and leaves the reading bookmark and
   assert.equal(saved[key],before);
   go('#quiz-'+original.id);
   assert.match(d.querySelector('#result').textContent,/本課已通過/);
+});
+
+test('subject routes keep original numbers and keep both pagers within a subject',()=>{
+  const {window,ctx,d}=boot();
+  const go=hash=>{ctx.location.hash=hash;window.dispatchEvent(new window.Event('hashchange'));};
+  const ids=new Set();
+  for(const [track,count,first] of [['ai',51,'ext-orientation'],['programming',33,'w1'],['quantum',26,'w41'],['lean',4,'lean1']]){
+    const href=d.querySelector('.subjects [data-open="'+track+'"]').getAttribute('href');
+    assert.equal(href,'#'+first);
+    d.querySelector('button[data-track="'+track+'"]').click();
+    go(href);
+    const links=[...d.querySelectorAll('#units a')].map(a=>a.getAttribute('href'));
+    assert.equal(links.length,count);
+    assert.equal(links[0],href);
+    links.forEach(x=>ids.add(x));
+    assert.ok(d.querySelector('#prev').disabled);
+    go(links.at(-1));
+    assert.ok(d.querySelector('#next').disabled);
+    go('#quiz');
+    assert.equal(d.querySelectorAll('.quiz-track[open] .quiz-hub a').length,count);
+    go('#quiz-'+links.at(-1).slice(1));
+    assert.ok(d.querySelector('#next').disabled);
+  }
+  assert.equal(ids.size,114);
+  go('#w36');
+  d.querySelector('#next').click();
+  assert.equal(ctx.location.hash,'w37');
+  go('#quiz-w37');
+  d.querySelector('#prev').click();
+  assert.equal(ctx.location.hash,'quiz-w36');
+});
+test('Lean covers all episodes once and proof navigation is reversible without grading',()=>{
+  const {window,ctx,d,saved}=boot();
+  const videos=[];
+  for(const l of window.STUDY.filter(l=>l.track==='lean')){
+    ctx.location.hash='#'+l.id;
+    window.dispatchEvent(new window.Event('hashchange'));
+    const before=saved['python-ai-reading-v1'];
+    videos.push(...l.refs.filter(([,u])=>u.includes('youtube.com/watch')).map(([,u])=>u));
+    assert.ok(l.sections.reduce((n,[h,p])=>n+h.length+p.length,0)>=8850);
+    assert.equal(l.proofSteps.length,l.walkthrough.length);
+    assert.ok(d.querySelector('#proof-back').disabled);
+    const first=d.querySelector('#proof-view').textContent;
+    for(let i=1;i<l.proofSteps.length;i++){
+      d.querySelector('#proof-forward').click();
+      assert.equal(d.querySelector('#proof-view pre').textContent,l.proofSteps[i][1]);
+    }
+    assert.ok(d.querySelector('#proof-forward').disabled);
+    for(let i=1;i<l.proofSteps.length;i++)d.querySelector('#proof-back').click();
+    assert.equal(d.querySelector('#proof-view').textContent,first);
+    assert.equal(saved['python-ai-reading-v1'],before);
+  }
+  assert.equal(videos.length,14);
+  assert.equal(new Set(videos).size,14);
 });

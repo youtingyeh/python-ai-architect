@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 自學教材｜零基礎也看得懂，每章 30 分鐘</title>
-<meta name="description" content="用生活比喻從零學懂 AI：從「什麼問題該交給 AI」到 ChatGPT 背後的原理、RAG、Agent。每章約 30 分鐘，附名詞小辭典與選擇題。">
-<meta property="og:title" content="AI 自學教材｜零基礎也看得懂，每章 30 分鐘">
-<meta property="og:description" content="47 堂 AI 主線課程：生活比喻、名詞小辭典、跟著算一次、選擇題詳解。整理自吳恩達、李宏毅、D2L、Karpathy 與 Microsoft 公開教材。">
+<title>自學講堂｜AI、程式設計、量子電腦與 Lean</title>
+<meta name="description" content="四個繁體中文自學板塊。從 AI 到數學證明，每課約半小時，附站內講解、實例、書籤與選擇題解析。">
+<meta property="og:title" content="自學講堂｜AI、程式設計、量子電腦與 Lean">
+<meta property="og:description" content="選一條學習路線，從零開始讀。可接續上次進度，讀完再做三題自我測驗。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f4f1ea">
 <link rel="stylesheet" href="route.css">
@@ -16,59 +16,56 @@
 </head>
 <body>
 <header class="site-header">
-  <a class="brand-link" href="study.html"><strong>AI 深度自學教材</strong><span>零基礎友善 · 每章約 30 分鐘 · 白話講解＋選做測驗</span></a>
+  <a class="brand-link" href="study.html"><strong>自學講堂</strong><span>科技與數學 · 互動教材</span></a>
   <nav class="top-links" aria-label="快速切換">
-    <a href="#ext-orientation">1. AI 能做什麼</a>
-    <a href="#ext-tensor">2. 機器怎麼學習</a>
-    <a href="#ext-micrograd">3. ChatGPT 的原理</a>
-    <a href="#ms-lesson-00">4. 生成式 AI 應用</a>
-    <a href="#ext-context">5. Agent 與進階</a>
-    <a href="#w1">6. 工程延伸（選讀）</a>
-    <a href="#quiz" class="quiz-link">🧠 自我測驗區</a>
+    <a href="#ext-orientation" data-open="ai">AI</a>
+    <a href="#w1" data-open="programming">程式設計</a>
+    <a href="#w41" data-open="quantum">量子電腦</a>
+    <a href="#lean1" data-open="lean">Lean</a>
+    <a href="#quiz" class="quiz-link">自我測驗</a>
   </nav>
 </header>
 <main>
-  <p class="eyebrow">AI 自學教材 · 給沒有背景的人</p>
-  <h1>從「AI 到底在做什麼」開始，<br>一章 30 分鐘，慢慢把 AI 讀懂。</h1>
-  <p class="lead">不需要會寫程式，也不需要數學背景。每一章都用生活比喻把原理講清楚，專有名詞第一次出現就會解釋，數字推演一步一步帶你算；忘記某個詞時，點一下虛線底線就能看解釋。</p>
-
-  <section class="welcome" aria-label="第一次來看這裡">
-    <h2>👋 第一次來？這樣用就好</h2>
-    <p>這是一份整理自五套國際知名公開 AI 課程的中文自學講義，共 47 堂 AI 主線課。內容全部在網站裡，不用註冊、不用下載。</p>
-    <div class="welcome-steps">
-      <div><b>① 從第 1 課開始</b>按下方「從第 1 課開始」或「繼續上次進度」。課程有順序，前面的觀念後面會用到。</div>
-      <div><b>② 慢慢讀正文</b>每課約 30 分鐘，分成幾個小節，可以分幾次讀完。<span class="term-demo">虛線底線</span>的詞點一下就有解釋。</div>
-      <div><b>③ 程式碼可以選讀</b>正文後面附有程式碼範例與逐行說明，給想動手的人參考；不會寫程式可以直接跳過，不影響理解。</div>
-      <div><b>④ 想考自己再去「🧠 自我測驗區」</b>測驗獨立在另一區，讀完想檢查理解再去，答完會顯示詳解。進度只存在你自己的瀏覽器裡。</div>
-    </div>
-  </section>
-
-  <section class="intro">
+  <div class="course-heading">
+    <div><p class="eyebrow">自主學習 · 每課約 30 分鐘</p><h1>今天想學什麼？</h1></div>
+    <button id="resume" class="primary" type="button">繼續上次進度 →</button>
+  </div>
+  <nav class="subjects" aria-label="四個教學板塊">
+    <a href="#ext-orientation" data-open="ai">
+      <svg viewBox="0 0 48 40" aria-hidden="true"><path d="m8 9 16 11L8 31m0-22 32 22M8 31 40 9M24 20 40 9M24 20l16 11"/><circle cx="8" cy="9" r="4"/><circle cx="8" cy="31" r="4"/><circle cx="24" cy="20" r="5"/><circle cx="40" cy="9" r="4"/><circle cx="40" cy="31" r="4"/></svg>
+      <strong>AI</strong><span>從模型怎麼學，到語言模型、AI 代理人與資安。</span><small></small>
+    </a>
+    <a href="#w1" data-open="programming">
+      <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M14 10 4 20l10 10M34 10l10 10-10 10M28 5l-8 30"/></svg>
+      <strong>程式設計</strong><span>從 Python 開始，學網站、資料庫和系統架構。</span><small></small>
+    </a>
+    <a href="#w41" data-open="quantum">
+      <svg viewBox="0 0 48 40" aria-hidden="true"><ellipse cx="24" cy="20" rx="22" ry="8" transform="rotate(-34 24 20)"/><ellipse cx="24" cy="20" rx="22" ry="8" transform="rotate(34 24 20)"/><circle cx="24" cy="20" r="3"/></svg>
+      <strong>量子電腦</strong><span>從一個量子位元，到演算法、錯誤更正與硬體。</span><small></small>
+    </a>
+    <a href="#lean1" data-open="lean">
+      <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M6 5v30M6 20h15m1 0 7 8L43 10"/></svg>
+      <strong>Lean</strong><span>用 Lean 4 逐步看懂推論、數學歸納法與形式證明。</span><small></small>
+    </a>
+  </nav>
+  <section class="intro" aria-label="使用方式與教材來源">
     <div class="case-entry">
       <div><strong>Agent 跨課案例｜AI 解釋得對，學生就學會了嗎？</strong>
         <div>跟著一張錯題複習卡，從交代任務到決定是否上線。六段約 31 分鐘，每段附一題即時解析。</div>
       </div>
       <a class="button-link" href="#case-ext-project-choice">開始讀案例 →</a>
     </div>
-    <div class="intro-grid">
-      <div>
-        <h2>每一章的結構（約 30 分鐘閱讀）</h2>
-        <ul class="time-plan">
-          <li><strong>📖 正文（依各章字數估算）：</strong>從生活情境出發，用比喻解釋原理，再帶你一步步算數字、看常見誤區，最後整理重點。專有名詞第一次出現都會順便解釋。</li>
-          <li><strong>💻 程式碼範例（選讀）：</strong>附逐行拆解，給想動手實作的人；不寫程式也能讀懂整課。</li>
-        </ul>
-        <p><strong>🧠 自我測驗區（選做）：</strong>每課 3 題情境選擇題集中在獨立的測驗區，想考考自己時再去，答完立即看詳解，全對就在課程列表打勾。閱讀書籤與測驗成績分開記錄；題目修訂後需重新驗收，舊版成績保留備份。</p>
-        <p class="muted">正文依每分鐘300字的假設估算，選讀程式與測驗分開計時；實際速度因人而異，不以停留時間判定學會。每次可閱讀約30分鐘，並記錄段落下次接續。</p>
-      </div>
-      <div class="track-callout">
-        <h3>課程安排</h3>
-        <p><strong>AI 主線（第 1～47 課）— 建議從這裡開始</strong><br>先學會判斷「什麼問題適合交給 AI」，接著理解機器怎麼「學習」，再一路拆開 ChatGPT 這類語言模型的運作原理，最後學會把生成式 AI 用在真實應用（提示詞、RAG 知識庫問答、函式呼叫、MCP 工具協議、AI 代理人、後訓練與推理模型、多模態、自我成長、安全與評估）。</p>
-        <p><strong>工程延伸（第 48～110 課）— 想自己動手做系統再看</strong><br>Python、網站與資料庫、系統架構，接著是 AI 資安與量子前沿（第 81～86 課），最後是量子計算專題（第 87～110 課：從數學基礎、量子演算法、錯誤更正、硬體與各陣營比較，到量子機器學習、量子密碼學，以及七種量子電腦路線的經典論文與最新突破）。每課都附「和 AI 一起做」段落，練習怎麼和 AI 分工合作。偏工程師取向，非必讀。</p>
-      </div>
-    </div>
-
     <details class="source-details">
-      <summary>內容整理自哪些課程？（五大 AI 教學來源與案例選文）</summary>
+      <summary>如何閱讀、做測驗與儲存進度？</summary>
+      <p>每個板塊都能獨立開始。點選小節跳到正文，點虛線底線看名詞解釋，讀到一半可按「記錄讀到這裡」。正文以每分鐘 300 字估算，範例、推演與測驗另外計時。課號沿用原編號，下一課會留在同一板塊。</p>
+      <p>每課有 3 題選擇題，送出就能看詳解，全對才標為通過。書籤與成績分開儲存在這台裝置的瀏覽器。換裝置前請先備份進度。</p>
+    </details>
+    <details class="source-details">
+      <summary>教材來源｜AI 公開課、案例選文與 Lean 教材</summary>
+      <p><strong>Lean 第 111～114 課：</strong>依 <a href="https://www.youtube.com/playlist?list=PLE79RW4azp80" target="_blank" rel="noopener">Myth 543《How LEAN Works?》</a>14 集主題與說明編排，搭配
+      <a href="https://lean-lang.org/theorem_proving_in_lean4/" target="_blank" rel="noopener">Theorem Proving in Lean 4</a>、
+      <a href="https://leanprover-community.github.io/mathematics_in_lean/" target="_blank" rel="noopener">Mathematics in Lean</a> 和 Mathlib 文件。各章附單集與延伸來源，正文、推演與測驗均可在站內完成。</p>
+      <div class="table-wrap">
       <div class="table-wrap">
         <table class="source-table">
           <thead>
@@ -116,13 +113,11 @@
   <section class="dashboard">
     <div class="progress-box">
       <div class="progress-stats">
-        <b id="count">0 / 110 課通過</b>
-        <span id="ai-count" class="track-stat">AI 主線：0 / 47 課 · 後續工程延伸：0 / 63 課</span>
+        <b id="count">0 / 114 課通過</b>
+        <span id="track-counts" class="track-stat"></span>
       </div>
-      <progress id="progress" max="110" value="0"></progress>
+      <progress id="progress" max="114" value="0"></progress>
     </div>
-    <button id="start" type="button">從第 1 課開始</button>
-    <button id="resume" class="primary" type="button">繼續上次進度 →</button>
     <button id="quiz-hub-btn" type="button">🧠 自我測驗區</button>
     <button id="export" type="button">備份進度</button>
     <label class="upload">還原進度<input id="import" type="file" accept="application/json,.json"></label>
@@ -132,14 +127,11 @@
   <div class="workspace">
     <aside>
       <div class="track-tabs" role="group" aria-label="課程範圍快速篩選">
-        <button type="button" class="track-btn active" data-track="all">全部 (110)</button>
-        <button type="button" class="track-btn" data-track="ai">AI 主線 (47)</button>
-        <button type="button" class="track-btn" data-track="eng">後續工程 (63)</button>
       </div>
       <label for="stage">學習階段</label>
       <select id="stage"><option value="">全部階段</option></select>
       <label for="search">搜尋主題、關鍵字或教材來源</label>
-      <input id="search" type="search" placeholder="例如：RAG、注意力、Karpathy、D2L、微調">
+      <input id="search" type="search" placeholder="例如：RAG、Python、量子、歸納法">
       <label class="checkbox-label"><input type="checkbox" id="todo"> 只看尚未通過</label>
       <p id="matches"></p>
       <nav id="units" aria-label="課程列表"></nav>
@@ -147,7 +139,7 @@
     <article id="lesson" tabindex="-1"></article>
   </div>
 
-  <p class="muted footer-note">你的答案與進度只存在你自己的瀏覽器裡，不會上傳。換電腦或清除瀏覽器資料前，可用「備份進度」存成檔案。本站為個人整理的學習筆記，內容改寫自吳恩達、李宏毅、李沐（D2L）、Andrej Karpathy 與 Microsoft 的公開教材，原始課程連結見各章末。</p>
+  <p class="muted footer-note">你的答案與進度只存在你自己的瀏覽器裡，不會上傳。換電腦或清除瀏覽器資料前，可用「備份進度」存成檔案。各課正文、示範和測驗均在站內，延伸閱讀與參考來源列在章末。</p>
 </main>
 </body>
 </html>

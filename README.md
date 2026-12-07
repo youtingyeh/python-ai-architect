@@ -1,24 +1,37 @@
-# AI 深度自學教材（Python → AI Architect）
+# 自學講堂｜AI、程式設計、量子電腦與 Lean
 
-這是一套以 **AI 核心與生成式 AI 應用為主線**、每章提供 **完整站內閱讀內容與情境選擇題驗收，可分次閱讀** 的自學網站（目前入口為 `study.html`，`index.html`、`route.html`、`genai.html` 均自動導向此頁）。
+[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 114 課、342 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，原課號、網址、閱讀書籤與成績沿用。
+
+| 板塊 | 課數 | 原始課號 |
+| --- | ---: | --- |
+| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 51 | 1–47、81–84（AI 資安） |
+| [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 33 | 48–80 |
+| [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 26 | 85–110 |
+| [Lean](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 4 | 111–114 |
+
+## Lean 4：四章數學證明
+
+依 [Myth 543《How LEAN Works?》](https://www.youtube.com/playlist?list=PLE79RW4azp80) 各集主題與說明，搭配 Lean 官方書、Mathematics in Lean 與 Mathlib 重新編排。第 1–4 集對應型別與證明，第 5–7 集為邏輯與量詞，第 8–10 集為相等、歸納與核心，第 11–14 集為 Mathlib 與名題查核。站內有逐步推演，章末來源選讀。
+
+修改 `rewrite/lean1.txt` 至 `rewrite/lean4.txt` 及 `scripts/study-data.orig.js` 後，以 `python scripts/build_rewrite.py` 重建。另可用 `python scripts/check_lean.py /path/to/lean` 檢查所有 Lean 程式區塊、章末示範與參考解法（Lean 4.36.0）。此指令不重建外部數學專案。
 
 ## 課程設計原則
 
 1. **AI 學習主線優先（第 1～47 課）**：
    先集中學習 AI 專案判斷、機器學習與深度學習訓練基礎、語言模型與 GPT 底層原理、生成式 AI 應用開發（Prompt、RAG、Function Calling、AI UX、Prompt Injection 防護、LLMOps、開源模型、LoRA 微調、SLM、AI Agent），以及 2025～2026 進階主題（Context Engineering、Agent Harness、KV Cache 與 Flash Attention、後訓練對齊與推理模型、多模態 VLM 與語音模型、MCP 協議、Self-Improving 與現代訓練工程）。
 2. **Python、網站開發與系統架構暫置於後（第 48～80 課）**：
-   原有的 Python 工程基礎（`w1`～`w6`）、網站與資料庫工程（`w7`～`w22`）、系統架構與可靠性（`w23`～`w33`）完整保留於第 48～80 課作為後續工程延伸，可在頁面左側一鍵切換「全部 (110)／AI 主線 (47)／後續工程 (63)」。
+   原有的 Python 工程基礎（`w1`～`w6`）、網站與資料庫工程（`w7`～`w22`）、系統架構與可靠性（`w23`～`w33`）完整保留於第 48～80 課作為後續工程延伸，可在首頁或清單選擇「程式設計」。
    每一課都附「**和 AI 一起做**」段落：這個主題適合交給 AI 的事、範例提示、怎麼檢查 AI 的產出、哪些判斷不能交給 AI。
 3. **AI 資安與量子前沿（第 81～86 課，`w37`～`w42`）**：
    OWASP LLM 十大風險、提示注入與 Agent 權限防護（致命三件套）、MITRE ATLAS 與 AI 紅隊、用 AI 做資安防守（SOC）、量子計算白話入門與後量子密碼（NIST IR 8547 時程）、量子與 AI（AlphaQubit、LLM 設計量子演算法、量子機器學習現況與學習資源）。
 4. **量子計算專題（第 87～110 課，`q1`～`q24`）**：
    從數學語言、量子位元、糾纏、測量，到 Deutsch–Jozsa、Grover、QFT／相位估計、Shor 與資源估計、雜訊與錯誤緩解、量子錯誤更正（Willow）、硬體路線、VQE／QAOA、量子機器學習（編碼、資料再上傳、量子核、貧瘠高原、去量子化）、量子優勢現況（2025–2026）、量子密碼（BB84、E91、QKD 與 PQC），以及各大量子電腦陣營的進展比較；第 104～110 課每課深入一種硬體路線（超導、離子阱、中性原子、光子、半導體自旋、拓撲與玻色子、量子退火），先導讀奠基的經典論文，再整理 2025～2026 年同行評審與公司公告的最新突破。每課都有純 Python 範例、常見疑問、延伸練習與「和 AI 一起做」。
 5. **每章 30 分鐘深度閱讀內容（拒絕只有幾行字就直接測驗）**：
-   正文目前約6,000～9,200字元（含小標題及標記），各章依實際內容估算時間；每次可閱讀約30分鐘，書籤記錄段落。站內講義，包含：
+   正文通常約 6,000～9,300 字元（含小標題及標記），各章依實際內容估算時間；每次可閱讀約30分鐘，書籤記錄段落。站內講義，包含：
    - **多個教學小節**：問題背景與痛點、底層原理與數學／機制直覺、架構流程與取捨對照、帶數字真實案例推演、常見工程誤區與除錯指南、30 分鐘重點檢核清單。
    - **完整程式碼／量化推演範例與逐步拆解**：各課附具體範例與 5～6 步逐行拆解。
    - **進階參考實作與驗證範本**：可展開對照教學用參考實作或實驗對照腳本；範例限制另行標示（無須繳交作業）。
-   - **3 題情境與除錯選擇題驗收**：立即判分並提供超過百字的深度解析，全部答對即記錄該課通過。
+   - **3 題情境與除錯選擇題驗收**：立即判分並提供解題說明，全部答對即記錄該課通過。
 
 ## 跨課案例：AI 解釋得對，學生就學會了嗎？
 

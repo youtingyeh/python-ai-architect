@@ -201,3 +201,82 @@ button.bookmark-active{background:#e7f3ec;border-color:#2f6b25;color:#21521a}
   .case-nav a{padding:7px 8px;text-align:center}
   #case-practice fieldset{padding:14px 10px}
 }
+
+/* Subject index and proof walkthroughs */
+.course-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 22px}
+.course-heading h1{font-size:clamp(28px,3vw,42px);margin:6px 0 0}
+.subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+[data-open=ai]{--ink:#155484;--tint:#e6f1fc}
+[data-open=programming]{--ink:#8c4613;--tint:#ffefda}
+[data-open=quantum]{--ink:#5a4193;--tint:#efeafb}
+[data-open=lean]{--ink:#096457;--tint:#def3eb}
+.subjects a{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;background:var(--tint);border:1px solid transparent;border-radius:14px;padding:22px;gap:8px}
+.subjects a:is(:hover,:focus-visible,.selected){border-color:currentColor}
+.subjects svg{width:44px;height:40px;stroke:currentColor;stroke-width:2.5;fill:var(--tint);stroke-linecap:round;stroke-linejoin:round}
+.subjects strong{font-size:25px;line-height:1.4}
+.subjects span{color:#2b3b44;line-height:1.65;font-size:16px;max-width:19em}
+.subjects small{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700}
+.top-links a.selected{background:var(--ink);color:white}
+.intro{padding:18px 22px}
+.intro .case-entry{margin-bottom:12px}
+.intro .source-details{padding-top:6px;margin-top:6px}
+.intro .source-details summary{font-size:15px}
+.dashboard{padding:18px 22px;gap:12px}
+.dashboard .progress-box{min-width:0;flex:1 1 480px}
+#status:empty{display:none}
+.track-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.track-btn[data-track=all]{grid-column:1/-1}
+.track-badge.lean,.lean-nav a{color:#096457;background:#def3eb}
+.track-badge.programming{color:#8c4613;background:#ffefda}
+.track-badge.quantum{color:#5a4193;background:#efeafb}
+#lesson,.lesson-section,.solution-box{scroll-margin-top:100px;overflow-wrap:anywhere}
+.lean-nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.lean-nav a{padding:6px 13px;text-align:center;text-decoration:none;font-size:15px;border-radius:8px}
+.lean-nav a[aria-current],.lean-nav a:hover{background:#096457;color:white}
+.proof-panel{background:#f1faf6;border:1px solid #bdded4;border-radius:12px;padding:18px}
+.proof-controls{display:flex;gap:8px;justify-content:space-between;align-items:center;color:#096457;font-variant-numeric:tabular-nums;margin-bottom:12px}
+.proof-controls button{color:#07564d;border-color:#89b7a9}
+.proof-controls button:disabled{opacity:.55;cursor:default}
+#proof-view>code{color:#07564d;font-weight:700}
+#proof-view pre{margin:12px 0;line-height:1.7;background:#163633}
+#lesson #proof-view p{margin:0}
+.proof-source{margin-top:14px}
+.proof-source summary,.quiz-track summary{cursor:pointer;font-weight:700}
+.quiz fieldset{min-inline-size:0}
+@media(min-width:961px){
+  .workspace aside{max-height:calc(100vh - 98px);display:flex;flex-direction:column;overflow:auto}
+  .workspace aside #units{flex:1 1 auto;min-height:140px}
+  .workspace aside #matches{margin:6px 0 0}
+  .workspace aside .track-tabs{margin-bottom:0}
+  .workspace aside>label{margin-top:7px}
+}
+@media(max-width:960px){
+  header.site-header{position:static;gap:12px}
+  .subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lesson,.lesson-section,.solution-box{scroll-margin-top:10px}
+  .top-links{gap:6px}
+  .top-links a{padding:5px 8px}
+  .workspace aside{min-width:0}
+}
+@media(max-width:600px){
+  .brand-link{flex-direction:row;align-items:baseline;gap:10px}
+  .course-heading{margin:2px 0 16px}
+  .course-heading h1{font-size:26px}
+  .course-heading .eyebrow{font-size:12px;letter-spacing:0}
+  .course-heading button{font-size:13px;padding:8px 10px}
+  .subjects{gap:9px}
+  .subjects a{padding:14px;gap:6px}
+  .subjects svg{height:30px;width:36px}
+  .subjects strong{font-size:20px}
+  .subjects span{font-size:14px}
+  .subjects small{font-size:12px}
+  .intro,.dashboard,.resources,.case-entry,.proof-panel{padding:13px}
+  .lean-nav{display:grid;grid-template-columns:1fr 1fr}
+  .quiz fieldset,.proof-controls button{padding:9px}
+  .proof-controls button{font-size:14px}
+  .quiz label{padding:10px}
+  .controls button{width:100%;white-space:normal}
+  .top-links{font-size:13px}
+  .top-links a{padding:5px 7px}
+  .proof-source ol{padding-left:23px}
+}
