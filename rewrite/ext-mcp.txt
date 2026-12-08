@@ -14,14 +14,6 @@ $$5 \times 10 = 50 \text{ 套客製化接頭程式！}$$
 
 在 AI Agent 的世界裡，這個「**AI 工具的 USB-C 通用標準**」，就是 **MCP（Model Context Protocol，模型上下文協議）**。從 2024 年底提出到 2026 年，它已成為跨廠商、跨開發工具連接 AI 與外部資料／工具的業界共同標準。
 
-這一課我們要由淺入深搞懂：
-1. MCP 怎麼把 $M \times N$ 降成 $M + N$？
-2. MCP 的三個角色（**Host、Client、Server**）與三種能力原語（**Tools、Resources、Prompts**）；
-3. 兩種傳輸方式（本機 **stdio** vs. 遠端 **Streamable HTTP**）該怎麼選；
-4. 一次完整的 MCP 互動流程長什麼樣子（看懂 JSON-RPC 訊息）；
-5. **MCP 的真實資安威脅**：工具投毒（Tool Poisoning）、過度授權、地毯拉扯（Rug Pull）與防禦架構；
-6. 什麼時候該用 MCP？什麼時候直接寫一般函式呼叫就好？
-
 @section 從 $M \times N$ 到 $M + N$：MCP 到底統一了什麼？
 在沒有標準之前，每個 AI 平台（OpenAI、Claude、Gemini、開源 Agent 框架）各自定義工具格式，每個開發者也各自把 API 包裝成五花八門的 Python 函式。
 

@@ -8,8 +8,6 @@
 
 先想像一個問題：電路是由幾十億個原子組成的「大東西」，照理說應該遵守古典物理。一個電路有可能像單一原子那樣，同時處在兩種狀態嗎？1980 年代以前，很多物理學家認為不可能。超導量子電腦的故事，就是從證明「大電路也能有量子行為」開始的。
 
-**閱讀方式**：本課引用的論文都附在參考資料中。你不需要讀懂所有數學，重點是知道每篇論文**解決了什麼問題**、**留下了什麼問題**，這樣看到新聞時，就能判斷它是在哪個問題上有了進展。
-
 @section 經典論文一：巨觀量子穿隧（1985，諾貝爾獎研究）
 **論文**：Martinis、Devoret、Clarke，〈Energy-level quantization in the zero-voltage state of a current-biased Josephson junction〉，Physical Review Letters 55, 1543（1985）；以及同一團隊 1987 年在 Physical Review B 的完整版本。
 

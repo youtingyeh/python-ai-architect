@@ -15,13 +15,6 @@ Uncaught TypeError: Cannot read properties of null (reading 'toFixed')
 
 **比喻：**JavaScript 像不檢查設計圖就直接蓋房子，等住戶搬進去才發現樓梯通到牆壁；TypeScript 像在動工前，有一位建築師逐張審查設計圖，指出「這個樓梯沒有出口」。
 
-這一課要學：
-1. TypeScript 是什麼，以及它最重要的真相：**型別擦除**；
-2. 為什麼要用 `unknown` 而不是 `any`；
-3. **型別守衛**：在執行期真正檢查外部資料；
-4. **辨識聯合型別**：讓編譯器幫你管理畫面狀態；
-5. 前端型別如何對齊後端 Schema。
-
 @section TypeScript 是什麼
 TypeScript 是「**加上型別的 JavaScript**」。你可以替變數、函式參數、回傳值**標註型別**：
 ```

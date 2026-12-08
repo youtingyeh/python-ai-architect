@@ -88,6 +88,7 @@ function fmt(raw){
   s=s.replace(/\$\$([\s\S]*?)\$\$/g,(_,t)=>`<div class="math-block" role="math">${renderMath(t)}</div>`);
   s=s.replace(/\$([^$\n]+)\$/g,(_,t)=>`<span class="math-inline" role="math">${renderMath(t)}</span>`);
   s=s.replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/\[\[fig:([a-z0-9-]+)\]\]/g,(m,k)=>{const f=(window.FIGS||{})[k];return f?`<figure class="fig" role="img" aria-label="${esc(f.alt)}">${f.svg}<figcaption>${esc(f.cap)}</figcaption></figure>`:'';});
   s=s.replace(/\u0000C(\d+)\u0000/g,(_,id)=>codes[Number(id)]);
   s=s.replace(/\u0000B(\d+)\u0000/g,(_,id)=>blocks[Number(id)]);
   return s;

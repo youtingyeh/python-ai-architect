@@ -7,11 +7,6 @@
 
 但 ATT&CK 主要描述的是傳統的電腦系統。當攻擊目標是**機器學習模型和 AI 系統**時，出現了很多 ATT&CK 沒有涵蓋的新手法，例如欺騙模型的輸入、汙染訓練資料、偷走模型。為了補上這個缺口，MITRE 推出了 **ATLAS**（Adversarial Threat Landscape for Artificial-Intelligence Systems，人工智慧系統對抗威脅全景）。
 
-這一課會介紹：
-- 針對 AI 的攻擊有哪些主要類型（用白話說明）；
-- ATLAS 怎麼組織這些知識，以及怎麼查；
-- 怎麼把 ATLAS 用在你自己的威脅建模和紅隊測試中。
-
 @section ATLAS 的由來與結構
 **由來**
 ATLAS 的前身，是 2020 年由 MITRE 和微軟，與多家企業和大學共同發布的「對抗式機器學習威脅矩陣」（Adversarial ML Threat Matrix）。隨著內容逐漸成熟，2021 年改名為 ATLAS，並持續更新。它是公開、免費的，網址是 atlas.mitre.org。
