@@ -1,19 +1,21 @@
 # 自學講堂｜AI、程式設計、量子電腦與 Lean
 
-[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 114 課、342 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，原課號、網址、閱讀書籤與成績沿用。
+[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 124 課、372 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，原課號、網址、閱讀書籤與成績沿用。
 
 | 板塊 | 課數 | 原始課號 |
 | --- | ---: | --- |
 | [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 51 | 1–47、81–84（AI 資安） |
 | [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 33 | 48–80 |
 | [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 26 | 85–110 |
-| [Lean](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 4 | 111–114 |
+| [Lean](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 14 | 111–124 |
 
-## Lean 4：四章數學證明
+## Lean 4：十四章數學證明與應用
 
 依 [Myth 543《How LEAN Works?》](https://www.youtube.com/playlist?list=PLE79RW4azp80) 各集主題與說明，搭配 Lean 官方書、Mathematics in Lean 與 Mathlib 重新編排。第 1–4 集對應型別與證明，第 5–7 集為邏輯與量詞，第 8–10 集為相等、歸納與核心，第 11–14 集為 Mathlib 與名題查核。站內有逐步推演，章末來源選讀。
 
-修改 `rewrite/lean1.txt` 至 `rewrite/lean4.txt` 及 `scripts/study-data.orig.js` 後，以 `python scripts/build_rewrite.py` 重建。另可用 `python scripts/check_lean.py /path/to/lean` 檢查所有 Lean 程式區塊、章末示範與參考解法（Lean 4.36.0）。此指令不重建外部數學專案。
+[第 5–9 章](https://youtingyeh.github.io/python-ai-architect/study.html#lean5) 從反證法、引理搜尋走到集合、關係與數論；[第 10–11 章](https://youtingyeh.github.io/python-ai-architect/study.html#lean10) 為線性代數與分析；[第 12 章](https://youtingyeh.github.io/python-ai-architect/study.html#lean12) 比較 AI 尋證方法；[第 13–14 章](https://youtingyeh.github.io/python-ai-architect/study.html#lean13) 對照量子態、內積與不可複製定理。每章有六節正文、分步證明與三題附解析的選擇題。Lean 區塊按課內次序共用本章定義；分析與量子章另標示紙筆推導與可執行範例各自的範圍。
+
+修改 `rewrite/lean1.txt` 至 `rewrite/lean14.txt` 及 `scripts/study-data.orig.js` 後，以 `python scripts/build_rewrite.py` 重建。另可用 `python scripts/check_lean.py /path/to/lean` 檢查所有 Lean 程式區塊、章末示範與參考解法（Lean 4.36.0）。此指令不重建外部數學專案。
 
 ## 課程設計原則
 

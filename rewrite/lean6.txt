@@ -1,0 +1,357 @@
+@section 從一個沒對齊的等號開始找定理
+
+數學課本把「等式兩邊減去相同的數」寫成一句話。進入 Lean 後，你得決定在哪一份等式動手、哪一側有相同的項、眼前的數能不能做這種運算。搜尋定理的工作從這三個決定開始。Dalhousie 的形式證明課用大量短例子練習找尋引理；這一章把同一條校正問題變出幾款，觀察搜尋線索如何跟著改。
+
+**情境。** 兩次量測各加上相同的整數偏移量 c，記錄系統卻把偏移量分別寫在右邊和左邊。已知 `a + c = c + b`，希望推出 `a = b`。以下先用自然數模型，刻意不使用能一口氣解掉算術題的自動化策略。
+
+**先排齊，再找消去律。** 想像遮住共同加數。當等式是 `a + c = b + c`，你希望用掉右邊共同的 c。原題右側卻是 `c + b`。第一行只交換右式的次序；`at h` 表示改的是那份證據，不是目標。現在找一條能從這個條件直接交出結論的定理。
+
+**工具怎麼選？** 希望直接完成目標，試 `exact?`；願意留下子目標，試 `apply?`；想知道能做哪個改寫，試 `rw?`。如果只記得式子的形狀，可用 Loogle；只有文字描述，則可考慮 LeanSearch。找到候選後，仍要核對型別、方向和條件。
+
+**實測。** 在 Lean 4.36.0 中，將下例末行暫換成 `exact?`，得到 `exact Nat.add_right_cancel h` 的建議。這條引理屬於 Lean 的自然數基礎庫，所以示範無需安裝 Mathlib。搜尋結果會隨環境改變，教材採用可重驗的明確證明。
+
+```lean
+example (a b c : Nat)
+    (h : a + c = c + b) : a = b := by
+  rw [Nat.add_comm c b] at h
+  exact Nat.add_right_cancel h
+```
+
+**先看反向的需求。** 如果手上本來就有 a = b，要得到 a + c = b + c，任何接受一個自然數的函數都會保存等式，所以把「加 c」當作函數，使用 `congrArg` 就夠。從輸出相同推回輸入相同卻要證明這個函數不會撞號。搜尋時，兩個需求都有加法和等號，真正區分它們的是哪一條等式在箭頭前面。
+
+@section 把型別當成一份使用說明
+
+`#check` 的用途是請 Lean 展示一個名稱或表達式的型別。讀輸出時先找最後交付的結論，再往左找必須交付的條件。花括號裡的參數通常可以從等式形狀推回來；如果推不動，可以用 `@` 展開隱含參數，或用具名參數固定某一項。不要只看到名稱裡的 right 就以為它在改右邊的式子。
+
+```lean
+#check Nat.add_right_cancel
+#check Nat.add_left_cancel
+#check Nat.add_comm
+#check @congrArg
+```
+
+以下把變數改成容易對照的名字，省略隱含參數。等式右邊寫了什麼，和兩個加法算式的共同項各在什麼位置，是兩個不同問題。
+
+```text
+Nat.add_right_cancel   a + c = b + c  →  a = b
+Nat.add_left_cancel    c + a = c + b  →  a = b
+Nat.add_comm           a + c = c + a
+congrArg f             a = b  →  f a = f b
+```
+
+**同一題改走左消去：先具體指定交換的兩項**
+
+```lean
+example (reading reference offset : Nat)
+    (raw : reading + offset = offset + reference) :
+    reading = reference := by
+  have swap := Nat.add_comm reading offset
+  have aligned := raw
+  rw [swap] at aligned
+  exact Nat.add_left_cancel aligned
+```
+
+**1｜先保留原始紀錄**　把交換律套到兩個指定對象上，產生一條小等式。此時 raw 仍是原樣，出錯可以從這裡重新開始。
+
+```text
+reading reference offset : Nat
+raw : reading + offset = offset + reference
+⊢ reading = reference
+```
+
+接著執行 `have swap := Nat.add_comm reading offset`。
+
+**2｜留一份可比較的副本**　這行不改變數學內容，只讓畫面能同時看到原始和改寫後的版本，適合排查到底換了哪一邊。
+
+```text
+reading reference offset : Nat
+raw : reading + offset = offset + reference
+swap : reading + offset = offset + reading
+⊢ reading = reference
+```
+
+接著執行 `have aligned := raw`。
+
+**3｜選定位置**　swap 的左側只有 reading + offset。at aligned 限制作用範圍，讀下一格時可比較 raw 與 aligned 的共同項各在哪裡。
+
+```text
+reading reference offset : Nat
+raw : reading + offset = offset + reference
+swap : reading + offset = offset + reading
+aligned : reading + offset = offset + reference
+⊢ reading = reference
+```
+
+接著執行 `rw [swap] at aligned`。
+
+**4｜配對輸入**　左右兩式開頭都是 offset，因此選 left_cancel。若還拿原始的 raw，左方開頭是 reading，型別就對不上。
+
+```text
+reading reference offset : Nat
+raw : reading + offset = offset + reference
+swap : reading + offset = offset + reading
+aligned : offset + reading = offset + reference
+⊢ reading = reference
+```
+
+接著執行 `exact Nat.add_left_cancel aligned`。
+
+這個寫法刻意把中間結果留下。熟悉之後可以把 swap 寫進方括號，省略副本。壓縮證明時保留能揭露理由的名字，例如 aligned 比 h4 更容易讓後來的讀者知道，前面那幾步是在對齊共同項。
+
+@section 搜尋建議應該替你做多少事？
+
+一個簡單的選擇方式是先決定想保留多少控制權。目標幾乎和手上的定理相同，只差參數，就用 `exact`；知道哪條定理的結論一定合適，但還需要補條件，用 `apply`；知道某一段算式要換方向，用 `rw`。問號版本的用途是探索候選，不能把「此刻搜尋不到」當成命題不成立的證據。
+
+**為什麼有時候 apply 需要你多告訴它一個數？**
+
+```lean
+example (first second bias : Nat)
+    (record : first + bias = second + bias) :
+    second = first := by
+  have reversed := record.symm
+  apply Nat.add_right_cancel (m := bias)
+  exact reversed
+```
+
+**1｜先校正順序**　目標以 second 開頭，手上的等式卻從 first 開始。對稱性只把等號兩邊對調，沒有交換加法內部的兩項。
+
+```text
+first second bias : Nat
+record : first + bias = second + bias
+⊢ second = first
+```
+
+接著執行 `have reversed := record.symm`。
+
+**2｜指定在結論消失的量**　結果 second = first 裡看不到共同加數。告訴 Lean 要消去哪一項，才會留下與現有資訊相符的子目標。
+
+```text
+first second bias : Nat
+record : first + bias = second + bias
+reversed : second + bias = first + bias
+⊢ second = first
+```
+
+接著執行 `apply Nat.add_right_cancel (m := bias)`。
+
+**3｜對照子目標**　若目標的等式方向、共同加數和兩個讀值都與 reversed 相同，就能原樣交付。這裡不需要第三條算術定理。
+
+```text
+first second bias : Nat
+record : first + bias = second + bias
+reversed : second + bias = first + bias
+⊢ second + bias = first + bias
+```
+
+接著執行 `exact reversed`。
+
+**搜尋詞怎麼改。** 在 Mathlib 環境中，若你記得的唯一線索是「消掉相同的東西」，先在目前檔案確認運算的型別。以自然數為例，從 `Nat.add` 相關名稱開始找；若只確定兩邊都是加法，Loogle 可用常數和含佔位符的型別模式縮小候選。若只有一句自然語言，例如「等式兩邊加相同量可以消去」，語意搜尋能供你選出幾個名字，再回編輯器讀型別。把最乾淨的輸入等式代入候選，比盯著搜尋結果的排名快。
+
+一份可重現的搜尋紀錄可以很短：「自然數；現有 h 的共同項在右；要求 a = b；找到 Nat.add_right_cancel；已在同一版本以 exact 檢查」。只記下工具名稱不太有用。不同專案匯入的模組、已打開的命名空間、目前局部可見的條件，都可能改變搜尋範圍。
+
+@section 改成乘法，哪一個條件突然變得必要？
+
+同一台儀器改用比例校正。兩個數字乘上一樣的倍率後相等，能否推出它們原本就相等？在自然數模型裡，倍率為零會把每個輸入都壓成同一個數。代入 2 和 9 就得到一個反例。這時讀型別比直接套名稱有用，因為乘法消去律正好多要求一份正數證據。
+
+```lean
+#check Nat.mul_left_cancel
+example : 0 * 2 = 0 * 9 ∧ (2 : Nat) ≠ 9 := by decide
+```
+
+**由條件式消去律產生真正需要的子目標**
+
+```lean
+example (scale left right : Nat)
+    (notZero : scale ≠ 0)
+    (same : scale * left = right * scale) :
+    left = right := by
+  have positive : 0 < scale := Nat.pos_of_ne_zero notZero
+  have aligned := same
+  rw [Nat.mul_comm right scale] at aligned
+  apply Nat.mul_left_cancel positive
+  exact aligned
+```
+
+**1｜讀第一個缺口**　已有的資訊寫成不等於零，定理要求大於零。在自然數中前者能推出後者；若是整數，負數立刻成為反例。
+
+```text
+scale left right : Nat
+notZero : scale ≠ 0
+same : scale * left = right * scale
+⊢ left = right
+```
+
+接著執行 `have positive : 0 < scale := Nat.pos_of_ne_zero notZero`。
+
+**2｜區分兩種工作**　倍率合法與等式方向是獨立問題。先把正數條件留在上方，接下來只處理乘積。
+
+```text
+scale left right : Nat
+notZero : scale ≠ 0
+same : scale * left = right * scale
+positive : 0 < scale
+⊢ left = right
+```
+
+接著執行 `have aligned := same`。
+
+**3｜指明哪個乘積要翻轉**　右端原來是 right 乘 scale。指定參數可避免順手把左側也改成另一種排列。
+
+```text
+scale left right : Nat
+notZero : scale ≠ 0
+same : scale * left = right * scale
+positive : 0 < scale
+aligned : scale * left = right * scale
+⊢ left = right
+```
+
+接著執行 `rw [Nat.mul_comm right scale] at aligned`。
+
+**4｜觀察還缺什麼**　給出倍率為正的理由後，定理已知道要比較哪兩個輸入，剩下的任務就是交付兩個乘積相同的證據。
+
+```text
+scale left right : Nat
+notZero : scale ≠ 0
+same : scale * left = right * scale
+positive : 0 < scale
+aligned : scale * left = scale * right
+⊢ left = right
+```
+
+接著執行 `apply Nat.mul_left_cancel positive`。
+
+**5｜關閉目標**　新目標與副本完全一致。若此時出現不同的倍率名稱，應回頭檢查正數證據對應的是哪個數。
+
+```text
+scale left right : Nat
+notZero : scale ≠ 0
+same : scale * left = right * scale
+positive : 0 < scale
+aligned : scale * left = scale * right
+⊢ scale * left = scale * right
+```
+
+接著執行 `exact aligned`。
+
+不要把這一節縮成「乘法一律要正」。這是所選自然數引理的條件。在有理數中，乘以負二仍可消去；在某些帶有零因子的代數結構裡，乘數不為零甚至也不夠。例如模六計算，二乘一和二乘四的餘數都是二，一和四卻是不同的餘數類。複製定理之前，必須連它所屬的數學世界一起複製。
+
+@section 化簡失效時，檢查是不是算式本身說錯了
+
+還原校正值常見兩個式子：「先加偏移再扣回」和「先扣偏移再加回」。在整數中兩者都會回到原點；自然數的減法在零截斷。原值三扣掉五只剩零，再補五得到五，與原來的三不同。若 `simp` 沒有把第二個式子消掉，也許欠的是範圍條件。
+
+```lean
+#check Nat.add_sub_cancel
+#check Nat.sub_add_cancel
+example : (3 : Nat) + 5 - 5 = 3 := by decide
+example : (3 : Nat) - 5 + 5 = 5 := by decide
+```
+
+**先消掉保證能抵銷的部分，再交付範圍證據**
+
+```lean
+example (reading fee reserve : Nat)
+    (enough : fee ≤ reading) :
+    (reading - fee + fee) + reserve - reserve = reading := by
+  rw [Nat.add_sub_cancel]
+  have restore := Nat.sub_add_cancel enough
+  exact restore
+```
+
+**1｜從外層讀**　把整個 reading - fee + fee 當成一個尚未打開的盒子。外面先加 reserve 再減 reserve，這個順序不用任何大小條件。
+
+```text
+reading fee reserve : Nat
+enough : fee ≤ reading
+⊢ reading - fee + fee + reserve - reserve = reading
+```
+
+接著執行 `rw [Nat.add_sub_cancel]`。
+
+**2｜使用精確的範圍**　盒子內部先扣再加。此時 enough 正好排除扣到零以下的情形，可以得到一條針對本題的還原等式。
+
+```text
+reading fee reserve : Nat
+enough : fee ≤ reading
+⊢ reading - fee + fee = reading
+```
+
+接著執行 `have restore := Nat.sub_add_cancel enough`。
+
+**3｜檢查括號**　自然數的加減在此依左結合解讀。若先把 fee + fee 算在一起再扣，那是另一個式子，不會被這份證明涵蓋。
+
+```text
+reading fee reserve : Nat
+enough : fee ≤ reading
+restore : reading - fee + fee = reading
+⊢ reading - fee + fee = reading
+```
+
+接著執行 `exact restore`。
+
+`simp` 會依目前化簡規則把式子向較標準的形式整理，`simp?` 可以協助辨認實際用上的規則；`simp only [引理清單]` 讓主要依據更清楚。它和 `rw` 的工作方式有差別：後者讓你挑一條等式、決定方向和改寫位置。交換律若不加控制地雙向反覆使用，式子容易來回打轉。Lean 的化簡器對這類排列規則另有排序處理，不能期待它剛好排成你心裡那一種。
+
+@section 三種自動化的分工：算一筆、解一類、留下理由
+
+一張排班表寫著「兩組收件時間各加同一個寬限，第一組仍然不晚於第二組」。要把寬限去掉，現在等號換成了不等號。先不要沿用等式消去律；它的結論會是兩個時間相等，比題目還強。用 7、9、2 代入就能看出，9 不晚於 11，但 7 並不等於 9。
+
+**先還原共同寬限，再把次序傳到下一個期限**
+
+```lean
+example (first second grace deadline : Nat)
+    (logEntry : first + grace ≤ grace + second)
+    (allowed : second ≤ deadline) : first ≤ deadline := by
+  rw [Nat.add_comm grace second] at logEntry
+  have earlier : first ≤ second := by omega
+  exact Nat.le_trans earlier allowed
+```
+
+**1｜改寫不等式的內部**　交換相加的次序不會翻轉比較符號。翻轉不等號需要另一種理由，不能和等式替換混用。
+
+```text
+first second grace deadline : Nat
+logEntry : first + grace ≤ grace + second
+allowed : second ≤ deadline
+⊢ first ≤ deadline
+```
+
+接著執行 `rw [Nat.add_comm grace second] at logEntry`。
+
+**2｜選擇局部自動化**　這是一份自然數線性算術問題。把期待結果寫明，只讓 omega 交出這一小段，仍保留「誰比誰早」的業務含義。
+
+```text
+first second grace deadline : Nat
+logEntry : first + grace ≤ second + grace
+allowed : second ≤ deadline
+⊢ first ≤ deadline
+```
+
+接著執行 `have earlier : first ≤ second := by omega`。
+
+**3｜最後由次序接力**　earlier 的右端是 second，allowed 的左端也正是 second。若兩份資料換算的時區不同，必須在建模時先統一。
+
+```text
+first second grace deadline : Nat
+logEntry : first + grace ≤ second + grace
+allowed : second ≤ deadline
+earlier : first ≤ second
+⊢ first ≤ deadline
+```
+
+接著執行 `exact Nat.le_trans earlier allowed`。
+
+下方直接由 `omega` 完成整個比較。兩個版本都經過檢查，但能回答的閱讀需求不同：第一個留下了可重用的中間結論，第二個適合在大證明裡處理短小且明確的數值義務。`decide` 則適合具有可計算判定程序、能在當下算完的目標，例如一筆具體紀錄；它不會自動把一張樣本表升格成全稱定理。
+
+```lean
+example : 7 + 2 ≤ 2 + 9 ∧ ¬ ((7 : Nat) = 9) := by decide
+
+example (a b c d : Nat) (h : a + c ≤ c + b)
+    (k : b ≤ d) : a ≤ d := by omega
+```
+
+若題目出現兩個未知數相乘，已超出線性算術的一般範圍。先找乘數的正負、是否固定、能否用現成單調性定理，再考慮局部自動化。Mathlib 中的 `ring` 適合交換環等結構內的多項式恆等式，並不會自動證明任意不等式或排除分母為零。把每個工具能回答的問題分清，就能從「它沒有解出來」進一步定位到是規格、型別、前提，還是搜尋方向需要改變。
+
+@term 消去律
+已知兩個式子在相同位置含相同運算項，能在特定條件下移除該項並保留結論的定理。所需條件會隨運算及型別改變。
+@term 截斷減法
+自然數相減若結果本應是負數，Lean 的 Nat 減法會回傳零。這使先減再加不一定能還原。

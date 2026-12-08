@@ -1,0 +1,469 @@
+@section 用一張包裝單理解整除符號的方向
+
+倉庫有 84 顆零件，每盒裝 12 顆，剛好能封成七盒。寫成 `12 ∣ 84`，讀作「十二整除八十四」。這個直線符號的左邊是每盒數量，右邊是總數；它要求存在一個自然數 k，使得 84 = 12 × k。與除法運算不同，它的答案是一個命題。要交給 Lean 的東西可以是盒數，外加一份重算總數後確實相符的證據。
+
+```lean
+example : (12 : Nat) ∣ 84 := by
+  exact ⟨7, by decide⟩
+
+example : ¬ ((12 : Nat) ∣ 85) := by decide
+example (d : Nat) : d ∣ 0 := ⟨0, by simp⟩
+example (n : Nat) (h : 0 ∣ n) : n = 0 := by
+  obtain ⟨k, hk⟩ := h
+  simpa using hk
+```
+
+零很適合用來檢查定義。每個 d 都能整除零，因為可以取零盒；零本身也能整除零。反過來，若每盒數量是零，無論取幾盒都只能得到零件數零。這些說法都能從乘法見證推出，完全沒有要求在紙筆上執行除以零。
+
+數論裡經常交替使用三種語言。說「有整數倍」時，最好展開見證；說「把兩批合起來」時，可以直接找整除加法引理；說「多出一顆會怎樣」時，餘數或差值通常更省力。本章會把三種語言接到歐幾里得的質數論證。
+
+@section 整箱貨再裝大箱：自己組合倍數見證
+
+若每袋有 a 件，一箱有 m 袋，那麼一箱有 b = a × m 件。若整張訂單有 n 箱，訂單總件數 c = b × n。現在不透過 b，能否直接告訴倉管員一共有幾袋？答案是 m × n。這就是整除傳遞性的構造，整個推理只依賴乘法結合律。
+
+**不借用整除傳遞定理，自己交出袋數**
+
+```lean
+example (a b c : Nat) (bag : a ∣ b) (crate : b ∣ c) : a ∣ c := by
+  obtain ⟨m, hm⟩ := bag
+  obtain ⟨n, hn⟩ := crate
+  refine ⟨m * n, ?_⟩
+  rw [hn, hm]
+  exact Nat.mul_assoc a m n
+```
+
+**1｜打開第一份證據**　看到 ∣ 時先找右側被寫成哪個乘積。hm 把每箱數量表示成「每袋件數乘每箱袋數」。
+
+```text
+a b c : Nat
+bag : a ∣ b
+crate : b ∣ c
+⊢ a ∣ c
+```
+
+接著執行 `obtain ⟨m, hm⟩ := bag`。
+
+**2｜再打開總表**　hn 使用的中間單位是箱。兩份資料都有 b，才能把第一筆換進第二筆。
+
+```text
+a b c : Nat
+crate : b ∣ c
+m : Nat
+hm : b = a * m
+⊢ a ∣ c
+```
+
+接著執行 `obtain ⟨n, hn⟩ := crate`。
+
+**3｜交出待驗證的袋數**　Lean 現在不再向你索取另一份整除命題，只要求一條具體的乘法等式。
+
+```text
+a b c m : Nat
+hm : b = a * m
+n : Nat
+hn : c = b * n
+⊢ a ∣ c
+```
+
+接著執行 `refine ⟨m * n, ?_⟩`。
+
+**4｜由大到小展開**　先替換最外層的總數 c，再替換露出來的 b。如果先改寫 b，在原本目標裡其實找不到它。
+
+```text
+a b c m : Nat
+hm : b = a * m
+n : Nat
+hn : c = b * n
+⊢ c = a * (m * n)
+```
+
+接著執行 `rw [hn, hm]`。
+
+**5｜核對括號**　左邊先算每箱件數，右邊先算總袋數。因子次序沒有變，所需的是結合律而非交換律。
+
+```text
+a b c m : Nat
+hm : b = a * m
+n : Nat
+hn : c = b * n
+⊢ a * m * n = a * (m * n)
+```
+
+接著執行 `exact Nat.mul_assoc a m n`。
+
+當任務只關心能否整分，`Nat.dvd_trans bag crate` 已經足夠。當任務還要交付分裝計畫，展開見證會讓你看見 m 和 n 到底是什麼。不過 Lean 的存在命題放在 Prop，不能任意把它當成能直接抽出可執行資料的程式；真正的出貨工具可以把袋數本身當資料欄位，再另外附一份證明。
+
+@section 最大公因數的「最大」，也可以用整除來說
+
+同時要分裝 84 顆與 60 顆，兩批不混在一起，每箱容量一致，而且每箱都要裝滿。可行的正容量是兩個數的公因數。直接列出，可以看到 1、2、3、4、6、12。十二不只是在這張表上數值最大，表上每個選項還都能整除十二。把「最大」換成這兩項責任，就能在上一章的整除偏序裡辨認最大公因數。
+
+第一項責任是候選 g 自己能整除 a 和 b。第二項是只要 d 能同時整除 a 和 b，d 就能整除 g。第一項防止選到一個其實無法分裝兩批的巨大容量，第二項防止只挑到一個較小的可行容量。兩項同時滿足，就不可能有兩個不同的自然數同時通過。
+
+**用兩個方向的整除，辨認唯一的最大公因數**
+
+```lean
+example (a b candidate : Nat)
+    (left : candidate ∣ a) (right : candidate ∣ b)
+    (best : ∀ d, d ∣ a → d ∣ b → d ∣ candidate) :
+    candidate = Nat.gcd a b := by
+  apply Nat.dvd_antisymm
+  · exact Nat.dvd_gcd left right
+  apply best
+  · exact Nat.gcd_dvd_left a b
+  exact Nat.gcd_dvd_right a b
+```
+
+**1｜把唯一性拆成兩份保證**　一份要說候選整除標準答案，另一份要說標準答案整除候選。自然數整除的反對稱性會把兩者合起來。
+
+```text
+a b candidate : Nat
+left : candidate ∣ a
+right : candidate ∣ b
+best : ∀ (d : Nat), d ∣ a → d ∣ b → d ∣ candidate
+⊢ candidate = a.gcd b
+```
+
+接著執行 `apply Nat.dvd_antisymm`。
+
+**2｜換用候選自己的規格**　剛才使用的是標準答案能容納所有公因數，現在要讓候選保證也能容納標準答案。因此還缺兩項整除事實。
+
+```text
+case a
+a b candidate : Nat
+left : candidate ∣ a
+right : candidate ∣ b
+best : ∀ (d : Nat), d ∣ a → d ∣ b → d ∣ candidate
+⊢ a.gcd b ∣ candidate
+```
+
+接著執行 `apply best`。
+
+**3｜查核第二批**　標準答案本身也得是公因數，最後這一行保證它整除 b。兩個方向各有不同的理由。
+
+```text
+case a.a
+a b candidate : Nat
+left : candidate ∣ a
+right : candidate ∣ b
+best : ∀ (d : Nat), d ∣ a → d ∣ b → d ∣ candidate
+⊢ a.gcd b ∣ b
+```
+
+接著執行 `exact Nat.gcd_dvd_right a b`。
+
+```lean
+example : Nat.gcd 84 60 = 12 := by decide
+example : Nat.gcd 0 0 = 0 := by decide
+```
+
+兩個總量都是零時，每個正容量都能整除它們，若只按數值大小找最大的正容量，會發現沒有答案。整除順序則讓零成為所有數的共同倍數，而且零也整除兩個零。這就解釋了 `Nat.gcd 0 0` 的結果，不必替這個案例捏造一個最大的正整數。
+
+@section 為什麼輾轉相除可以把大問題縮小？
+
+知道 a 和 b 都能被 d 整分，就知道它們的差也能被 d 整分。反方向，若 b 和那個差都能整分，加回去便可還原 a。這一步要注意 a 至少有 b 那麼大，否則自然數的截斷減法會丟掉資訊。條件合適時，兩組數的公因數名單一模一樣，最大公因數自然也相同。
+
+**從兩批中扣掉相同份量，證明候選容量完全保留**
+
+```lean
+example (a b d : Nat) (fit : b ≤ a) :
+    (d ∣ a ∧ d ∣ b) ↔ (d ∣ a - b ∧ d ∣ b) := by
+  constructor
+  · rintro ⟨ha, hb⟩
+    exact ⟨Nat.dvd_sub ha hb, hb⟩
+  rintro ⟨remaining, whole⟩
+  have joined := Nat.dvd_add remaining whole
+  rw [Nat.sub_add_cancel fit] at joined
+  exact ⟨joined, whole⟩
+```
+
+**1｜先看兩份清單**　左側同時檢查原始兩批，右側改查相減後的剩餘與第二批。要說候選資格完全沒變，兩個方向都不能省去。
+
+```text
+a b d : Nat
+fit : b ≤ a
+⊢ d ∣ a ∧ d ∣ b ↔ d ∣ a - b ∧ d ∣ b
+```
+
+接著執行 `constructor`。
+
+**2｜開始復原**　剛才由兩批推出它們的差，現在只知道剩料和整批分別能分裝，需要把第一批拼回來。
+
+```text
+case mpr
+a b d : Nat
+fit : b ≤ a
+⊢ d ∣ a - b ∧ d ∣ b → d ∣ a ∧ d ∣ b
+```
+
+接著執行 `rintro ⟨remaining, whole⟩`。
+
+**3｜先拼成可以證明的形式**　相加後知道 d 整除 a - b + b，還沒有直接得到 d 整除 a。兩者相差一個有條件的還原步驟。
+
+```text
+case mpr
+a b d : Nat
+fit : b ≤ a
+remaining : d ∣ a - b
+whole : d ∣ b
+⊢ d ∣ a ∧ d ∣ b
+```
+
+接著執行 `have joined := Nat.dvd_add remaining whole`。
+
+**4｜使用大小條件**　fit 排除了減到零以下的狀況。若缺少它，拿 a = 3、b = 5、d = 5 就會讓反方向失敗。
+
+```text
+case mpr
+a b d : Nat
+fit : b ≤ a
+remaining : d ∣ a - b
+whole : d ∣ b
+joined : d ∣ a - b + b
+⊢ d ∣ a ∧ d ∣ b
+```
+
+接著執行 `rw [Nat.sub_add_cancel fit] at joined`。
+
+**5｜填回兩個欄位**　先交復原的大批，再交一直保存著的那一批。整條證明對任意候選 d 都適用。
+
+```text
+case mpr
+a b d : Nat
+fit : b ≤ a
+remaining : d ∣ a - b
+whole : d ∣ b
+joined : d ∣ a
+⊢ d ∣ a ∧ d ∣ b
+```
+
+接著執行 `exact ⟨joined, whole⟩`。
+
+用 84 和 60 實算。84 扣掉 60 剩 24，所以只需看 60 和 24。60 可以連扣兩次 24，剩 12。24 再扣兩次 12，剩零。最後要同時整除 12 與零，只剩下「能否整除 12」的要求。最大公因數是 12。取餘數相當於把多次相減合成一步；每次除數為正時餘數都嚴格小於除數，這是演算法不會一直做下去的理由。
+
+```lean
+example : 84 % 60 = 24 ∧ 60 % 24 = 12 ∧ 24 % 12 = 0 := by decide
+example (a b : Nat) (pos : 0 < b) : a % b < b := Nat.mod_lt a pos
+```
+
+演算法有兩種責任。保持公因數名單，說明每一次變換都保留答案；餘數下降，說明變換不會無限延長。只知道答案不變而沒有下降，可能永遠在交換同一對數；只知道數字變小而沒有保持性，把兩邊一起改成零也夠快，答案卻會錯。
+
+@section 一張質數清單如何被推翻？先排除一個常見錯誤
+
+質數是至少為二、除了 1 和自己之外沒有其他正因數的自然數。一要排除在外，否則分解成質因數時可以任意加進若干個一。合數則能拆出介於一和自身之間的因數。為了讀懂下面的論證，需要一個基本事實：每個大於一的自然數至少有一個質因數。
+
+為什麼？在它所有大於一的因數中挑最小的 p。這張名單非空，因為原數本身就在上面。若 p 不是質數，便有一個比 p 小又大於一的因數 d。由整除傳遞性，d 也整除原數，與 p 最小相衝突。這個論證只需要自然數的良序性與傳遞性，不必引用質因數分解唯一性。
+
+假定有人交給你一張聲稱完整的有限質數清單。把上面的數全部相乘得到 M，再考慮 M + 1。清單上的每一項都整除 M，卻沒辦法同時整除 M + 1，否則它也得整除兩數之差 1。由於 M + 1 大於一，至少有一個質因數，而它不可能在原來的清單上。
+
+**把「餘一」寫成不能同時整除的證明**
+
+```lean
+theorem missesNext (p product : Nat) (large : 1 < p)
+    (listed : p ∣ product) : ¬ p ∣ product + 1 := by
+  intro also
+  have difference := Nat.dvd_sub also listed
+  rw [Nat.add_sub_cancel_left] at difference
+  have one := Nat.eq_one_of_dvd_one difference
+  omega
+```
+
+**1｜暫時接受反面的說法**　手上已經有 p 整除整份乘積。若它連多出的那一顆也能整分，接下來就能對兩批取差。
+
+```text
+p product : Nat
+large : 1 < p
+listed : p ∣ product
+⊢ ¬p ∣ product + 1
+```
+
+接著執行 `intro also`。
+
+**2｜取較大者減較小者**　第一份證據的右側是 product + 1，第二份是 product。若不慎相反，得到整除零，根本無法製造矛盾。
+
+```text
+p product : Nat
+large : 1 < p
+listed : p ∣ product
+also : p ∣ product + 1
+⊢ False
+```
+
+接著執行 `have difference := Nat.dvd_sub also listed`。
+
+**3｜把差值算清楚**　兩批的共同部分是整個 product，扣完只剩一。這是本章相減技巧的一個特別簡單的情況。
+
+```text
+p product : Nat
+large : 1 < p
+listed : p ∣ product
+also : p ∣ product + 1
+difference : p ∣ product + 1 - product
+⊢ False
+```
+
+接著執行 `rw [Nat.add_sub_cancel_left] at difference`。
+
+**4｜除數只能是一**　這一步才將整除關係換成數值相等。它使用的是自然數領域裡一的因數性質。
+
+```text
+p product : Nat
+large : 1 < p
+listed : p ∣ product
+also : p ∣ product + 1
+difference : p ∣ 1
+⊢ False
+```
+
+接著執行 `have one := Nat.eq_one_of_dvd_one difference`。
+
+**5｜用大小條件結案**　one 迫使 p 等於一，large 卻要求 p 大於一。這兩份線性算術資料不可能同時成立。
+
+```text
+p product : Nat
+large : 1 < p
+listed : p ∣ product
+also : p ∣ product + 1
+difference : p ∣ 1
+one : p = 1
+⊢ False
+```
+
+接著執行 `omega`。
+
+別把「它有新的質因數」讀成「它自己必定是質數」。取清單 2、3、5、7、11、13，乘積 30030 加一是 30031，恰為 59 × 509。即使你不知道 59 與 509 是否為質數，只要知道兩者都大於一，就足以駁倒「每次都產生質數」。原來的論證毫髮無傷，因為它只向這個數索取一個質因數。
+
+```lean
+example : 2 * 3 * 5 * 7 * 11 * 13 + 1 = 59 * 509 := by decide
+example : (1 : Nat) < 59 ∧ (1 : Nat) < 509 := by decide
+```
+
+@section 把紙筆證明切成能單獨驗收的引理
+
+讀《Mathematics in Lean》的數論例題時，可以把「找質因數」和「排除清單」分成兩份工作。前一份需要完整的質數理論；後一份只要知道候選數大於一，且確實是 M + 1 的因數。下例以一個抽象判準 Prime 表示「被選為質數」，把找因數的能力列為明確假設。這讓我們能在 Lean 核心庫中檢查兩份工作如何銜接。
+
+**取得一個漏列的候選，而沒有聲稱新數本身一定是質數**
+
+```lean
+example (Prime Listed : Nat → Prop) (product : Nat)
+    (positive : 0 < product)
+    (covers : ∀ p, Listed p → p ∣ product)
+    (factor : ∀ n : Nat, 1 < n → ∃ p, Prime p ∧ 1 < p ∧ p ∣ n) :
+    ∃ p, Prime p ∧ ¬ Listed p := by
+  have more : 1 < product + 1 := by omega
+  obtain ⟨p, prime, big, divides⟩ := factor (product + 1) more
+  refine ⟨p, prime, ?_⟩
+  intro member
+  have old := covers p member
+  exact missesNext p product big old divides
+```
+
+**1｜核對使用範圍**　若乘積是零，加一後只有一，找因數的承諾便無法啟動。positive 的工作是讓新數進入可用範圍。
+
+```text
+Prime Listed : Nat → Prop
+product : Nat
+positive : 0 < product
+covers : ∀ (p : Nat), Listed p → p ∣ product
+factor : ∀ (n : Nat), 1 < n → ∃ p, Prime p ∧ 1 < p ∧ p ∣ n
+⊢ ∃ p, Prime p ∧ ¬Listed p
+```
+
+接著執行 `have more : 1 < product + 1 := by omega`。
+
+**2｜從存在命題領出資料**　取得的 p 可能比新數小。我們同時保留它符合判準、大於一，以及整除新數三份各有用途的證據。
+
+```text
+Prime Listed : Nat → Prop
+product : Nat
+positive : 0 < product
+covers : ∀ (p : Nat), Listed p → p ∣ product
+factor : ∀ (n : Nat), 1 < n → ∃ p, Prime p ∧ 1 < p ∧ p ∣ n
+more : 1 < product + 1
+⊢ ∃ p, Prime p ∧ ¬Listed p
+```
+
+接著執行 `obtain ⟨p, prime, big, divides⟩ := factor (product + 1) more`。
+
+**3｜先交出已完成的部分**　目標要求一個沒有列到的質數。選剛才的 p，第一個條件已滿足，剩下的是排除清單成員身分。
+
+```text
+Prime Listed : Nat → Prop
+product : Nat
+positive : 0 < product
+covers : ∀ (p : Nat), Listed p → p ∣ product
+factor : ∀ (n : Nat), 1 < n → ∃ p, Prime p ∧ 1 < p ∧ p ∣ n
+more : 1 < product + 1
+p : Nat
+prime : Prime p
+big : 1 < p
+divides : p ∣ product + 1
+⊢ ∃ p, Prime p ∧ ¬Listed p
+```
+
+接著執行 `refine ⟨p, prime, ?_⟩`。
+
+**4｜暫時當它已被列出**　這是證明否定時的標準做法。此刻可以使用 covers，將名單資格轉換成整除舊乘積的資訊。
+
+```text
+Prime Listed : Nat → Prop
+product : Nat
+positive : 0 < product
+covers : ∀ (p : Nat), Listed p → p ∣ product
+factor : ∀ (n : Nat), 1 < n → ∃ p, Prime p ∧ 1 < p ∧ p ∣ n
+more : 1 < product + 1
+p : Nat
+prime : Prime p
+big : 1 < p
+divides : p ∣ product + 1
+⊢ ¬Listed p
+```
+
+接著執行 `intro member`。
+
+**5｜確認兩份整除證據**　old 指向乘積，divides 指向乘積加一。兩條式子的除數是同一個 p，正好符合前一節定理的規格。
+
+```text
+Prime Listed : Nat → Prop
+product : Nat
+positive : 0 < product
+covers : ∀ (p : Nat), Listed p → p ∣ product
+factor : ∀ (n : Nat), 1 < n → ∃ p, Prime p ∧ 1 < p ∧ p ∣ n
+more : 1 < product + 1
+p : Nat
+prime : Prime p
+big : 1 < p
+divides : p ∣ product + 1
+member : Listed p
+⊢ False
+```
+
+接著執行 `have old := covers p member`。
+
+**6｜跨小節使用已證定理**　先用 big 和 old 排除 p 整除新數，再把 divides 傳進去產生矛盾。於是原來挑的 p 不在清單中。
+
+```text
+Prime Listed : Nat → Prop
+product : Nat
+positive : 0 < product
+covers : ∀ (p : Nat), Listed p → p ∣ product
+factor : ∀ (n : Nat), 1 < n → ∃ p, Prime p ∧ 1 < p ∧ p ∣ n
+more : 1 < product + 1
+p : Nat
+prime : Prime p
+big : 1 < p
+divides : p ∣ product + 1
+member : Listed p
+old : p ∣ product
+⊢ False
+```
+
+接著執行 `exact missesNext p product big old divides`。
+
+**這段程式究竟多證明了什麼？** 它允許清單重複、順序任意，甚至包含合數，只要求列出的每個數都能整除一個共同的正數。只要供應符合條件的因數取得定理，就能找到清單外的候選。反過來，程式沒有從零開始建構有限清單的乘積，也沒有在此檔案裡證明實際的質數判準滿足 factor。這兩件事在紙筆論證中已有理由，在完整形式化時還要接回具體函式庫。
+
+最後再看空清單。空乘積按慣例為一，加一得到二，仍能開始。若改用一張包含零的名單，就不可能找到被零整除的共同正數，與程式的前提不合。檢查這兩個極端案例，可以看出哪些條件只是習慣、哪些真的支撐了論證。
+
+@term 乘法見證
+證明 d 整除 n 時，能提供一個 k 和等式 n = d × k；這個 k 就是一份具體的倍數見證。
+@term 最大公因數
+同時整除兩數、又能被每一個公因數整除的自然數。這種表述也涵蓋兩數同為零的情形。

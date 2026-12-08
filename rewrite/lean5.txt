@@ -1,0 +1,380 @@
+@section 封裝紀錄裡的三句話，哪一句推得出來？
+
+現場主管給了一條規則：「只要封裝了，就有批號。」稽核員拿著三張標籤：甲已封裝，乙沒有批號，丙有批號。甲應該有批號，乙不可能已封裝。丙呢？如果批號可以在封裝前預先配發，丙就可能只是排隊中的樣品。三份判斷看起來都在沿用主管的話，只有前兩份能直接交給 Lean 證明。
+
+原書把同一個符號放在兩個位置看：它是「已經知道的條件」，還是「接下來要證明的目標」？這可以解決一個常見卡點：明明認得每一個符號，卻不知道該從哪一行寫起。
+
+**情境。** 某一批樣品都會經過相同流程。若樣品已封裝（P），就一定有封裝批號（Q）。眼前這件樣品確定沒有批號（¬Q）。要說明它沒有封裝（¬P），可以先假想有人提出它已封裝的證據 p，接著看這個假想會和哪一條已知條件衝突。
+
+**把否定拆開。** Lean 中的 `¬P` 可以讀成 `P → False`。所以 `intro p` 之後，目標從「排除 P」變成「利用手上的 p 引出矛盾」。把 p 交給規則得到 q，再把 q 交給否定 Q 的證據。這是逆否推理，這個方向不需要額外假設排中律。
+
+**先檢查資料。** 「確定沒有批號」與「資料庫查詢逾時」不相同。後者既不是 Q 的證明，也不是 ¬Q 的證明。如果輸入只有逾時紀錄，後面三行推論寫得再漂亮，也用不上這份定理。
+
+```lean
+example (P Q : Prop) (rule : P → Q)
+    (denied : ¬Q) : ¬P := by
+  intro p
+  have q : Q := rule p
+  exact denied q
+```
+
+把那段小程式讀成一封回信。對方聲稱「我能提出 p」，你回覆「那就有 rule p；但 denied 已排除這件事」。你沒有先調查 P 是真是假。否定的證明本身就是一個能回應所有此類挑戰的程序。這也是為什麼一份資料不足的報告，不能自動變成一份否定報告。
+
+@section 逐列拆掉誤判：逆命題、否命題、逆否命題
+
+讓 P 在左、Q 在右。原命題是 P → Q；交換前後得到逆命題 Q → P；分別加上否定得到否命題 ¬P → ¬Q；既交換又否定才是逆否命題 ¬Q → ¬P。在古典二值語意下，逐列讀完所有組合，會看到原命題和逆否命題每列同值。這張表說明二值語意，沒有證明任意命題都附帶可執行的真假判定程序。
+
+```text
+封裝 P    批號 Q    原命題    逆命題    否命題    逆否命題
+真        真         真        真        真          真
+真        假         假        真        真          假
+假        真         真        假        假          真
+假        假         真        真        真          真
+```
+
+第二列是稽核真正要找的違規紀錄；第三列是推翻錯誤推理的反例。兩者扮演不同角色。第二列讓原規則為假，不能拿來反駁「假設規則真的成立，就能推出某結論」；第三列讓原規則為真，卻讓逆命題為假，正好切開兩者。檢查一條論證要讓它的前提全部成立，同時讓結論失敗。
+
+**把第三列交給 Lean：反駁「所有蘊涵都能倒過來」**
+
+```lean
+example : ¬ (∀ P Q : Prop, (P → Q) → (Q → P)) := by
+  intro reverseAll
+  have forward : False → True := fun _ => True.intro
+  have backward := reverseAll False True forward
+  exact backward True.intro
+```
+
+**1｜先接受挑戰**　外層的否定說，只要有人交出一套普遍反轉方法，就能讓它導出 False。暫時把這套方法取名 reverseAll。
+
+```text
+⊢ ¬∀ (P Q : Prop), (P → Q) → Q → P
+```
+
+接著執行 `intro reverseAll`。
+
+**2｜準備合法的原規則**　選 P 為 False，Q 為 True。建立從 False 到 True 的函數時，可以忽略輸入，因為 True 本來就有證明。
+
+```text
+reverseAll : ∀ (P Q : Prop), (P → Q) → Q → P
+⊢ False
+```
+
+接著執行 `have forward : False → True := fun _ => True.intro`。
+
+**3｜專挑一列測試**　普遍規則允許我們選擇命題。把兩個命題和剛才的合法函數依序交給它，觀察新得到的箭頭方向。
+
+```text
+reverseAll : ∀ (P Q : Prop), (P → Q) → Q → P
+forward : False → True
+⊢ False
+```
+
+接著執行 `have backward := reverseAll False True forward`。
+
+**4｜拿出具體衝突**　現在只差 True 的證據就能得到 False，而 True.intro 正好提供它。這反駁的是普遍反轉方法，並未排除某些特定雙向規則。
+
+```text
+reverseAll : ∀ (P Q : Prop), (P → Q) → Q → P
+forward : False → True
+backward : True → False
+⊢ False
+```
+
+接著執行 `exact backward True.intro`。
+
+如果現場另有「只有已封裝的樣品才會拿到批號」這條規範，它的方向剛好是 Q → P。把兩條都列進假設，才有資格使用雙向等價。讀到「只有」先試著代入一件沒有封裝卻有批號的物品，看這句話究竟禁止哪一列，通常比背中文語序可靠。
+
+@section 從目標往回讀，從證據往前走
+
+Velleman 的證明教學有個實用的觀察：同一個「且」出現在目標時，待辦清單要拆成兩項；出現在已知條件時，工具箱裡已經有兩樣東西。舉例來說，進入冷藏庫的規則要求「封裝且有批號」。已知封裝可取得批號，還有通行核准必須先封裝的規定。手上若只有通行核准，怎麼推出那兩項要求？
+
+**通行核准的兩條義務：先共用中間結果，再拆目標**
+
+```lean
+example (Approved Packed Tagged : Prop)
+    (requiresPack : Approved → Packed)
+    (assignTag : Packed → Tagged) :
+    Approved → Packed ∧ Tagged := by
+  intro pass
+  have packed := requiresPack pass
+  constructor
+  · exact packed
+  exact assignTag packed
+```
+
+**1｜讀箭頭**　要交出一個從核准到兩種證據的程序。先在核准成立的情境下工作，不需要證明所有物品都會獲准。
+
+```text
+Approved Packed Tagged : Prop
+requiresPack : Approved → Packed
+assignTag : Packed → Tagged
+⊢ Approved → Packed ∧ Tagged
+```
+
+接著執行 `intro pass`。
+
+**2｜沿已知事實走**　兩個目標都用得上封裝證據，所以在分支前先算出來。這會讓之後兩個分支都看得見 packed。
+
+```text
+Approved Packed Tagged : Prop
+requiresPack : Approved → Packed
+assignTag : Packed → Tagged
+pass : Approved
+⊢ Packed ∧ Tagged
+```
+
+接著執行 `have packed := requiresPack pass`。
+
+**3｜對照最外層符號**　目標的主結構是合取。constructor 會要求交出左右兩份證據，兩邊可以共用同一份背景條件。
+
+```text
+Approved Packed Tagged : Prop
+requiresPack : Approved → Packed
+assignTag : Packed → Tagged
+pass : Approved
+packed : Packed
+⊢ Packed ∧ Tagged
+```
+
+接著執行 `constructor`。
+
+**4｜核對剩餘目標**　第一項已完成，現在只需交出批號。把 packed 餵給 assignTag 就好，不能把要求封裝的另一條規則直接塞給 Tagged。
+
+```text
+case right
+Approved Packed Tagged : Prop
+requiresPack : Approved → Packed
+assignTag : Packed → Tagged
+pass : Approved
+packed : Packed
+⊢ Tagged
+```
+
+接著執行 `exact assignTag packed`。
+
+也可以先從終點走。當目標是 Tagged，執行 `apply assignTag` 會把「有批號」換成「已封裝」這個足夠條件。接著 `apply requiresPack`，最後遇到手上的 pass。這種逆向搜尋沒有宣稱「有批號者必然封裝」；你只是在眾多可行路線中挑了一條能抵達終點的路。這個差別正好回應前一節的逆命題陷阱。
+
+```lean
+example (A P Q : Prop) (pack : A → P) (tag : P → Q)
+    (approved : A) : Q := by
+  apply tag
+  apply pack
+  exact approved
+```
+
+如果兩條規則形成循環 P → Q 與 Q → P，但沒有 P 或 Q 的任何一份證明，向後找就會來回打轉。拿 P、Q 同時為假的那一列檢查，兩條蘊涵都能成立，仍交不出 Q。此時缺的是起點，繼續嘗試不同的 tactic 不會讓起點憑空出現。
+
+@section 分情況證明：每一條路都必須回到同一個結論
+
+假設入口提供兩種合法憑證，正式通行證或臨時通行證。正式證可直接入場，臨時證需要陪同人員。已知今天確實有人陪同，所以無論出示哪一種都能入場。要留意「或」是手上的證據，不能自己選一個方便的分支。若「或」出現在目標，情況就反過來：交出其中一項並告知採用哪邊已經足夠。
+
+**兩種憑證：拆開已知的或，保留兩套入場理由**
+
+```lean
+example (Regular Visitor Escort Enter : Prop)
+    (ticket : Regular ∨ Visitor)
+    (direct : Regular → Enter)
+    (assisted : Visitor → Escort → Enter)
+    (staff : Escort) : Enter := by
+  rcases ticket with normal | temp
+  · exact direct normal
+  apply assisted temp
+  exact staff
+```
+
+**1｜找到分支的依據**　已知的是具體二選一的證明。拆開後，一個情境有 normal，另一個情境有 temp，不能把兩份證據合併使用。
+
+```text
+Regular Visitor Escort Enter : Prop
+ticket : Regular ∨ Visitor
+direct : Regular → Enter
+assisted : Visitor → Escort → Enter
+staff : Escort
+⊢ Enter
+```
+
+接著執行 `rcases ticket with normal | temp`。
+
+**2｜讀臨時證情境**　第一個情境已經處理完。暫時旅客能用的是第二條規則；給它 temp 之後，還要補上陪同者。
+
+```text
+case inr
+Regular Visitor Escort Enter : Prop
+direct : Regular → Enter
+assisted : Visitor → Escort → Enter
+staff : Escort
+temp : Visitor
+⊢ Enter
+```
+
+接著執行 `apply assisted temp`。
+
+**3｜分清條件來源**　staff 在拆分以前就已經存在，所以本分支仍可使用。若原本沒給它，單有臨時證無法保證入場。
+
+```text
+case inr
+Regular Visitor Escort Enter : Prop
+direct : Regular → Enter
+assisted : Visitor → Escort → Enter
+staff : Escort
+temp : Visitor
+⊢ Escort
+```
+
+接著執行 `exact staff`。
+
+移除陪同者，改讓目標變成「有陪同者就能入場」。先引入這個額外條件，才重用上面的推理。這是在調整要證明的規格，不是把原定理的困難分支藏起來。拿一位臨時旅客、現場無人陪同、實際無法進入做檢查，原來的無條件結論會失敗，新規格則沒有承諾此時可以入場。
+
+另一個容易被忽略的細節是「或」容許兩種證件都在手上。若業務規則說只能持有其中一張，還需要 `¬(Regular ∧ Visitor)`。從兩種都有的情況也能入場，不代表證明順便驗證了票務資料互斥。把「保證入場」與「資料合法」分成兩個目標，更容易查到漏掉的規則。
+
+@section 反證法多走了哪一步？從 ¬P、¬¬P 到 P
+
+有人說「假設相反的就好」。先確認原目標是不是一個否定。證明 ¬P 時，假設 P 再得到矛盾，恰好就是完成定義。證明一般的 P 時，假設 ¬P 得到矛盾，直接拿到的是 ¬¬P。要從這裡再走到 P，對任意命題通常會採用古典邏輯；若 P 已有可判定的實例，也可直接分析判定結果。兩者不該都含糊地記作「用了反證」。
+
+以貨架為例，主檔保證貨物在 A 或 B，掃描排除了 A，能不能交出貨物在 B 的證明？可以直接拆主檔給的兩種情況。若在 A 就與排除證據矛盾；若在 B 已經完成。這裡根本不需要猜一條新命題是否成立。唯有手上缺少二擇一的證據，又想憑任意命題 P 自行開出 P 與 ¬P 的兩個分支，才要交代分支依據。
+
+**將被省略的古典步驟寫在明處**
+
+```lean
+example (P : Prop) (notImpossible : ¬¬P) : P := by
+  rcases Classical.em P with yes | no
+  · exact yes
+  have clash : False := notImpossible no
+  exact False.elim clash
+```
+
+**1｜分岔的來源**　Classical.em P 給的是 P ∨ ¬P。注意 notImpossible 的型別仍然是雙重否定，並非已經拿到 P。
+
+```text
+P : Prop
+notImpossible : ¬¬P
+⊢ P
+```
+
+接著執行 `rcases Classical.em P with yes | no`。
+
+**2｜看第二條路**　在這個局部情境有 no，正是 notImpossible 可以接受的輸入。現在才有資格寫出 False。
+
+```text
+case inr
+P : Prop
+notImpossible : ¬¬P
+no : ¬P
+⊢ P
+```
+
+接著執行 `have clash : False := notImpossible no`。
+
+**3｜清除不可能的情境**　False.elim 可以從矛盾完成任何目標。關鍵在上一行確實造出了矛盾，而非只因為自己想要 P 就把另一邊丟掉。
+
+```text
+case inr
+P : Prop
+notImpossible : ¬¬P
+no : ¬P
+clash : False
+⊢ P
+```
+
+接著執行 `exact False.elim clash`。
+
+反方向就簡單許多。已經持有 p，任何宣稱 P 不可能的挑戰都能用 p 擋下。下例的兩個箭頭可以逐個讀：先收下 P，再收下否定 P 的程序，最後把前者傳給後者。沒有哪一行要先判斷一個未知命題。
+
+```lean
+example (P : Prop) : P → ¬¬P := by
+  intro p deny
+  exact deny p
+```
+
+日常用語「沒有證據顯示失敗」還要更小心。它往往僅表示這次搜尋沒有找到失敗的紀錄，連「任何失敗證據都會導出矛盾」也沒證明。要把搜尋未果變成否定，需要可枚舉的完整範圍、可靠的檢查法，以及確實查完的理由。即使選用古典邏輯，也不能用排中律把資料缺漏消掉。
+
+@section 把「找不到例外」和「每一件都通過」分開
+
+一位稽核員宣稱，所有出貨件都有批號。另一位說，他能找到至少一件出貨件沒有批號。兩人不可能同時正確。這裡的反例要包含一件特定物品、它確實出貨的證據，以及它缺少批號的證據。只出示一張沒有批號的照片，可能拍到的是尚未出貨的庫存。這就是全稱命題裡條件式容易被漏讀的地方。
+
+**從反例取出同一件物品，再套用普遍規則**
+
+```lean
+example (Item : Type) (Sent Tagged : Item → Prop)
+    (bad : ∃ x, Sent x ∧ ¬ Tagged x) :
+    ¬ (∀ x, Sent x → Tagged x) := by
+  intro every
+  obtain ⟨item, shipped, missing⟩ := bad
+  have label := every item shipped
+  exact missing label
+```
+
+**1｜看清衝突的兩端**　bad 尚未指出物品叫什麼名字，every 則是一個能接受任意物品與出貨證據的程序。否定目標先讓我們取得後者。
+
+```text
+Item : Type
+Sent Tagged : Item → Prop
+bad : ∃ x, Sent x ∧ ¬Tagged x
+⊢ ¬∀ (x : Item), Sent x → Tagged x
+```
+
+接著執行 `intro every`。
+
+**2｜打開反例包裹**　外層存在量詞提供 item，內層合取提供 shipped 與 missing。三者有共同的索引，不能各自換成不同的物品。
+
+```text
+Item : Type
+Sent Tagged : Item → Prop
+bad : ∃ x, Sent x ∧ ¬Tagged x
+every : ∀ (x : Item), Sent x → Tagged x
+⊢ False
+```
+
+接著執行 `obtain ⟨item, shipped, missing⟩ := bad`。
+
+**3｜沿全稱規則前進**　先指定剛取出的 item，再補它已出貨的事實。若把 shipped 拿掉，得到的只是一條條件規則，還不能和 missing 衝突。
+
+```text
+Item : Type
+Sent Tagged : Item → Prop
+every : ∀ (x : Item), Sent x → Tagged x
+item : Item
+shipped : Sent item
+missing : ¬Tagged item
+⊢ False
+```
+
+接著執行 `have label := every item shipped`。
+
+**4｜確認最後兩行指向同一對象**　label 的型別是 Tagged item，恰好與 missing 排除的命題一致。換成另一件的批號，就算外觀相同也無法使用。
+
+```text
+Item : Type
+Sent Tagged : Item → Prop
+every : ∀ (x : Item), Sent x → Tagged x
+item : Item
+shipped : Sent item
+missing : ¬Tagged item
+label : Tagged item
+⊢ False
+```
+
+接著執行 `exact missing label`。
+
+若題目反過來，只給「所有出貨件都有批號」這句話不成立，要求找出一件具體的反例，古典數學允許把否定推進全稱量詞。這不表示你手上有一支可以從任意無窮資料庫找出該物品的程式。若範圍只有三張可判讀的紀錄，就能依序檢查，遇到第一個反例交出它，三張都通過則建構全稱證明。有限而且能判定，才讓這個搜尋故事具備可執行的內容。
+
+**空批次的邊界。** 沒有任何一件出貨時，所有出貨件都有批號的說法仍成立，因為對每件物品都不可能拿出已出貨的證據。若稽核要求「今天確有出貨，且每件都有批號」，就必須再加 `∃ x, Sent x`。下一段把兩個不同的結論並列：第一個能從空批次得到；第二個說有出貨會與空批次衝突。
+
+```lean
+example (Item : Type) (Sent Tagged : Item → Prop)
+    (empty : ∀ x, ¬ Sent x) : ∀ x, Sent x → Tagged x := by
+  intro x shipped
+  exact False.elim (empty x shipped)
+
+example (Item : Type) (Sent : Item → Prop)
+    (empty : ∀ x, ¬ Sent x) : ¬ ∃ x, Sent x := by
+  rintro ⟨x, shipped⟩
+  exact empty x shipped
+```
+
+回到主管最初那句規則。若稽核目的只是確認一件缺批號的物品沒有封裝，逆否推理已經足夠。若要追究是否有人漏貼，必須先確認它已封裝，這時反例是在挑戰原規則。若要證明倉庫今天確有運作，就得另找一件實際出貨的物品。三種工作可能面對同一張照片，卻需要不同的證據。先把要回答的句子寫準，自然會看見哪一行可以動手。
+
+@term 逆否命題
+把 P → Q 的兩端互換並各加否定，得到 ¬Q → ¬P。由原命題推出這個方向不需要排中律。
+@term 排中律
+對每個命題 P，P 或 ¬P 成立。Lean 中可明寫 Classical.em P；這條古典原理不等於一般的可執行判定演算法。

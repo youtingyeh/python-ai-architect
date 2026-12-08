@@ -1,0 +1,427 @@
+@section 同一個總量，兩份完全不同的資料
+
+兩間門市各自上傳一天的來客數，總公司只記錄合計。週一兩店是 3 和 5，週二是 4 和 4，兩天報表都只留下 8。上次談函數時，我們把這件事叫作撞號。線性代數會繼續問：**所有會被報表忽略的變化，是否剛好形成某個方向？** 知道這個方向，便能解釋為何增加同一種觀測也補不回遺失的資料。
+
+先把每筆資料寫成一對座標 (x, y)，暫時允許負值，表示相對於基準的增減。兩筆變化相加就是各欄分別相加，把變化放大三倍就是每欄都乘三。這樣做的好處是可以談相反方向，例如 (1, −1) 表示第一間多一人，第二間少一人。若只准自然數，負的方向無法直接保存，所以本章的一部分例子會改用整數。
+
+**向量空間用的是域上的純量。** 純量可以來自有理數、實數或複數等域。向量加法有零向量與相反向量，純量乘法與加法之間要遵循分配律等規則。整數不構成域，例如二沒有整數乘法逆元。下面用整數檢查加法、核與資料復原的若干恆等式，談基底、維度和除二時則明確回到有理數或實數，避免把兩套結論混在一起。
+
+@section 線性映射的兩道門：先合併或先換算，結果相同嗎？
+
+定義 T(x, y) = x + y。把兩份資料分別合計再相加，會得到 (x + y) + (u + v)；先把對應欄位相加再合計，得到 (x + u) + (y + v)。只要加法滿足需要的結合與交換規則，兩式相等。另一方面，兩欄都乘上 c 再合計，等於把原總數乘上 c。這兩件事分別是可加性和保持純量乘法。
+
+```lean
+abbrev Reading := Int × Int
+def total (v : Reading) : Int := v.1 + v.2
+def plus (u v : Reading) : Reading := (u.1 + v.1, u.2 + v.2)
+def scale (c : Int) (v : Reading) : Reading := (c * v.1, c * v.2)
+```
+
+**把線性拆成兩份可以分別檢查的責任**
+
+```lean
+example (u v : Reading) (c : Int) :
+    total (plus u v) = total u + total v ∧
+    total (scale c u) = c * total u := by
+  constructor
+  · change (u.1 + v.1) + (u.2 + v.2) = (u.1 + u.2) + (v.1 + v.2)
+    omega
+  change c * u.1 + c * u.2 = c * (u.1 + u.2)
+  exact (Int.mul_add c u.1 u.2).symm
+```
+
+**1｜先看最外層**　線性的兩個要求由且連接。逐一完成比把所有定義一次展開更容易發現究竟是哪個運算出了問題。
+
+```text
+u v : Reading
+c : Int
+⊢ total (plus u v) = total u + total v ∧ total (scale c u) = c * total u
+```
+
+接著執行 `constructor`。
+
+**2｜將純量乘法露出來**　第一份工作已用整數線性算術完成。現在 c 和座標都是變數，直接找乘法分配律比期待線性算術處理未知數乘積清楚。
+
+```text
+case right
+u v : Reading
+c : Int
+⊢ total (scale c u) = c * total u
+```
+
+接著執行 `change c * u.1 + c * u.2 = c * (u.1 + u.2)`。
+
+**3｜方向也要匹配**　分配律通常從括號展開到兩項，眼前的目標則把兩項合回括號。因此先取等式對稱，再交給 Lean。
+
+```text
+case right
+u v : Reading
+c : Int
+⊢ c * u.fst + c * u.snd = c * (u.fst + u.snd)
+```
+
+接著執行 `exact (Int.mul_add c u.1 u.2).symm`。
+
+若報表規則加入固定手續費 5，得到 F(x, y) = x + y + 5。兩份報表各算一次會多收兩次費用，合併後才算只收一次。更快的檢查是輸入 (0, 0)，輸出 5。線性映射必須把零送到零，因為把任意向量放大零倍，結果也得是原輸出的零倍。這類「線性部分加固定平移」的規則叫仿射映射。
+
+@section 核：哪些輸入變了，儀表板卻完全不動？
+
+把會被送到零的向量收成一個集合，稱為映射的核。總量映射 T 的核滿足 x + y = 0，所以 y = −x。換句話說，所有看不見的變化都長成 (t, −t)。這比找到 (3, 5) 和 (4, 4) 的碰撞更強，因為它一次列出了所有能藏在報表底下的方向。
+
+**證明參數式沒有漏掉任何一個零總量向量**
+
+```lean
+example (v : Reading) :
+    total v = 0 ↔ ∃ t : Int, v = (t, -t) := by
+  constructor
+  · intro zero
+    unfold total at zero
+    refine ⟨v.1, ?_⟩
+    apply Prod.ext
+    · rfl
+    · change v.2 = -v.1
+      omega
+  rintro ⟨t, value⟩
+  rw [value]
+  change t + -t = 0
+  omega
+```
+
+**1｜先把兩個方向分開**　從總量為零找出參數，和從一個給定的參數檢查總量，是兩份不同責任。只有後者還不能保證沒有漏列。
+
+```text
+v : Reading
+⊢ total v = 0 ↔ ∃ t, v = (t, -t)
+```
+
+接著執行 `constructor`。
+
+**2｜從參數式返回**　第一個方向選第一欄為 t，並由總量等於零算出第二欄。反方向不再需要自己挑參數，直接打開對方交來的見證。
+
+```text
+case mpr
+v : Reading
+⊢ (∃ t, v = (t, -t)) → total v = 0
+```
+
+接著執行 `rintro ⟨t, value⟩`。
+
+**3｜換成確切的座標**　把抽象的 v 換成同一個 t 產生的一正一負兩欄。若兩欄用了不同參數，就不能保證抵銷。
+
+```text
+case mpr
+v : Reading
+t : Int
+value : v = (t, -t)
+⊢ total v = 0
+```
+
+接著執行 `rw [value]`。
+
+**4｜露出最後的算術**　總量的定義只剩一個數加上它的相反數。這一步只是把可計算的定義展開，還沒有引入新定理。
+
+```text
+case mpr
+v : Reading
+t : Int
+value : v = (t, -t)
+⊢ total (t, -t) = 0
+```
+
+接著執行 `change t + -t = 0`。
+
+**5｜封閉對所有整數的結論**　不管原始變化是增加還是減少，只要落在這個方向，總量就保持零。
+
+```text
+case mpr
+v : Reading
+t : Int
+value : v = (t, -t)
+⊢ t + -t = 0
+```
+
+接著執行 `omega`。
+
+在域上的線性映射中，核一定是子空間。零在其中，因為零會被映到零；若 u 和 v 都送到零，u + v 就送到零加零；若 u 送到零，c 倍的 u 就送到 c 倍的零。這三個檢查能讓你看出，固定總量為八的整條直線雖也沿著相同方向延伸，卻不是子空間，因為它沒有通過原點。
+
+**碰撞與核的關係。** 若 T(u) = T(v)，那麼 T(u − v) = T(u) − T(v) = 0。反過來，差向量落在核內，兩個輸出也會相等。於是觀察到總數八時，所有可能原料都是先取一個解，例如 (3, 5)，再加任意 (t, −t)。若還知道兩間來客數不得為負，參數範圍會收窄；這是額外業務限制，並非核本身突然改變。
+
+@section 像、生成和基底：第二個欄位真的提供新資訊嗎？
+
+讓儀表板顯示兩個欄位：「總量」與「總量的兩倍」。看似從一個數升級成兩個數，實際輸出卻全長成 (s, 2s)。在實平面中，這是一條通過原點的直線。所有輸出都能用一個向量 (1, 2) 的純量倍數表示；反過來，想要 s 倍的這個向量，只要輸入 (s, 0)。兩個方向合起來，才說清楚像到底有多大。
+
+```lean
+def dashboard (v : Reading) : Reading := (total v, 2 * total v)
+```
+
+**判斷一份報表是否真的可能由系統產生**
+
+```lean
+example (report : Reading) :
+    (∃ v, dashboard v = report) ↔ report.2 = 2 * report.1 := by
+  constructor
+  · rintro ⟨v, rfl⟩
+    rfl
+  intro ratio
+  refine ⟨(report.1, 0), ?_⟩
+  apply Prod.ext
+  · change report.1 + 0 = report.1
+    omega
+  change 2 * (report.1 + 0) = report.2
+  omega
+```
+
+**1｜拆開必要與充分**　先證明所有真實報表都符合比例，再證明所有符合比例的報表都能找到來源。只做資料抽查無法交付第二項保證。
+
+```text
+report : Reading
+⊢ (∃ v, dashboard v = report) ↔ report.snd = 2 * report.fst
+```
+
+接著執行 `constructor`。
+
+**2｜轉入重建**　拿到一張未必來自系統的報表，只知道第二欄確實是第一欄的兩倍。要找到一份可能的原始資料，不要求唯一。
+
+```text
+case mpr
+report : Reading
+⊢ report.snd = 2 * report.fst → ∃ v, dashboard v = report
+```
+
+接著執行 `intro ratio`。
+
+**3｜選一個方便的來源**　將所有變化都分配給第一間，第二間設零。只要能算回同一張報表，這份選擇就夠了。
+
+```text
+case mpr
+report : Reading
+ratio : report.snd = 2 * report.fst
+⊢ ∃ v, dashboard v = report
+```
+
+接著執行 `refine ⟨(report.1, 0), ?_⟩`。
+
+**4｜逐欄核對**　現在需要證明兩個有序對相同。第一欄應該直接算回原數；第二欄才會用到輸入的比例條件。
+
+```text
+case mpr
+report : Reading
+ratio : report.snd = 2 * report.fst
+⊢ dashboard (report.fst, 0) = report
+```
+
+接著執行 `apply Prod.ext`。
+
+**5｜用上比率**　把定義化簡後，左側就是兩倍第一欄，右側是報表的第二欄。ratio 提供的等式方向相反，線性算術可以整理。
+
+```text
+case mpr.snd
+report : Reading
+ratio : report.snd = 2 * report.fst
+⊢ (dashboard (report.fst, 0)).snd = report.snd
+```
+
+接著執行 `change 2 * (report.1 + 0) = report.2`。
+
+**6｜完成像的刻畫**　例如 (8, 16) 可行，(8, 15) 不可行。可行報表仍可能有許多來源，沒有恢復單射。
+
+```text
+case mpr.snd
+report : Reading
+ratio : report.snd = 2 * report.fst
+⊢ 2 * (report.fst + 0) = report.snd
+```
+
+接著執行 `omega`。
+
+向量集合的所有有限線性組合稱為它的生成空間。如果只有把每個係數都設為零才能組出零向量，這些向量便線性獨立。在實平面裡，(1, 2) 和 (2, 4) 生成同一條線，而且用兩倍第一個減第二個就得到零，所以它們相依。挑掉後者，剩下的非零向量仍生成整條線，又線性獨立，於是成為這條線的一組基底。
+
+@section 換成總量與差值：單射是否就等於可逆？
+
+第二欄改顯示第一間減第二間，新的報表就成為 S(x, y) = (x + y, x − y)。週一得到 (8, −2)，週二則是 (8, 0)，不再相同。若拿到總量 s 和差值 d，兩式相加得到 2x = s + d，兩式相減得到 2y = s − d。於是只要允許除以二，就能重建 x 和 y。
+
+```lean
+def pairReport (v : Reading) : Reading := (v.1 + v.2, v.1 - v.2)
+```
+
+**不動用整數除法，直接證明不會再撞號**
+
+```lean
+example (u v : Reading) (same : pairReport u = pairReport v) :
+    u = v := by
+  have sumEq := congrArg Prod.fst same
+  have diffEq := congrArg Prod.snd same
+  change u.1 + u.2 = v.1 + v.2 at sumEq
+  change u.1 - u.2 = v.1 - v.2 at diffEq
+  apply Prod.ext
+  · omega
+  omega
+```
+
+**1｜取出第一欄**　報表是一對值，將等式兩端都投影到第一欄，就取得兩份總量相等的保證。
+
+```text
+u v : Reading
+same : pairReport u = pairReport v
+⊢ u = v
+```
+
+接著執行 `have sumEq := congrArg Prod.fst same`。
+
+**2｜同樣讀第二欄**　這次取得兩個差值相同，與兩倍總量不同，這個條件足以排除原本看不見的方向。
+
+```text
+u v : Reading
+same : pairReport u = pairReport v
+sumEq : (pairReport u).fst = (pairReport v).fst
+⊢ u = v
+```
+
+接著執行 `have diffEq := congrArg Prod.snd same`。
+
+**3｜將總量改寫為原始欄位**　這一步讓算術工具看到實際相加的兩個數，而不是一個尚未展開的函數名稱。
+
+```text
+u v : Reading
+same : pairReport u = pairReport v
+sumEq : (pairReport u).fst = (pairReport v).fst
+diffEq : (pairReport u).snd = (pairReport v).snd
+⊢ u = v
+```
+
+接著執行 `change u.1 + u.2 = v.1 + v.2 at sumEq`。
+
+**4｜將差值也展開**　兩條線性等式現在使用相同的四個變數，可以合併比較，完全不必先定義整數的一半。
+
+```text
+u v : Reading
+same : pairReport u = pairReport v
+diffEq : (pairReport u).snd = (pairReport v).snd
+sumEq : u.fst + u.snd = v.fst + v.snd
+⊢ u = v
+```
+
+接著執行 `change u.1 - u.2 = v.1 - v.2 at diffEq`。
+
+**5｜逐一復原原始欄位**　兩邊分別證明第一與第二座標相同，這正是有序對相等的條件。
+
+```text
+u v : Reading
+same : pairReport u = pairReport v
+sumEq : u.fst + u.snd = v.fst + v.snd
+diffEq : u.fst - u.snd = v.fst - v.snd
+⊢ u = v
+```
+
+接著執行 `apply Prod.ext`。
+
+**6｜核對最後一欄**　相減消去第一欄後得到第二欄的兩倍相等，整數乘二沒有撞號，因此第二欄也相等。
+
+```text
+case snd
+u v : Reading
+same : pairReport u = pairReport v
+sumEq : u.fst + u.snd = v.fst + v.snd
+diffEq : u.fst - u.snd = v.fst - v.snd
+⊢ u.snd = v.snd
+```
+
+接著執行 `omega`。
+
+這個證明有意只要求單射。若陪域是所有整數對，報表 (8, 1) 根本不可能產生：加起來得到 2x = 9，沒有整數解。兩欄必須同奇偶，才能使兩個分子都被二整除。若改把輸入和輸出都視為有理數對，(8, 1) 就可以還原成 (9/2, 7/2)。同一張矩陣，在不同型別上會有不同的滿射結論。
+
+```lean
+example : ¬ ∃ x y : Int, x + y = 8 ∧ x - y = 1 := by
+  rintro ⟨x, y, hs, hd⟩
+  omega
+```
+
+@section 矩陣的兩欄從哪裡來？用基底重建整個映射
+
+回到實數平面，取標準基底 e₁ = (1, 0)、e₂ = (0, 1)。任何 (x, y) 都可以唯一寫成 x 倍 e₁ 加上 y 倍 e₂。對線性映射 S，只要知道 S(e₁) 和 S(e₂)，就知道它會如何處理所有輸入。把這兩個輸出依序排成矩陣的兩個直欄，第一欄是 (1, 1)，第二欄是 (1, −1)。把每個直欄乘上對應輸入再相加，得到熟悉的總量與差值。
+
+```text
+第一個基底向量 (1, 0) → (1,  1)
+第二個基底向量 (0, 1) → (1, −1)
+
+輸入 (3, 5) 的分解：
+3 × (1,  1) = (3,  3)
+5 × (1, −1) = (5, −5)
+兩個輸出相加  = (8, −2)
+```
+
+**在整數座標中核對同一條直欄展開公式**
+
+```lean
+example (x y : Int) :
+    pairReport (x, y) =
+      plus (scale x (pairReport (1, 0))) (scale y (pairReport (0, 1))) := by
+  have first : pairReport (1, 0) = (1, 1) := by decide
+  have second : pairReport (0, 1) = (1, -1) := by decide
+  rw [first, second]
+  apply Prod.ext
+  · simp [pairReport, plus, scale]
+  simp [pairReport, plus, scale, Int.sub_eq_add_neg]
+```
+
+**1｜先查第一欄**　這個基底輸入只開啟第一個感測器，總量和差值都增加一，能直接用具體數字核驗。
+
+```text
+x y : Int
+⊢ pairReport (x, y) = plus (scale x (pairReport (1, 0))) (scale y (pairReport (0, 1)))
+```
+
+接著執行 `have first : pairReport (1, 0) = (1, 1) := by decide`。
+
+**2｜查第二欄**　改由第二個感測器增加一，總量仍多一，差值卻少一。這就是矩陣中負號的來源。
+
+```text
+x y : Int
+first : pairReport (1, 0) = (1, 1)
+⊢ pairReport (x, y) = plus (scale x (pairReport (1, 0))) (scale y (pairReport (0, 1)))
+```
+
+接著執行 `have second : pairReport (0, 1) = (1, -1) := by decide`。
+
+**3｜換入固定的兩欄**　觀察式子中的 x、y 仍然是任意整數，並沒有因為只算了兩個基底，就把結論限制在兩個樣本上。
+
+```text
+x y : Int
+first : pairReport (1, 0) = (1, 1)
+second : pairReport (0, 1) = (1, -1)
+⊢ pairReport (x, y) = plus (scale x (pairReport (1, 0))) (scale y (pairReport (0, 1)))
+```
+
+接著執行 `rw [first, second]`。
+
+**4｜比較兩個輸出欄位**　第一個欄位需要普通相加，第二個欄位則把乘以負一改成取相反數。兩者可分開整理。
+
+```text
+x y : Int
+first : pairReport (1, 0) = (1, 1)
+second : pairReport (0, 1) = (1, -1)
+⊢ pairReport (x, y) = plus (scale x (1, 1)) (scale y (1, -1))
+```
+
+接著執行 `apply Prod.ext`。
+
+**5｜統一減法的表示**　把 x 減 y 寫成 x 加上負 y，就和按直欄組合而來的結果一致。
+
+```text
+case snd
+x y : Int
+first : pairReport (1, 0) = (1, 1)
+second : pairReport (0, 1) = (1, -1)
+⊢ (pairReport (x, y)).snd = (plus (scale x (1, 1)) (scale y (1, -1))).snd
+```
+
+接著執行 `simp [pairReport, plus, scale, Int.sub_eq_add_neg]`。
+
+在有限維向量空間，秩與零度定理說，定義域維度等於像的維度加上核的維度。先前的雙倍總量報表，像是一條線，核也是一條線，兩者維度各一。現在的總量差值報表在實數上覆蓋整個平面，核只剩零向量，因此維度分別是二和零。這裡是把一般定理套到兩個已看清楚的實數模型，程式只檢查了座標計算，沒有把整個維度定理當成自動化的一步。
+
+接到量子章時，座標會改成複數，基底向量仍然決定線性運算。只是「線性」還不夠，封閉系統的演化必須維持內積。眼前的總量差值矩陣把長度一的 (1, 0) 送到長度 √2 的 (1, 1)；若將整張矩陣再除以 √2，就會遇見量子計算裡的 Hadamard 閘。
+
+@term 線性映射
+保持向量加法與純量乘法的映射。指定一組基底上每個向量的像，就能決定整個映射。
+@term 零度
+線性映射的核的維度，描述有多少個獨立的輸入方向不會在輸出上留下變化。

@@ -1,0 +1,449 @@
+@section 編碼器能還原，和所有代碼都有人用，是兩件事
+
+**情境。** 儀器把每筆編號交給編碼器 f，再由解碼器 g 還原。有人保證：對任一個原始編號 x，`g (f x) = x`。假如兩份資料輸出的編碼相同，能不能保證原始編號也相同？
+
+**從輸出倒推的必要理由。** 單射的意思正是：只要 `f a = f b`，就有 `a = b`。這不是所有函數都有的性質。只保留十進位末位數時，17 和 27 都變成 7；這一組反例就能推翻單射。實數平方函數也一樣，2 和 −2 的平方相同。若只允許非負實數，這個反例就不再合法，所以一定要先問定義域。
+
+**用還原保證補足推理。** 先把 h 的左右兩邊一起交給 g。相同的輸入有相同的輸出，得到 `g (f a) = g (f b)`。接著各使用一次還原保證，左邊變回 a，右邊變回 b。你沒有隨便把相同的 f 劃掉，而是展示了能還原的原因。
+
+這個保證有方向。它保證原始資料經過編碼再解碼能回來，沒有要求每個可能的編碼都一定有人使用。例如編號翻倍後再整除 2 可以還原，編碼 3 卻永遠不會出現。
+
+```lean
+example (f g : Nat → Nat)
+    (undo : ∀ x, g (f x) = x)
+    (a b : Nat) (h : f a = f b) : a = b := by
+  have step := congrArg g h
+  rw [undo a, undo b] at step
+  exact step
+```
+
+把儀器改成只接受一位數，輸出仍是自然數，並且原樣回傳。此時沒有兩份輸入碰撞，但也沒有原始輸入會交出 17。若把輸出型別縮到一位數，操作完全不用改，卻立刻變成每份輸出都能被命中。這就是為什麼函數的定義域、對應規則和陪域要一起看。把實際命中的那部分叫作值域，也有人稱為像；陪域是預先允許的整個輸出範圍。
+
+@section 把集合讀成「拿一個元素來，我告訴你要證明什麼」
+
+Macbeth 的《The Mechanics of Proof》先讓讀者用函數和集合處理日常的數學推理。我們沿用其中一個讀法：`A : X → Prop` 表示一個以 X 為範圍的條件。給它 x，就得到命題 A x。把「這張票在 A 裡」寫成 A x，於是兩個集合的交集可以用「且」表達，聯集則可以用「或」表達。這裡不必先建立名冊，更不用假定能列出所有元素。
+
+例如 A 表示已付款，B 表示已報到，C 表示可以入場。兩套名單滿足「每位已付款且已報到的人都能入場」。這項保證只提供包含關係；如果有人領了免費邀請票，C 可以比交集更大。兩個集合相等需要雙向包含，一個方向是核對名冊有沒有漏，另一個方向是核對有沒有多。
+
+**確認兩種篩選順序留下同一群人**
+
+```lean
+example (Ticket : Type) (paid checked : Ticket → Prop) :
+    (fun t => paid t ∧ checked t) =
+    (fun t => checked t ∧ paid t) := by
+  funext t
+  apply propext
+  constructor
+  · intro h
+    exact ⟨h.2, h.1⟩
+  intro back
+  exact ⟨back.2, back.1⟩
+```
+
+**1｜從整張名單縮到一張票**　兩邊都是以票為輸入的函數。函數外延性讓我們固定任意 t，改比較兩個函數套用到 t 後的值。
+
+```text
+Ticket : Type
+paid checked : Ticket → Prop
+⊢ (fun t => paid t ∧ checked t) = fun t => checked t ∧ paid t
+```
+
+接著執行 `funext t`。
+
+**2｜分清兩種相等**　輸出是命題。propext 把命題相等的義務換成邏輯上的雙向推導，這時才是逐向查漏的合適位置。
+
+```text
+Ticket : Type
+paid checked : Ticket → Prop
+t : Ticket
+⊢ (paid t ∧ checked t) = (checked t ∧ paid t)
+```
+
+接著執行 `apply propext`。
+
+**3｜同時保留兩條方向**　假設符合左式，就要證明右式；另一邊反過來。由於條件次序交換，可以從同一份資料抽出不同欄位。
+
+```text
+Ticket : Type
+paid checked : Ticket → Prop
+t : Ticket
+⊢ paid t ∧ checked t ↔ checked t ∧ paid t
+```
+
+接著執行 `constructor`。
+
+**4｜處理反方向**　第一個方向已經完成。現在取得的 back 把報到放在前面，付款放在後面，和剛才的輸入順序不同。
+
+```text
+case mpr
+Ticket : Type
+paid checked : Ticket → Prop
+t : Ticket
+⊢ checked t ∧ paid t → paid t ∧ checked t
+```
+
+接著執行 `intro back`。
+
+**5｜重新組合證據**　這裡沒有重新查詢付款系統，只調換一對證據的順序。若把且換成或，就不能直接使用這兩個投影。
+
+```text
+case mpr
+Ticket : Type
+paid checked : Ticket → Prop
+t : Ticket
+back : checked t ∧ paid t
+⊢ paid t ∧ checked t
+```
+
+接著執行 `exact ⟨back.2, back.1⟩`。
+
+如果現場系統先核銷再查付款，和先查付款再核銷會不會一樣？前面證明的兩個條件都取自同一個固定狀態。核銷會改變資料庫，屬於另一種模型。要研究操作次序，就要讓函數接受舊狀態並產生新狀態。這個例子說明定理只承諾它的型別所描述的事情。
+
+@section 左逆保住輸入，右逆覆蓋輸出
+
+把函數寫成 `encode : X → Y`，解碼器寫成 `decode : Y → X`。從 X 出發繞一圈回到 X，叫 decode 是 encode 的左逆；從 Y 出發繞一圈回到 Y，叫 decode 是 encode 的右逆。這兩個名字來自合成符號的位置：`decode ∘ encode` 中，先執行的函數寫在右邊。
+
+**從每個代碼都能重建，推出滿射**
+
+```lean
+example (Input Code : Type)
+    (encode : Input → Code) (decode : Code → Input)
+    (rebuild : ∀ y, encode (decode y) = y) :
+    ∀ target, ∃ x, encode x = target := by
+  intro target
+  refine ⟨decode target, ?_⟩
+  exact rebuild target
+```
+
+**1｜先讓對方挑代碼**　滿射必須涵蓋陪域的每個元素。因此 target 的選擇權在對方，不能先挑一個恰好喜歡的輸入。
+
+```text
+Input Code : Type
+encode : Input → Code
+decode : Code → Input
+rebuild : ∀ (y : Code), encode (decode y) = y
+⊢ ∀ (target : Code), ∃ x, encode x = target
+```
+
+接著執行 `intro target`。
+
+**2｜交出一個原像**　既然每個代碼都能解碼後重建，直接把解碼結果當作見證。問號位置要保證這份輸入真的命中。
+
+```text
+Input Code : Type
+encode : Input → Code
+decode : Code → Input
+rebuild : ∀ (y : Code), encode (decode y) = y
+target : Code
+⊢ ∃ x, encode x = target
+```
+
+接著執行 `refine ⟨decode target, ?_⟩`。
+
+**3｜核對方向**　rebuild 從代碼出發，和剩下的目標完全一致。若只有 decode (encode x) = x，就連第一步該交出哪個輸入也未必知道。
+
+```text
+Input Code : Type
+encode : Input → Code
+decode : Code → Input
+rebuild : ∀ (y : Code), encode (decode y) = y
+target : Code
+⊢ encode (decode target) = target
+```
+
+接著執行 `exact rebuild target`。
+
+取 `encode x = x / 2`，除法採自然數整除；`decode y = 2 * y`。從任何 y 走到 2y 再除二都會回來，所以 encode 是滿射。然而輸入 6 和 7 都得到 3。解碼器選出 6 當作代表，沒有義務辨別它原先是不是 7。這是右逆存在但單射失敗的具體情形。
+
+```lean
+example (y : Nat) : (2 * y) / 2 = y := by omega
+example : (6 : Nat) / 2 = 7 / 2 ∧ (6 : Nat) ≠ 7 := by decide
+example : ¬ ∃ x : Nat, 2 * x = 3 := by
+  rintro ⟨x, hx⟩
+  omega
+```
+
+@section 像與逆像：有沒有必要先找到反函數？
+
+對輸入條件 A，輸出 y 屬於像，意思是「至少有一份符合 A 的 x，經過 f 後變成 y」。對輸出條件 B，輸入 x 屬於逆像，意思是「把 x 送進 f，結果符合 B」。前一個定義要找來源，後一個只要代入。逆像不需要反函數存在，甚至不需要 f 是單射或滿射。
+
+以取末位數為例。把 {17, 27, 32} 送出去，像是 {7, 2}。從輸出條件「等於 7」拉回來，得到所有以 7 結尾的自然數，包括不在那三筆輸入名單裡的 37。若把整個像 {7, 2} 拉回來，還會多出 12、22 等等。先送再拉通常會擴大集合；擴大的部分恰好揭露其他能產生相同輸出的輸入。
+
+```lean
+def imageOf {X Y : Type} (f : X → Y) (A : X → Prop) (y : Y) :=
+  ∃ x, A x ∧ f x = y
+
+def preOf {X Y : Type} (f : X → Y) (B : Y → Prop) (x : X) :=
+  B (f x)
+```
+
+**從像拉回去，原本的人一定還在**
+
+```lean
+example (X Y : Type) (f : X → Y) (A : X → Prop) :
+    ∀ x, A x → preOf f (imageOf f A) x := by
+  intro x inside
+  change ∃ w, A w ∧ f w = f x
+  refine ⟨x, inside, ?_⟩
+  rfl
+```
+
+**1｜任取原集合的人**　先記下 inside 的型別。這份證據在展開定義後要被放回存在量詞內部。
+
+```text
+X Y : Type
+f : X → Y
+A : X → Prop
+⊢ ∀ (x : X), A x → preOf f (imageOf f A) x
+```
+
+接著執行 `intro x inside`。
+
+**2｜展開兩個方向**　逆像先把 x 送到 f x，像再詢問是哪一個符合 A 的人產生了這個輸出。change 在此只露出定義內容。
+
+```text
+X Y : Type
+f : X → Y
+A : X → Prop
+x : X
+inside : A x
+⊢ preOf f (imageOf f A) x
+```
+
+接著執行 `change ∃ w, A w ∧ f w = f x`。
+
+**3｜使用自己作證**　沒有必要找到唯一的來源。x 就是符合條件的一個來源，直接連同 inside 一起交出即可。
+
+```text
+X Y : Type
+f : X → Y
+A : X → Prop
+x : X
+inside : A x
+⊢ ∃ w, A w ∧ f w = f x
+```
+
+接著執行 `refine ⟨x, inside, ?_⟩`。
+
+**4｜剩下的是同一個值**　兩側都等於 f x。整條推論沒有用到單射性，因此完全允許某些輸出同時來自其他人。
+
+```text
+X Y : Type
+f : X → Y
+A : X → Prop
+x : X
+inside : A x
+⊢ f x = f x
+```
+
+接著執行 `rfl`。
+
+反向包含需要多想一步。已知有 w 在 A 裡，而且 f w = f x，想讓 x 也在 A 裡。若 f 單射，就能從輸出等式推出 w = x，替換後得到所需證據。如果 A 本來就收下所有與成員同末位的人，即使 f 不單射也可成立，所以「單射是足夠條件」和「某份名單滿足等式就能推出單射」仍須區分。
+
+@section 交集先做還是後做？辨認兩份見證是不是同一人
+
+想像活動主辦方把已付款與已報到兩份名單分別匯出，匯出時為節省欄位只留下末位。已付款有 17，已報到有 27，兩份匯出檔都有 7。若先在匯出檔取交集，就會以為有一位同時符合兩個條件的人。原始名單的交集其實是空的。這是資料分析中常見的一種錯誤歸併。
+
+把兩份名單叫 A 和 B。從 `f(A ∩ B)` 走向 `f(A) ∩ f(B)` 很容易，因為同一個來源可用兩次。從後者走回前者，一開始只有兩個可能不同的來源。下面加上一份不撞號保證，把最難的那個方向補起來。
+
+**讓兩份登錄資料指向同一個輸入**
+
+```lean
+example (X Y : Type) (f : X → Y) (A B : X → Prop)
+    (unique : ∀ u v, f u = f v → u = v)
+    (y : Y) (ha : imageOf f A y) (hb : imageOf f B y) :
+    imageOf f (fun x => A x ∧ B x) y := by
+  obtain ⟨a, paid, fa⟩ := ha
+  obtain ⟨b, present, fb⟩ := hb
+  have collision := fa.trans fb.symm
+  have same := unique a b collision
+  subst b
+  exact ⟨a, ⟨paid, present⟩, fa⟩
+```
+
+**1｜打開第一份登錄**　取出已付款者 a。fa 說 a 的輸出就是 y；注意 y 此時只是代碼，不能直接拿來當作原始參加者。
+
+```text
+X Y : Type
+f : X → Y
+A B : X → Prop
+unique : ∀ (u v : X), f u = f v → u = v
+y : Y
+ha : imageOf f A y
+hb : imageOf f B y
+⊢ imageOf f (fun x => A x ∧ B x) y
+```
+
+接著執行 `obtain ⟨a, paid, fa⟩ := ha`。
+
+**2｜保留兩個名字**　第二份登錄取得 b。兩筆代碼一致，但到目前為止尚未使用 unique，稱呼不同有助於防止偷換。
+
+```text
+X Y : Type
+f : X → Y
+A B : X → Prop
+unique : ∀ (u v : X), f u = f v → u = v
+y : Y
+hb : imageOf f B y
+a : X
+paid : A a
+fa : f a = y
+⊢ imageOf f (fun x => A x ∧ B x) y
+```
+
+接著執行 `obtain ⟨b, present, fb⟩ := hb`。
+
+**3｜把輸出接成等式**　fa 從 f a 走到 y，fb 也以 y 為終點。反轉 fb 再接上去，正好得到 f a = f b。
+
+```text
+X Y : Type
+f : X → Y
+A B : X → Prop
+unique : ∀ (u v : X), f u = f v → u = v
+y : Y
+a : X
+paid : A a
+fa : f a = y
+b : X
+present : B b
+fb : f b = y
+⊢ imageOf f (fun x => A x ∧ B x) y
+```
+
+接著執行 `have collision := fa.trans fb.symm`。
+
+**4｜用掉單射性**　這才是允許合併身分的根據。若編碼器只留末位，這一行所需的 unique 無法對所有輸入成立。
+
+```text
+X Y : Type
+f : X → Y
+A B : X → Prop
+unique : ∀ (u v : X), f u = f v → u = v
+y : Y
+a : X
+paid : A a
+fa : f a = y
+b : X
+present : B b
+fb : f b = y
+collision : f a = f b
+⊢ imageOf f (fun x => A x ∧ B x) y
+```
+
+接著執行 `have same := unique a b collision`。
+
+**5｜對齊證據所屬的人**　把 b 換成 a，讓 present 和 paid 指向同一份輸入。交換變數名稱並不影響它是否曾經報到。
+
+```text
+X Y : Type
+f : X → Y
+A B : X → Prop
+unique : ∀ (u v : X), f u = f v → u = v
+y : Y
+a : X
+paid : A a
+fa : f a = y
+b : X
+present : B b
+fb : f b = y
+collision : f a = f b
+same : a = b
+⊢ imageOf f (fun x => A x ∧ B x) y
+```
+
+接著執行 `subst b`。
+
+**6｜交還完整見證**　外層指定 a，內層先合併兩種資格，最後 fa 保證輸出正是指定的代碼。括號對應的是兩層不同的工作。
+
+```text
+X Y : Type
+f : X → Y
+A B : X → Prop
+unique : ∀ (u v : X), f u = f v → u = v
+y : Y
+a : X
+paid : A a
+fa : f a = y
+present : B a
+fb : f a = y
+collision : f a = f a
+⊢ imageOf f (fun x => A x ∧ B x) y
+```
+
+接著執行 `exact ⟨a, ⟨paid, present⟩, fa⟩`。
+
+有些報表可以放心先壓縮再合併。若要的是「付款或報到」，某個代碼只要出現在任一份輸出即可。從那一份取出來源，連同屬於左側或右側的證據，就已經能證明它來自原名單的聯集。不必要求兩個來源一致。由此可見，改變一個集合運算符號，也會改變資料需要的保證。
+
+@section 合成函數：整條管線通過稽核，能推回哪一站？
+
+資料先經過 f 分派代碼，再經過 g 壓縮成檔案。假設整條管線沒有撞號，第一站必然沒有撞號。理由是第一站一旦把兩筆資料混在一起，後續相同的 g 就不可能看出差別。第二站卻可能在永遠不會出現的代碼上撞號。用前面的翻倍與整除二當例子，整條管線是恆等，整除二本身仍不是單射。
+
+**不需要解碼器，也能把單射性推回第一站**
+
+```lean
+example (X Y Z : Type) (f : X → Y) (g : Y → Z)
+    (pipeline : ∀ a b, g (f a) = g (f b) → a = b) :
+    ∀ a b, f a = f b → a = b := by
+  intro a b sameCode
+  have sameFile := congrArg g sameCode
+  exact pipeline a b sameFile
+```
+
+**1｜讓挑戰者挑一對輸入**　要證明第一站的單射性，就暫時接受它們有同一代碼。結論的 a、b 仍然是原本型別 X 的元素。
+
+```text
+X Y Z : Type
+f : X → Y
+g : Y → Z
+pipeline : ∀ (a b : X), g (f a) = g (f b) → a = b
+⊢ ∀ (a b : X), f a = f b → a = b
+```
+
+接著執行 `intro a b sameCode`。
+
+**2｜把等式送往下一站**　使用同一個函數 g 作用於兩側。這一步只需要它確實是函數，不用對 g 另加可逆的假設。
+
+```text
+X Y Z : Type
+f : X → Y
+g : Y → Z
+pipeline : ∀ (a b : X), g (f a) = g (f b) → a = b
+a b : X
+sameCode : f a = f b
+⊢ a = b
+```
+
+接著執行 `have sameFile := congrArg g sameCode`。
+
+**3｜套整體保證**　整條管線收到相同輸出的證據，便能交出輸入相等。中間從未嘗試把 g 自行約掉。
+
+```text
+X Y Z : Type
+f : X → Y
+g : Y → Z
+pipeline : ∀ (a b : X), g (f a) = g (f b) → a = b
+a b : X
+sameCode : f a = f b
+sameFile : g (f a) = g (f b)
+⊢ a = b
+```
+
+接著執行 `exact pipeline a b sameFile`。
+
+滿射則由管線的另一端繼承。任取一份成品 z，既然整條管線滿射，就能找到原料 x 命中它；於是 f x 正是第二站需要的輸入。這不代表所有中間代碼都被使用。下方的小證明只改變交出的見證，並未對已知等式做任何加工。
+
+```lean
+example (X Y Z : Type) (f : X → Y) (g : Y → Z)
+    (covers : ∀ z, ∃ x, g (f x) = z) :
+    ∀ z, ∃ y, g y = z := by
+  intro z
+  obtain ⟨x, hx⟩ := covers z
+  exact ⟨f x, hx⟩
+```
+
+對照兩種稽核報告：「每份成品都找得到來源」追的是最後一站，「沒有兩份原料被混淆」追的是第一站。若工程上要獨立更換中間模組，還得問新模組會不會收到以前根本不可能出現的輸入。下一章反過來看，當工作本來就是分組時，哪些混淆是被允許的？
+
+@term 函數外延性
+逐一證明每個輸入的兩個輸出相等，就可以判定兩個函數相等。Lean 中常以 funext 引入任意輸入。
+@term 逆像
+輸出集合 B 在函數 f 下的逆像是所有滿足 f x 屬於 B 的輸入 x。即使沒有反函數也可以取逆像。

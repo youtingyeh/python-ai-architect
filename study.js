@@ -299,7 +299,7 @@ function show(id){
         <span class="meta">第 ${i+1} / ${lessons.length} 課 · ${esc(l.stage)}${l.source?' · 教材來源：'+esc(l.source):''} · 預估 ${st.min} 分鐘</span>
       </div>
       <h2>${esc(l.title)}</h2>
-      ${l.proofSteps?`<nav class="lean-nav" aria-label="Lean 四章">${track.rows.map((c,k)=>`<a href="#${c.id}" ${c===l?'aria-current="page"':''}>${k+1} · ${['型別','邏輯','歸納','Mathlib'][k]}</a>`).join('')}</nav>`:''}
+      ${l.proofSteps?`<nav class="lean-nav" aria-label="Lean 章節導覽">${track.rows.map((c,k)=>`<a href="#${c.id}" ${c===l?'aria-current="page"':''}>${k+1} · ${esc(c.navName||['型別','邏輯','歸納','Mathlib'][k]||c.title)}</a>`).join('')}</nav>`:''}
       ${toc}
       <button id="reading-bookmark" type="button">回到本課上次段落${r.bookmark>0?'（第 '+(r.bookmark+1)+' 節）':''}</button>
     </div>

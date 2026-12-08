@@ -1,0 +1,345 @@
+@section 從接收器的兩個分量，到一個量子位元
+
+想像你在讀一個有兩個正交模式的實驗。只看到兩個通道各一半的計數，能不能推斷輸入的量子態完全相同？不能。即使先排除雜訊，兩個歸一化純態也可能在這組基底給出完全相同的統計，換一個基底卻能被完美區分。本章的任務就是算出這個差異，並把其中幾段代數交給 Lean 檢查。
+
+在固定計算基底下，單量子位元純態可用一個長度為一的複數向量表示。寫成 `|ψ⟩ = α|0⟩ + β|1⟩`，也就是直欄 (α, β)。基底向量 |0⟩ 和 |1⟩ 的座標分別為 (1, 0) 和 (0, 1)。兩個係數稱為機率振幅，並非機率本身。依這組基底做理想投影量測，兩種結果的機率分別為 |α|² 與 |β|²，總和為一。
+
+選 (3/5, 4/5)。兩個振幅相加是 7/5，不需要等於一；真正要相加的是 9/25 和 16/25。反過來取 (1/2, 1/2)，兩個數相加雖然是一，平方後只剩一半，因此不能直接當成已歸一化的純態。若兩個方向等幅同相，正確係數是 1/√2。
+
+本章採用滑鐵盧大學量子資訊形式化講義的讀法：先看輸入是哪一種數學物件，再辨認運算保證維持什麼。紙筆部分使用複數與實數；Lean 例題把選定的實振幅寫成整數分子加共同分母，精確核對有限座標的恆等式。它們沒有把整數對宣稱為完整的複希爾伯特空間。
+
+@section 用整數核對歸一化：不要把浮點誤差當成物理效應
+
+對於實振幅 (a/d, b/d)，只要 d 為正，平方長度等於一就等價於 a² + b² = d²。於是可以先把分母清掉，用整數做精確計算。下面的資料型別只保留分子，分母被放在另一個參數。這個設計讓你清楚看出，判斷一個向量是否合法時不能遺漏分母。
+
+```lean
+abbrev Amps := Int × Int
+def weight (v : Amps) : Int := v.1 * v.1 + v.2 * v.2
+def normalized (v : Amps) (d : Int) : Prop :=
+  0 < d ∧ weight v = d * d
+
+example : normalized (3, 4) 5 := by
+  unfold normalized weight
+  decide
+example : ¬ normalized (1, 1) 2 := by
+  unfold normalized weight
+  decide
+```
+
+**核對交換兩個基底的 X 閘會保留長度**
+
+```lean
+def flipX (v : Amps) : Amps := (v.2, v.1)
+
+example (v : Amps) (d : Int) (ok : normalized v d) :
+    normalized (flipX v) d := by
+  obtain ⟨positive, unitLength⟩ := ok
+  refine ⟨positive, ?_⟩
+  change v.2 * v.2 + v.1 * v.1 = d * d
+  rw [Int.add_comm]
+  exact unitLength
+```
+
+**1｜打開輸入規格**　第一份證據保證分母是正數，第二份才是分子的平方和。交換分量時兩份都得保留下來。
+
+```text
+v : Amps
+d : Int
+ok : normalized v d
+⊢ normalized (flipX v) d
+```
+
+接著執行 `obtain ⟨positive, unitLength⟩ := ok`。
+
+**2｜先處理不變的資料**　X 只改動分子的位置，沒有更換共同分母。原本的正數條件可以原樣使用。
+
+```text
+v : Amps
+d : Int
+positive : 0 < d
+unitLength : weight v = d * d
+⊢ normalized (flipX v) d
+```
+
+接著執行 `refine ⟨positive, ?_⟩`。
+
+**3｜讀取新向量的長度**　交換後的首項來自第二分量，次項來自第一分量。各項內部的平方沒有變。
+
+```text
+v : Amps
+d : Int
+positive : 0 < d
+unitLength : weight v = d * d
+⊢ weight (flipX v) = d * d
+```
+
+接著執行 `change v.2 * v.2 + v.1 * v.1 = d * d`。
+
+**4｜排回原本順序**　用的是平方值彼此相加的交換律。並沒有假設兩個振幅原來就相同。
+
+```text
+v : Amps
+d : Int
+positive : 0 < d
+unitLength : weight v = d * d
+⊢ v.snd * v.snd + v.fst * v.fst = d * d
+```
+
+接著執行 `rw [Int.add_comm]`。
+
+**5｜回收輸入的保證**　等式剛好回到原本的歸一化條件。長度保存並不表示量測每一種結果的機率個別不變。
+
+```text
+v : Amps
+d : Int
+positive : 0 < d
+unitLength : weight v = d * d
+⊢ v.fst * v.fst + v.snd * v.snd = d * d
+```
+
+接著執行 `exact unitLength`。
+
+例如 (3/5, 4/5) 經 X 變成 (4/5, 3/5)，原本讀到零的機率 9/25 變成 16/25。若理想地重複獨立製備並量測一千次，後者預期約有六百四十次為零，實際次數仍會有抽樣波動。這個理論機率不表示每一批一千次都必須剛好出現六百四十次。
+
+@section 複數內積：第一邊為什麼要取共軛？
+
+令 u = (a, b)、v = (c, d)，依物理常用慣例，內積 ⟨u|v⟩ = 共軛(a) × c + 共軛(b) × d。共軛把虛數部分換號，因而複數與自身共軛相乘會得到實部平方加虛部平方。這使 ⟨u|u⟩ 恆為非負實數，而且只有零向量的平方長度為零。若忘了共軛，非零向量 (1, i) 與自己相乘竟是 1 + i² = 0。
+
+帶入 |ψ⟩ = (1, i)/√2 與 |φ⟩ = (1, −i)/√2。前者取共軛後是 (1, −i)/√2，與後者內積為 (1 + (−i)²)/2 = 0。兩態正交，沿這一對基底就可以區分。若仍用計算基底觀察，兩態的兩個機率都只有一半。辨別能力取決於你選的量測，不能只問兩份計數是否相同。
+
+在實座標中共軛不改變數值，能先用普通點積觀察保持內積的意義。Z 閘的作用是第一項不動、第二項乘上負一。若只看一個向量，平方會消去負號；同時看兩個向量的內積，第二項的兩個負號也會抵銷。
+
+**同一個 Z 作用在兩個輸入上，內積如何保持？**
+
+```lean
+def dotR (u v : Amps) : Int := u.1 * v.1 + u.2 * v.2
+def phaseZ (u : Amps) : Amps := (u.1, -u.2)
+
+theorem phasePair (u v : Amps) :
+    dotR (phaseZ u) (phaseZ v) = dotR u v := by
+  unfold dotR
+  change u.1 * v.1 + (-u.2) * (-v.2) = u.1 * v.1 + u.2 * v.2
+  have cancel : (-u.2) * (-v.2) = u.2 * v.2 := by grind
+  rw [cancel]
+```
+
+**1｜展開輸出和輸入的比較**　這次用的是兩份可能不同的資料。只測同一份資料的長度，還看不到它和另一份資料的相對關係。
+
+```text
+u v : Amps
+⊢ dotR (phaseZ u) (phaseZ v) = dotR u v
+```
+
+接著執行 `unfold dotR`。
+
+**2｜指認作用位置**　第一個乘積沒有改，第二個乘積的兩個因子同時換號。只對其中一個輸入作用就不會有同樣的等式。
+
+```text
+u v : Amps
+⊢ (phaseZ u).fst * (phaseZ v).fst + (phaseZ u).snd * (phaseZ v).snd = u.fst * v.fst + u.snd * v.snd
+```
+
+接著執行 `change u.1 * v.1 + (-u.2) * (-v.2) = u.1 * v.1 + u.2 * v.2`。
+
+**3｜單獨核對符號**　這裡利用整數乘法中的負負得正，交給代數自動化驗證。保留這行可看清楚整體運算的依據。
+
+```text
+u v : Amps
+⊢ u.fst * v.fst + -u.snd * -v.snd = u.fst * v.fst + u.snd * v.snd
+```
+
+接著執行 `have cancel : (-u.2) * (-v.2) = u.2 * v.2 := by grind`。
+
+**4｜換回原本的內積**　Z 對兩份輸入同時作用後的相似程度保持不變。若改比較某一份輸入與它自己的輸出，則可能得到零。
+
+```text
+u v : Amps
+cancel : -u.snd * -v.snd = u.snd * v.snd
+⊢ u.fst * v.fst + -u.snd * -v.snd = u.fst * v.fst + u.snd * v.snd
+```
+
+接著執行 `rw [cancel]`。
+
+```lean
+example : dotR (1, 1) (phaseZ (1, 1)) = 0 := by decide
+```
+
+這個零即使再除以共同的歸一化因子也仍然為零。內積為零表示正交，並不表示兩個向量之一沒有振幅。對於歸一化向量，內積絕對值平方還給出投影到另一個純態方向的機率，下一章將把這個量當成判斷是否能複製的關鍵。
+
+@section 整體相位不可見，相對相位可以經由干涉讀出
+
+把整個態乘上一個絕對值為一的複數，例如 −1 或 i，任何固定量測的機率都不會改變。原因是每一個投影振幅都一起多乘這個因子，取絕對值平方後它消失。物理上，這些只差整體相位的歸一化向量描述同一個純態。只改第二個分量的相位則不同，兩個路徑疊加時，彼此抵銷或增強的程度可能改變。
+
+用 `|+⟩ = (1, 1)/√2` 與 `|−⟩ = (1, −1)/√2` 來看。前者兩項同號，後者異號。Hadamard 閘 H 把 (a, b) 轉成 ((a+b)/√2, (a−b)/√2)。所以 H 作用在 |+⟩ 上得到 (1, 0)，作用在 |−⟩ 上得到 (0, 1)。先做 H 再用計算基底量測，就能把藏在相對相位中的差異轉成可讀的結果。
+
+```lean
+def mix (u : Amps) : Amps := (u.1 + u.2, u.1 - u.2)
+example : mix (1, 1) = (2, 0) := by decide
+example : mix (1, -1) = (0, 2) := by decide
+```
+
+這裡的 mix 只是未除以 √2 的分子運算。若輸入本身也帶 1/√2，兩個分母合在一起才變成二。程式中看到的 (2, 0) 不能直接解讀為振幅二，必須連同分母二一起還原。這個小細節也是量子計算裡最常見的歸一化錯誤之一。
+
+**先驗證兩次混合的分子，解釋 H 為什麼能把自己還原**
+
+```lean
+example (u : Amps) : mix (mix u) = (2 * u.1, 2 * u.2) := by
+  apply Prod.ext
+  · change (u.1 + u.2) + (u.1 - u.2) = 2 * u.1
+    omega
+  change (u.1 + u.2) - (u.1 - u.2) = 2 * u.2
+  omega
+```
+
+**1｜分別觀察兩條輸出**　有序對相等可以分成兩個純量等式。要算的是混合兩次，不是對單一分量獨立乘二。
+
+```text
+u : Amps
+⊢ mix (mix u) = (2 * u.fst, 2 * u.snd)
+```
+
+接著執行 `apply Prod.ext`。
+
+**2｜留意括號外的減號**　第一個輸出把第二分量抵銷；這一個輸出則把整個差值取負，因此兩份第一分量互相抵銷。
+
+```text
+case snd
+u : Amps
+⊢ (mix (mix u)).snd = (2 * u.fst, 2 * u.snd).snd
+```
+
+接著執行 `change (u.1 + u.2) - (u.1 - u.2) = 2 * u.2`。
+
+**3｜核對純量因子**　結果每欄都是原來的兩倍。真正的 H 每次還有一個 1/√2，兩次合起來乘上一半，於是整體正好回到輸入。
+
+```text
+case snd
+u : Amps
+⊢ u.fst + u.snd - (u.fst - u.snd) = 2 * u.snd
+```
+
+接著執行 `omega`。
+
+@section 酉運算比「這次算完剛好長度一」要求更多
+
+在有限維且輸入輸出維度相同的複內積空間上，酉矩陣 U 滿足 U†U = I，其中 † 表示共軛轉置。於是 ⟨Uu|Uv⟩ = ⟨u|U†U|v⟩ = ⟨u|v⟩。這個等式對所有向量對成立。把兩個輸入設成相同可以得到保持長度；把輸入設成互相正交則得到輸出仍然正交。反過來，只測一個輸入的長度，顯然不足以確定整張矩陣正確。
+
+看只保留第一欄的投影 (a, b) ↦ (a, 0)。它在 |0⟩ 上通過了歸一化檢查，卻把 |1⟩ 送成零。若只拿 |0⟩ 校正，就會誤以為什麼都沒發生。對線性方陣而言，一種完整檢查是看所有基底輸出是否仍組成標準正交基底；也就是每一欄長度一，不同欄之間內積零。
+
+**核對 Hadamard 分子對任意兩個實座標的影響**
+
+```lean
+theorem mixPair (u v : Amps) :
+    dotR (mix u) (mix v) = 2 * dotR u v := by
+  have sumPart : (u.1 + u.2) * (v.1 + v.2) =
+      u.1 * v.1 + u.1 * v.2 + u.2 * v.1 + u.2 * v.2 := by grind
+  unfold dotR
+  change (u.1 + u.2) * (v.1 + v.2) + (u.1 - u.2) * (v.1 - v.2) = 2 * (u.1 * v.1 + u.2 * v.2)
+  rw [sumPart]
+  grind
+```
+
+**1｜把內積拆成兩個乘積**　sumPart 已列出兩個和相乘得到的四項，其中中間兩項會在差值相乘時出現相反符號。
+
+```text
+u v : Amps
+sumPart : (u.fst + u.snd) * (v.fst + v.snd) = u.fst * v.fst + u.fst * v.snd + u.snd * v.fst + u.snd * v.snd
+⊢ dotR (mix u) (mix v) = 2 * dotR u v
+```
+
+接著執行 `unfold dotR`。
+
+**2｜先保留乘積結構**　此時能看出左右兩個混合輸出各貢獻一次內積。接下來把第一個乘積換成剛核對的四項。
+
+```text
+u v : Amps
+sumPart : (u.fst + u.snd) * (v.fst + v.snd) = u.fst * v.fst + u.fst * v.snd + u.snd * v.fst + u.snd * v.snd
+⊢ (mix u).fst * (mix v).fst + (mix u).snd * (mix v).snd = 2 * (u.fst * v.fst + u.snd * v.snd)
+```
+
+接著執行 `change (u.1 + u.2) * (v.1 + v.2) + (u.1 - u.2) * (v.1 - v.2) = 2 * (u.1 * v.1 + u.2 * v.2)`。
+
+**3｜對照交叉項**　兩項異位置乘積會互相抵銷，同位置的兩項各出現兩次。右側的二正是兩個歸一化因子要消去的倍率。
+
+```text
+u v : Amps
+sumPart : (u.fst + u.snd) * (v.fst + v.snd) = u.fst * v.fst + u.fst * v.snd + u.snd * v.fst + u.snd * v.snd
+⊢ (u.fst + u.snd) * (v.fst + v.snd) + (u.fst - u.snd) * (v.fst - v.snd) = 2 * (u.fst * v.fst + u.snd * v.snd)
+```
+
+接著執行 `rw [sumPart]`。
+
+**4｜收尾的代數核對**　這段只證明整數座標的分子公式。紙筆上把兩邊的實振幅與共同分母放回，才得到歸一化矩陣的內積守恆。
+
+```text
+u v : Amps
+sumPart : (u.fst + u.snd) * (v.fst + v.snd) = u.fst * v.fst + u.fst * v.snd + u.snd * v.fst + u.snd * v.snd
+⊢ u.fst * v.fst + u.fst * v.snd + u.snd * v.fst + u.snd * v.snd + (u.fst - u.snd) * (v.fst - v.snd) =
+    2 * (u.fst * v.fst + u.snd * v.snd)
+```
+
+接著執行 `grind`。
+
+@section 兩個量子位元：四個座標有時不能拆成兩對
+
+若第一個量子位元是 (a, b)，第二個是 (c, d)，兩者各自獨立準備，合成的純態以 |00⟩、|01⟩、|10⟩、|11⟩ 排列，座標為 (ac, ad, bc, bd)。這個乘法組合叫張量積。它把兩個二維系統變成四維系統，不是把兩份座標簡單接成 (a, b, c, d)。當第二個是空白 |0⟩，合成結果特別簡單，等於 (a, 0, b, 0)。
+
+任何這樣的乘積態都有一項必要條件：第一項乘第四項等於第二項乘第三項，因為兩者整理後都是 abcd。常見的 Bell 態 (|00⟩ + |11⟩)/√2 卻使前者為 1/2，後者為零。因此無論怎麼選兩個單位元純態，都無法將它寫成兩者的張量積。這個例子的糾纏性可以由四個座標直接看出來。
+
+**用一個不變量檢查整數分子能否來自兩組獨立因子**
+
+```lean
+theorem productCheck (a b c d : Int) :
+    (a * c) * (b * d) = (a * d) * (b * c) := by
+  have first : (a * c) * (b * d) = (a * b) * (c * d) := by grind
+  have other : (a * d) * (b * c) = (a * b) * (c * d) := by grind
+  exact first.trans other.symm
+```
+
+**1｜重排第一與第四項**　各取第一個系統和第二個系統的一份振幅，交叉相乘後能整理成兩組各自的乘積。
+
+```text
+a b c d : Int
+⊢ a * c * (b * d) = a * d * (b * c)
+```
+
+接著執行 `have first : (a * c) * (b * d) = (a * b) * (c * d) := by grind`。
+
+**2｜獨立整理另一條對角線**　第二與第三項對調了 c、d 的位置，乘法交換與結合讓它們仍然指向同一個值。
+
+```text
+a b c d : Int
+first : a * c * (b * d) = a * b * (c * d)
+⊢ a * c * (b * d) = a * d * (b * c)
+```
+
+接著執行 `have other : (a * d) * (b * c) = (a * b) * (c * d) := by grind`。
+
+**3｜把共同的中點接起來**　前一條從主對角乘積走到共同表達式，後一條要倒過來走。這就是判別式必須為零的代數理由。
+
+```text
+a b c d : Int
+first : a * c * (b * d) = a * b * (c * d)
+other : a * d * (b * c) = a * b * (c * d)
+⊢ a * c * (b * d) = a * d * (b * c)
+```
+
+接著執行 `exact first.trans other.symm`。
+
+```lean
+example : ¬ ∃ a b c d : Int,
+    a * c = 1 ∧ a * d = 0 ∧ b * c = 0 ∧ b * d = 1 := by
+  rintro ⟨a, b, c, d, h00, h01, h10, h11⟩
+  have check := productCheck a b c d
+  rw [h00, h11, h01, h10] at check
+  omega
+```
+
+程式排除了整數分子的分解，單靠「整數無解」不能推出「複數無解」。真正使上面的物理推論成立，是兩條對角線的乘法重排在複數域同樣有效，且代入真正歸一化的 Bell 態後仍然矛盾。把必要條件證明在正確的數域中，比讓電腦試完許多可能的係數更重要。
+
+**量測與閘的差別。** 對這個 Bell 態在計算基底同時量測兩個位元，只會得到 00 或 11，各有一半機率。兩個結果總是一致，卻不能據此說量測前就有兩份獨立的 |+⟩。兩份獨立的 |+⟩ 還會給出 01 和 10。單看一個位元的統計，兩種情況都會是一半對一半；把兩份結果對到同一次實驗，差別才出現。下一章將用這項差異檢查一台看起來能複製量子態的裝置。
+
+@term 相對相位
+量子態不同振幅之間的相位差。它會影響振幅相加後的干涉結果，與整個向量乘上同一個相位因子的情形不同。
+@term 酉運算
+複內積空間上可逆且保持內積的線性運算。有限維方陣可用 U†U = I 檢查，其中 † 是共軛轉置。

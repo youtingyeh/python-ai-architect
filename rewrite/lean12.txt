@@ -1,0 +1,339 @@
+@section AI 說「已證明」，你應該先看哪一行？
+
+工程師交給 AI 的任務是：「每一筆成功付款的訂單，都存在一張金額正確的收據。」模型回傳了一段通過 Lean 檢查的程式。第一眼看起來沒有錯誤，打開定理卻發現它只說「每張已開立的正確收據，其金額都正確」。即使整個月沒有開過一張收據，這句話仍然為真。使用者關心的每筆付款是否都被涵蓋，從頭到尾沒有進入證明。
+
+數學模型常把三件工作分開處理。把自然語言翻成形式敘述，叫自動形式化；給定敘述找出能完成的證明，是定理證明或證明搜尋；把最後的證明項交給核心檢查，則是驗證。第三件事做得再精確，也不能替第一件事背書。實務上最值得人先看的通常是定理名稱後面、`:= by` 之前的部分。
+
+```lean
+example (Order : Type) (paid hasCorrectReceipt : Order → Prop) :
+    ∀ x, paid x ∧ hasCorrectReceipt x → hasCorrectReceipt x := by
+  intro x h
+  exact h.2
+```
+
+讀到合取裡已經藏了結論，就知道這個版本只做了一次投影。下面直接建立一間只有一筆訂單的商店。`Unit` 是 Lean 裡只有一個元素的型別，這裡拿它代表那筆訂單。讓付款為真、收據為假，便能檢查兩個承諾是否真的等價。
+
+**即使弱規格通過，漏開的收據仍可存在**
+
+```lean
+example :
+    ∃ paid receipt : Unit → Prop,
+      (∀ x, paid x ∧ receipt x → receipt x) ∧
+      ¬ (∀ x, paid x → receipt x) := by
+  refine ⟨fun _ => True, fun _ => False, ?_⟩
+  constructor
+  · intro x h
+    exact h.2
+  intro guarantee
+  have missing := guarantee () True.intro
+  exact missing
+```
+
+**1｜固定一個可核對的世界**　唯一的訂單已付款，卻完全沒有收據。現在要同時證明弱規格通過以及原規格失敗。
+
+```text
+⊢ ∃ paid receipt, (∀ (x : Unit), paid x ∧ receipt x → receipt x) ∧ ¬∀ (x : Unit), paid x → receipt x
+```
+
+接著執行 `refine ⟨fun _ => True, fun _ => False, ?_⟩`。
+
+**2｜分開驗收**　左側要重演 AI 寫出的定理，右側才是要找的缺口。若只跑第一項，這個世界看起來就完全合格。
+
+```text
+⊢ (∀ (x : Unit), (fun x => True) x ∧ (fun x => False) x → (fun x => False) x) ∧
+    ¬∀ (x : Unit), (fun x => True) x → (fun x => False) x
+```
+
+接著執行 `constructor`。
+
+**3｜反過來挑戰原規格**　假設每一筆付款都能拿到收據。這是一個能接受訂單與付款證據的函數。
+
+```text
+case right
+⊢ ¬∀ (x : Unit), (fun x => True) x → (fun x => False) x
+```
+
+接著執行 `intro guarantee`。
+
+**4｜指出唯一的訂單**　小括號是 Unit 的元素，而 True.intro 是已付款的證據。依照保證，這筆也必須有收據。
+
+```text
+case right
+guarantee : ∀ (x : Unit), (fun x => True) x → (fun x => False) x
+⊢ False
+```
+
+接著執行 `have missing := guarantee () True.intro`。
+
+**5｜讀取矛盾**　由於收據條件定義成 False，剛才得到的正是矛盾。弱規格和真正規格之間的落差已有一個形式化反例。
+
+```text
+case right
+guarantee : ∀ (x : Unit), (fun x => True) x → (fun x => False) x
+missing : (fun x => False) ()
+⊢ False
+```
+
+接著執行 `exact missing`。
+
+這裡仍把「有一張正確收據」包成單一述詞。若還要檢查是否重複開立，須列出收據型別、對應訂單、金額相符與唯一性。範例刻意只測試付款與收據之間的方向，讓你能看清楚哪一條檢查遺失了。
+
+@section 一次搜尋的內部：狀態、候選、錯誤和回退
+
+假設要證明兩份付款相等。帳上記錄是 `grossA + fee = fee + grossB`，目標是 `grossA = grossB`。一個搜尋程序可能提出三條路。第一條直接消去右邊加數，卻發現右側相同位置沒有 fee；第二條反轉整個等號，但新的兩個共同項仍未對齊；第三條先改寫右式，再嘗試右消去。前兩條都可以提供資訊，只有第三條立即接上所需的前提。
+
+可以把搜尋想成一棵樹。節點包含目前的變數、局部假設與全部待證目標；邊是一次策略應用。出現型別錯誤的候選不能成為合法下一步；語法正確卻讓問題愈來愈複雜的候選可能被暫時擱置；所有分支的義務都完成，才能把整份證明交付。局部某一步成功，和整棵證明樹已經封閉，是兩種不同的狀態。
+
+**把一條候選證明拆成可重播的短步驟**
+
+```lean
+theorem auditBalance (grossA grossB fee : Nat)
+    (entry : grossA + fee = fee + grossB) :
+    grossA = grossB := by
+  have align := Nat.add_comm fee grossB
+  have adjusted := entry.trans align
+  have cancel : grossA + fee = grossB + fee → grossA = grossB := Nat.add_right_cancel
+  exact cancel adjusted
+```
+
+**1｜選到可能的引理**　搜尋器找到了交換律。先固定兩個參數，讓輸出恰好覆蓋登錄資料右邊的那一段，不必改寫整個目標。
+
+```text
+grossA grossB fee : Nat
+entry : grossA + fee = fee + grossB
+⊢ grossA = grossB
+```
+
+接著執行 `have align := Nat.add_comm fee grossB`。
+
+**2｜檢查局部步驟**　entry 的終點和 align 的起點相同，所以才能用傳遞性接起來。若先交換了另一側，這一行就會遇到型別不符。
+
+```text
+grossA grossB fee : Nat
+entry : grossA + fee = fee + grossB
+align : fee + grossB = grossB + fee
+⊢ grossA = grossB
+```
+
+接著執行 `have adjusted := entry.trans align`。
+
+**3｜讓候選定理顯示完整規格**　把通常由系統推斷的輸入與輸出列出，可以直接檢查消失的確實是 fee，而非其他未知的加數。
+
+```text
+grossA grossB fee : Nat
+entry : grossA + fee = fee + grossB
+align : fee + grossB = grossB + fee
+adjusted : grossA + fee = grossB + fee
+⊢ grossA = grossB
+```
+
+接著執行 `have cancel : grossA + fee = grossB + fee → grossA = grossB := Nat.add_right_cancel`。
+
+**4｜關閉整個目標**　將調整好的登錄資料傳給已專門化的消去律，產生指定的兩筆金額相等。這條短鏈不依賴搜尋器還能不能再次猜中。
+
+```text
+grossA grossB fee : Nat
+entry : grossA + fee = fee + grossB
+align : fee + grossB = grossB + fee
+adjusted : grossA + fee = grossB + fee
+cancel : grossA + fee = grossB + fee → grossA = grossB
+⊢ grossA = grossB
+```
+
+接著執行 `exact cancel adjusted`。
+
+```lean
+#print axioms auditBalance
+```
+
+這個命令用來檢查定理依賴的公理。它不會替你比對中文需求，也不會告訴你模型是查到定理、記住範例還是自己找到路徑。即使依賴報告乾淨，若原命題直接假設兩筆金額相同，依然沒有完成查帳。讀型別和查依賴缺一不可。
+
+@section LeanDojo 與 ReProver：先找哪些前提值得試
+
+在只有四條規則的玩具題裡，可以把每一條都試過；規模換成大型數學庫，狀態又會隨每一行策略變化，逐一嘗試的代價會迅速放大。LeanDojo 研究把這個瓶頸拆成可觀察的工作：從 Lean 專案抽取資料、記錄證明使用哪些前提，並提供程式和證明環境互動的方式。論文中的 ReProver 再把檢索到的相關前提提供給產生證明步驟的模型。
+
+前提選擇難在相似不等於可用。目標是兩筆金額相等，搜尋結果可能有十幾條消去律。名稱相近的乘法引理多了一個非零條件；左消去和右消去只差共同項的位置；某個檔案後面才定義的定理，即使文字一模一樣，在這個位置仍不能使用。LeanDojo 論文特別討論可存取的前提與難以區分的負例。把根本不可用的東西排掉，有時比多取一大堆長得像的引理更有幫助。
+
+**可用、相關、足夠，分三次判斷。** 假設有兩條資料：已付款必定有交易紀錄，有交易紀錄且系統在線時才會開出收據。若當天系統在線，兩條規則能接起來；如果沒有在線的證據，檢索到正確規則仍然不夠。這個例子把缺少前提和找不到前提分開。
+
+**找對引理還差一個輸入：保留缺口而不猜測**
+
+```lean
+example (Paid Logged Online Receipt : Prop)
+    (record : Paid → Logged)
+    (issue : Logged → Online → Receipt)
+    (payment : Paid) : Online → Receipt := by
+  have entry := record payment
+  have candidate := issue entry
+  intro connected
+  exact candidate connected
+```
+
+**1｜用第一條可達的規則**　付款證據吻合 record 的輸入，因此能夠得到交易紀錄。這裡沒有任何條件能推出系統一定在線。
+
+```text
+Paid Logged Online Receipt : Prop
+record : Paid → Logged
+issue : Logged → Online → Receipt
+payment : Paid
+⊢ Online → Receipt
+```
+
+接著執行 `have entry := record payment`。
+
+**2｜檢查檢索結果的剩餘型別**　issue 收下交易紀錄後還會等待 Online。這個尚未完成的函數可以保留，不能直接當成收據。
+
+```text
+Paid Logged Online Receipt : Prop
+record : Paid → Logged
+issue : Logged → Online → Receipt
+payment : Paid
+entry : Logged
+⊢ Online → Receipt
+```
+
+接著執行 `have candidate := issue entry`。
+
+**3｜確認原題願意承諾什麼**　此處原本要證明的正是有在線條件的版本，才能引入 connected。若原題直接要求 Receipt，這步就不合法。
+
+```text
+Paid Logged Online Receipt : Prop
+record : Paid → Logged
+issue : Logged → Online → Receipt
+payment : Paid
+entry : Logged
+candidate : Online → Receipt
+⊢ Online → Receipt
+```
+
+接著執行 `intro connected`。
+
+**4｜補齊真正的輸入**　現在候選函數有了最後一項證據。能成立的是條件式，若想向使用者承諾離線也一定開立，就得另查系統設計。
+
+```text
+Paid Logged Online Receipt : Prop
+record : Paid → Logged
+issue : Logged → Online → Receipt
+payment : Paid
+entry : Logged
+candidate : Online → Receipt
+connected : Online
+⊢ Receipt
+```
+
+接著執行 `exact candidate connected`。
+
+工程上可以把語句寫成兩欄：左邊是原本的定理型別，右邊是候選還需要的條件。若某個條件只能靠改寫左欄才能得到，應把它標成規格問題。模型沒有權利為了讓證明通過，偷偷替現場補上「網路永遠正常」。
+
+@section AlphaProof 和 DeepSeek-Prover-V2：把大題拆成可以核對的工作
+
+Google DeepMind 公布的 2024 年國際數學奧林匹亞成果有一個很容易被標題省略的分工。AlphaProof 使用 Lean 處理兩題代數與一題數論，另有一題幾何由 AlphaGeometry 2 解出。合併是六題中的四題，不能寫成「一個 Lean 模型獨自做對四題」。當時團隊也說明，選定的題目由人員轉譯成形式語言。因此它能支持關於證明搜尋的主張，不能直接當成從自然語言到形式化全程自動成功的證據。
+
+AlphaProof 把語言模型、搜尋與強化學習結合。在給定形式命題後，系統探索證明路徑，通過檢查的結果又可以成為後續學習的訊號。這和請一般文字模型一次寫完整篇解答不同：每個看似合理的提案都有機會被具體的形式條件淘汰。代價則包括搜尋所需的時間、計算資源，以及人工把原題正確翻譯的工作。
+
+DeepSeek-Prover-V2 的研究則提供另一個閱讀角度：把高難度問題拆成幾個較小的子目標，分別取得形式證明，再把中間推理和最後的證明連起來。子目標不是愈多愈好。理想的中間結論應短到容易單獨驗證，又強到足以支撐下一步。若把原題換個名字當成中間引理，難度沒有消失；若中間結論比原題更強，搜尋反而可能更辛苦。
+
+拿收據題示範。可以先證明每筆付款都有交易鍵，再證明每個有效交易鍵都能定位一張收據，最後證明定位出的金額和付款資料一致。若第二步只說「系統裡存在某張收據」，第三步拿到的就可能是別人的收據。分解是否正確，常常取決於中間型別有沒有保留最初那個訂單索引。
+
+**同一個訂單索引，穿過兩段各自成立的存在證明**
+
+```lean
+example (Order Key Receipt : Type)
+    (paid : Order → Prop) (logged : Order → Key → Prop)
+    (matchesOrder : Order → Receipt → Prop)
+    (findKey : ∀ o, paid o → ∃ k, logged o k)
+    (findBill : ∀ o k, logged o k → ∃ r, matchesOrder o r) :
+    ∀ o, paid o → ∃ r, matchesOrder o r := by
+  intro order payment
+  obtain ⟨key, logEntry⟩ := findKey order payment
+  have result := findBill order key logEntry
+  exact result
+```
+
+**1｜凍結驗收對象**　先取得對方指定的訂單和付款證據。最後的 matchesOrder 必須仍然談這一筆，不能在分解過程中自行換單。
+
+```text
+Order Key Receipt : Type
+paid : Order → Prop
+logged : Order → Key → Prop
+matchesOrder : Order → Receipt → Prop
+findKey : ∀ (o : Order), paid o → ∃ k, logged o k
+findBill : ∀ (o : Order) (k : Key), logged o k → ∃ r, matchesOrder o r
+⊢ ∀ (o : Order), paid o → ∃ r, matchesOrder o r
+```
+
+接著執行 `intro order payment`。
+
+**2｜第一段交付中間資料**　不光是某個鍵的存在，還包含此鍵屬於這筆訂單的關係。這份證據是第二段所需的介面。
+
+```text
+Order Key Receipt : Type
+paid : Order → Prop
+logged : Order → Key → Prop
+matchesOrder : Order → Receipt → Prop
+findKey : ∀ (o : Order), paid o → ∃ k, logged o k
+findBill : ∀ (o : Order) (k : Key), logged o k → ∃ r, matchesOrder o r
+order : Order
+payment : paid order
+⊢ ∃ r, matchesOrder order r
+```
+
+接著執行 `obtain ⟨key, logEntry⟩ := findKey order payment`。
+
+**3｜讓第二段接手**　把同一個 order 和剛找到的 key 交進去，最後的存在敘述仍保留原來的訂單索引。
+
+```text
+Order Key Receipt : Type
+paid : Order → Prop
+logged : Order → Key → Prop
+matchesOrder : Order → Receipt → Prop
+findKey : ∀ (o : Order), paid o → ∃ k, logged o k
+findBill : ∀ (o : Order) (k : Key), logged o k → ∃ r, matchesOrder o r
+order : Order
+payment : paid order
+key : Key
+logEntry : logged order key
+⊢ ∃ r, matchesOrder order r
+```
+
+接著執行 `have result := findBill order key logEntry`。
+
+**4｜不再拆開已完成的資料**　目標只要求存在一份相符的收據，result 已經是這個型別。若需求改成只有一張，中間定理還要另外提供唯一性。
+
+```text
+Order Key Receipt : Type
+paid : Order → Prop
+logged : Order → Key → Prop
+matchesOrder : Order → Receipt → Prop
+findKey : ∀ (o : Order), paid o → ∃ k, logged o k
+findBill : ∀ (o : Order) (k : Key), logged o k → ∃ r, matchesOrder o r
+order : Order
+payment : paid order
+key : Key
+logEntry : logged order key
+result : ∃ r, matchesOrder order r
+⊢ ∃ r, matchesOrder order r
+```
+
+接著執行 `exact result`。
+
+@section 讀一份成功率報告：十題裡解出七題，究竟代表什麼？
+
+以下是一組教學用的假想紀錄，不是前述系統的論文成績。兩種方法面對同樣十道已形式化的題目。甲每題試一次，六題成功；乙每題最多試八次，七題至少成功過一次。若只問在各自預算下最終能交付幾題，乙多一題。若問給同樣一次機會哪個更可靠，沒有乙第一次嘗試的逐題紀錄就無法回答。七題至少成功一次也不能當成每一次採樣都有七成成功率。
+
+再加入翻譯環節。假設原始十題裡有兩題被譯錯，七份通過形式檢查的解答中恰好含有這兩題。此時只有五份同時滿足規格正確和證明通過。這個交集要靠逐題比對才能算；若只知道總共有兩題譯錯、七題通過，交集就可能是五、六或七，不能自行指定兩個集合如何重疊。
+
+還要檢查訓練和測試是否共享幾乎相同的定理、是否允許檢索測試題後面才出現的證明、每題可用的候選數與時間，以及未成功的部分究竟是超時、翻譯錯誤或確實找到反例。超時只說明這一次搜尋沒在預算內完成。把它記成數學命題為假，會把資源限制誤寫成邏輯結論。
+
+@section 把 AI 的輸出變成一份可複查的答案
+
+回到開頭，理想的交付物可以短到只有三段。第一段固定原題：「任一筆已付款訂單，至少存在一張屬於該筆且金額相符的收據。」第二段列出系統提供的前提，例如付款會建立交易紀錄、由這筆紀錄可找到相符收據。第三段保留能由指定版本重新檢查的完整證明。若系統只在連線時有此保證，必須把限制告訴需求方，重新決定要改規格還是補離線流程。
+
+驗收時，先拿沒有收據的單筆訂單試弱規格，再拿兩張金額相同、訂單不同的收據試配對條件。接著檢查是否尚有未完成的佔位證明、額外引入的公理或把結論整句放在前提的情形。本章的 auditBalance 在指定版本查得依賴 propext，這是 Lean 標準的命題外延原理，和自行假設付款一定正確不同。看見依賴名稱時要讀它的含義，不能一概視為漏洞或一概略過。
+
+這個網站展示的是已整理並檢查過的示範。按下「下一步」會顯示相應的證明狀態，不會把你的作答傳給上述研究模型，也不需要向模型送出申論。讀者可以自己對照，每一步究竟增加了哪一份資料，哪一個要求仍沒有被回答。
+
+@term 前提選擇
+從當前能使用的定理、定義與局部假設中，找出較可能幫助完成下一步的項目。被選中並不代表已經足以完成證明。
+@term 自動形式化
+將一般數學文字或規格轉成形式語言的過程。形式命題是否忠於原意，需要獨立於證明正確性的檢查。

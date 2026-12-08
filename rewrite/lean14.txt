@@ -1,0 +1,381 @@
+@section 要否定的是哪一台機器？
+
+**先說清楚任務。** 如果已知製備方法，可以照著做兩次。若輸入保證只會是 |0⟩ 或 |1⟩，也可以用固定的受控非閘配上空白 |0⟩，得到兩份相同的基底態。不可複製定理排除的是：給定固定空白態，存在同一台裝置，對任意未知輸入態都能確定、完美地產生兩份。
+
+**看兩個就夠了。** 在固定酉運算模型中，選 |0⟩ 和 |+⟩，後者等於 (|0⟩ + |1⟩)/√2。它們的內積絕對值 r 是 1/√2。兩次輸入都接上同一個歸一化空白態，重疊仍是 r。若輸出真的各有兩份副本，張量積讓兩次輸出的重疊變成 r²，也就是 1/2。酉運算必須保持內積，兩個數卻不同。因此，沒有同一個這樣的運算能完美複製這一對輸入。
+
+**再看量詞。** 將上述物理結論叫作 `conflict`，它說任一台裝置若能複製 a，就不能同時複製 b。假設有一台萬用裝置 u，則 `allStates a` 與 `allStates b` 會讓同一台 u 同時做到這兩件事，立刻矛盾。若把兩次使用的裝置換成不同的 u，這個論證就接不起來。
+
+**程式驗了哪裡？** 下例驗的是「存在一對不相容的輸入，所以不存在萬用裝置」這段邏輯。內積和酉運算是上面的數學論證，沒有在這個小例子裡重新形式化。滑鐵盧講義用實際量子資訊函式庫中的定理帶讀者看型別與量詞。
+
+```lean
+example (Device State : Type)
+    (copies : Device → State → Prop)
+    (a b : State)
+    (conflict : ∀ u, copies u a → ¬copies u b) :
+    ¬∃ u, ∀ s, copies u s := by
+  intro claim
+  obtain ⟨u, allStates⟩ := claim
+  exact conflict u (allStates a) (allStates b)
+```
+
+這個短證明很容易帶來一種錯覺，好像最困難的地方只要把 conflict 寫進前提就完成了。本章會把它打開，分別從受控非閘、線性和重疊量三個角度追查。看完可以知道，哪一段只排除一個特定電路，哪一段排除所有符合模型的裝置。
+
+@section 一部看似成功的複製機：受控非閘的真值表
+
+先在計算基底上描述受控非閘 CNOT。第一個位元是控制，保持原樣；第二個位元是目標，只有控制為一時翻轉。把目標準備為零就得到 00 或 11，兩個輸出讀值相同。把目標準備為一反而得到 01 或 10，因此「固定空白態」是操作規格的一部分。
+
+```lean
+def cnotBasis (control target : Bool) : Bool × Bool :=
+  (control, if control then !target else target)
+
+example (x : Bool) : cnotBasis x false = (x, x) := by
+  cases x <;> decide
+example (x : Bool) : cnotBasis x true = (x, !x) := by
+  cases x <;> decide
+```
+
+這段窮舉覆蓋了 Bool 的每個值。它不能窮舉所有量子位元純態，因為後者還能以複數振幅疊加。兩筆基底測試其實已足以決定固定線性電路在這個輸入子空間上的作用；真正的問題是由線性延伸得到的輸出，並不等於我們想要的兩份疊加態。
+
+```text
+輸入控制  原目標    輸出控制  新目標
+   0        0         0        0
+   0        1         0        1
+   1        0         1        1
+   1        1         1        0
+```
+
+再把同一個 CNOT 作用一次，目標翻轉兩次或完全不翻，資料回到原狀。這和直接把第二位覆寫成第一位不同。覆寫會把 00、01 都變成 00，失去原始目標的資訊，不能是這四個基底上的酉排列。
+
+@section 將 |+⟩ 放進去，哪兩個量測結果消失了？
+
+把兩位元基底順序固定為 00、01、10、11。輸入 |+⟩ 與空白 |0⟩ 的合態為 (|00⟩ + |10⟩)/√2。CNOT 把第一項保持在 |00⟩，把第二項送到 |11⟩。根據線性，輸出就是 (|00⟩ + |11⟩)/√2。這正是上一章的 Bell 態。
+
+真正的兩份 |+⟩ 應該是 (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2。把兩種情況的振幅分別取絕對值平方，就能得到一份直接可比較的聯合機率表。為避免根號和浮點近似，下方把機率都乘四，使用整數表示四分之幾。
+
+```text
+基底           00    01    10    11
+CNOT 輸出       2     0     0     2    單位：1/4
+兩份獨立 |+⟩    1     1     1     1    單位：1/4
+```
+
+```lean
+structure Joint where
+  p00 : Nat
+  p01 : Nat
+  p10 : Nat
+  p11 : Nat
+
+def linked : Joint := ⟨2, 0, 0, 2⟩
+def separate : Joint := ⟨1, 1, 1, 1⟩
+def firstZero (p : Joint) := p.p00 + p.p01
+def secondZero (p : Joint) := p.p00 + p.p10
+def disagree (p : Joint) := p.p01 + p.p10
+```
+
+**兩邊各自都像複製成功，聯合檢查卻會失敗**
+
+```lean
+example : firstZero linked = firstZero separate ∧
+    secondZero linked = secondZero separate ∧ linked ≠ separate := by
+  constructor
+  · decide
+  constructor
+  · decide
+  intro equal
+  have test := congrArg disagree equal
+  exact (by decide : disagree linked ≠ disagree separate) test
+```
+
+**1｜先看第一份資料**　第一位為零包含 00 和 01。兩張表加起來都等於二，也就是機率二分之一。
+
+```text
+⊢ firstZero linked = firstZero separate ∧ secondZero linked = secondZero separate ∧ linked ≠ separate
+```
+
+接著執行 `constructor`。
+
+**2｜換成第二份資料**　此時要加的是 00 與 10，同樣得到二。但要證明整張表相同，還得逐一比對每個格子。
+
+```text
+case right
+⊢ secondZero linked = secondZero separate ∧ linked ≠ separate
+```
+
+接著執行 `constructor`。
+
+**3｜暫時接受兩表相同**　若兩個結構真的相等，對它們進行同一個統計運算就不可能得到不同答案。
+
+```text
+case right.right
+⊢ linked ≠ separate
+```
+
+接著執行 `intro equal`。
+
+**4｜選一個能看出差異的觀測**　計算同一次實驗中兩個結果不同的權重。讀值 01 和 10 在兩張表上分布不同。
+
+```text
+case right.right
+equal : linked = separate
+⊢ False
+```
+
+接著執行 `have test := congrArg disagree equal`。
+
+**5｜用精確計數推翻假設**　第一張表的不一致權重是零，第二張是二。這證明理論分布不同，不需要宣稱一次抽樣就一定會看到差異。
+
+```text
+case right.right
+equal : linked = separate
+test : disagree linked = disagree separate
+⊢ False
+```
+
+接著執行 `exact (by decide : disagree linked ≠ disagree separate) test`。
+
+這張表只比較特定量測。它能排除「兩個輸出量子態相同」，因為相同的量子態不會在相同量測上給出不同機率。反過來，一張機率表相同不足以確認量子態相同。上一章的 |+⟩ 和 |−⟩ 就是最簡單的提醒。甚至把 Bell 態換成隨機以一半機率準備 00、一半準備 11 的古典混合，這張表也不變，其他基底的關聯卻不同。
+
+@section 不只排除 CNOT：任意線性裝置也受相同限制
+
+考慮一部神秘裝置，不知道裡面由哪些閘組成。只要它線性、空白固定，又確實把兩個基底態各自複製好，就知道它對任何疊加的作用。讓輸入是 α|0⟩ + β|1⟩，則兩份基底輸出的線性組合只會有 00 和 11 兩個方向。即使基底輸出各自多了一個整體相位，也無法產生原本缺少的 01 和 10。
+
+真正兩份副本卻會有 α²、αβ、βα、β² 四項。只要 α 和 β 都非零，中間兩項便非零。選 α = 3/5、β = 4/5，可把理想複製的 01 振幅算成 12/25；線性延伸在這個位置只能給零。這一個座標就足以推翻整個輸出相等的主張。
+
+**把 01 分量的必要條件單獨拿出來驗證**
+
+```lean
+example (out01 : Int → Int → Int)
+    (linear01 : ∀ a b, out01 a b = a * out01 1 0 + b * out01 0 1)
+    (onZero : out01 1 0 = 0) (onOne : out01 0 1 = 0) :
+    5 * out01 3 4 ≠ 3 * 4 := by
+  have relation := linear01 3 4
+  rw [onZero, onOne] at relation
+  have absent : out01 3 4 = 0 := by omega
+  rw [absent]
+  decide
+```
+
+**1｜指定未除分母的輸入**　分子為三和四時，若裝置對這個分量線性，就必須能由基底回應組合而成。這是座標模型中的假設。
+
+```text
+out01 : Int → Int → Int
+linear01 : ∀ (a b : Int), out01 a b = a * out01 1 0 + b * out01 0 1
+onZero : out01 1 0 = 0
+onOne : out01 0 1 = 0
+⊢ 5 * out01 3 4 ≠ 3 * 4
+```
+
+接著執行 `have relation := linear01 3 4`。
+
+**2｜代入基底複製的結果**　兩個基底輸出的 01 分量都為零，無論線性組合使用什麼係數都無法長出新分量。
+
+```text
+out01 : Int → Int → Int
+linear01 : ∀ (a b : Int), out01 a b = a * out01 1 0 + b * out01 0 1
+onZero : out01 1 0 = 0
+onOne : out01 0 1 = 0
+relation : out01 3 4 = 3 * out01 1 0 + 4 * out01 0 1
+⊢ 5 * out01 3 4 ≠ 3 * 4
+```
+
+接著執行 `rw [onZero, onOne] at relation`。
+
+**3｜取出關鍵限制**　目前只知道一個座標為零，已經足夠。沒有必要先重建整張未知矩陣。
+
+```text
+out01 : Int → Int → Int
+linear01 : ∀ (a b : Int), out01 a b = a * out01 1 0 + b * out01 0 1
+onZero : out01 1 0 = 0
+onOne : out01 0 1 = 0
+relation : out01 3 4 = 3 * 0 + 4 * 0
+⊢ 5 * out01 3 4 ≠ 3 * 4
+```
+
+接著執行 `have absent : out01 3 4 = 0 := by omega`。
+
+**4｜對齊共同分母**　線性輸出分母是五，兩份副本分母是二十五，交叉換算後左邊要多乘五。零乘五仍然是零。
+
+```text
+out01 : Int → Int → Int
+linear01 : ∀ (a b : Int), out01 a b = a * out01 1 0 + b * out01 0 1
+onZero : out01 1 0 = 0
+onOne : out01 0 1 = 0
+relation : out01 3 4 = 3 * 0 + 4 * 0
+absent : out01 3 4 = 0
+⊢ 5 * out01 3 4 ≠ 3 * 4
+```
+
+接著執行 `rw [absent]`。
+
+**5｜比較兩個具體數值**　零與十二不同，因此這份座標規格無法通過。整數模型驗的是代數衝突，複數線性的理由由前面的向量推導提供。
+
+```text
+out01 : Int → Int → Int
+linear01 : ∀ (a b : Int), out01 a b = a * out01 1 0 + b * out01 0 1
+onZero : out01 1 0 = 0
+onOne : out01 0 1 = 0
+relation : out01 3 4 = 3 * 0 + 4 * 0
+absent : out01 3 4 = 0
+⊢ 5 * 0 ≠ 3 * 4
+```
+
+接著執行 `decide`。
+
+@section 用重疊量證明：為什麼連兩個非正交態都不行？
+
+剛才的線性推導同時用到兩個基底與一個疊加。現在把要求縮小到只處理兩個歸一化純態 a、b。假設它們的內積絕對值 r 嚴格介於零和一之間。左側不等式排除了正交，右側不等式排除了只差整體相位的相同純態。要處理的就是這兩個既不相同又不正交的輸入。
+
+張量積態的內積會相乘。若輸入共用空白態 e，就有 |⟨a⊗e|b⊗e⟩| = r × 1 = r。若各自真的被複製成兩份，則輸出重疊量為 |⟨a⊗a|b⊗b⟩| = r × r。酉運算同時作用在兩個輸入上，必須保持原本的內積，因此 r = r²。實數域裡它只有零與一兩個解，與先前的嚴格範圍衝突。
+
+改用重疊量的平方 F = r² 也能得到 F = F²。對 |0⟩ 和 |+⟩，F = 1/2，理想複製後應成為 1/4。把兩個數同乘四，便得到二和一的衝突。這裡的 F 指純態內積絕對值的平方，免去不同文獻有時把平方根也稱為保真度的記號差異。
+
+**將物理假設寫成三條等式，查出它們何時互不相容**
+
+```lean
+theorem overlapConflict (before after : Nat)
+    (prepared : before = 2) (preserve : after = before)
+    (twoCopies : after = 1) : False := by
+  have inherited : after = 2 := preserve.trans prepared
+  have wrong : (2 : Nat) = 1 := inherited.symm.trans twoCopies
+  exact (by decide : (2 : Nat) ≠ 1) wrong
+```
+
+**1｜先讀守恆的一側**　單位是四分之一。既然輸入是兩份單位，而演化保持這個量，輸出也必須是兩份單位。
+
+```text
+before after : Nat
+prepared : before = 2
+preserve : after = before
+twoCopies : after = 1
+⊢ False
+```
+
+接著執行 `have inherited : after = 2 := preserve.trans prepared`。
+
+**2｜接上副本要求**　從二走回 after，再從 after 走到一。兩份資訊對同一次操作的輸出作出了相反要求。
+
+```text
+before after : Nat
+prepared : before = 2
+preserve : after = before
+twoCopies : after = 1
+inherited : after = 2
+⊢ False
+```
+
+接著執行 `have wrong : (2 : Nat) = 1 := inherited.symm.trans twoCopies`。
+
+**3｜關閉衝突**　Lean 確認這三條算術條件不能同時成立。為何輸入是二、複製後是一，必須回到上面那對具體量子態的計算。
+
+```text
+before after : Nat
+prepared : before = 2
+preserve : after = before
+twoCopies : after = 1
+inherited : after = 2
+wrong : 2 = 1
+⊢ False
+```
+
+接著執行 `exact (by decide : (2 : Nat) ≠ 1) wrong`。
+
+**如果裝置還有一塊記憶體呢？** 允許一個固定的初始環境，最後留下依輸入而異的環境純態。若兩份輸出確實是指定的完美純態副本，它們與其餘系統必須分離。將整個過程看成等距演化，重疊就要滿足 r = r²s，其中 s 是兩個末態環境的內積絕對值，至多為一。於是 r ≤ r²，對 0 < r < 1 仍然不可能。這是把額外環境納入的數學說明；前一段自然數範例只檢查沒有這個額外因子的特例。
+
+@section 一台裝置對所有輸入，與每個輸入各有一台裝置
+
+兩個量詞位置互換，會把整條定理的意義改掉。假設工廠只有兩張製備配方，甲用來準備 |0⟩，乙用來準備 |+⟩。事先知道配方的人能照單再做一次；這不表示拿到一顆沒有標籤的未知量子位元，就能自動挑出正確配方。下面用一個兩元素的抽象模型，只檢查量詞位置造成的差異。
+
+**每一種需求都能分別滿足，仍然可能沒有通用解**
+
+```lean
+example :
+    (∀ s : Bool, ∃ u : Bool, u = s) ∧
+    ¬ (∃ u : Bool, ∀ s : Bool, u = s) := by
+  constructor
+  · intro s
+    exact ⟨s, rfl⟩
+  rintro ⟨u, universal⟩
+  have first := universal false
+  have second := universal true
+  have impossible := first.symm.trans second
+  cases impossible
+```
+
+**1｜明確區分兩張規格**　左邊先給輸入再挑裝置，右邊要求先固定裝置再接受所有輸入。我們將證明前者可行而後者不可行。
+
+```text
+⊢ (∀ (s : Bool), ∃ u, u = s) ∧ ¬∃ u, ∀ (s : Bool), u = s
+```
+
+接著執行 `constructor`。
+
+**2｜挑出聲稱通用的裝置**　前一個分支可以把裝置直接選成輸入，現在 u 已經選好，後面不能因測試案例不同再換一個。
+
+```text
+case right
+⊢ ¬∃ u, ∀ (s : Bool), u = s
+```
+
+接著執行 `rintro ⟨u, universal⟩`。
+
+**3｜放入第一種測試**　規格迫使預先固定的 u 等於 false。此時還沒有衝突，單一輸入本來就能滿足。
+
+```text
+case right
+u : Bool
+universal : ∀ (s : Bool), u = s
+⊢ False
+```
+
+接著執行 `have first := universal false`。
+
+**4｜測試另一種需求**　同一個 u 又被要求等於 true。請注意兩條等式中 u 是同一個名字，這才產生不可相容性。
+
+```text
+case right
+u : Bool
+universal : ∀ (s : Bool), u = s
+first : u = false
+⊢ False
+```
+
+接著執行 `have second := universal true`。
+
+**5｜消掉共同的裝置名稱**　把兩個不同的布林值接成等式。若每次允許另選裝置，等式中間就接不起來。
+
+```text
+case right
+u : Bool
+universal : ∀ (s : Bool), u = s
+first : u = false
+second : u = true
+⊢ False
+```
+
+接著執行 `have impossible := first.symm.trans second`。
+
+**6｜兩個建構子不能相等**　這裡完成的是量詞順序的反例，並沒有將 Bool 當成量子態的物理模型。
+
+```text
+case right
+u : Bool
+universal : ∀ (s : Bool), u = s
+first : u = false
+second : u = true
+impossible : false = true
+⊢ False
+```
+
+接著執行 `cases impossible`。
+
+**怎樣讀「可複製」的新聞？** 先核對輸入集合。如果只處理一組已知正交態，就能把基底標記複製出來。再核對成功條件。輸出允許近似、只在某些次數宣告成功，或已經取得大量同樣製備的樣本用來估計狀態，都改動了本章的任務。不能把「成功率非零」或「平均相似度高」直接改寫成「每次都得到兩份完美副本」。
+
+量子傳態轉移一份未知態，原來那份在過程中不再以原狀保留；量子錯誤更正把資訊編進多體關聯，個別實體位元也不是各自拿到一份可獨立使用的未知純態。因此，判斷是否真的出現反例，必須指出哪兩個輸出能同時各自提供完整的原態，以及為什麼這個過程對要求的全部輸入都確定成立。
+
+回看滑鐵盧講義中的形式化定理，先尋找表示裝置、輸入和複製條件的型別，再檢查否定記號究竟包住哪些量詞。這一章已用 Lean 核對布林基底、聯合分布、整數座標衝突與量詞推論；完整複數內積、張量積和一般物理通道的理論仍屬上面的數學推導與延伸文獻。兩種閱讀層次分清楚，就能說明一份通過編譯的短程式，究竟為物理論證補上了哪一段。
+
+@term 不可複製定理
+同一個物理過程不能把任意未知純態確定而完美地複製成兩份。對一對不同且非正交的純態，已經有此限制。
+@term 聯合機率
+多個觀測結果在同一次實驗中一起發生的機率。只看各自的邊際機率，有時無法辨認它們之間的關聯。

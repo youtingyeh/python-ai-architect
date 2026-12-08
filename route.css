@@ -271,7 +271,8 @@ button.bookmark-active{background:#e7f3ec;border-color:#2f6b25;color:#21521a}
   .subjects span{font-size:14px}
   .subjects small{font-size:12px}
   .intro,.dashboard,.resources,.case-entry,.proof-panel{padding:13px}
-  .lean-nav{display:grid;grid-template-columns:1fr 1fr}
+  .lean-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .lean-nav a{padding:7px 2px;font-size:14px;line-height:1.45}
   .quiz fieldset,.proof-controls button{padding:9px}
   .proof-controls button{font-size:14px}
   .quiz label{padding:10px}

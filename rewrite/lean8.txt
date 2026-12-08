@@ -1,0 +1,413 @@
+@section 倉庫想保留「同一箱」，不想保留同一件
+
+**換一個任務。** 上一例把編號末位當成識別碼，結果撞號。現在倉庫剛好有十格，想照末位數分箱。17 和 27 進同一格完全合理。把這種關係寫成 `sameBin a b`，意思是兩個自然數除以 10 的餘數相等。它保留的是「在哪一箱」，不是原始編號。
+
+**分組規則要經得起三個檢查。** 自反性：17 和自己一定同箱。對稱性：若 17 和 27 同箱，反過來也成立。傳遞性：若 17 和 27 同箱，27 和 37 又同箱，則 17 與 37 也同箱。三項都成立，就是等價關係。這樣分組不會出現甲和乙同組、乙和丙同組，卻強迫甲與丙分開的矛盾。
+
+**讀 Lean 程式。** 展開 `sameBin` 後，兩份已知證據都成為等式。第一份右側與第二份左側都是 `b % 10`，可以接起來。下面只形式化傳遞性，自反性可用 `rfl`，對稱性可反轉餘數等式。三個責任要分開看。
+
+**另一種關係。** 若規則換成「不大於」，3 ≤ 5 成立，5 ≤ 3 卻不成立。它仍有自反性與傳遞性，而且兩個方向都成立就代表兩數相等，這叫反對稱性。它是一種順序，不能直接拿來當同組的判準。
+
+```lean
+def sameBin (a b : Nat) : Prop :=
+  a % 10 = b % 10
+
+example (a b c : Nat)
+    (h : sameBin a b)
+    (k : sameBin b c) : sameBin a c := by
+  unfold sameBin at *
+  exact h.trans k
+```
+
+這一章沿用清華大學 MATH 153 關係單元的分類方式，先問「兩件東西之間的規則有哪些性質」，再問「把等價的東西視為相等，還有哪些計算可以放心做」。最終要能讀懂一個用於商型別的定義：它要求你提供一個處理原始資料的函數，還要求一份保證，說明換掉代表元不會改變答案。
+
+@section 三個條件各自防止哪一種分組事故？
+
+自反性確保每件物品都有自己的歸屬；對稱性避免同一對物品只在一個方向同組；傳遞性則讓兩張有共同成員的群組表能合併。把這三條放在一起，取任何 a，所有與 a 等價的東西就是它的等價類。若 b 也在裡面，從 b 出發找出的整群會完全一樣。
+
+**從兩份相交的名冊推出名冊相等**
+
+```lean
+example (a b : Nat) (linked : sameBin a b) :
+    (fun x => sameBin x a) = (fun x => sameBin x b) := by
+  funext x
+  apply propext
+  unfold sameBin at *
+  constructor
+  · intro xa
+    exact xa.trans linked
+  intro xb
+  exact xb.trans linked.symm
+```
+
+**1｜固定任意待查物品**　把整張名冊相等的問題轉成 x 是否會同時被兩邊收下。a 和 b 始終是不同位置的代表元，不要求原始數字相等。
+
+```text
+a b : Nat
+linked : sameBin a b
+⊢ (fun x => sameBin x a) = fun x => sameBin x b
+```
+
+接著執行 `funext x`。
+
+**2｜從命題相等走到雙向包含**　查詢結果是 Prop，接下來要證明兩份資格能互推。先前提到的三性會透過餘數等式發揮作用。
+
+```text
+a b : Nat
+linked : sameBin a b
+x : Nat
+⊢ sameBin x a = sameBin x b
+```
+
+接著執行 `apply propext`。
+
+**3｜讓關係露出內部**　把同箱的判準全部換成餘數相同，觀察 linked 的兩端與目標裡 a、b 的位置。
+
+```text
+a b : Nat
+linked : sameBin a b
+x : Nat
+⊢ sameBin x a ↔ sameBin x b
+```
+
+接著執行 `unfold sameBin at *`。
+
+**4｜按方向分工**　向右要把 x 與 a 的關係接上 linked，向左則需要把 linked 倒過來，兩者不能共用同一個方向。
+
+```text
+a b : Nat
+linked : a % 10 = b % 10
+x : Nat
+⊢ x % 10 = a % 10 ↔ x % 10 = b % 10
+```
+
+接著執行 `constructor`。
+
+**5｜轉到第二份名冊**　已知 x 在 b 的群裡，現在需要的是 x 在 a 的群裡。這一次中間點是 b。
+
+```text
+case mpr
+a b : Nat
+linked : a % 10 = b % 10
+x : Nat
+⊢ x % 10 = b % 10 → x % 10 = a % 10
+```
+
+接著執行 `intro xb`。
+
+**6｜使用對稱再用傳遞**　翻轉的是 a 和 b 之間的橋，不是 x 的會員紀錄。這個選擇讓相鄰的兩個端點恰好一致。
+
+```text
+case mpr
+a b : Nat
+linked : a % 10 = b % 10
+x : Nat
+xb : x % 10 = b % 10
+⊢ x % 10 = a % 10
+```
+
+接著執行 `exact xb.trans linked.symm`。
+
+這套推理有一個實務後果。若系統容許用 17 或 27 查出同一箱貨，報表內的成員就不應因掃描哪一張代表標籤而改變。若兩份報表只重疊一部分，先檢查分組條件有沒有偷偷使用「足夠相近」一類不具傳遞性的判準。
+
+@section 相近不等於同組：一條反例就能拆穿傳遞性
+
+假設把規則改為「兩件物品的編號相差不超過一」。17 和 18 相近，18 和 19 也相近，17 和 19 卻不相近。若要求每一組之內的任何兩件都相近，就不能同時把以上兩對都放在一起。若改為只要沿途可以一格一格走到就算同組，從 17 甚至可以走到 1000；這就變成另一條規則。
+
+用自然數寫距離限制有一個小陷阱。只寫 `a - b ≤ 1` 時，17 減 1000 截成零，也會通過。下面改成兩邊各能容許對方多一，避免漏掉另一個方向。
+
+```lean
+def nearID (a b : Nat) : Prop := a ≤ b + 1 ∧ b ≤ a + 1
+example (a : Nat) : nearID a a := by unfold nearID; omega
+example (a b : Nat) (h : nearID a b) : nearID b a := ⟨h.2, h.1⟩
+```
+
+**把一個普遍主張縮到三個可計算的數字**
+
+```lean
+example : ¬ (∀ a b c, nearID a b → nearID b c → nearID a c) := by
+  intro chain
+  have left : nearID 17 18 := by unfold nearID; decide
+  have right : nearID 18 19 := by unfold nearID; decide
+  have far := chain 17 18 19 left right
+  have apart : ¬ nearID 17 19 := by unfold nearID; decide
+  exact apart far
+```
+
+**1｜接受對方提出的傳遞規則**　如果這真是一條普遍定理，它就沒有權利拒絕我們選的三個編號。此刻目標是造出矛盾。
+
+```text
+⊢ ¬∀ (a b c : Nat), nearID a b → nearID b c → nearID a c
+```
+
+接著執行 `intro chain`。
+
+**2｜核對第一對**　先展開定義，讓 decide 分別檢查兩個具體不等式，避免把圖形上的相鄰當成無需驗證的前提。
+
+```text
+chain : ∀ (a b c : Nat), nearID a b → nearID b c → nearID a c
+⊢ False
+```
+
+接著執行 `have left : nearID 17 18 := by unfold nearID; decide`。
+
+**3｜核對第二對**　重疊的那一項要是同一個 18，才真的能把兩份證據一起傳給 chain。
+
+```text
+chain : ∀ (a b c : Nat), nearID a b → nearID b c → nearID a c
+left : nearID 17 18
+⊢ False
+```
+
+接著執行 `have right : nearID 18 19 := by unfold nearID; decide`。
+
+**4｜讀出錯誤承諾**　由假定的普遍規則得到 17 與 19 相近。它在目前情境是一份證據，等會要與實際計算對照。
+
+```text
+chain : ∀ (a b c : Nat), nearID a b → nearID b c → nearID a c
+left : nearID 17 18
+right : nearID 18 19
+⊢ False
+```
+
+接著執行 `have far := chain 17 18 19 left right`。
+
+**5｜獨立計算端點**　19 ≤ 17 + 1 失敗，整個合取隨之失敗。這一步沒有再使用那條可疑的規則。
+
+```text
+chain : ∀ (a b c : Nat), nearID a b → nearID b c → nearID a c
+left : nearID 17 18
+right : nearID 18 19
+far : nearID 17 19
+⊢ False
+```
+
+接著執行 `have apart : ¬ nearID 17 19 := by unfold nearID; decide`。
+
+**6｜完成反例**　兩次相近都是真的，推測的終點關係卻是假的。自反性和對稱性並沒有跟著被推翻。
+
+```text
+chain : ∀ (a b c : Nat), nearID a b → nearID b c → nearID a c
+left : nearID 17 18
+right : nearID 18 19
+far : nearID 17 19
+apart : ¬nearID 17 19
+⊢ False
+```
+
+接著執行 `exact apart far`。
+
+若在資料上以「能透過若干次相近連起來」定義同群，就要容許零步、反走原路、把兩段路串接。這三種路徑操作各自解釋了自反、對稱、傳遞。它是從相近關係產生等價關係的自然方式，代價是同群已經不保證直接相近。規格若要求群內最大差距，這個替代方案就不合適。
+
+@section 偏序讓你談先後，卻容許兩件事無法比較
+
+想像出貨有三份作業：貼標、秤重、裝車。裝車之前兩項都要完成，貼標與秤重則沒有規定先後。用「必須先做，或就是同一項」作為關係，它包含自己；若 a 在 b 之前，b 在 c 之前，a 也在 c 之前；若兩邊互為前置工作，在排除循環且以工作身分區分時，它們只可能是同一項。這是偏序，不必每一對都排出先後。
+
+自然數的整除也提供一個偏序。二整除六，三也整除六，但二和三互不整除。這和數值大小不同，因為數值上二明明小於三。讀到「最小」之前，必須先知道採用什麼順序。以下把可比較、相等和傳遞用不同的定理來處理。
+
+**整除順序：兩條方向合起來才逼出相等**
+
+```lean
+example (a b c : Nat) (first : a ∣ b) (second : b ∣ c)
+    (returnPath : c ∣ a) : a = c := by
+  have forward := Nat.dvd_trans first second
+  apply Nat.dvd_antisymm
+  · exact forward
+  exact returnPath
+```
+
+**1｜串接向前的路**　a 能整除 b，b 能整除 c，於是 a 能整除 c。此時可以說 a 在這個順序中不晚於 c。
+
+```text
+a b c : Nat
+first : a ∣ b
+second : b ∣ c
+returnPath : c ∣ a
+⊢ a = c
+```
+
+接著執行 `have forward := Nat.dvd_trans first second`。
+
+**2｜尋找相等的理由**　反對稱性需要兩個方向的證據。這時候只展示其中一條鏈，還不足以把兩端的數字等同。
+
+```text
+a b c : Nat
+first : a ∣ b
+second : b ∣ c
+returnPath : c ∣ a
+forward : a ∣ c
+⊢ a = c
+```
+
+接著執行 `apply Nat.dvd_antisymm`。
+
+**3｜確認回程**　第二個目標要的是 c 整除 a。若它也成立，就不能再有兩個不同的自然數分別位於這條迴路的兩端。
+
+```text
+case a
+a b c : Nat
+first : a ∣ b
+second : b ∣ c
+returnPath : c ∣ a
+forward : a ∣ c
+⊢ c ∣ a
+```
+
+接著執行 `exact returnPath`。
+
+```lean
+example : (2 : Nat) ∣ 6 ∧ (3 : Nat) ∣ 6 := by decide
+example : ¬ ((2 : Nat) ∣ 3) ∧ ¬ ((3 : Nat) ∣ 2) := by decide
+example (a : Nat) : a ∣ 0 := ⟨0, by simp⟩
+```
+
+反對稱不是「只要 a 到 b，就絕不可能 b 到 a」。當 a 和 b 相等時兩條方向可以同時成立。另一個容易忽略的邊界是零。任何自然數都整除零，因此在這個順序裡零反而在最上方。若改成整數，二與負二可以互相整除卻不相等；直接照搬自然數的反對稱性就會出錯。
+
+@section 從「同箱」走到「這是一個箱子」：商型別
+
+原本 17 和 27 在 Nat 裡不相等。我們想在另一個型別裡把同箱的物品視為同一個元素。在 Lean 基礎庫，`Quot sameBin` 是由這條關係建立的商型別；`Quot.mk` 把一個原始編號送入商型別，`Quot.sound` 讓一份關係證據變成商型別內的等式。整個過程沒有改掉自然數原來的相等。
+
+```lean
+abbrev Bin := Quot sameBin
+def boxOf (n : Nat) : Bin := Quot.mk sameBin n
+
+example : boxOf 17 = boxOf 27 := by
+  apply Quot.sound
+  show 17 % 10 = 27 % 10
+  decide
+```
+
+`Quot` 接受一般關係，產生的相等仍要遵循等式規則，因此相關的元素會連同它們生成的等價關係一起被識別。上一節那種「相近」若直接拿來做商，就不能期待只有相差一以內的編號才會相等。實務上已備妥三性時，也常將關係和證明包成 `Setoid`，使用 `Quotient` 的介面。這裡刻意用最小介面，讓每個責任都看得清楚。
+
+**一個不看代表元的查詢：讀出箱號**
+
+```lean
+def lastDigit (n : Nat) : Nat := n % 10
+
+theorem digitAgrees (a b : Nat) (h : sameBin a b) :
+    lastDigit a = lastDigit b := by
+  unfold sameBin at h
+  unfold lastDigit
+  exact h
+```
+
+**1｜展開輸入的約束**　h 只保證餘數一樣，不承諾編號本身相同。後面的計算不可以偷偷依賴更多資訊。
+
+```text
+a b : Nat
+h : sameBin a b
+⊢ lastDigit a = lastDigit b
+```
+
+接著執行 `unfold sameBin at h`。
+
+**2｜展開要比較的計算**　兩個輸出都只看除以十的餘數。若函數另外讀取十位數，這裡會立刻出現不同的式子。
+
+```text
+a b : Nat
+h : a % 10 = b % 10
+⊢ lastDigit a = lastDigit b
+```
+
+接著執行 `unfold lastDigit`。
+
+**3｜核對承諾**　現在目標正是關係已經給的等式。這份證明讓查詢從原始編號層合法移到箱子層。
+
+```text
+a b : Nat
+h : a % 10 = b % 10
+⊢ a % 10 = b % 10
+```
+
+接著執行 `exact h`。
+
+```lean
+def binLabel : Bin → Nat := Quot.lift lastDigit digitAgrees
+
+example (n : Nat) : binLabel (boxOf n) = n % 10 := rfl
+example : binLabel (boxOf 37) = 7 := by decide
+```
+
+把 `Quot.lift` 想成報表審查。第一份附件 lastDigit 是怎麼算，第二份附件 digitAgrees 說明換一位代表答案不變。使用者拿到 binLabel 後只需交出 Bin，不必知道倉庫選哪件物品去算。代表元是建立結果時用的材料，不能把它當作商型別額外保存的一份公開身分。
+
+@section 失敗的規格：從箱號查出原始編號
+
+假設有人開了一張需求單：「請提供一個只接受箱子、一定能回傳當初那件貨的原始編號的函數。」問題不在於開發時間。17 和 27 送進去以後產生相同的箱子，任何只接收箱子的函數都得回傳相同結果。若又要求分別還原 17 和 27，這兩個要求無法並存。這正好把上一章左逆保證單射的定理，變成一張可閱讀的駁回理由。
+
+**用相同箱子的兩個代表，驗證無法對所有輸入還原**
+
+```lean
+example : ¬ ∃ recover : Bin → Nat, ∀ n, recover (boxOf n) = n := by
+  rintro ⟨recover, restore⟩
+  have together : boxOf 17 = boxOf 27 := by
+    apply Quot.sound
+    show 17 % 10 = 27 % 10
+    decide
+  have indistinguishable := congrArg recover together
+  rw [restore 17, restore 27] at indistinguishable
+  exact (by decide : (17 : Nat) ≠ 27) indistinguishable
+```
+
+**1｜拆開需求**　不只假設有某個查詢，還收下它對每一件原始物品都能還原的保證。只有函數本身並不矛盾。
+
+```text
+⊢ ¬∃ recover, ∀ (n : Nat), recover (boxOf n) = n
+```
+
+接著執行 `rintro ⟨recover, restore⟩`。
+
+**2｜準備關鍵的一對**　要挑的是不同原始編號卻有相同商型別值的例子。下面用餘數計算確定兩者相等。
+
+```text
+recover : Bin → Nat
+restore : ∀ (n : Nat), recover (boxOf n) = n
+⊢ False
+```
+
+接著執行 `have together : boxOf 17 = boxOf 27 := by`。
+
+**3｜套用相同查詢**　函數必須把相等的輸入送到相等的輸出。這一步和 recover 的具體實作無關，任何實作都逃不過。
+
+```text
+recover : Bin → Nat
+restore : ∀ (n : Nat), recover (boxOf n) = n
+together : boxOf 17 = boxOf 27
+⊢ False
+```
+
+接著執行 `have indistinguishable := congrArg recover together`。
+
+**4｜讓規格說出後果**　兩次還原保證分別把查詢值改成原始編號。這就把原本合理的輸出等式變成兩個不同自然數相等。
+
+```text
+recover : Bin → Nat
+restore : ∀ (n : Nat), recover (boxOf n) = n
+together : boxOf 17 = boxOf 27
+indistinguishable : recover (boxOf 17) = recover (boxOf 27)
+⊢ False
+```
+
+接著執行 `rw [restore 17, restore 27] at indistinguishable`。
+
+**5｜與可計算的事實衝突**　末位一樣不等於數字一樣。錯誤的需求在於同時要求丟掉與保留同一份資訊。
+
+```text
+recover : Bin → Nat
+restore : ∀ (n : Nat), recover (boxOf n) = n
+together : boxOf 17 = boxOf 27
+indistinguishable : 17 = 27
+⊢ False
+```
+
+接著執行 `exact (by decide : (17 : Nat) ≠ 27) indistinguishable`。
+
+**如何修改需求？** 若只要挑出每箱的一個固定代表，可以取 0 到 9 作為標準編號。先送進箱子再取代表，17 會得到 7；把 7 再送進去，仍然是原來的箱子。這保證「回到同一箱」，沒有聲稱「回到同一件」。若真的要找回那件貨，條碼、批號或另一份索引就得在分箱之外保留。
+
+同樣的檢查也適用於價格。若價格由箱號決定，換代表物品不影響結果；若價格由個別物品的採購日期決定，只知道箱號通常不夠。建立商型別前可以先把後續查詢逐一寫下，找一對等價輸入，試著讓查詢結果不同。找到一對就知道該保留更多欄位。找不到反例時，再試著對任意一對交出像 digitAgrees 那樣的證明。
+
+@term 等價關係
+同時具備自反、對稱、傳遞三性的關係，可將元素劃分成彼此不重疊的等價類。
+@term 反對稱性
+若 a 與 b 在某關係中兩個方向都成立，就有 a = b。它容許元素與自己有關係。
+@term 代表元
+從一個等價類中選出的元素。要透過代表元定義整個類的函數，必須證明換代表元後答案不變。

@@ -1,0 +1,369 @@
+@section 不是偶爾準一次：校正報告裡的「從此以後」
+
+**情境。** 一台儀器第 n 次校正後的誤差模型是 `1 / (n + 1)`，n 從 0 開始，分數以實數計算。若容許誤差為 1/10，從 n = 10 開始，分母至少是 11，因此往後每一次都小於 1/10。從 n = 9 開始卻不行：1/10 等於門檻，還沒有嚴格小於它。
+
+**讓對方選精度。** 把 10 換成任意正整數 k，門檻改成 1/k。對方選好 k，才輪到你選起點 N。取 N = k，只要 n ≥ N，就有 n + 1 > k。由於兩個分母都為正，取倒數後方向反過來，便得到 `1 / (n + 1) < 1 / k`。更晚的起點也可以，證明存在不要求找到最早的一個。
+
+**這離完整的極限證明還缺哪裡？** 對每個正實數 ε，可以選一個大於 1/ε 的自然數 k，再套上面的估計。這用到實數的阿基米德性質。下方 Lean 範例只驗證自然數比較那一步，因此 k 可以包括 0；進入倒數推理時必須另加 k > 0。這能避免把自然數除法誤讀成實數除法。
+
+**反例。** 如果誤差在 0 與 1 之間交替，每隔一次都完美，卻沒有任何起點能保證往後每一項都小於 1/2。把「任意晚都找得到一次」和「有一天以後每次都符合」區分開，就是從量詞走向數學分析的第一步。
+
+```lean
+example (k : Nat) :
+    ∃ N : Nat, ∀ n : Nat, N ≤ n → k < n + 1 := by
+  refine ⟨k, ?_⟩
+  intro n hn
+  exact Nat.lt_succ_of_le hn
+```
+
+把「誤差變小」說得更完整。實數序列 u 收斂到 L，表示對每一個正實數 ε，都存在一個自然數 N，使所有 n ≥ N 都滿足 |u(n) − L| < ε。絕對值讓高估和低估受到同樣限制。若刪去它，數列 −1、−2、−3 一直往下跑，也會因為小於每個正數而被錯認成接近零。
+
+這是一個可以來回讀的協議。檢查者先選容忍程度，提供者根據這個要求宣布起點，檢查者最後可以挑任何不早於該起點的時刻抽查。提供者不能看到抽查的 n 之後才改口宣稱起點其實更晚。若起點必須在 ε 公布之前決定，對實數序列而言，就等於要求從某時起每項都精確等於 L，這比普通收斂強得多。
+
+@section 先學會合併兩個「終於一直成立」的承諾
+
+Massot 的《Glimpse of Lean》把分析的量詞拆成能逐行操作的小目標。先暫時拿掉實數，只保留「從某個自然數起一直成立」這個骨架。把命題 P 看作一份逐日檢查規則，`EventuallyN P` 就是一個門檻和一張適用於門檻之後每一天的保證書。
+
+```lean
+def EventuallyN (P : Nat → Prop) : Prop :=
+  ∃ start, ∀ n, start ≤ n → P n
+```
+
+假設溫度從第 15 天起合格，濕度從第 23 天起合格，要在哪一天以後才有兩項同時合格的保證？選較大的 23。第 15 天可能也恰巧兩項都好，但第二份保證還沒有覆蓋那一天。對任意兩份報告，選最大值會保留兩份承諾，不必猜最早可能同時合格的日子。
+
+**取得兩個起點，再組合成一個共同起點**
+
+```lean
+theorem combineTail (P Q : Nat → Prop)
+    (p : EventuallyN P) (q : EventuallyN Q) :
+    EventuallyN (fun n => P n ∧ Q n) := by
+  obtain ⟨i, fromI⟩ := p
+  obtain ⟨j, fromJ⟩ := q
+  refine ⟨max i j, ?_⟩
+  intro n late
+  have hi : i ≤ n := by omega
+  have hj : j ≤ n := by omega
+  exact ⟨fromI n hi, fromJ n hj⟩
+```
+
+**1｜打開第一份承諾**　i 是起點，fromI 是能回答每次晚期抽查的程序。它對 i 以前的日子不作任何保證。
+
+```text
+P Q : Nat → Prop
+p : EventuallyN P
+q : EventuallyN Q
+⊢ EventuallyN fun n => P n ∧ Q n
+```
+
+接著執行 `obtain ⟨i, fromI⟩ := p`。
+
+**2｜取得第二份門檻**　j 與 i 沒有預定大小。若直接沿用第一個起點，就可能在第二個承諾還未開始時索取結果。
+
+```text
+P Q : Nat → Prop
+q : EventuallyN Q
+i : Nat
+fromI : ∀ (n : Nat), i ≤ n → P n
+⊢ EventuallyN fun n => P n ∧ Q n
+```
+
+接著執行 `obtain ⟨j, fromJ⟩ := q`。
+
+**3｜先公布起點**　此時知道兩份門檻，尚不知道對方要檢查哪個 n。最大值只依賴被允許使用的資訊。
+
+```text
+P Q : Nat → Prop
+i : Nat
+fromI : ∀ (n : Nat), i ≤ n → P n
+j : Nat
+fromJ : ∀ (n : Nat), j ≤ n → Q n
+⊢ EventuallyN fun n => P n ∧ Q n
+```
+
+接著執行 `refine ⟨max i j, ?_⟩`。
+
+**4｜接受任意抽查**　late 保證 n 不早於共同起點。接下來必須把這條較強的資訊送給兩個只認各自門檻的程序。
+
+```text
+P Q : Nat → Prop
+i : Nat
+fromI : ∀ (n : Nat), i ≤ n → P n
+j : Nat
+fromJ : ∀ (n : Nat), j ≤ n → Q n
+⊢ ∀ (n : Nat), max i j ≤ n → (fun n => P n ∧ Q n) n
+```
+
+接著執行 `intro n late`。
+
+**5｜導出第一個門檻**　因為 i 不超過最大值，而最大值又不超過 n，所以第一份保證可用。
+
+```text
+P Q : Nat → Prop
+i : Nat
+fromI : ∀ (n : Nat), i ≤ n → P n
+j : Nat
+fromJ : ∀ (n : Nat), j ≤ n → Q n
+n : Nat
+late : max i j ≤ n
+⊢ P n ∧ Q n
+```
+
+接著執行 `have hi : i ≤ n := by omega`。
+
+**6｜取得另一份許可**　對 j 同樣成立。兩個不等式共用同一個 n，這一點確保不是分開挑兩天。
+
+```text
+P Q : Nat → Prop
+i : Nat
+fromI : ∀ (n : Nat), i ≤ n → P n
+j : Nat
+fromJ : ∀ (n : Nat), j ≤ n → Q n
+n : Nat
+late : max i j ≤ n
+hi : i ≤ n
+⊢ P n ∧ Q n
+```
+
+接著執行 `have hj : j ≤ n := by omega`。
+
+**7｜交出同時合格的結果**　分別將 n 與對應證據交給兩份承諾，再把答案包在一起。兩天不同的檢查結果無法拼成這個合取。
+
+```text
+P Q : Nat → Prop
+i : Nat
+fromI : ∀ (n : Nat), i ≤ n → P n
+j : Nat
+fromJ : ∀ (n : Nat), j ≤ n → Q n
+n : Nat
+late : max i j ≤ n
+hi : i ≤ n
+hj : j ≤ n
+⊢ P n ∧ Q n
+```
+
+接著執行 `exact ⟨fromI n hi, fromJ n hj⟩`。
+
+這個辦法可以重複有限次，卻不能不經檢查就推廣到無限多個條件。例如第 k 份條件是 n ≥ k，每一份都終究成立。若要求所有 k 在同一天 n 同時合格，只需改選 k = n + 1，就能推翻它。有限次取最大值之所以有用，正因為手上只有有限個門檻。
+
+@section 反例要追到任意晚：奇偶振盪與否定量詞
+
+把「有一天以後每次都符合 P」否定，在古典邏輯下得到「不論你提出哪個起點，都找得到不早於它的一次失敗」。這比列出第一千次失敗更有力。若只知道第一千次失敗，對方可以把起點改到一千零一。要讓任何起點都逃不掉，反例必須能根據對方挑選的門檻變動。
+
+考慮誤差 u(n) = n 除以二的餘數，於是偶數項為零，奇數項為一。面對任意門檻 N，2N 保證不早於 N 且恰好為零，2N + 1 同樣不早於 N 卻一定為一。兩種數值都會在任意晚的地方出現。下例不用實數，直接把「距離零小於一半」對應成「餘數等於零」。
+
+**選出門檻之後的壞點，否定遲早永遠合格**
+
+```lean
+example : ¬ EventuallyN (fun n => n % 2 = 0) := by
+  rintro ⟨start, guarantee⟩
+  let bad := 2 * start + 1
+  have later : start ≤ bad := by unfold bad; omega
+  have promised : bad % 2 = 0 := guarantee bad later
+  unfold bad at promised
+  omega
+```
+
+**1｜讓對方先給門檻**　若性質真的終於穩定成立，必定能交出 start 和保證。現在才可以根據這個 start 設計反例。
+
+```text
+⊢ ¬EventuallyN fun n => n % 2 = 0
+```
+
+接著執行 `rintro ⟨start, guarantee⟩`。
+
+**2｜刻意造出奇數**　這個數不需要是最早的失敗點，只要能證明它在保證範圍內，而且餘數不是零即可。
+
+```text
+start : Nat
+guarantee : ∀ (n : Nat), start ≤ n → (fun n => n % 2 = 0) n
+⊢ False
+```
+
+接著執行 `let bad := 2 * start + 1`。
+
+**3｜檢查抽查合法**　若選到門檻之前，保證本來就不負責。此處用自然數非負的性質，證明挑出的點不會太早。
+
+```text
+start : Nat
+guarantee : ∀ (n : Nat), start ≤ n → (fun n => n % 2 = 0) n
+bad : Nat := 2 * start + 1
+⊢ False
+```
+
+接著執行 `have later : start ≤ bad := by unfold bad; omega`。
+
+**4｜讓保證對具體輸入作答**　因為已拿到 later，對方不能用時刻太早來迴避，只能交出餘數為零的主張。
+
+```text
+start : Nat
+guarantee : ∀ (n : Nat), start ≤ n → (fun n => n % 2 = 0) n
+bad : Nat := 2 * start + 1
+later : start ≤ bad
+⊢ False
+```
+
+接著執行 `have promised : bad % 2 = 0 := guarantee bad later`。
+
+**5｜將樣本身分揭開**　換回兩倍加一的形式，方便檢查它與偶數條件確實衝突。這一步沒有改變樣本的數值。
+
+```text
+start : Nat
+guarantee : ∀ (n : Nat), start ≤ n → (fun n => n % 2 = 0) n
+bad : Nat := 2 * start + 1
+later : start ≤ bad
+promised : bad % 2 = 0
+⊢ False
+```
+
+接著執行 `unfold bad at promised`。
+
+**6｜矛盾來自奇偶性**　不存在任何自然數起點能讓兩倍加一成為偶數，因此一開始那份永久承諾無法成立。
+
+```text
+start : Nat
+guarantee : ∀ (n : Nat), start ≤ n → (fun n => n % 2 = 0) n
+bad : Nat := 2 * start + 1
+later : start ≤ bad
+promised : (2 * start + 1) % 2 = 0
+⊢ False
+```
+
+接著執行 `omega`。
+
+```lean
+example (start : Nat) : ∃ n, start ≤ n ∧ n % 2 = 0 := by
+  refine ⟨2 * start, ?_, ?_⟩ <;> omega
+```
+
+剛才只否定「趨近零」的特定要求。若要說它不收斂到任何實數 L，可以取 ε = 1/3。從任意門檻後挑一個偶數點和一個奇數點，若都與 L 距離不到 1/3，則零和一的距離依三角不等式小於 2/3，與實際距離一衝突。改動結論時，反例的證明責任也跟著改變。
+
+@section 兩條序列相加，為什麼把誤差預算對半分？
+
+假設 u 趨近 A，v 趨近 B。要讓 u(n) + v(n) 和 A + B 的距離小於 ε，先把差寫成兩段：(u(n) − A) + (v(n) − B)。由三角不等式，總距離至多是兩段距離之和。既然每一段都可以要求任意正精度，便各要求 ε/2，再用本章的共同門檻把兩份承諾合起來。這就是通常在黑板上只寫兩行的和法則。
+
+不一定要一人一半。一台儀器校正較慢，可以給它 3ε/4，另一台要求 ε/4。兩份預算都要為正，並且相加不超過總預算。若兩邊都只達到小於或等於各自預算，總結果可能恰好等於 ε；原本要求嚴格小於時，就需保留一點餘裕。
+
+**在離散的誤差刻度上檢查預算怎樣合併**
+
+```lean
+example (a b : Nat → Nat) (p q : Nat)
+    (smallA : EventuallyN (fun n => a n < p))
+    (smallB : EventuallyN (fun n => b n < q)) :
+    EventuallyN (fun n => a n + b n < p + q) := by
+  have both := combineTail _ _ smallA smallB
+  obtain ⟨start, stable⟩ := both
+  refine ⟨start, ?_⟩
+  intro n late
+  obtain ⟨ha, hb⟩ := stable n late
+  exact Nat.add_lt_add ha hb
+```
+
+**1｜重用早先的引理**　這裡把兩個小於門檻的敘述當作逐日條件。底線留給 Lean 從 smallA 和 smallB 推斷。
+
+```text
+a b : Nat → Nat
+p q : Nat
+smallA : EventuallyN fun n => a n < p
+smallB : EventuallyN fun n => b n < q
+⊢ EventuallyN fun n => a n + b n < p + q
+```
+
+接著執行 `have both := combineTail _ _ smallA smallB`。
+
+**2｜打開已合併的保證**　先前那個最大值已經被封裝在存在命題裡。後續只需要起點可用，不需要再知道它怎麼選出來。
+
+```text
+a b : Nat → Nat
+p q : Nat
+smallA : EventuallyN fun n => a n < p
+smallB : EventuallyN fun n => b n < q
+both : EventuallyN fun n => a n < p ∧ b n < q
+⊢ EventuallyN fun n => a n + b n < p + q
+```
+
+接著執行 `obtain ⟨start, stable⟩ := both`。
+
+**3｜沿用原來起點**　把兩個條件相加不需要額外等待。只要同一天同時達到兩個預算，算術就能保證總量。
+
+```text
+a b : Nat → Nat
+p q : Nat
+smallA : EventuallyN fun n => a n < p
+smallB : EventuallyN fun n => b n < q
+start : Nat
+stable : ∀ (n : Nat), start ≤ n → (fun n => a n < p ∧ b n < q) n
+⊢ EventuallyN fun n => a n + b n < p + q
+```
+
+接著執行 `refine ⟨start, ?_⟩`。
+
+**4｜接受任何晚期抽查**　這裡的 n 是現在才指定的，不能拿來回頭影響已選好的 start。
+
+```text
+a b : Nat → Nat
+p q : Nat
+smallA : EventuallyN fun n => a n < p
+smallB : EventuallyN fun n => b n < q
+start : Nat
+stable : ∀ (n : Nat), start ≤ n → (fun n => a n < p ∧ b n < q) n
+⊢ ∀ (n : Nat), start ≤ n → (fun n => a n + b n < p + q) n
+```
+
+接著執行 `intro n late`。
+
+**5｜取出同一天的兩份界**　ha 約束 a n，hb 約束 b n。若索引不同，下一行就無法證明我們要的同一日總量。
+
+```text
+a b : Nat → Nat
+p q : Nat
+smallA : EventuallyN fun n => a n < p
+smallB : EventuallyN fun n => b n < q
+start : Nat
+stable : ∀ (n : Nat), start ≤ n → (fun n => a n < p ∧ b n < q) n
+n : Nat
+late : start ≤ n
+⊢ a n + b n < p + q
+```
+
+接著執行 `obtain ⟨ha, hb⟩ := stable n late`。
+
+**6｜合計兩個嚴格不等式**　這一行只處理自然數中的上界相加。把實際的距離換成兩段上界，仍由上面的三角不等式負責。
+
+```text
+a b : Nat → Nat
+p q : Nat
+smallA : EventuallyN fun n => a n < p
+smallB : EventuallyN fun n => b n < q
+start : Nat
+stable : ∀ (n : Nat), start ≤ n → (fun n => a n < p ∧ b n < q) n
+n : Nat
+late : start ≤ n
+ha : a n < p
+hb : b n < q
+⊢ a n + b n < p + q
+```
+
+接著執行 `exact Nat.add_lt_add ha hb`。
+
+@section 連續性：把輸出的容許誤差換成輸入的範圍
+
+序列的問題是「等到多晚」，函數在 a 點的連續性則問「靠得多近」。對任意 ε > 0，能否找到 δ > 0，使所有滿足 |x − a| < δ 的 x 都有 |f(x) − f(a)| < ε？此處包含 x = a，那一點本來就符合；討論去心極限時才會另外要求 x 不等於 a。若函數在 a 根本沒有定義，就不能直接宣稱它在 a 連續。
+
+**一次函數。** 取 f(x) = 3x + 2。兩次輸出的差是 3(x − a)，固定的二會抵銷。若希望輸出誤差小於 0.06，只要輸入誤差小於 0.02。推到任意精度就是取 δ = ε/3。這裡同一個 δ 能在所有中心點 a 使用，因為比例三不隨 a 改變。
+
+**平方函數。** 取 f(x) = x²。因式分解得到 |x² − a²| = |x − a| · |x + a|。直覺想把 ε 除以第二項，但 δ 必須在看到 x 之前決定。先要求 |x − a| < 1，就能估出 |x + a| ≤ |x − a| + 2|a| < 1 + 2|a|。因此取 δ 為 1 和 ε/(1 + 2|a|) 中較小的數。它只依賴中心與精度，分母永遠為正，而且同時滿足兩道要求。
+
+把 a 換成 100，與換成零相比，就能看出這種保守估計為什麼隨位置變動。要進一步否定平方函數在整條實數線上一致連續，不能只說某個證明選了依賴 a 的 δ；也許另有更好的選法。可以取 n 與 n + 1/n，兩個輸入的距離趨近零，輸出距離卻是 2 + 1/n²，始終大於二。這才正面排除了固定精度下全域共用的 δ。
+
+@section 從序列到函數：在 Mathlib 看到 Tendsto 時怎麼讀？
+
+若 u(n) 趨近 a，而 f 在 a 連續，想證明 f(u(n)) 趨近 f(a)，順序是先向 f 索取輸入精度，再把它交給序列。對方給 ε，連續性給 δ，序列收斂給 N。從 N 開始，u(n) 會落入 a 附近的 δ 範圍，於是輸出就進入要求的 ε 範圍。這條鏈讓你不必每換一個函數就重做所有估計。
+
+在 Mathlib 裡，`Filter.Tendsto u Filter.atTop (𝓝 a)` 可以讀成「索引往足夠大的方向走時，u 的輸出終究落入 a 的每個鄰域」。`ContinuousAt f a` 則對應從 a 的鄰域到 f(a) 的鄰域。兩個敘述能合成，正因第一段的目的地是第二段的出發點。這些是完整函式庫的記號，本章自訂的 EventuallyN 只處理自然數尾端，並未實作一般濾子。
+
+拿跳階函數檢查連續性假設是否可以刪掉。讓 f 在負數時輸出零，在非負數時輸出一。序列 −1/(n+1) 逼近零，函數值全是零，卻與 f(0) = 1 相差一。因此「先代入再取極限」和「先取極限再代入」不能只靠函數有定義就任意交換。分析裡很多看似自然的換序，都要先找出保證它合法的條件。
+
+@term 一致連續
+對每一種輸出精度，能選到只依賴精度、不依賴中心點的正輸入範圍，使定義域內任兩點足夠近時，輸出也符合精度。
+@term 尾端性質
+指某個自然數索引之後每一項都符合的性質。它允許有限個早期例外，卻不容許任意晚仍會出現的失敗。
