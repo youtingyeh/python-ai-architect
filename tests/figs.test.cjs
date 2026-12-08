@@ -15,3 +15,17 @@ test('figures are well-formed single-line SVG with alt text and caption',()=>{
     assert.ok(f.alt.length>5&&f.cap.length>5,k);
   }
 });
+test('opening a lesson renders its figures and no raw markers',()=>{
+  const {parseHTML}=require('linkedom');
+  for(const [hash,fig] of [['#ext-tensor','tensor-shape'],['#w10','er-many']]){
+    const {window}=parseHTML(fs.readFileSync('study.html','utf8'));
+    for(const id of ['stage','search'])Object.defineProperty(window.document.querySelector('#'+id),'value',{value:'',writable:true});
+    const ctx={window,document:window.document,location:{hash},localStorage:{getItem:()=>null,setItem(){}},Blob,URL,setTimeout,confirm:()=>true};
+    vm.createContext(ctx);
+    for(const n of ['study-data.js','glossary.js','figs.js','study.js'])vm.runInContext(fs.readFileSync(n,'utf8'),ctx);
+    const html=window.document.querySelector('#lesson').innerHTML;
+    assert.ok(html.includes('<figure class="fig"'),hash+' has no figure');
+    assert.ok(html.includes(ctx.window.FIGS[fig].cap.slice(0,8)),hash+' caption missing');
+    assert.ok(!html.includes('[[fig:'),hash+' leaked marker');
+  }
+});

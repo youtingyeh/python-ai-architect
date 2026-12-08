@@ -76,3 +76,8 @@
 2. **使用者不會讓兩個 AI 同時運作**：輪到你時，代表前一個 AI 的額度已用完，直接從 GitHub 最新版接著做；發現前一位的錯誤，確認後直接修正。
 3. **算力保護**：完成階段性修改、或察覺額度快用完前，**優先**把最新交接檔、`study-data.js` 與專案壓縮包同步到 Google Drive `Antigravity/python-ai-architect`。
 - 2026-12-01 全站檢查：21 項測試通過、CI 正常；逐一核對 1,037 處「第 N 課」交叉引用，修正 5 處（w28、w30、q3 的自我引用，w10 把「重試」誤指第 49 課改為第 22 課，ms-lesson-00 的「第 00 課」改為「對應課程的第 00 課」）；抽查新課 DOI（Willow、Aurora、Ocelot、6100 原子）皆正確。GitHub 寄來的 886dd03 失敗通知是 11/27 的中途草稿版本，已被後續成功部署取代，無需處理。
+- 2026-12-08 圖解與精簡（Claude 接手，避開 Lean 檔案）：
+  - 新增圖解機制：課文中單獨一行 `[[fig:名稱]]` 會由 `study.js` 的 `fmt()` 換成 `figs.js` 裡的 SVG 圖（含說明文字與 aria-label）。`figs.js` 由 `python3 scripts/build_figs.py` 產生（CI 會檢查產出一致）；要新增圖，在 `scripts/build_figs.py` 加 `reg(...)`，再把標記插進對應 `rewrite/<id>.txt`。`tests/figs.test.cjs` 檢查：標記都有對應圖、每張圖只用一次、SVG 格式、課頁真的會畫出圖。
+  - 已加 25 張圖：ext-tensor（維度、廣播）、ext-autograd（計算圖）、ext-split、ext-classification（混淆矩陣）、ext-training（五步驟）、ext-overfit（兩條曲線）、ext-attention（因果遮罩）、ms-lesson-15（RAG 流程）、ms-lesson-17（Agent 迴圈）、ext-inference（Prefill/Decode）、w5（Git 區域）、w6（HTTP 旅程）、w10（ER）、w22（CI）、w24（C4）、w28（Cache-Aside）、w29（佇列）、w30（負載平衡）、w38（致命三件套）、q2（布洛赫球）、q3（貝爾電路）、q6（Grover 旋轉）、q8（Shor 分工）、q10（表面碼）。
+  - 文稿精簡：移除約 80 處開場的「這一課會依序學…」目錄式段落與「學完這一課你會…」勵志式結尾（頁面本來就有章節目錄）；課程對應來源仍在每課的來源欄。正文與「常見疑問／延伸練習」未大幅刪減（內容是實質講解）。各課閱讀時間因此略降。
+  - 沒動 `rewrite/lean*.txt`（ChatGPT 的 Lean 課程）。
