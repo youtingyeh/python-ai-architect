@@ -29,3 +29,22 @@ test('opening a lesson renders its figures and no raw markers',()=>{
     assert.ok(!html.includes('[[fig:'),hash+' leaked marker');
   }
 });
+test('every [[demo:name]] exists in demos.js and renders on its lesson page',()=>{
+  const {parseHTML}=require('linkedom');
+  const w=load(),ctx0={window:{}};vm.createContext(ctx0);
+  const used=[];
+  for(const l of w.STUDY)for(const [,body] of l.sections)for(const m of body.matchAll(/\[\[demo:([a-z0-9-]+)\]\]/g))used.push([l.id,m[1]]);
+  assert.ok(used.length>=4);
+  for(const [id,name] of used){
+    const {window}=parseHTML(fs.readFileSync('study.html','utf8'));
+    for(const x of ['stage','search'])Object.defineProperty(window.document.querySelector('#'+x),'value',{value:'',writable:true});
+    const ctx={window,document:window.document,location:{hash:'#'+id},localStorage:{getItem:()=>null,setItem(){}},Blob,URL,setTimeout,confirm:()=>true};
+    vm.createContext(ctx);
+    for(const n of ['study-data.js','glossary.js','figs.js','demos.js','study.js'])vm.runInContext(fs.readFileSync(n,'utf8'),ctx);
+    assert.ok(ctx.window.DEMOS[name],'missing demo '+name);
+    const el=window.document.querySelector('[data-demo="'+name+'"]');
+    assert.ok(el,id+' has no demo container');
+    assert.ok(el.querySelector('input[type=range]'),name+' not initialised');
+    assert.ok(!window.document.querySelector('#lesson').innerHTML.includes('[[demo:'),'leaked marker');
+  }
+});

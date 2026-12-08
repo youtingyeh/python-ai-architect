@@ -88,6 +88,7 @@ function fmt(raw){
   s=s.replace(/\$\$([\s\S]*?)\$\$/g,(_,t)=>`<div class="math-block" role="math">${renderMath(t)}</div>`);
   s=s.replace(/\$([^$\n]+)\$/g,(_,t)=>`<span class="math-inline" role="math">${renderMath(t)}</span>`);
   s=s.replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/\[\[demo:([a-z0-9-]+)\]\]/g,(m,k)=>`<div class="demo" data-demo="${k}"></div>`);
   s=s.replace(/\[\[fig:([a-z0-9-]+)\]\]/g,(m,k)=>{const f=(window.FIGS||{})[k];return f?`<figure class="fig" role="img" aria-label="${esc(f.alt)}">${f.svg}<figcaption>${esc(f.cap)}</figcaption></figure>`:'';});
   s=s.replace(/\u0000C(\d+)\u0000/g,(_,id)=>codes[Number(id)]);
   s=s.replace(/\u0000B(\d+)\u0000/g,(_,id)=>blocks[Number(id)]);
@@ -335,6 +336,7 @@ function show(id){
       <p>本章解說、範例與選擇題已完整整理於站內；若想進一步對照原始課程投影片、影片或官方程式庫，可開啟下列連結：</p>
       <div class="ref-links">${l.refs.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div>
     </details>`;
+  if(window.initDemos)window.initDemos($('#lesson'));
   document.querySelectorAll('[data-sec]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('sec-'+a.dataset.sec)?.scrollIntoView?.({behavior:'smooth'});});
   document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView?.({behavior:'smooth'});});
   document.querySelectorAll('[data-bookmark]').forEach(b=>b.onclick=()=>{

@@ -286,3 +286,17 @@ button.bookmark-active{background:#e7f3ec;border-color:#2f6b25;color:#21521a}
 .fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
 .fig figcaption{font-size:13.5px;color:#586a76;margin-top:8px;line-height:1.5}
 .fig text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+
+.demo{margin:16px 0 22px;padding:12px 14px;background:#fffdf3;border:1px solid #ecdca0;border-radius:10px;white-space:normal}
+.demo-title{font-weight:700;margin-bottom:8px}
+.demo-row{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.demo-row input[type=range]{flex:1;min-width:140px}
+.demo-out{margin-top:8px;line-height:1.7}
+.demo-note{font-size:13px;color:#6a6a58;margin-top:8px;line-height:1.5}
+.demo-table{border-collapse:collapse;margin:4px 0}
+.demo-table th,.demo-table td{border:1px solid #d9cf9a;padding:4px 10px;text-align:center;font-size:14px}
+.demo-barrow{display:flex;align-items:center;gap:8px;margin:3px 0}
+.demo-lab{width:44px}.demo-val{width:56px;text-align:right}
+.demo-track{flex:1;background:#eee;border-radius:4px;height:14px}
+.demo-bar{background:#2a7ab8;height:14px;border-radius:4px}
+.demo svg{max-width:100%;height:auto;display:block;margin:6px auto}

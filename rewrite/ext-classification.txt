@@ -102,6 +102,8 @@ def predict(x): return 0   # 0 代表正常
 
 [[fig:confusion]]
 
+[[demo:threshold]]
+
 在異常偵測裡，我們把「要找的東西」（瑕疵、盜刷、患病）叫做「**正例**」（Positive），其他叫做「**負例**」（Negative）。注意：這裡的「正」不代表好事，只代表「我們要抓的那一類」。
 
 四格分別是：

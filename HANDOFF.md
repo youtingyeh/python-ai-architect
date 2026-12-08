@@ -82,3 +82,9 @@
   - 文稿精簡：移除約 80 處開場的「這一課會依序學…」目錄式段落與「學完這一課你會…」勵志式結尾（頁面本來就有章節目錄）；課程對應來源仍在每課的來源欄。正文與「常見疑問／延伸練習」未大幅刪減（內容是實質講解）。各課閱讀時間因此略降。
   - 沒動 `rewrite/lean*.txt`（ChatGPT 的 Lean 課程）。
 - 2026-12-08 全站勘誤（非 Lean 課）：機械掃描（雙標點、成對括號／粗體、簡體字、反引號、課文內 Python 區塊語法）無問題；用程式核對課文中的算式（KV 快取、量化記憶體、延遲、期望損失等）皆正確；交叉引用的概念再抽查一輪。修正：ext-context 把「交叉編碼器」誤指第 25 課 → 第 24 課重排模型；ext-inference KV 快取小結的格式；q8 的 NIST IR 8547 由「草案」改為 2026-10-27 正式版（兩個年份不變）；ext-mcp 補上 2025-12 MCP 捐給 Linux Foundation 旗下 AAIF；w37 補上 OWASP LLM Top 10 2026 版（2026-08 發布）的排序變化，並註明本課沿用 2025 年版編號。已驗證無誤：OWASP 2025 十項名稱、FIPS 203/204/205、MITRE ATLAS 描述、Mixtral 46.7B／12.9B。尚未能逐一查證：李宏毅／Karpathy 課程日期、公司產品版本、量子專題內公司公告數字（已標示為公司公告）。
+
+## 2026-12-08 互動小工具
+- 新機制：課文中一行 `[[demo:name]]` → `study.js` 的 `fmt()` 換成 `<div class="demo" data-demo="name">`，lesson 渲染後呼叫 `window.initDemos`（`demos.js`，手寫、非生成）。
+- 已有 4 個：threshold（ext-classification，門檻→混淆矩陣/精確率/召回率）、softmax（ext-attention，縮放→權重）、bloch（q2，θ/φ→測量機率）、grover（q6，n 與 k→成功機率曲線）。靜態圖仍保留在其前。
+- 測試：`tests/figs.test.cjs` 新增 demo 存在與初始化檢查（共 28 項）。CI 會複製 `demos.js` 到 `_site`。Lean 課未動。
+- 未在真實瀏覽器驗證（沙箱連不到 github.io），請在網站上實際拖拉確認。
