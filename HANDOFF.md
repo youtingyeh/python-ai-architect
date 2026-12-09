@@ -110,3 +110,8 @@
 - 全站 129 課 / 387 題；npm test 29 pass。
 - 未驗證：Apple MLX 文章僅讀轉貼；〈Building Effective AI Agents〉電子書需登入，只讀到登陸頁（內容已由工程文章涵蓋）；新 demo 與課未在真實瀏覽器測過。
 - loc3 偏短，可再擴充。
+
+### 2026-12-09 晚：第 127 課改寫
+- 使用者指出重點應是「512GB M5 Ultra 能跑哪些模型、怎麼取捨」。loc1 改為：三個數字、預算算法、五層模型地圖（Qwen4-35B-A3B、Qwen3.8 27B、gpt-oss、DeepSeek V4.1 Flash、MiMo-V2.6-Flash、GLM-5.3-Flash、GLM-5.3、Muse Spark Open、放不下者）、取捨（精度/稠密vsMoE/上下文/授權）、常駐多模型組合、驗證流程。
+- 每個數字標來源（Apple 實測／社群實測／估算）。模型名單是 2026-12 快照，來源：Apple MLX 文章、Qwen4 模型卡、LLMCheck、llamabuilds、wavect 等；參數量/上下文各來源不一致處已在課文標明請看模型卡。
+- 未驗證：各模型卡原文（多數只讀整理網站）；Kimi/DeepSeek-Pro 放不下的大小為自行位元組粗算。
