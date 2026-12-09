@@ -121,3 +121,5 @@
   - 130 data1 資料工程；131 obs1 可觀測性與營運（OTel GenAI 慣例，標明仍在發展中）；132 cloud1 雲端基礎設施與 Kubernetes 概念；133 law1 法規與合規（EU AI Act 數位綜合方案 2026/1744 日期、台灣人工智慧基本法 2026-01-14 施行、NIST AI RMF；非法律意見）；134 res1 補不上的缺口的資源地圖（CS336、GPU MODE、Ultra-Scale Playbook、Data Engineering Zoomcamp、K8s 官方教學）。
 - 全站 134 課 / 402 題；ai 軌 59。tests：study.test.cjs 計數更新；review-regressions 的答案位置上限由固定 100 改為 total/4+3（題數成長後固定值不可行）。
 - 未驗證：資源課程內容只確認存在，沒有上過；EU 透明度義務（Art. 50）日期各來源有出入，課文已提醒查官方；K8s 官方頁與 NIST 官方頁以搜尋結果確認，WebFetch 被擋；個資法一般原則為通識，未逐條查。
+
+- 2026-12-09 17:00：使用者只想看 CS336 講座、不做作業。res1 新增「只看 CS336 講座：19 堂對照本站」一節（依 cs336.stanford.edu 2026 春季課表；對照與優先順序為我的判斷）。
