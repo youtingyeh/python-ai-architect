@@ -133,7 +133,7 @@
 
 ### 2026-12-09 夜：物理定律形式化（課 135–144，Lean 分頁延伸）
 - 使用者要求教程涵蓋「物理定律形式化」並各領域加範例。新增 10 課（id phys1–phys10，track lean，stage「物理定律形式化」，附加在 lean14 之後，課號 135–144）：phys1 方法與信任邊界與資源地圖、phys2 單位與量綱分析、phys3 古典力學、phys4 拉格朗日與哈密頓、phys5 狹義相對論、phys6 電磁學、phys7 熱力學與統計力學、phys8 量子力學（含諧振子截斷）、phys9 Wick 定理與 0 維場論、phys10 波／光／流體／天體／化學與總結地圖。
-- **未動 rewrite/lean*.txt。** Lean 分頁現為 24 課（lean1–14 為 proofSteps 證明教學、phys1–10 為一般閱讀課）。study.js 的 Lean 章節導覽改為只列有 proofSteps 的課（`track.rows.filter(c=>c.proofSteps)`），否則導覽會多出 10 個項目。
+- **未動 rewrite/lean*.txt。** Lean 分頁現為 25 課（含 setup1）（lean1–14 為 proofSteps 證明教學、phys1–10 為一般閱讀課）。study.js 的 Lean 章節導覽改為只列有 proofSteps 的課（`track.rows.filter(c=>c.proofSteps)`），否則導覽會多出 10 個項目。
 - 每課的 example / solution 是**純標準函式庫的 Python**，我在本站環境實際執行過，輸出與課文一致（精確有理數、多項式字典、或浮點加容許誤差；課文逐項標明哪些是精確、哪些只是取樣）。範例原始檔曾放在 /tmp/ph（不在 repo），內容已嵌入 study-data.orig.js。
 - **Lean 片段（phys3 的 ring、phys5 的 linear_combination）未在本站編譯**——沙盒沒有 Lean/Mathlib，自動模式分類器也拒絕了解壓 Lean 工具鏈的指令，所以沒有再嘗試。課文已明說。
 - 資源（2026-12-09 查證存在）：physlib.io（前身 PhysLean，leanprover-community/physlib，Apache 2.0）、Lean4PHYS（ICLR 2026，arXiv 2510.26094）、量綱分析 arXiv 2509.13142、Wick 定理 arXiv 2505.07939、AI 輔助物理與形式化 arXiv 2610.14059、Chojecki 綜述。physics-in-lean 這類 2026-11 才上線的個人專案只確認存在、未審查，課文已標明。
@@ -141,3 +141,5 @@
 - study.html：進度 144、Lean 卡片文字與一段物理課說明；README：144 課／432 題、Lean 區 24 課（121–144）。
 - **已知不足：** 這 10 課文字偏短（每課約 2000 字，約 7–12 分鐘閱讀量，build 腳本標 SHORT），不像其他課 30 分鐘；範例是重點。可再擴充。沒有廣義相對論、凝聚態、標準模型、納維–斯托克斯的專課。
 - 給 ChatGPT（Lean 軌）：新增的 phys 課在 Lean 分頁尾端，不屬於 lean1–14 的證明教學；若新增 Lean 課請接在 lean14 之後、phys 之前或自行調整測試切片。
+
+- 2026-12-09 夜：新增第 145 課 setup1「Lean 環境設定」（track lean，附在 phys10 之後）：VS Code＋Lean 4 擴充套件＋Elan、lake new math、lake exe cache get、疑難排解、更新 Mathlib。指令取自 Lean 官方安裝頁與 leanprover-community 專案頁（2026-12-09 讀取），**未在本站執行**。聊天中口頭給過的建立指令寫法與官方頁略有不同，課文已更正為官方版本。全站 145 課／435 題，lean 軌 25；tests 同步更新。
