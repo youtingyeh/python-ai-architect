@@ -102,3 +102,11 @@
 - 內容依 code.claude.com 官方文件（best-practices、hooks、skills、sub-agents、scheduled-tasks）2026-12 版核對；產品指令常變，課文已標明以官方為準。**更新時要重新對照官方文件。** 沒有收錄第三方文章（idataagent）的未驗證項目。
 - 連動修改：tests/study.test.cjs（126 課、378 題、程式設計 35、Lean 切片 110–124）、study.html（進度 126、來源說明）、README。程式設計板塊現為 35 課（48–80 與 125–126）。
 - 同日參考內容排查：掃過全站 259 個不重複參考連結（論文／課程多半已是對應課的主體；X 貼文被網站禁爬）。把原先只掛連結、內容沒進教材的三篇 Anthropic 工程文章補進正文：ext-harness（第 39 課）新增「替代理建評測」（Demystifying evals：任務／試驗／評分器、三種評分器、pass@k 與 pass^k、能力 vs 回歸評測、20–50 題起步與陷阱）與「任務太長…怎麼交接」（Effective harnesses for long-running agents：初始化代理、JSON 功能清單、進度檔＋git）；ext-mcp（第 43 課）新增「設計給代理用的工具」（Writing effective tools for agents）。尚未讀、可再補的候選：Anthropic「Securely deploying AI agents」「Scaling Managed Agents」「Define success criteria and build evaluations」。
+
+
+## 2026-12-09 本機 AI 與 Anthropic 文章補充
+- 新增課 127–129（track ai，stage「本機 AI 與系統架構」）：loc1 Apple Silicon 規格與記憶體預算、loc2 MLX 軟體棧/量化/服務化/微調/混合路由、loc3 AI 系統技能地圖。
+- 新增段落：w38「部署代理：隔離層級與憑證代理」、ext-harness「Brain/Hands/Session」、ext-project-choice「好的成功標準」；refs 已加入 study-data.orig.js。
+- 全站 129 課 / 387 題；npm test 29 pass。
+- 未驗證：Apple MLX 文章僅讀轉貼；〈Building Effective AI Agents〉電子書需登入，只讀到登陸頁（內容已由工程文章涵蓋）；新 demo 與課未在真實瀏覽器測過。
+- loc3 偏短，可再擴充。

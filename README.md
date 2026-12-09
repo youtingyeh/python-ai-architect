@@ -1,10 +1,10 @@
 # 自學講堂｜AI、程式設計、量子電腦與 Lean
 
-[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 126 課、378 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，原課號、網址、閱讀書籤與成績沿用。
+[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 129 課、387 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，原課號、網址、閱讀書籤與成績沿用。
 
 | 板塊 | 課數 | 原始課號 |
 | --- | ---: | --- |
-| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 51 | 1–47、81–84（AI 資安） |
+| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 54 | 1–47、81–84（AI 資安）、127–129 |
 | [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 35 | 48–80、125–126 |
 | [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 26 | 85–110 |
 | [Lean](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 14 | 111–124 |
