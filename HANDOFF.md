@@ -115,3 +115,9 @@
 - 使用者指出重點應是「512GB M5 Ultra 能跑哪些模型、怎麼取捨」。loc1 改為：三個數字、預算算法、五層模型地圖（Qwen4-35B-A3B、Qwen3.8 27B、gpt-oss、DeepSeek V4.1 Flash、MiMo-V2.6-Flash、GLM-5.3-Flash、GLM-5.3、Muse Spark Open、放不下者）、取捨（精度/稠密vsMoE/上下文/授權）、常駐多模型組合、驗證流程。
 - 每個數字標來源（Apple 實測／社群實測／估算）。模型名單是 2026-12 快照，來源：Apple MLX 文章、Qwen4 模型卡、LLMCheck、llamabuilds、wavect 等；參數量/上下文各來源不一致處已在課文標明請看模型卡。
 - 未驗證：各模型卡原文（多數只讀整理網站）；Kimi/DeepSeek-Pro 放不下的大小為自行位元組粗算。
+
+### 2026-12-09 晚：補缺口（課 130–134）
+- 使用者要求「能補的補上、補不上的找網路資源」。新增 5 課（track ai，stage「AI 系統營運與治理」，附加在最後，不改既有課號）：
+  - 130 data1 資料工程；131 obs1 可觀測性與營運（OTel GenAI 慣例，標明仍在發展中）；132 cloud1 雲端基礎設施與 Kubernetes 概念；133 law1 法規與合規（EU AI Act 數位綜合方案 2026/1744 日期、台灣人工智慧基本法 2026-01-14 施行、NIST AI RMF；非法律意見）；134 res1 補不上的缺口的資源地圖（CS336、GPU MODE、Ultra-Scale Playbook、Data Engineering Zoomcamp、K8s 官方教學）。
+- 全站 134 課 / 402 題；ai 軌 59。tests：study.test.cjs 計數更新；review-regressions 的答案位置上限由固定 100 改為 total/4+3（題數成長後固定值不可行）。
+- 未驗證：資源課程內容只確認存在，沒有上過；EU 透明度義務（Art. 50）日期各來源有出入，課文已提醒查官方；K8s 官方頁與 NIST 官方頁以搜尋結果確認，WebFetch 被擋；個資法一般原則為通識，未逐條查。
