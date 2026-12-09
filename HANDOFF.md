@@ -90,3 +90,8 @@
 - 已有 4 個：threshold（ext-classification，門檻→混淆矩陣/精確率/召回率）、softmax（ext-attention，縮放→權重）、bloch（q2，θ/φ→測量機率）、grover（q6，n 與 k→成功機率曲線）。靜態圖仍保留在其前。
 - 測試：`tests/figs.test.cjs` 新增 demo 存在與初始化檢查（共 28 項）。CI 會複製 `demos.js` 到 `_site`。Lean 課未動。
 - 未在真實瀏覽器驗證（沙箱連不到 github.io），請在網站上實際拖拉確認。
+
+## 2026-12-09 外部文章整理
+- 使用者給 4 個連結：X 貼文（rwayne，網站禁爬，沒讀到）、claude-world Skills 指南、Anthropic agent 電子書頁（需填表，只有目錄頁）、idataagent Claude Code 進階指南。
+- 以原始來源驗證後加入：ms-lesson-17「固定流程的五種常見組合」（Anthropic Building effective agents）；ext-context 的 Agent Skills 格式與三層載入（agentskills.io 規格）；ext-harness 的 Claude Code Hooks 例子（官方 hooks 文件，exit 2 阻擋）。對應 refs 已加入 scripts/study-data.orig.js。
+- 刻意沒加：Claude Code 指令/功能清單（/loop、--worktree、/effort 等，變動快、非概念）、第三方文章的實務者名單與事件案例（未驗證）。
