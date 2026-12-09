@@ -44,7 +44,14 @@ test('every [[demo:name]] exists in demos.js and renders on its lesson page',()=
     assert.ok(ctx.window.DEMOS[name],'missing demo '+name);
     const el=window.document.querySelector('[data-demo="'+name+'"]');
     assert.ok(el,id+' has no demo container');
-    assert.ok(el.querySelector('input[type=range]'),name+' not initialised');
+    if(name==='summary-review'){
+      const options=el.querySelectorAll('button'),status=el.querySelector('[role=status]');
+      assert.equal(options.length,3);
+      for(const [i,expected] of [[0,'工單件數'],[1,'答對了'],[2,'不能斷言']]){
+        options[i].click();assert.ok(status.textContent.includes(expected));
+        assert.equal(el.querySelectorAll('[aria-pressed=true]').length,1);
+      }
+    }else assert.ok(el.querySelector('input[type=range]'),name+' not initialised');
     assert.ok(!window.document.querySelector('#lesson').innerHTML.includes('[[demo:'),'leaked marker');
   }
 });

@@ -106,6 +106,26 @@ D.grover=function(el){
   body.append(a.row,kslider.row,svg,out);draw();
 };
 
+D['summary-review']=function(el){
+  const body=shell(el,'哪一版摘要能交給主管？','教學情境為虛構；點選即看解析，可重試，不影響章末測驗成績。');
+  const group=h('div',{role:'group','aria-label':'選擇忠於原始紀錄的摘要'});
+  const result=h('p',{role:'status','aria-live':'polite'});
+  body.append(h('p',{},'紀錄：改版當週，客服工單比上週少了 20%；當週也適逢連假。'),group,result);
+  const choices=[
+    ['A．新版讓客服負擔降低了 20%。','再看一次：20% 是工單件數的變化。沒有工時資料，也沒有證據把減少歸因於新版。'],
+    ['B．改版當週工單比上週少 20%；現有資料無法區分改版與連假的影響。','答對了。這版保留比較期間、指標和限制。若要判斷負擔，可再查總處理工時；若要研究改版效果，還需要適當的比較。'],
+    ['C．連假讓工單減少，因此這次改版沒有效果。','再看一次：連假只是另一種可能解釋。沒有證據證明連假造成下降，也不能斷言改版無效。']
+  ];
+  for(const [label,feedback] of choices){
+    const btn=h('button',{type:'button','aria-pressed':'false'},label);
+    btn.onclick=()=>{
+      group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      result.textContent=feedback;
+    };
+    group.append(h('p',{},btn));
+  }
+};
+
 window.DEMOS=D;
 window.initDemos=function(root){
   root.querySelectorAll('[data-demo]').forEach(el=>{const f=D[el.getAttribute('data-demo')];if(f){try{f(el);}catch(e){el.textContent='';}}});
