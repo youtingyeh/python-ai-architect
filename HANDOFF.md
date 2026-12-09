@@ -95,3 +95,4 @@
 - 使用者給 4 個連結：X 貼文（rwayne，網站禁爬，沒讀到）、claude-world Skills 指南、Anthropic agent 電子書頁（需填表，只有目錄頁）、idataagent Claude Code 進階指南。
 - 以原始來源驗證後加入：ms-lesson-17「固定流程的五種常見組合」（Anthropic Building effective agents）；ext-context 的 Agent Skills 格式與三層載入（agentskills.io 規格）；ext-harness 的 Claude Code Hooks 例子（官方 hooks 文件，exit 2 阻擋）。對應 refs 已加入 scripts/study-data.orig.js。
 - 刻意沒加：Claude Code 指令/功能清單（/loop、--worktree、/effort 等，變動快、非概念）、第三方文章的實務者名單與事件案例（未驗證）。
+- 補充（同日）：使用者貼了 X 全文（rwayne 對 Anthropic〈How Anthropic's engineers turn ideas into AI agents〉的評論加中譯）。已對照原文（claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents，2026-12-07，Abby Sticha）後，在 ms-lesson-17 新增「從原型到上線」一節（5 階段 13 步精華、驗收標準事先書面確定、評測集規則、hill climbing、shadow mode、維運）並加 ref。評論者個人意見（混合模型、專業領域小模型）未寫入教材，因為屬個人觀點、非原文內容。
