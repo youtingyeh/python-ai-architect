@@ -1,13 +1,13 @@
 # 自學講堂｜AI、程式設計、量子電腦與 Lean
 
-[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 134 課、402 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，原課號、網址、閱讀書籤與成績沿用。
+[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 134 課、402 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，課號依 2026-12-09 重排後的順序編號；網址、書籤與成績以課程代號為準，照舊沿用。
 
-| 板塊 | 課數 | 原始課號 |
+| 板塊 | 課數 | 課號 |
 | --- | ---: | --- |
-| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 59 | 1–47、81–84（AI 資安）、127–134 |
-| [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 35 | 48–80、125–126 |
-| [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 26 | 85–110 |
-| [Lean](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 14 | 111–124 |
+| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 59 | 1–59 |
+| [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 35 | 60–94 |
+| [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 26 | 95–120 |
+| [Lean](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 14 | 121–134 |
 
 ## Lean 4：十四章數學證明與應用
 
@@ -21,15 +21,15 @@
 
 ## 課程設計原則
 
-1. **AI 學習主線優先（第 1～47 課）**：
+1. **AI 學習主線優先（第 1～59 課）**：
    先集中學習 AI 專案判斷、機器學習與深度學習訓練基礎、語言模型與 GPT 底層原理、生成式 AI 應用開發（Prompt、RAG、Function Calling、AI UX、Prompt Injection 防護、LLMOps、開源模型、LoRA 微調、SLM、AI Agent），以及 2025～2026 進階主題（Context Engineering、Agent Harness、KV Cache 與 Flash Attention、後訓練對齊與推理模型、多模態 VLM 與語音模型、MCP 協議、Self-Improving 與現代訓練工程）。
-2. **Python、網站開發與系統架構暫置於後（第 48～80 課）**：
-   原有的 Python 工程基礎（`w1`～`w6`）、網站與資料庫工程（`w7`～`w22`）、系統架構與可靠性（`w23`～`w33`）完整保留於第 48～80 課作為後續工程延伸，可在首頁或清單選擇「程式設計」。
+2. **Python、網站開發與系統架構暫置於後（第 60～94 課）**：
+   原有的 Python 工程基礎（`w1`～`w6`）、網站與資料庫工程（`w7`～`w22`）、系統架構與可靠性（`w23`～`w33`）完整保留於第 60～92 課作為後續工程延伸（第 93～94 課為 Claude Code 進階），可在首頁或清單選擇「程式設計」。
    每一課都附「**和 AI 一起做**」段落：這個主題適合交給 AI 的事、範例提示、怎麼檢查 AI 的產出、哪些判斷不能交給 AI。
-3. **AI 資安與量子前沿（第 81～86 課，`w37`～`w42`）**：
+3. **AI 資安（第 49～52 課，`w37`～`w40`）與量子入門（第 95～96 課，`w41`～`w42`）**：
    OWASP LLM 十大風險、提示注入與 Agent 權限防護（致命三件套）、MITRE ATLAS 與 AI 紅隊、用 AI 做資安防守（SOC）、量子計算白話入門與後量子密碼（NIST IR 8547 時程）、量子與 AI（AlphaQubit、LLM 設計量子演算法、量子機器學習現況與學習資源）。
-4. **量子計算專題（第 87～110 課，`q1`～`q24`）**：
-   從數學語言、量子位元、糾纏、測量，到 Deutsch–Jozsa、Grover、QFT／相位估計、Shor 與資源估計、雜訊與錯誤緩解、量子錯誤更正（Willow）、硬體路線、VQE／QAOA、量子機器學習（編碼、資料再上傳、量子核、貧瘠高原、去量子化）、量子優勢現況（2025–2026）、量子密碼（BB84、E91、QKD 與 PQC），以及各大量子電腦陣營的進展比較；第 104～110 課每課深入一種硬體路線（超導、離子阱、中性原子、光子、半導體自旋、拓撲與玻色子、量子退火），先導讀奠基的經典論文，再整理 2025～2026 年同行評審與公司公告的最新突破。每課都有純 Python 範例、常見疑問、延伸練習與「和 AI 一起做」。
+4. **量子計算專題（第 97～120 課，`q1`～`q24`）**：
+   從數學語言、量子位元、糾纏、測量，到 Deutsch–Jozsa、Grover、QFT／相位估計、Shor 與資源估計、雜訊與錯誤緩解、量子錯誤更正（Willow）、硬體路線、VQE／QAOA、量子機器學習（編碼、資料再上傳、量子核、貧瘠高原、去量子化）、量子優勢現況（2025–2026）、量子密碼（BB84、E91、QKD 與 PQC），以及各大量子電腦陣營的進展比較；第 114～120 課每課深入一種硬體路線（超導、離子阱、中性原子、光子、半導體自旋、拓撲與玻色子、量子退火），先導讀奠基的經典論文，再整理 2025～2026 年同行評審與公司公告的最新突破。每課都有純 Python 範例、常見疑問、延伸練習與「和 AI 一起做」。
 5. **每章 30 分鐘深度閱讀內容（拒絕只有幾行字就直接測驗）**：
    正文通常約 6,000～9,300 字元（含小標題及標記），各章依實際內容估算時間；每次可閱讀約30分鐘，書籤記錄段落。站內講義，包含：
    - **多個教學小節**：問題背景與痛點、底層原理與數學／機制直覺、架構流程與取捨對照、帶數字真實案例推演、常見工程誤區與除錯指南、30 分鐘重點檢核清單。
@@ -41,17 +41,17 @@
 
 [開始閱讀錯題導讀案例](https://youtingyeh.github.io/python-ai-architect/study.html#case-ext-project-choice)｜正文約 31 分鐘，每段一題選擇練習，立即顯示解析。練習不計入原課成績，也不會改寫上次閱讀的位置。
 
-案例取材自 [Addy Osmani 的目標與驗收方法](https://x.com/addyosmani/status/2128026328871952420)與 [Greg Isenberg 的 Agent 工作方法](https://x.com/gregisenberg/status/2128546860163879229)，以假想的教材團隊示範如何選目標（第 2 課）、交代任務（第 20 課）、分工與排程（第 33 課）、留下可重用的經驗（第 38 課）、驗證穩定性（第 39 課），以及決定功能去留（第 47 課）。網站也可搜尋作者姓名，找到對應章節。
+案例取材自 [Addy Osmani 的目標與驗收方法](https://x.com/addyosmani/status/2128026328871952420)與 [Greg Isenberg 的 Agent 工作方法](https://x.com/gregisenberg/status/2128546860163879229)，以假想的教材團隊示範如何選目標（第 2 課）、交代任務（第 25 課）、分工與排程（第 40 課）、留下可重用的經驗（第 39 課）、驗證穩定性（第 41 課），以及決定功能去留（第 57 課）。網站也可搜尋作者姓名，找到對應章節。
 
 ## 五大 AI 教學來源與本站章節對照
 
 | 教學來源 | 官方網址 | 本站對應章節與核心內容 |
 | --- | --- | --- |
 | **吳恩達 Andrew Ng — AI For Everyone** | [Coursera 課程](https://www.coursera.org/learn/ai-for-everyone) | **第 1～2 課（起點與 AI 判斷）**：AI 能做什麼、預測／分類／生成與規則系統的決策邊界、技術與商業盡職調查、Baseline 基準線、專案選擇與驗收標準 |
-| **李宏毅 — 機器學習與生成式 AI** | [生成式 AI 與機器學習導論](https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php)、[機器學習 2026](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php) | **第 5～7、9 課 & 第 38～42、44 課**：機器學習三步驟觀念、資料切分與洩漏、分類評估指標、過擬合診斷、Context Engineering、Agent Harness、KV Cache 與 Flash Attention、後訓練對齊與推理模型、多模態 VLM 與語音模型、Self-Improving 自我成長 |
+| **李宏毅 — 機器學習與生成式 AI** | [生成式 AI 與機器學習導論](https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php)、[機器學習 2026](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php) | **第 5～7、9 課 & 第 17～18、36、39、41、19 課**：機器學習三步驟觀念、資料切分與洩漏、分類評估指標、過擬合診斷、Context Engineering、Agent Harness、KV Cache 與 Flash Attention、後訓練對齊與推理模型、多模態 VLM 與語音模型、Self-Improving 自我成長 |
 | **李沐等作者 —《動手學深度學習》** | [中文互動教材 D2L](https://zh.d2l.ai/) | **第 3～10 課 & 第 14 課（模型基礎與訓練）**：張量形狀與廣播機制、計算圖與自動微分（Autograd）、線性回歸與損失函數、Softmax 分類、多層感知機（MLP）與 PyTorch 訓練迴圈、正則化與早停、實驗可重現性、自注意力機制 |
-| **Andrej Karpathy — Neural Networks: Zero to Hero** | [官方課程網站](https://karpathy.ai/zero-to-hero.html)、[官方程式庫](https://github.com/karpathy/nn-zero-to-hero) | **第 11～15 課 & 第 44 課（模型內部、語言模型與訓練工程）**：micrograd 純量反向傳播與鏈式法則、makemore Bigram 語言模型與 NLL 損失、UTF-8 與 BPE Tokenizer 演算法、Q/K/V 自注意力與因果遮罩、小型 GPT 訓練與自回歸生成、BF16／Warmup＋Cosine／RMSNorm／Scaling Laws |
-| **Microsoft — Generative AI for Beginners** | [繁體中文教材](https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-TW/README.md)、[英文原始教材](https://github.com/microsoft/generative-ai-for-beginners)、[AI Agents 延伸教材](https://github.com/microsoft/ai-agents-for-beginners) | **第 16～37 課 & 第 43 課（生成式 AI 應用完整 22 單元＋MCP 協議）**：設定與金鑰安全、LLM 文字生成與幻覺、模型選型矩陣、負責任 AI、Prompt 結構、Few-Shot 與任務拆解、文字生成 API、多輪聊天上下文、向量搜尋、RAG 兩段式診斷、Function Calling、AI UX、Prompt Injection 防護、LLMOps 回歸評估、Model Card 與公開權重、微調 vs RAG 決策、SLM 量化部署、AI Agent 行動迴圈、影像生成驗收、Low-Code 取捨、Mistral 與 Meta 模型選型、MCP 工具協議與安全閘道 |
+| **Andrej Karpathy — Neural Networks: Zero to Hero** | [官方課程網站](https://karpathy.ai/zero-to-hero.html)、[官方程式庫](https://github.com/karpathy/nn-zero-to-hero) | **第 11～15 課 & 第 19 課（模型內部、語言模型與訓練工程）**：micrograd 純量反向傳播與鏈式法則、makemore Bigram 語言模型與 NLL 損失、UTF-8 與 BPE Tokenizer 演算法、Q/K/V 自注意力與因果遮罩、小型 GPT 訓練與自回歸生成、BF16／Warmup＋Cosine／RMSNorm／Scaling Laws |
+| **Microsoft — Generative AI for Beginners** | [繁體中文教材](https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-TW/README.md)、[英文原始教材](https://github.com/microsoft/generative-ai-for-beginners)、[AI Agents 延伸教材](https://github.com/microsoft/ai-agents-for-beginners) | **第 16、20～31、33～35、37～38、40、43、46、48 課 & 第 42 課（生成式 AI 應用完整 22 單元＋MCP 協議）**：設定與金鑰安全、LLM 文字生成與幻覺、模型選型矩陣、負責任 AI、Prompt 結構、Few-Shot 與任務拆解、文字生成 API、多輪聊天上下文、向量搜尋、RAG 兩段式診斷、Function Calling、AI UX、Prompt Injection 防護、LLMOps 回歸評估、Model Card 與公開權重、微調 vs RAG 決策、SLM 量化部署、AI Agent 行動迴圈、影像生成驗收、Low-Code 取捨、Mistral 與 Meta 模型選型、MCP 工具協議與安全閘道 |
 
 ## 進度與備份
 
@@ -83,7 +83,7 @@ npm test
 - 安全、RAG及後端範例明確標示教學限制，不能直接視為可部署的安全服務。
 - 課文來源在 `rewrite/*.txt`；程式範例、解法、測驗來源在 `scripts/study-data.orig.js`。修改後執行 `python scripts/build_rewrite.py`，同步產生 `study-data.js` 與 `glossary.js`。CI會檢查生成檔一致性。
 - 新增針對審查問題的範例執行、越權／偽造核准／巢狀遮罩／引用反例、公式語意、進度遷移與發布資源測試。
-- 修正公式千分位逗點（`{,}` 顯示異常）、正文三反引號程式碼區塊與引用區塊（`> `）渲染、書籤續讀捲動覆蓋、TOC 跳轉、跨課編號誤指、第 40 課來源標示與名詞小辭典跨領域誤判／重複鍵。
-- 增補 4 堂約 30 分鐘新手友善 AI 進階章節（第 41～44 課：後訓練對齊與推理模型、多模態 VLM 與語音模型、MCP 協議與安全閘道、Self-Improving 與現代訓練工程）並於第 40 課補齊 Flash Attention；同步優化選擇題選項長度平衡。
+- 修正公式千分位逗點（`{,}` 顯示異常）、正文三反引號程式碼區塊與引用區塊（`> `）渲染、書籤續讀捲動覆蓋、TOC 跳轉、跨課編號誤指、第 17 課來源標示與名詞小辭典跨領域誤判／重複鍵。
+- 增補 4 堂約 30 分鐘新手友善 AI 進階章節（第 18～19、36、42 課：後訓練對齊與推理模型、多模態 VLM 與語音模型、MCP 協議與安全閘道、Self-Improving 與現代訓練工程）並於第 17 課補齊 Flash Attention；同步優化選擇題選項長度平衡。
 
 - 部分課程附有圖解（內嵌 SVG）：由 `scripts/build_figs.py` 產生 `figs.js`，課文用 `[[fig:名稱]]` 引用。

@@ -3,22 +3,14 @@ function boot(){const {window}=parseHTML(fs.readFileSync('study.html','utf8')),s
 test('all 134 reading lessons render with AI-first order, 30-minute reading depth, examples, and valid questions',()=>{
   const {window,ctx,d}=boot();
   assert.equal(window.STUDY.length,134);
-  // First 47 lessons must be the AI track, lessons 48..80 must be w1..w33, 81..86 the AI security & quantum extension w37..w42, and 87..110 the quantum computing track q1..q24
-  for(let i=0;i<47;i++){
-    assert.ok(!/^w([1-9]|[12][0-9]|3[0-3])$/.test(window.STUDY[i].id),`Lesson ${i+1} (${window.STUDY[i].id}) should be AI track`);
-  }
-  for(let i=47;i<80;i++){
-    assert.ok(/^w([1-9]|[12][0-9]|3[0-3])$/.test(window.STUDY[i].id),`Lesson ${i+1} (${window.STUDY[i].id}) should be post-AI engineering track`);
-  }
-  for(let i=80;i<86;i++){
-    assert.equal(window.STUDY[i].id,'w'+(i-43),`Lesson ${i+1} should be AI security & quantum extension`);
-    assert.equal(window.STUDY[i].track,i<84?'ai':'quantum');
-  }
-  for(let i=86;i<110;i++){
-    assert.equal(window.STUDY[i].id,'q'+(i-85),`Lesson ${i+1} should be quantum computing track`);
-    assert.equal(window.STUDY[i].track,'quantum');
-  }
-  assert.deepEqual(Array.from(window.STUDY.slice(110,124),l=>l.id),Array.from({length:14},(_,i)=>'lean'+(i+1)));
+  // Order: AI track (59) first, then programming (35), quantum (26), lean (14); numbering follows this order.
+  for(let i=0;i<59;i++)assert.equal(window.STUDY[i].track,'ai',`Lesson ${i+1} (${window.STUDY[i].id}) should be AI track`);
+  for(let i=59;i<94;i++)assert.equal(window.STUDY[i].track,'programming',`Lesson ${i+1} (${window.STUDY[i].id}) should be programming track`);
+  for(let i=94;i<120;i++)assert.equal(window.STUDY[i].track,'quantum',`Lesson ${i+1} (${window.STUDY[i].id}) should be quantum track`);
+  assert.deepEqual(Array.from(window.STUDY.slice(120,134),l=>l.id),Array.from({length:14},(_,i)=>'lean'+(i+1)));
+  assert.equal(window.STUDY[0].id,'ext-orientation');
+  assert.equal(window.STUDY[59].id,'w1');
+  assert.equal(window.STUDY[94].id,'w41');
   let count=0;
   for(const l of window.STUDY){
     ctx.location.hash='#'+l.id;
@@ -153,8 +145,8 @@ test('subject routes keep original numbers and keep both pagers within a subject
   assert.equal(ids.size,134);
   go('#w36');
   d.querySelector('#next').click();
-  assert.equal(ctx.location.hash,'w37');
-  go('#quiz-w37');
+  assert.equal(ctx.location.hash,'loc3');
+  go('#quiz-loc3');
   d.querySelector('#prev').click();
   assert.equal(ctx.location.hash,'quiz-w36');
 });
