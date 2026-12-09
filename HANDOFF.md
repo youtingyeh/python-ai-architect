@@ -96,3 +96,8 @@
 - 以原始來源驗證後加入：ms-lesson-17「固定流程的五種常見組合」（Anthropic Building effective agents）；ext-context 的 Agent Skills 格式與三層載入（agentskills.io 規格）；ext-harness 的 Claude Code Hooks 例子（官方 hooks 文件，exit 2 阻擋）。對應 refs 已加入 scripts/study-data.orig.js。
 - 刻意沒加：Claude Code 指令/功能清單（/loop、--worktree、/effort 等，變動快、非概念）、第三方文章的實務者名單與事件案例（未驗證）。
 - 補充（同日）：使用者貼了 X 全文（rwayne 對 Anthropic〈How Anthropic's engineers turn ideas into AI agents〉的評論加中譯）。已對照原文（claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents，2026-12-07，Abby Sticha）後，在 ms-lesson-17 新增「從原型到上線」一節（5 階段 13 步精華、驗收標準事先書面確定、評測集規則、hill climbing、shadow mode、維運）並加 ref。評論者個人意見（混合模型、專業領域小模型）未寫入教材，因為屬個人觀點、非原文內容。
+
+## 2026-12-09 新增進階課 cc1／cc2（第 125、126 課）
+- 使用者要求把 Claude Code 的指令與功能清單放進進階課。新增 `rewrite/cc1.txt`（請求 vs 強制、驗證檢查、CLAUDE.md、權限與沙盒、hooks、掌控對話）與 `rewrite/cc2.txt`（技能、子代理、MCP、無人值守五問、排程、worktree 平行、成本與 effort）。資料在 `scripts/study-data.orig.js` 結尾，id `cc1`、`cc2`，track `programming`，stage「AI 輔助開發（進階）」，排在陣列最後，所以既有課號（含 Lean 111–124）不變。
+- 內容依 code.claude.com 官方文件（best-practices、hooks、skills、sub-agents、scheduled-tasks）2026-12 版核對；產品指令常變，課文已標明以官方為準。**更新時要重新對照官方文件。** 沒有收錄第三方文章（idataagent）的未驗證項目。
+- 連動修改：tests/study.test.cjs（126 課、378 題、程式設計 35、Lean 切片 110–124）、study.html（進度 126、來源說明）、README。程式設計板塊現為 35 課（48–80 與 125–126）。
