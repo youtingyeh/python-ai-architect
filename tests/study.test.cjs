@@ -1,13 +1,15 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{parseHTML}=require('linkedom');
 function boot(){const {window}=parseHTML(fs.readFileSync('study.html','utf8')),saved={};for(const id of ['stage','search'])Object.defineProperty(window.document.querySelector('#'+id),'value',{value:'',writable:true});const ctx={window,document:window.document,location:{hash:''},localStorage:{getItem:()=>null,setItem:(k,v)=>saved[k]=v},Blob,URL,setTimeout,confirm:()=>true};vm.createContext(ctx);for(const n of ['study-data.js','glossary.js','study.js'])vm.runInContext(fs.readFileSync(n,'utf8'),ctx);return {window,ctx,saved,d:window.document};}
-test('all 134 reading lessons render with AI-first order, 30-minute reading depth, examples, and valid questions',()=>{
+test('all 144 reading lessons render with AI-first order, 30-minute reading depth, examples, and valid questions',()=>{
   const {window,ctx,d}=boot();
-  assert.equal(window.STUDY.length,134);
-  // Order: AI track (59) first, then programming (35), quantum (26), lean (14); numbering follows this order.
+  assert.equal(window.STUDY.length,144);
+  // Order: AI track (59) first, then programming (35), quantum (26), lean (14) then physics (10, track lean); numbering follows this order.
   for(let i=0;i<59;i++)assert.equal(window.STUDY[i].track,'ai',`Lesson ${i+1} (${window.STUDY[i].id}) should be AI track`);
   for(let i=59;i<94;i++)assert.equal(window.STUDY[i].track,'programming',`Lesson ${i+1} (${window.STUDY[i].id}) should be programming track`);
   for(let i=94;i<120;i++)assert.equal(window.STUDY[i].track,'quantum',`Lesson ${i+1} (${window.STUDY[i].id}) should be quantum track`);
   assert.deepEqual(Array.from(window.STUDY.slice(120,134),l=>l.id),Array.from({length:14},(_,i)=>'lean'+(i+1)));
+  assert.deepEqual(Array.from(window.STUDY.slice(134,144),l=>l.id),Array.from({length:10},(_,i)=>'phys'+(i+1)));
+  for(let i=134;i<144;i++)assert.equal(window.STUDY[i].track,'lean');
   assert.equal(window.STUDY[0].id,'ext-orientation');
   assert.equal(window.STUDY[59].id,'w1');
   assert.equal(window.STUDY[94].id,'w41');
@@ -40,7 +42,7 @@ test('all 134 reading lessons render with AI-first order, 30-minute reading dept
     const quizHtml=Array.from(d.querySelectorAll('.quiz')).map(el=>el.innerHTML.replace(/<code[\s\S]*?<\/code>/g,'')).join(' ');
     assert.equal(/\\[a-zA-Z]+|\$[^$\n]+\$|\$|\{,\}|```/.test(quizHtml),false,`Lesson ${l.id} quiz has unrendered math, {,}, raw $, or raw code fence`);
   }
-  assert.equal(count,402);
+  assert.equal(count,432);
 });
 test('grading provides explanation and changing answer invalidates passed state',()=>{
   const {window,ctx,d,saved}=boot();
@@ -69,7 +71,7 @@ test('quiz hub lists every lesson; term tooltips, code blocks, quotes, and math 
   const {window,ctx,d}=boot();
   ctx.location.hash='#quiz';
   window.dispatchEvent(new window.Event('hashchange'));
-  assert.equal(d.querySelectorAll('.quiz-hub a').length,134);
+  assert.equal(d.querySelectorAll('.quiz-hub a').length,144);
   ctx.location.hash='#ext-tensor';
   window.dispatchEvent(new window.Event('hashchange'));
   assert.ok(d.querySelectorAll('.lesson-prose .term').length>0);
@@ -125,7 +127,7 @@ test('subject routes keep original numbers and keep both pagers within a subject
   const {window,ctx,d}=boot();
   const go=hash=>{ctx.location.hash=hash;window.dispatchEvent(new window.Event('hashchange'));};
   const ids=new Set();
-  for(const [track,count,first] of [['ai',59,'ext-orientation'],['programming',35,'w1'],['quantum',26,'w41'],['lean',14,'lean1']]){
+  for(const [track,count,first] of [['ai',59,'ext-orientation'],['programming',35,'w1'],['quantum',26,'w41'],['lean',24,'lean1']]){
     const href=d.querySelector('.subjects [data-open="'+track+'"]').getAttribute('href');
     assert.equal(href,'#'+first);
     d.querySelector('button[data-track="'+track+'"]').click();
@@ -142,7 +144,7 @@ test('subject routes keep original numbers and keep both pagers within a subject
     go('#quiz-'+links.at(-1).slice(1));
     assert.ok(d.querySelector('#next').disabled);
   }
-  assert.equal(ids.size,134);
+  assert.equal(ids.size,144);
   go('#w36');
   d.querySelector('#next').click();
   assert.equal(ctx.location.hash,'loc3');
@@ -153,7 +155,7 @@ test('subject routes keep original numbers and keep both pagers within a subject
 test('Lean covers all episodes once and proof navigation is reversible without grading',()=>{
   const {window,ctx,d,saved}=boot();
   const videos=[];
-  for(const l of window.STUDY.filter(l=>l.track==='lean')){
+  for(const l of window.STUDY.filter(l=>l.id.startsWith('lean'))){
     ctx.location.hash='#'+l.id;
     window.dispatchEvent(new window.Event('hashchange'));
     const before=saved['python-ai-reading-v1'];
