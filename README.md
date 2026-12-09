@@ -15,6 +15,8 @@
 
 [第 5–9 章](https://youtingyeh.github.io/python-ai-architect/study.html#lean5) 從反證法、引理搜尋走到集合、關係與數論；[第 10–11 章](https://youtingyeh.github.io/python-ai-architect/study.html#lean10) 為線性代數與分析；[第 12 章](https://youtingyeh.github.io/python-ai-architect/study.html#lean12) 比較 AI 尋證方法；[第 13–14 章](https://youtingyeh.github.io/python-ai-architect/study.html#lean13) 對照量子態、內積與不可複製定理。每章有六節正文、分步證明與三題附解析的選擇題。Lean 區塊按課內次序共用本章定義；分析與量子章另標示紙筆推導與可執行範例各自的範圍。
 
+站內量子小實驗：[比較 Z、X、Y 三種量測基底](https://youtingyeh.github.io/python-ai-architect/study.html#lab-lean13)、[比較 CNOT 與獨立副本](https://youtingyeh.github.io/python-ai-architect/study.html#lab-lean14)。滑桿會更新理論機率，不計入測驗成績。
+
 修改 `rewrite/lean1.txt` 至 `rewrite/lean14.txt` 及 `scripts/study-data.orig.js` 後，以 `python scripts/build_rewrite.py` 重建。另可用 `python scripts/check_lean.py /path/to/lean` 檢查所有 Lean 程式區塊、章末示範與參考解法（Lean 4.36.0）。此指令不重建外部數學專案。
 
 ## 課程設計原則

@@ -186,3 +186,25 @@ test('Lean covers all episodes once and proof navigation is reversible without g
   assert.equal(videos.length,14);
   assert.equal(new Set(videos).size,14);
 });
+
+test('quantum experiments distinguish phase and joint correlations without grading',()=>{
+  const {window,ctx,d,saved}=boot();
+  const go=id=>{ctx.location.hash='#lab-lean'+id;window.dispatchEvent(new window.Event('hashchange'));};
+  const values=()=>Array.from(d.querySelectorAll('#quantum-lab td b'),n=>n.textContent);
+  const preset=i=>d.querySelector('[data-ql-preset="'+i+'"]').click();
+  go(13);
+  let before=saved['python-ai-reading-v1'];
+  preset(3);
+  assert.deepEqual(values(),['50%','50%','50%','50%','100%','0%']);
+  preset(4);
+  assert.deepEqual(values(),['50%','50%','50%','50%','0%','100%']);
+  assert.equal(saved['python-ai-reading-v1'],before);
+  go(14);
+  before=saved['python-ai-reading-v1'];
+  preset(2);
+  assert.deepEqual(values(),['36%','12.96%','0%','23.04%','0%','23.04%','64%','40.96%']);
+  assert.match(d.querySelector('.ql-observe').textContent,/46.08%/);
+  preset(3);
+  assert.deepEqual(values(),['0%','0%','0%','0%','0%','0%','100%','100%']);
+  assert.equal(saved['python-ai-reading-v1'],before);
+});

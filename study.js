@@ -271,7 +271,98 @@ function showCase(l){
   });
   hidePop();list();
 }
+const quantumLabs={
+  basis:{
+    title:'改變相位，哪一組量測會改變？',
+    prompt:'先切換「+」與「−」，再比較「+i」與「−i」。三列各代表拿同樣製備的新樣本，在不同基底量測。',
+    presets:[['|0⟩',0,0],['|+⟩',50,0],['|−⟩',50,180],['|+i⟩',50,90],['|−i⟩',50,270],['|1⟩',100,0]],
+    columns:['基底','第一種結果','第二種結果'],
+    rows:[['Z','0','1'],['X','+','−'],['Y','+i','−i']],
+    formula:'輸入態 √(1−p) |0⟩ + exp(iφ) √p |1⟩。令 t = √(p(1−p))，三列第一項機率依序為 1−p、½ + t cos φ、½ + t sin φ。每列的另一項機率是 1 減去第一項。Y 的 +i 方向是 (|0⟩ + i|1⟩)/√2，−i 方向則把 i 換成 −i。',
+    next:'cloning',link:'下一個實驗：比較 CNOT 與兩份副本'
+  },
+  cloning:{
+    title:'兩個結果相同，就代表複製成功嗎？',
+    prompt:'左欄把輸入態和空白 |0⟩ 送進 CNOT，右欄則依同一配方獨立製備兩份。比較 01 和 10 出現的機率。',
+    presets:[['|0⟩',0],['|+⟩',50],['(3/5, 4/5)',64],['|1⟩',100]],
+    columns:['結果','CNOT 輸出','兩份獨立副本'],
+    rows:[['00'],['01'],['10'],['11']],
+    formula:'用 Z 基底讀取兩個位元。CNOT 將輸入 α|0⟩ + β|1⟩ 與空白態變成 α|00⟩ + β|11⟩。兩份獨立副本則依機率相乘，依序得到 (1−p)²、(1−p)p、p(1−p)、p²。這裡選用非負實振幅；改變相對相位不會改變這張 Z 基底機率表。',
+    next:'basis',link:'回上一個實驗：切換量測基底'
+  }
+};
+function quantumLabHtml(kind){
+  const lab=quantumLabs[kind],basis=kind==='basis';
+  const other=lessons.find(l=>l.quantumLab===lab.next);
+  const slider=(key,label,max,step,value)=>`<div class="ql-slider">
+    <label for="ql-${key}">${label}</label><output for="ql-${key}" id="ql-${key}-value"></output>
+    <input type="range" id="ql-${key}" min="0" max="${max}" step="${step}" value="${value}">
+  </div>`;
+  return `<section class="quantum-lab" id="quantum-lab" aria-labelledby="ql-title">
+    <div class="ql-kicker">量子小實驗 · 理想機率</div>
+    <h3 id="ql-title">${lab.title}</h3><p>${lab.prompt}</p>
+    <div class="ql-presets" role="group" aria-label="選擇輸入態">${lab.presets.map(([name],i)=>`<button type="button" data-ql-preset="${i}">${name}</button>`).join('')}</div>
+    <div class="ql-sliders">${slider('p','Z 基底量到 1 的機率 p',100,1,50)}
+      ${basis?slider('phase','相對相位 φ',360,15,0):''}
+    </div>
+    <table aria-label="${basis?'同一輸入在三種基底的量測機率':'兩種輸出的聯合機率'}">
+      <thead><tr>${lab.columns.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead>
+      <tbody>${lab.rows.map(([name,a,b])=>`<tr><th scope="row">${name}</th>${[a,b].map(label=>`<td>${label?`<span>${label}</span>`:''}<b></b><div aria-hidden="true"><i></i></div></td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+    <div class="ql-observe" role="status" aria-atomic="true"></div>
+    <details><summary>機率怎麼算？</summary><p>${lab.formula}</p></details>
+    ${other?`<a class="ql-link" href="#lab-${other.id}">${lab.link} →</a>`:''}
+  </section>`;
+}
+
+function setupQuantumLab(kind){
+  const pInput=$('#ql-p'),phaseInput=$('#ql-phase'),presets=quantumLabs[kind].presets;
+  const buttons=document.querySelectorAll('[data-ql-preset]');
+  const cells=document.querySelectorAll('#quantum-lab td');
+  const pct=n=>Math.round(n*10000)/100+'%';
+  function draw(){
+    const p=Number(pInput.value)/100,q=1-p,degrees=phaseInput?Number(phaseInput.value):0;
+    const phase=degrees*Math.PI/180,amplitude=Math.sqrt(p*q);
+    const endpoint=p===0||p===1;
+    $('#ql-p-value').textContent=pct(p);
+    pInput.setAttribute('aria-valuetext',pct(p));
+    buttons.forEach((b,i)=>{
+      const [,value,angle=0]=presets[i];
+      b.setAttribute('aria-pressed',String(value===Number(pInput.value)&&(endpoint||degrees%360===angle)));
+    });
+    let values,note;
+    if(phaseInput){
+      $('#ql-phase-value').textContent=degrees+'°';
+      phaseInput.setAttribute('aria-valuetext',degrees+' 度');
+      const x=.5+amplitude*Math.cos(phase),y=.5+amplitude*Math.sin(phase);
+      values=[q,p,x,1-x,y,1-y];
+      note=endpoint?'只有一個非零振幅，改變 φ 不影響機率。X、Y 基底中，每種結果的機率都是 50%。':
+        `Z 基底量到 0 的機率是 ${pct(q)}。相位 ${degrees}° 時，X 的 + 為 ${pct(x)}，Y 的 +i 為 ${pct(y)}。${p===.5?'比較相差 180° 的兩個相位，看看 X、Y 各列的機率怎麼互換。':'把 p 調到 50%，干涉能改變機率的幅度最大。'}`;
+    }else{
+      values=[q,q*q,0,p*q,0,p*q,p,p*p];
+      note=endpoint?'選到基底態，這兩欄完全一致。試著把 p 移到兩端之間，看看兩份副本會多出什麼結果。':
+        `兩個位元各自量到 1 的機率都是 ${pct(p)}。但兩個讀值不同的機率，CNOT 是 0%，兩份獨立副本是 ${pct(2*p*q)}。若把 |0⟩ 和目前的態都完美複製，重疊量平方會從 ${pct(q)} 降到 ${pct(q*q)}，違反酉運算的守恆要求。`;
+    }
+    cells.forEach((cell,i)=>{
+      const label=pct(values[i]);
+      cell.querySelector('b').textContent=label;
+      cell.querySelector('i').style.width=label;
+    });
+    $('.ql-observe').textContent=note;
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    const [,p,phase]=presets[i];
+    pInput.value=String(p);
+    if(phaseInput)phaseInput.value=String(phase);
+    draw();
+  });
+  pInput.oninput=draw;
+  if(phaseInput)phaseInput.oninput=draw;
+  draw();
+}
+
 function show(id){
+  if(id?.startsWith('lab-'))id=id.slice(4);
   const target=lessons.find(l=>l.id===id?.replace(/^(case|quiz)-/,''));
   if(target&&trackFilter!=='all'&&target.track!==trackFilter)setTrack(target.track,true);
   const part=caseLessons.find(l=>'case-'+l.id===id);
@@ -289,6 +380,7 @@ function show(id){
     <strong>本章學習導覽 · 正文預估約 ${st.min} 分鐘，選讀程式與拆解另約 ${st.optionalMin} 分鐘（文字 ${st.text.toLocaleString()} 字${st.codeLines?` · 程式碼 ${st.codeLines} 行`:''}）</strong>
     <ol>
       ${l.sections.map(([h],k)=>`<li><a href="#" data-sec="${k}">${fmt(h)}</a></li>`).join('')}
+      ${l.quantumLab?`<li><a href="#lab-${l.id}" data-jump="quantum-lab">互動實驗：${quantumLabs[l.quantumLab].title}</a></li>`:''}
       ${l.example?`<li><a href="#" data-jump="lesson-example">${l.proofSteps?'互動推演：逐步看證明':'程式碼／量化案例與逐步拆解'}</a></li>`:''}
       ${l.solution?'<li><a href="#" data-jump="lesson-solution">進階完整參考實作與驗證範本</a></li>':''}
     </ol>
@@ -307,6 +399,7 @@ function show(id){
     </div>
     ${GLOSS.size?'<p class="term-tip">💡 文中有<span class="term-demo">虛線底線</span>的詞，點一下可以看白話解釋。</p>':''}
     ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(fmt(p),used)}</div><button type="button" data-bookmark="${k}" class="${r.bookmark===k&&k>0?'bookmark-active':''}">${r.bookmark===k&&k>0?'✓ 目前閱讀書籤':'記錄讀到這裡'}</button></section>`).join('')}
+    ${l.quantumLab?quantumLabHtml(l.quantumLab):''}
     ${l.caseQuiz?`<p class="time"><a href="#case-${l.id}">錯題導讀｜${esc(l.caseQuiz.label)}：試做本段選擇題，或接著讀跨課案例 →</a></p>`:''}
     ${l.codeNotice?`<p class="code-notice">範例限制：${esc(l.codeNotice)}</p>`:''}
     ${l.proofSteps?`<section class="lesson-section" id="lesson-example">
@@ -322,7 +415,7 @@ function show(id){
       </div>
       <details class="proof-source"><summary>對照完整 Lean 4 程式與逐步說明</summary><pre><code>${esc(l.example)}</code></pre><ol>${l.walkthrough.map(t=>'<li>'+fmt(t)+'</li>').join('')}</ol></details>
     </section>`:l.example?`<section class="lesson-section example-box" id="lesson-example"><h3>範例與逐步解說</h3><p class="section-hint">請先閱讀下方範例並思考每一段的輸入、狀態變化與輸出，再逐條核對下方的拆解說明：</p><pre><code>${esc(l.example)}</code></pre><h4>逐步拆解與關鍵細節</h4><ol class="walkthrough-list">${l.walkthrough.map(t=>'<li>'+fmt(t)+'</li>').join('')}</ol></section>`:''}
-    ${l.solution?`<details class="solution-box" id="lesson-solution" open><summary>進一步看完整解法與進階實作範本（不用提交作業）</summary><pre><code>${esc(l.solution)}</code></pre></details>`:''}
+    ${l.solution?`<details class="solution-box" id="lesson-solution" open><summary>進一步看完整解法與進階實作範本（不用提交作業）</summary>${l.solutionNote?`<p>${fmt(l.solutionNote)}</p>`:''}<pre><code>${esc(l.solution)}</code></pre></details>`:''}
     <section class="quiz-cta">
       <div><b>🧠 想考考自己嗎？</b><span>本課有 ${l.quiz.length} 題情境選擇題，答完會顯示詳解。${passed(l)?'<strong class="ok">✓ 你已通過本課測驗</strong>':''}</span></div>
       <a class="button-link" href="#quiz-${l.id}">前往本課測驗 →</a>
@@ -349,6 +442,7 @@ function show(id){
   hidePop();
   configurePager(l);
   if(l.proofSteps)setupProof(l);
+  if(l.quantumLab)setupQuantumLab(l.quantumLab);
   list();
 }
 function setupProof(l){
@@ -482,19 +576,23 @@ $('#import').addEventListener('change',async e=>{
         state=next;save();show(state.last);location.hash=state.last;message('進度已匯入。');
   }catch(err){message('匯入失敗：'+err.message);}finally{e.target.value='';}
 });
+function scrollToLesson(id){
+  const lab=id.startsWith('lab-')&&$('#quantum-lab');
+  (lab||$('#lesson')).scrollIntoView?.({block:'start'});
+}
 window.addEventListener('hashchange',()=>{
   const id=location.hash.slice(1);
   const toBookmark=resumeId===id;
   resumeId=null;
   show(id);
   if(toBookmark&&current)scrollToBookmark();
-  else $('#lesson').scrollIntoView?.({block:'start'});
+  else scrollToLesson(id);
 });
 const startId=location.hash.slice(1);
-const direct=lessons.find(l=>l.id===startId.replace(/^(case|quiz)-/,''));
+const direct=lessons.find(l=>l.id===startId.replace(/^(case|quiz|lab)-/,''));
 setTrack(direct?.track||'all');
 show(startId||state.last);
-if(startId)$('#lesson').scrollIntoView?.({block:'start'});
+if(startId)scrollToLesson(startId);
 $('#quiz-hub-btn').onclick=()=>{
   if(location.hash==='#quiz')$('#lesson').scrollIntoView?.({block:'start'});
   else location.hash='quiz';
