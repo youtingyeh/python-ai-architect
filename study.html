@@ -63,14 +63,10 @@
       <p>每課有 3 題選擇題，送出就能看詳解，全對才標為通過。書籤與成績分開儲存在這台裝置的瀏覽器。換裝置前請先備份進度。</p>
     </details>
     <details class="source-details">
-      <summary>教材來源｜AI 公開課、案例選文與 Lean 教材</summary>
-      <p><strong>Lean 第 126～139 課：</strong>前四章依 <a href="https://www.youtube.com/playlist?list=PLE79RW4azp80" target="_blank" rel="noopener">Myth 543《How LEAN Works?》</a>14 集主題與說明編排，搭配
-      <a href="https://lean-lang.org/theorem_proving_in_lean4/" target="_blank" rel="noopener">Theorem Proving in Lean 4</a>、
-      <a href="https://leanprover-community.github.io/mathematics_in_lean/" target="_blank" rel="noopener">Mathematics in Lean</a> 和 Mathlib 文件。第 5～14 章整合 Velleman、Dalhousie、Macbeth、清華大學、Glimpse of Lean 與滑鐵盧大學的公開教材，以及 AI 證明研究。各章末附選讀來源，正文、推演與測驗均可在站內完成。</p>
-      <p><strong>物理定律形式化 第 140～149 課與環境設定 第 150 課：</strong>在 Lean 分頁的最後 11 課（第 150 課教你在自己的電腦安裝 Lean 與 Mathlib），涵蓋單位、力學、相對論、電磁、熱力統計、量子、場論與其他領域。每課附可直接執行的 Python 範例（本站環境已實際執行）；課文中的 Lean 片段未在本站編譯，內容為入門與方法，不是 Physlib 的替代品。</p>
-      <p><strong>AI 進階 第 60～64 課（L4～L6）：</strong>接在 AI 課程之後，對照 AI 協作能力分級頁面補的五課：工作流程設計、產品維運、判準校準、自主運作邊界與自我改進、L1～L6 對照與證據清單。範例用假模型與模擬資料，只示範結構；讀完不等於取得任何等級。</p>
-      <p><strong>第 98～99 課（Claude Code 進階）：</strong>依 <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Claude Code 官方文件</a>（2026 年 12 月版）整理。產品指令與預設值常變動，操作時請以官方文件為準。</p>
-      <div class="table-wrap">
+      <summary>教材來源｜五門公開課骨架、其他主要參考與每課連結</summary>
+      <p>本站不是任何一門課的翻譯或搬運：<strong>下表五門公開課是 AI 課程的骨架</strong>，第二張表列出各課另外引用的官方文件、論文與標準。每課底部的「參考資料」列出該課實際使用的連結（全站約 482 筆、364 個不同網址、99 個網域，2026 年 12 月統計）。案例、數據與範例由本站另行設計並實際執行；Lean 片段未在本站編譯。我是依課程頁面、目錄與公開摘要理解這些來源，沒有逐支影片看完，細節請以原課程為準。</p>
+      <p><strong>本次補強（第 13、19、38、46、47、53 課）：</strong>回頭檢查上面五門課，把當時遺漏、現在其實需要的內容補成六堂新課，每課約 30 分鐘。檢查後<strong>決定沒有另開課</strong>的內容：D2L 的 RNN、GAN 與推薦系統（與目前課程主線關聯較弱，之後視需要再補）、Karpathy 的 backprop ninja 與 WaveNet（只在第 13 課提及）、李宏毅課程中與本站主線無關的專題。</p>
+      <p><strong>一、五門公開課（AI 課程骨架）</strong></p>
       <div class="table-wrap">
         <table class="source-table">
           <thead>
@@ -82,46 +78,135 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>吳恩達 Andrew Ng — AI For Everyone</strong></td>
-              <td><a href="https://www.coursera.org/learn/ai-for-everyone" target="_blank" rel="noopener">Coursera 課程 ↗</a></td>
-              <td><strong>第 1～2 課（起點與 AI 判斷）：</strong>AI 能做什麼、預測／分類／生成與規則系統的決策邊界、技術與商業盡職調查、Baseline 基準線、專案選擇與驗收標準</td>
+              <td><strong>吳恩達 Andrew Ng — AI For Everyone 與 Agentic AI</strong></td>
+              <td><a href="https://www.coursera.org/learn/ai-for-everyone" target="_blank" rel="noopener">AI For Everyone（Coursera） ↗</a><br><a href="https://landing.ai/wp-content/uploads/2018/12/AI-Transformation-Playbook-v8.pdf" target="_blank" rel="noopener">AI Transformation Playbook（PDF） ↗</a><br><a href="https://www.deeplearning.ai/courses/agentic-ai" target="_blank" rel="noopener">Agentic AI（DeepLearning.AI） ↗</a></td>
+              <td><strong>第 1～2 課（第 1～2 週：AI 判斷與專案選擇）：</strong>AI 能做什麼、預測／分類／生成與規則系統的決策邊界、技術與商業盡職調查、Baseline 基準線、驗收標準。<br><strong>第 53 課（第 3～4 週，本次補強）：</strong>轉型手冊五步驟、AI 團隊角色與常見失敗、偏見、對抗式攻擊、不當使用、工作與發展中經濟體，並以 WEF、IMF、ILO、Anthropic 的新資料更新。<br><strong>第 46 課（Agentic AI，本次補強）：</strong>規劃、反思、多代理協作與 A2A 協議。</td>
             </tr>
             <tr>
               <td><strong>李宏毅 — 機器學習與生成式 AI</strong></td>
               <td><a href="https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php" target="_blank" rel="noopener">生成式 AI 與機器學習導論 ↗</a><br><a href="https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php" target="_blank" rel="noopener">機器學習 2026 ↗</a></td>
-              <td><strong>第 5～7、9、17～19、36、39、41 課（模型訓練評估 &amp; 2025/2026 進階）：</strong>機器學習三步驟觀念、資料切分與洩漏、分類評估指標、過擬合診斷、Context Engineering 上下文工程、Agent Harness 外部驗證迴圈、KV Cache 與 Flash Attention 推論加速、後訓練對齊（RLHF/DPO/GRPO）與推理模型、多模態 VLM 與語音模型、Self-Improving 自我成長</td>
+              <td><strong>第 1、5～7、9、18～21、39、42、44 課（模型訓練評估與 2025／2026 進階）：</strong>機器學習三步驟觀念、資料切分與洩漏、分類評估指標、過擬合診斷、KV Cache 與 Flash Attention 推論加速、<strong>長輸入的注意力成本與 Context Rot（第 19 課，本次補強）</strong>、後訓練對齊（RLHF／DPO／GRPO）與推理模型、Self-Improving、多模態 VLM 與語音模型、Context Engineering、Agent Harness 外部驗證迴圈。</td>
             </tr>
             <tr>
               <td><strong>李沐等作者 —《動手學深度學習》</strong></td>
               <td><a href="https://zh.d2l.ai/" target="_blank" rel="noopener">中文互動教材 D2L ↗</a></td>
-              <td><strong>第 3～10 課 &amp; 第 14 課（模型基礎與訓練）：</strong>張量（Tensor）形狀與廣播機制、計算圖與自動微分（Autograd）、線性回歸與損失函數、Softmax 分類、多層感知機（MLP）與 PyTorch 訓練迴圈、正則化與早停、實驗可重現性、縮放點積自注意力機制</td>
+              <td><strong>第 3～10、13、15、38 課（模型基礎、訓練與影像）：</strong>張量形狀與廣播、自動微分、線性回歸與損失函數、Softmax 分類、多層感知機與 PyTorch 訓練迴圈、正則化與早停、實驗可重現性、數值穩定性與初始化（第 13 課）、縮放點積自注意力，以及<strong>卷積、ResNet、資料增廣與遷移學習（第 38 課，本次補強）</strong>。</td>
             </tr>
             <tr>
               <td><strong>Andrej Karpathy — Neural Networks: Zero to Hero</strong></td>
               <td><a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">官方課程網站 ↗</a><br><a href="https://github.com/karpathy/nn-zero-to-hero" target="_blank" rel="noopener">官方程式庫 ↗</a></td>
-              <td><strong>第 11～15、19 課（模型內部、語言模型與規模化訓練）：</strong>micrograd 純量反向傳播與鏈式法則、makemore Bigram 統計語言模型與 NLL 損失、UTF-8 與 BPE Tokenizer 演算法、Q/K/V 自注意力與 Causal Mask 因果遮罩、小型 GPT 架構與自回歸生成、BF16 混合精度／Warmup＋Cosine／RMSNorm／Scaling Laws</td>
+              <td><strong>第 11～16、20～21 課（模型內部、語言模型與規模化訓練）：</strong>micrograd 反向傳播、makemore Bigram 與 NLL、<strong>從 Bigram 到神經網路語言模型：嵌入查表、初始化、正規化與訓練診斷（第 13 課，本次補強）</strong>、UTF-8 與 BPE Tokenizer、Q/K/V 自注意力與因果遮罩、小型 GPT 與自回歸生成、BF16 混合精度／Warmup＋Cosine／RMSNorm／Scaling Laws。</td>
             </tr>
             <tr>
-              <td><strong>Microsoft — Generative AI for Beginners</strong></td>
+              <td><strong>Microsoft — Generative AI for Beginners 與 AI Agents for Beginners</strong></td>
               <td><a href="https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-TW/README.md" target="_blank" rel="noopener">繁體中文教材 ↗</a><br><a href="https://github.com/microsoft/generative-ai-for-beginners" target="_blank" rel="noopener">英文原始教材 ↗</a><br><a href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank" rel="noopener">AI Agents 延伸教材 ↗</a></td>
-              <td><strong>第 16、20～31、33～35、37～38、40、42～43、46、48 課（生成式 AI 應用完整 22 單元＋MCP 現代協議）：</strong>金鑰與後端代理架構、LLM 生成與幻覺機制、模型選型矩陣、負責任 AI、Prompt 結構、Few-Shot 與任務拆解、文字生成 API 容錯、多輪聊天狀態、向量搜尋、RAG 兩段式診斷、Function Calling 安全沙箱、AI UX、Prompt Injection 防禦、LLMOps 回歸評估、Model Card 與開源權重、微調 vs RAG 決策、SLM 量化部署、AI Agent 行動迴圈、影像生成驗收、Low-Code 取捨、Mistral 與 Meta 模型選型、MCP 工具協議與安全閘道</td>
+              <td><strong>第 17、22～33、35～37、40～41、43、45、48、51、54 課（生成式 AI 應用 22 單元＋MCP 現代協議）：</strong>金鑰與後端代理架構、LLM 生成與幻覺機制、模型選型矩陣、負責任 AI、Prompt 結構、Few-Shot 與任務拆解、文字生成 API 容錯、多輪聊天狀態、向量搜尋、RAG 兩段式診斷、Function Calling 安全沙箱、AI UX、Prompt Injection 防禦、LLMOps 回歸評估、Model Card 與開源權重、微調 vs RAG 決策、SLM 量化部署、AI Agent 行動迴圈、影像生成驗收、Low-Code 取捨、Mistral 與 Meta 模型選型、MCP 工具協議。<br><strong>第 46～47 課（AI Agents for Beginners，本次補強）：</strong>規劃、反思、多代理與 A2A、Agent 的四種記憶、記憶汙染與電腦操作 Agent 的沙箱。</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p><strong>Agent 案例選文：</strong>第 2、25、39～41、57 課另參考
-        <a href="https://x.com/addyosmani/status/2128026328871952420" target="_blank" rel="noopener">Addy Osmani 的目標與驗收方法</a>和
-        <a href="https://x.com/gregisenberg/status/2128546860163879229" target="_blank" rel="noopener">Greg Isenberg 的代理工作方法</a>。案例、數據與練習由本站另行設計。</p>
+      <p><strong>二、其他主要參考來源（依主題）</strong></p>
+      <div class="table-wrap">
+        <table class="source-table">
+          <thead>
+            <tr>
+              <th>來源類型</th>
+              <th>代表連結</th>
+              <th>主要課號</th>
+              <th>用途與提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Anthropic 工程文章、研究與開發文件</strong></td>
+              <td><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents ↗</a><br><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering ↗</a><br><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Multi-agent research system ↗</a><br><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool" target="_blank" rel="noopener">Memory tool 文件 ↗</a><br><a href="https://www.anthropic.com/research/anthropic-economic-index-january-2026-report" target="_blank" rel="noopener">Economic Index ↗</a></td>
+              <td>第 2、19、43～47、53、56、64、66～70 課</td>
+              <td>成功標準與評估、上下文工程、Agent 設計與多代理成本、工具設計、記憶與電腦操作、Agent 評估、AI 使用的經濟資料。</td>
+            </tr>
+            <tr>
+              <td><strong>Claude Code 官方文件</strong></td>
+              <td><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Best practices ↗</a><br><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills ↗</a><br><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Hooks ↗</a></td>
+              <td>第 56、104～105 課</td>
+              <td>CLAUDE.md、權限、Hooks、Skills、Subagents、MCP、排程與 worktrees；產品指令常變動，請以官方文件為準。</td>
+            </tr>
+            <tr>
+              <td><strong>AI 安全與攻擊分類：OWASP、MITRE ATLAS</strong></td>
+              <td><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications ↗</a><br><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/" target="_blank" rel="noopener">OWASP Top 10 for Agentic Applications ↗</a><br><a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS ↗</a><br><a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener">OWASP Cheat Sheet Series ↗</a></td>
+              <td>第 46～47、55～57、86～87、101～102 課</td>
+              <td>LLM 十大風險、Agent 十大風險（ASI01～ASI10）、AI 攻擊戰術與技術、提示注入防護、授權與上傳等一般網站安全。</td>
+            </tr>
+            <tr>
+              <td><strong>法規、標準與內容來源：NIST、歐盟、台灣、C2PA</strong></td>
+              <td><a href="https://www.nist.gov/itl/AI-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF ↗</a><br><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener">NIST AI 600-1 ↗</a><br><a href="https://www.euai-act.com/articles/eu-ai-act-digital-omnibus-2026" target="_blank" rel="noopener">歐盟 AI 法案數位綜合方案整理 ↗</a><br><a href="https://www.president.gov.tw/File/Doc/80165b6d-cb49-4b49-952f-56e1e6abe51b" target="_blank" rel="noopener">總統府公報｜人工智慧基本法 ↗</a><br><a href="https://c2pa.org/wp-content/uploads/sites/33/2026/07/Use-of-Content-Credentials-to-Identify-Synthetic-and-Non-Synthetic-Content.pdf" target="_blank" rel="noopener">C2PA 內容憑證白皮書 ↗</a></td>
+              <td>第 52～53 課</td>
+              <td>風險管理框架、生成式 AI 設定檔、法規分級與義務時程、個資與著作權、內容來源憑證。本站不是法律意見。</td>
+            </tr>
+            <tr>
+              <td><strong>勞動與經濟：WEF、IMF、ILO、Anthropic Economic Index</strong></td>
+              <td><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/" target="_blank" rel="noopener">WEF Future of Jobs 2025 ↗</a><br><a href="https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity." target="_blank" rel="noopener">IMF 2024 ↗</a><br><a href="https://www.ilo.org/publications/generative-ai-and-jobs-2025-update" target="_blank" rel="noopener">ILO 2025 更新 ↗</a><br><a href="https://www.anthropic.com/research/economic-index-march-2026-report" target="_blank" rel="noopener">Anthropic 2026 年 3 月報告 ↗</a></td>
+              <td>第 53 課</td>
+              <td>職缺預期、AI 暴露比例、職業暴露等級與平台使用資料；口徑不同，不能混讀，引用請回原報告。</td>
+            </tr>
+            <tr>
+              <td><strong>營運、架構與大規模訓練</strong></td>
+              <td><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/" target="_blank" rel="noopener">OpenTelemetry GenAI 語意慣例 ↗</a><br><a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/" target="_blank" rel="noopener">Kubernetes Basics ↗</a><br><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener">Google SRE Book ↗</a><br><a href="https://c4model.com/" target="_blank" rel="noopener">C4 model ↗</a><br><a href="https://cs336.stanford.edu" target="_blank" rel="noopener">Stanford CS336 ↗</a></td>
+              <td>第 49～50、63、65、93～94、103 課</td>
+              <td>可觀測性、叢集概念、SLO 與過載、架構圖、GPU 與大規模訓練的查證資源。</td>
+            </tr>
+            <tr>
+              <td><strong>論文與預印本（arXiv、期刊）</strong></td>
+              <td><a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv ↗</a><br><a href="https://arxiv.org/abs/1412.6572" target="_blank" rel="noopener">Goodfellow 等：對抗樣本 ↗</a><br><a href="https://arxiv.org/abs/2309.02427" target="_blank" rel="noopener">CoALA：語言代理的認知架構 ↗</a></td>
+              <td>第 13、19、34、38、44、46～47、53、68～69 課</td>
+              <td>AI 課程引用的論文，例如 Bengio 2003、He 2015、Lost in the Middle、RULER、StreamingLLM、Mamba、ResNet、ViT、CLIP、OSWorld、MemGPT；量子與 Lean 課另有 arXiv 與期刊論文，各課「參考資料」分別列出。</td>
+            </tr>
+            <tr>
+              <td><strong>本機 AI</strong></td>
+              <td><a href="https://machinelearning.apple.com/research/mlx-distributed-inference" target="_blank" rel="noopener">Apple MLX 分散式推論 ↗</a><br><a href="https://support.apple.com/128107" target="_blank" rel="noopener">Mac Studio 技術規格 ↗</a><br><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Qwen 模型卡 ↗</a></td>
+              <td>第 59～60 課</td>
+              <td>記憶體預算、MLX 軟體棧、量化與模型卡；硬體與模型更新快，請查最新規格。</td>
+            </tr>
+            <tr>
+              <td><strong>程式設計課的官方文件</strong></td>
+              <td><a href="https://docs.python.org/3/" target="_blank" rel="noopener">Python ↗</a><br><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN ↗</a><br><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener">FastAPI ↗</a><br><a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener">PostgreSQL ↗</a><br><a href="https://docs.docker.com/" target="_blank" rel="noopener">Docker ↗</a></td>
+              <td>第 71～105 課</td>
+              <td>Python、前端、API、資料庫、Docker、測試、版本控制、安全與部署；各課底部列出實際引用的頁面。</td>
+            </tr>
+            <tr>
+              <td><strong>量子課的官方教材與公告</strong></td>
+              <td><a href="https://quantum.cloud.ibm.com/learning" target="_blank" rel="noopener">IBM Quantum Learning ↗</a><br><a href="https://quantum.cloud.ibm.com/docs" target="_blank" rel="noopener">Qiskit 文件 ↗</a><br><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST 後量子密碼 ↗</a></td>
+              <td>第 106～131 課</td>
+              <td>基礎、演算法、機器學習、硬體與錯誤更正、後量子密碼，以及廠商與期刊的近期發表；廠商公告屬於宣稱，需與同儕審查區分。</td>
+            </tr>
+            <tr>
+              <td><strong>Lean 與形式化教材</strong></td>
+              <td><a href="https://lean-lang.org/theorem_proving_in_lean4/" target="_blank" rel="noopener">Theorem Proving in Lean 4 ↗</a><br><a href="https://leanprover-community.github.io/mathematics_in_lean/" target="_blank" rel="noopener">Mathematics in Lean ↗</a><br><a href="https://physlib.io" target="_blank" rel="noopener">Physlib ↗</a><br><a href="https://lean-lang.org/install/" target="_blank" rel="noopener">Lean 安裝 ↗</a></td>
+              <td>第 132～156 課</td>
+              <td>語言與策略、數學形式化、物理定律形式化與環境設定。</td>
+            </tr>
+            <tr>
+              <td><strong>AI 協作能力分級（L1～L6）</strong></td>
+              <td><a href="https://ai.sat.cool/assessment" target="_blank" rel="noopener">ai.sat.cool 分級說明 ↗</a></td>
+              <td>第 66～70 課</td>
+              <td>L4～L6 五課的對照依據；本站只示範結構，讀完不等於取得任何等級。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Lean 第 132～145 課：</strong>前四章依 <a href="https://www.youtube.com/playlist?list=PLE79RW4azp80" target="_blank" rel="noopener">Myth 543《How LEAN Works?》</a> 14 集主題與說明編排，搭配 <a href="https://lean-lang.org/theorem_proving_in_lean4/" target="_blank" rel="noopener">Theorem Proving in Lean 4</a>、<a href="https://leanprover-community.github.io/mathematics_in_lean/" target="_blank" rel="noopener">Mathematics in Lean</a> 和 Mathlib 文件。第 5～14 章整合 Velleman、Dalhousie、Macbeth、清華大學、Glimpse of Lean 與滑鐵盧大學的公開教材，以及 AI 證明研究。各章末附選讀來源，正文、推演與測驗均可在站內完成。</p>
+      <p><strong>物理定律形式化 第 146～155 課與環境設定 第 156 課：</strong>在 Lean 分頁的最後 11 課（第 156 課教你在自己的電腦安裝 Lean 與 Mathlib），涵蓋單位、力學、相對論、電磁、熱力統計、量子、場論與其他領域。每課附可直接執行的 Python 範例（本站環境已實際執行）；課文中的 Lean 片段未在本站編譯，內容為入門與方法，不是 Physlib 的替代品。</p>
+      <p><strong>AI 進階 第 66～70 課（L4～L6）：</strong>接在 AI 課程之後，對照 AI 協作能力分級頁面補的五課：工作流程設計、產品維運、判準校準、自主運作邊界與自我改進、L1～L6 對照與證據清單。範例用假模型與模擬資料，只示範結構；讀完不等於取得任何等級。</p>
+      <p><strong>第 104～105 課（Claude Code 進階）：</strong>依 <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Claude Code 官方文件</a>（2026 年 12 月版）整理。產品指令與預設值常變動，操作時請以官方文件為準。</p>
+      <p><strong>Agent 案例選文：</strong>第 2、27、42～44、63 課另參考 <a href="https://x.com/addyosmani/status/2128026328871952420" target="_blank" rel="noopener">Addy Osmani 的目標與驗收方法</a> 和 <a href="https://x.com/gregisenberg/status/2128546860163879229" target="_blank" rel="noopener">Greg Isenberg 的代理工作方法</a>。案例、數據與練習由本站另行設計。</p>
     </details>
   </section>
 
   <section class="dashboard">
     <div class="progress-box">
       <div class="progress-stats">
-        <b id="count">0 / 150 課通過</b>
+        <b id="count">0 / 156 課通過</b>
         <span id="track-counts" class="track-stat"></span>
       </div>
-      <progress id="progress" max="150" value="0"></progress>
+      <progress id="progress" max="156" value="0"></progress>
     </div>
     <button id="quiz-hub-btn" type="button">🧠 自我測驗區</button>
     <button id="export" type="button">備份進度</button>

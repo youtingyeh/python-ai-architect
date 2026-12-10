@@ -1,13 +1,13 @@
 # 自學講堂｜AI、程式設計、量子電腦與 Lean
 
-[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 150 課、450 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，課號依 2026-12-09 重排後的順序編號；網址、書籤與成績以課程代號為準，照舊沿用。
+[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 156 課、468 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，課號依 2026-12-09 重排後的順序編號；網址、書籤與成績以課程代號為準，照舊沿用。
 
 | 板塊 | 課數 | 課號 |
 | --- | ---: | --- |
-| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 64 | 1–64 |
-| [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 35 | 65–99 |
-| [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 26 | 100–125 |
-| [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 126–150 |
+| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 70 | 1–70 |
+| [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 35 | 71–105 |
+| [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 26 | 106–131 |
+| [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 132–156 |
 
 ## Lean 4：十四章數學證明與應用
 

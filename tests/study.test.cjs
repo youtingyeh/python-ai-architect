@@ -1,21 +1,21 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{parseHTML}=require('linkedom');
 function boot(){const {window}=parseHTML(fs.readFileSync('study.html','utf8')),saved={};for(const id of ['stage','search'])Object.defineProperty(window.document.querySelector('#'+id),'value',{value:'',writable:true});const ctx={window,document:window.document,location:{hash:''},localStorage:{getItem:()=>null,setItem:(k,v)=>saved[k]=v},Blob,URL,setTimeout,confirm:()=>true};vm.createContext(ctx);for(const n of ['study-data.js','glossary.js','study.js'])vm.runInContext(fs.readFileSync(n,'utf8'),ctx);return {window,ctx,saved,d:window.document};}
-test('all 150 reading lessons render with AI-first order, 30-minute reading depth, examples, and valid questions',()=>{
+test('all 156 reading lessons render with AI-first order, 30-minute reading depth, examples, and valid questions',()=>{
   const {window,ctx,d}=boot();
-  assert.equal(window.STUDY.length,150);
-  // Order: AI track (59 + 5 advanced adv lessons = 64) first, then programming (35), quantum (26), lean (14) then physics (10) and setup (track lean); numbering follows this order.
-  for(let i=0;i<64;i++)assert.equal(window.STUDY[i].track,'ai',`Lesson ${i+1} (${window.STUDY[i].id}) should be AI track`);
-  for(let i=64;i<99;i++)assert.equal(window.STUDY[i].track,'programming',`Lesson ${i+1} (${window.STUDY[i].id}) should be programming track`);
-  for(let i=99;i<125;i++)assert.equal(window.STUDY[i].track,'quantum',`Lesson ${i+1} (${window.STUDY[i].id}) should be quantum track`);
-  assert.deepEqual(Array.from(window.STUDY.slice(125,139),l=>l.id),Array.from({length:14},(_,i)=>'lean'+(i+1)));
-  assert.deepEqual(Array.from(window.STUDY.slice(139,149),l=>l.id),Array.from({length:10},(_,i)=>'phys'+(i+1)));
-  for(let i=139;i<149;i++)assert.equal(window.STUDY[i].track,'lean');
-  assert.equal(window.STUDY[149].id,'setup1');assert.equal(window.STUDY[149].track,'lean');
-  assert.deepEqual(Array.from(window.STUDY.slice(59,64),l=>l.id),Array.from({length:5},(_,i)=>'adv'+(i+1)));
-  for(let i=59;i<64;i++)assert.equal(window.STUDY[i].track,'ai');
+  assert.equal(window.STUDY.length,156);
+  // Order: AI track (65 lessons incl. res1, then 5 advanced adv lessons = 70) first, then programming (35), quantum (26), lean (14) then physics (10) and setup (track lean); numbering follows this order.
+  for(let i=0;i<70;i++)assert.equal(window.STUDY[i].track,'ai',`Lesson ${i+1} (${window.STUDY[i].id}) should be AI track`);
+  for(let i=70;i<105;i++)assert.equal(window.STUDY[i].track,'programming',`Lesson ${i+1} (${window.STUDY[i].id}) should be programming track`);
+  for(let i=105;i<131;i++)assert.equal(window.STUDY[i].track,'quantum',`Lesson ${i+1} (${window.STUDY[i].id}) should be quantum track`);
+  assert.deepEqual(Array.from(window.STUDY.slice(131,145),l=>l.id),Array.from({length:14},(_,i)=>'lean'+(i+1)));
+  assert.deepEqual(Array.from(window.STUDY.slice(145,155),l=>l.id),Array.from({length:10},(_,i)=>'phys'+(i+1)));
+  for(let i=145;i<155;i++)assert.equal(window.STUDY[i].track,'lean');
+  assert.equal(window.STUDY[155].id,'setup1');assert.equal(window.STUDY[155].track,'lean');
+  assert.deepEqual(Array.from(window.STUDY.slice(65,70),l=>l.id),Array.from({length:5},(_,i)=>'adv'+(i+1)));
+  for(let i=65;i<70;i++)assert.equal(window.STUDY[i].track,'ai');
   assert.equal(window.STUDY[0].id,'ext-orientation');
-  assert.equal(window.STUDY[64].id,'w1');
-  assert.equal(window.STUDY[99].id,'w41');
+  assert.equal(window.STUDY[70].id,'w1');
+  assert.equal(window.STUDY[105].id,'w41');
   let count=0;
   for(const l of window.STUDY){
     ctx.location.hash='#'+l.id;
@@ -45,7 +45,7 @@ test('all 150 reading lessons render with AI-first order, 30-minute reading dept
     const quizHtml=Array.from(d.querySelectorAll('.quiz')).map(el=>el.innerHTML.replace(/<code[\s\S]*?<\/code>/g,'')).join(' ');
     assert.equal(/\\[a-zA-Z]+|\$[^$\n]+\$|\$|\{,\}|```/.test(quizHtml),false,`Lesson ${l.id} quiz has unrendered math, {,}, raw $, or raw code fence`);
   }
-  assert.equal(count,450);
+  assert.equal(count,468);
 });
 test('grading provides explanation and changing answer invalidates passed state',()=>{
   const {window,ctx,d,saved}=boot();
@@ -74,7 +74,7 @@ test('quiz hub lists every lesson; term tooltips, code blocks, quotes, and math 
   const {window,ctx,d}=boot();
   ctx.location.hash='#quiz';
   window.dispatchEvent(new window.Event('hashchange'));
-  assert.equal(d.querySelectorAll('.quiz-hub a').length,150);
+  assert.equal(d.querySelectorAll('.quiz-hub a').length,156);
   ctx.location.hash='#ext-tensor';
   window.dispatchEvent(new window.Event('hashchange'));
   assert.ok(d.querySelectorAll('.lesson-prose .term').length>0);
@@ -130,7 +130,7 @@ test('subject routes keep original numbers and keep both pagers within a subject
   const {window,ctx,d}=boot();
   const go=hash=>{ctx.location.hash=hash;window.dispatchEvent(new window.Event('hashchange'));};
   const ids=new Set();
-  for(const [track,count,first] of [['ai',64,'ext-orientation'],['programming',35,'w1'],['quantum',26,'w41'],['lean',25,'lean1']]){
+  for(const [track,count,first] of [['ai',70,'ext-orientation'],['programming',35,'w1'],['quantum',26,'w41'],['lean',25,'lean1']]){
     const href=d.querySelector('.subjects [data-open="'+track+'"]').getAttribute('href');
     assert.equal(href,'#'+first);
     d.querySelector('button[data-track="'+track+'"]').click();
@@ -147,7 +147,7 @@ test('subject routes keep original numbers and keep both pagers within a subject
     go('#quiz-'+links.at(-1).slice(1));
     assert.ok(d.querySelector('#next').disabled);
   }
-  assert.equal(ids.size,150);
+  assert.equal(ids.size,156);
   go('#w36');
   d.querySelector('#next').click();
   assert.equal(ctx.location.hash,'loc3');
