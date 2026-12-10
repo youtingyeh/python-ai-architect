@@ -67,7 +67,7 @@ QuEra、Harvard、MIT 發表預印本，展示專為中性原子設計的 qLDPC 
 - 目前是預印本，尚未經過同行評審。
 
 **五、產業動態（公司公告）**
-Google 在 2026 年 3 月成立中性原子團隊，與超導並行；Atom Computing 與 Microsoft 合作，展示超過 1,000 顆原子的系統；Infleqtion 宣布用 80 個實體量子位元糾纏出 30 個邏輯量子位元；Pasqal 與 NVIDIA CUDA-Q 整合，讓中性原子處理器和 GPU 一起排程（第 113 課）。
+Google 在 2026 年 3 月成立中性原子團隊，與超導並行；Atom Computing 與 Microsoft 合作，展示超過 1,000 顆原子的系統；Infleqtion 宣布用 80 個實體量子位元糾纏出 30 個邏輯量子位元；Pasqal 與 NVIDIA CUDA-Q 整合，讓中性原子處理器和 GPU 一起排程（第 118 課）。
 
 @section 優勢、挑戰與尚未解決的問題
 **優勢**

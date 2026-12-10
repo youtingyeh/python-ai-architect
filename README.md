@@ -4,10 +4,10 @@
 
 | 板塊 | 課數 | 課號 |
 | --- | ---: | --- |
-| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 64 | 1–59、146–150 |
-| [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 35 | 60–94 |
-| [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 26 | 95–120 |
-| [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 121–145 |
+| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 64 | 1–64 |
+| [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 35 | 65–99 |
+| [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 26 | 100–125 |
+| [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 126–150 |
 
 ## Lean 4：十四章數學證明與應用
 

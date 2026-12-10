@@ -5,15 +5,15 @@
 ## 進行中的工作（最新狀態寫在這裡）
 - 2026-12-09：第 25 課會議紀錄小節補上 Osmani 寫作審稿案例與 summary-review 三選一練習。章末 refs 收錄原文，練習即時回饋、不寫入成績；原章節索引與測驗不變。
 - 2026-12-09：在 Claude 的文字、圖解與四個互動示範（0fe860e）之上，加入 Lean 13 的 Z/X/Y 量測實驗與 Lean 14 的 CNOT／獨立副本比較。可直接開 study.html#lab-lean13、#lab-lean14。課數與題庫版本不變。互動介面在 study.js、route.css；章末證明與來源在 scripts/study-data.orig.js。noSharedCloner 驗證重疊量平方在守恆與乘積規則下的推論，不含一般量子通道的形式化。修改時先拉取最新 main，再重建資料、跑 npm test 與 scripts/check_lean.py；勿用舊版 study-data.js 覆蓋精簡稿。
-- 2026-12-08：新增 Lean 5–14（第 125～134 課），現為 AI 51、程式設計 33、量子電腦 26、Lean 14，共 124 課 372 題。原 114 課資料和 quizVersion 逐項相同。新章在 rewrite/lean5.txt 至 lean14.txt，標題、來源、navName、推演和試題在 scripts/study-data.orig.js。正文含 Lean 4.36.0 的步驟前狀態，章末互動顯示指令後狀態；更新證明時一併對照。重建用 python scripts/build_rewrite.py；執行 python scripts/check_lean.py /path/to/lean 以及 npm test。測過 390 與 1366 px 的導覽、推演、書籤、選擇題與計分。量子章只以核心庫檢查文內明列的簡化模型，不宣稱完整形式化一般量子通道。
-- 2026-12-07：現有 114 課，依 track 分為 ai（1–47、81–84）、programming（48–80）、quantum（85–110）、lean（111–114）。課號和舊題版號保留，前後課與測驗依板塊排序。第 121～124 課對應《How LEAN Works?》第 1–4、5–7、8–10、11–14 集，正文原稿在 rewrite/lean1.txt 至 lean4.txt。proofSteps 的指令、狀態與 walkthrough 同序，為站內分步示範。重建後可用 python scripts/check_lean.py /path/to/lean 檢查 51 段正文及 8 段章末程式（Lean 4.36.0）；外部大型專案為文件導讀。24 項測試通過，另以 390、768、1366px 驗證分區、步驟、答題及續讀。以下為歷史紀錄。
+- 2026-12-08：新增 Lean 5–14（第 130～139 課），現為 AI 51、程式設計 33、量子電腦 26、Lean 14，共 124 課 372 題。原 114 課資料和 quizVersion 逐項相同。新章在 rewrite/lean5.txt 至 lean14.txt，標題、來源、navName、推演和試題在 scripts/study-data.orig.js。正文含 Lean 4.36.0 的步驟前狀態，章末互動顯示指令後狀態；更新證明時一併對照。重建用 python scripts/build_rewrite.py；執行 python scripts/check_lean.py /path/to/lean 以及 npm test。測過 390 與 1366 px 的導覽、推演、書籤、選擇題與計分。量子章只以核心庫檢查文內明列的簡化模型，不宣稱完整形式化一般量子通道。
+- 2026-12-07：現有 114 課，依 track 分為 ai（1–47、81–84）、programming（48–80）、quantum（85–110）、lean（111–114）。課號和舊題版號保留，前後課與測驗依板塊排序。第 126～129 課對應《How LEAN Works?》第 1–4、5–7、8–10、11–14 集，正文原稿在 rewrite/lean1.txt 至 lean4.txt。proofSteps 的指令、狀態與 walkthrough 同序，為站內分步示範。重建後可用 python scripts/check_lean.py /path/to/lean 檢查 51 段正文及 8 段章末程式（Lean 4.36.0）；外部大型專案為文件導讀。24 項測試通過，另以 390、768、1366px 驗證分區、步驟、答題及續讀。以下為歷史紀錄。
 - 2026-12-06：網站共 110 課，另有[錯題導讀跨課案例](https://youtingyeh.github.io/python-ai-architect/study.html#case-ext-project-choice)。依 Addy Osmani、Greg Isenberg 的兩篇選文，把選題、任務交代、分工、記憶、評測、去留決策分別接在第 2、25、40、39、41、57 課的最後。六段共約 9,200 字，課內與連讀共用正文，數據均為教學假設；六題獨立練習不改原測驗版本、成績或續讀位置。建置時 `rewrite/<id>.txt` 的 `@case` 同時是一般課文小節，需搭配 `scripts/study-data.orig.js` 的 `caseQuiz`，網址為 `study.html#case-<id>`。本機 22 項測試通過，已在 390、1024、1366px 檢查案例版面及答題換頁。
-- 2026-11-27 23:45：使用者要求把課程擴充到至少 100 課，新增「量子計算專題」（第 97 課起，id 用 `q1`、`q2`…），內容參考 IBM「Quantum Machine Learning with Qiskit」、openHPI「Quantum Machine Learning」、GitHub「Learn-Quantum-Machine-Learning」，以及 2024～2026 的權威論文與綜述。可與 AI 無關。
-- 課程規劃（stage「量子計算專題」，track 用 `eng`，課號 87 起）：q1 數學語言｜q2 單一量子位元與布洛赫球｜q3 多量子位元與糾纏｜q4 測量、隱形傳態、混合態｜q5 Deutsch–Jozsa／Bernstein–Vazirani｜q6 Grover｜q7 QFT 與相位估計｜q8 Shor 與資源估計（Gidney 2025：<100 萬雜訊量子位元、約一週）｜q9 雜訊與 NISQ、錯誤緩解｜q10 錯誤更正（Willow 2024 低於門檻、d=7 每輪 0.143%）｜q11 硬體平台（含 Harvard/MIT 3000 原子連續運作，Nature 2025）｜q12 VQE／QAOA｜q13 QML I（編碼、變分分類器、data re-uploading、參數平移）｜q14 QML II（核方法、QGAN、貧瘠高原、去量子化）｜q15 量子優勢現況（Quantum Echoes 2025 可驗證優勢）｜q16 量子密碼學（BB84 QKD、量子隨機數、QKD vs PQC；使用者 23:46 追加要求）｜q17（第 113 課）各大量子電腦陣營：領導者、進展、優勢與比較（使用者 23:52 追加；資料查到 2026-11，含 IBM Nighthawk/Loon 與 2026-07 量子優勢示範、Google Willow+中性原子團隊 2026-03、Quantinuum Helios 98 位元 99.921%、IonQ 99.99%、QuEra/Harvard、Atom Computing、Infleqtion、PsiQuantum、Xanadu、Microsoft Majorana 2（2026-06，公司宣稱）、AWS Ocelot、D-Wave、祖沖之 3.0、Diraq/imec）
+- 2026-11-27 23:45：使用者要求把課程擴充到至少 100 課，新增「量子計算專題」（第 102 課起，id 用 `q1`、`q2`…），內容參考 IBM「Quantum Machine Learning with Qiskit」、openHPI「Quantum Machine Learning」、GitHub「Learn-Quantum-Machine-Learning」，以及 2024～2026 的權威論文與綜述。可與 AI 無關。
+- 課程規劃（stage「量子計算專題」，track 用 `eng`，課號 87 起）：q1 數學語言｜q2 單一量子位元與布洛赫球｜q3 多量子位元與糾纏｜q4 測量、隱形傳態、混合態｜q5 Deutsch–Jozsa／Bernstein–Vazirani｜q6 Grover｜q7 QFT 與相位估計｜q8 Shor 與資源估計（Gidney 2025：<100 萬雜訊量子位元、約一週）｜q9 雜訊與 NISQ、錯誤緩解｜q10 錯誤更正（Willow 2024 低於門檻、d=7 每輪 0.143%）｜q11 硬體平台（含 Harvard/MIT 3000 原子連續運作，Nature 2025）｜q12 VQE／QAOA｜q13 QML I（編碼、變分分類器、data re-uploading、參數平移）｜q14 QML II（核方法、QGAN、貧瘠高原、去量子化）｜q15 量子優勢現況（Quantum Echoes 2025 可驗證優勢）｜q16 量子密碼學（BB84 QKD、量子隨機數、QKD vs PQC；使用者 23:46 追加要求）｜q17（第 118 課）各大量子電腦陣營：領導者、進展、優勢與比較（使用者 23:52 追加；資料查到 2026-11，含 IBM Nighthawk/Loon 與 2026-07 量子優勢示範、Google Willow+中性原子團隊 2026-03、Quantinuum Helios 98 位元 99.921%、IonQ 99.99%、QuEra/Harvard、Atom Computing、Infleqtion、PsiQuantum、Xanadu、Microsoft Majorana 2（2026-06，公司宣稱）、AWS Ocelot、D-Wave、祖沖之 3.0、Diraq/imec）
 - 進度（2026-11-28）：q1–q17 已全部註冊於 study-data.orig.js，網站共 103 課；測試已同步（21 項全過）。每課已補「常見疑問」「延伸練習」，q6／q7／q12 另加「觀念串連」，UI 閱讀時間約 24～33 分鐘。若要再加長，可在 `@section 動動腦` 前插入新段落（工具：/home/claude/tools/insert.py 的做法即是如此）。
-- 2026-11-28 中午：使用者要求「各陣營要有論文依據，依量子電腦種類每章介紹一種，找最經典論文並加上最新成果」。已新增 q18–q24（第 114～120 課）：q18 超導、q19 離子阱、q20 中性原子、q21 光子、q22 半導體自旋、q23 拓撲與玻色子、q24 量子退火。每課結構：開場→經典論文（附期刊卷期）→原理→里程碑→2025～2026 最新成果（標明同行評審／預印本／公司公告）→優勢與挑戰→和 AI 一起做→常見疑問→延伸論文閱讀路線與練習→動動腦→重點整理。程式在 /home/claude/tools/q_code.py、測驗在 q_meta.py（工具不在 repo 內；如需重建，請直接編輯 scripts/study-data.orig.js 中對應 id 的 example/solution/quiz）。網站共 110 課，21 項測試全過。
+- 2026-11-28 中午：使用者要求「各陣營要有論文依據，依量子電腦種類每章介紹一種，找最經典論文並加上最新成果」。已新增 q18–q24（第 119～125 課）：q18 超導、q19 離子阱、q20 中性原子、q21 光子、q22 半導體自旋、q23 拓撲與玻色子、q24 量子退火。每課結構：開場→經典論文（附期刊卷期）→原理→里程碑→2025～2026 最新成果（標明同行評審／預印本／公司公告）→優勢與挑戰→和 AI 一起做→常見疑問→延伸論文閱讀路線與練習→動動腦→重點整理。程式在 /home/claude/tools/q_code.py、測驗在 q_meta.py（工具不在 repo 內；如需重建，請直接編輯 scripts/study-data.orig.js 中對應 id 的 example/solution/quiz）。網站共 110 課，21 項測試全過。
 
-- **最後更新時間**：2026-11-28 中午 (UTC+8)，第 97～120 課完成並部署
+- **最後更新時間**：2026-11-28 中午 (UTC+8)，第 102～125 課完成並部署
 - **GitHub 儲存庫**：`https://github.com/youtingyeh/python-ai-architect`（`main` 最新 Commit：`4dd1d502dfed3c979a6647f43cea51e2f4fd0481`）
 - **GitHub Pages 線上網站**：`https://youtingyeh.github.io/python-ai-architect/study.html`
 - **Google Drive 雲端資料夾**：`Antigravity/python-ai-architect`（Folder ID: `1RRsAeWhZ3v4wfF4m-MlzQqdIM2I2wwfc`）
@@ -26,29 +26,29 @@
 | 範圍 | 課號 | 原始檔 |
 |---|---|---|
 | AI 主線 | 第 1～31、33～43、46、48、55～57 課 | `ext-*`、`ms-lesson-*`、`w34`～`w36`（詳見 Antigravity 前一版交接） |
-| 後續工程延伸 | 第 60～92 課 | `w1`～`w33` |
-| **【新增】AI 資安與量子前沿** | **第 49～52、95～96 課** | **`w37`～`w42`**（stage：`後續延伸：AI 資安與量子前沿`，track：`eng`） |
+| 後續工程延伸 | 第 65～97 課 | `w1`～`w33` |
+| **【新增】AI 資安與量子前沿** | **第 49～52、100～101 課** | **`w37`～`w42`**（stage：`後續延伸：AI 資安與量子前沿`，track：`eng`） |
 
 ### 新增的 6 課
 - 第 49 課 `w37`：AI 應用資安：OWASP LLM 十大風險（2025 版，提醒讀者查看 2026 新版）
 - 第 50 課 `w38`：提示注入與 Agent 權限防護（致命三件套、最小權限、人工確認、隔離模式、紅隊回歸測試）
 - 第 51 課 `w39`：MITRE ATLAS 與 AI 紅隊測試（規避／投毒／竊取／濫用四大類）
 - 第 52 課 `w40`：用 AI 做資安防守（SOC、告警疲勞、異常偵測 ＋ LLM 摘要、學習資源）
-- 第 95 課 `w41`：量子計算白話入門與後量子密碼（干涉、邏輯量子位元、Shor、NIST IR 8547：2030 不建議／2035 不允許）
-- 第 96 課 `w42`：量子與 AI（AlphaQubit／AlphaQubit 2、AlphaTensor-Quantum、Quantinuum×Hiverge Hive、量子機器學習現況、Qiskit／PennyLane 學習資源）
+- 第 100 課 `w41`：量子計算白話入門與後量子密碼（干涉、邏輯量子位元、Shor、NIST IR 8547：2030 不建議／2035 不允許）
+- 第 101 課 `w42`：量子與 AI（AlphaQubit／AlphaQubit 2、AlphaTensor-Quantum、Quantinuum×Hiverge Hive、量子機器學習現況、Qiskit／PennyLane 學習資源）
 
 每課都有：課文（rewrite/w3x.txt）、可執行的 Python 範例與參考實作、5 步逐步拆解、3 題測驗（答案位置已平衡）。UI 預估閱讀時間 27～30 分鐘。
 
 ### 「和 AI 一起做」段落（使用者要求：實務課要教如何與 AI 互動合作，而非單純技術）
-- 第 49～52、60～92、95～96 課（`w1`～`w33`、`w37`～`w42`）**每課都新增一節** `@section 和 AI 一起做：……`，放在「動動腦」之前。
+- 第 49～52、65～97、100～101 課（`w1`～`w33`、`w37`～`w42`）**每課都新增一節** `@section 和 AI 一起做：……`，放在「動動腦」之前。
 - 內容固定包含：適合交給 AI 的事、一段範例提示（code block）、怎麼檢查 AI 的產出、哪些判斷不能交給 AI。
 - 交叉引用使用目前的課號（AI 主線 1～47、工程 48～80、新課 81～86）。
 
 ### 其他本輪修改
 - `study.html`：課程安排說明、計數器與篩選按鈕改為 86／39。
-- `tests/study.test.cjs`：改為驗證 86 課，並檢查第 49～52、95～96 課為 `w37`～`w42`。
+- `tests/study.test.cjs`：改為驗證 86 課，並檢查第 49～52、100～101 課為 `w37`～`w42`。
 - `tests/review-regressions.test.cjs`：新課的範例與參考實作加入 Python 實際執行測試。
-- `README.md`：加入第 49～52、95～96 課與「和 AI 一起做」說明。
+- `README.md`：加入第 49～52、100～101 課與「和 AI 一起做」說明。
 - `npm test`：21 項全部通過。
 
 ---
@@ -65,7 +65,7 @@
 
 ## 3. 後續可選方向（尚未執行）
 
-1. 把第 49～52、95～96 課中閱讀時間 27 分鐘的幾課（w38、w39、w40）再補到 30 分鐘。
+1. 把第 49～52、100～101 課中閱讀時間 27 分鐘的幾課（w38、w39、w40）再補到 30 分鐘。
 2. 第 1～31、33～43、46、48、55～57 課（AI 主線）目前**沒有**加「和 AI 一起做」段落（使用者這次只要求實務工程課與新課）；若使用者需要，可比照加入。
 3. Antigravity 前一版交接列出的選項仍有效：首屏效能（study-data.js 已約 2.1 MB，可改按需載入）、清理舊版轉址資產。
 4. 量子與資安領域變化快：OWASP 2026 版清單、NIST 後續簽章演算法、量子硬體里程碑，建議每季複查課文中的數字與時程。
@@ -77,7 +77,7 @@
 1. 接手開場：「請用 gdrive 讀取我 Google 雲端硬碟 `Antigravity/python-ai-architect` 資料夾內最新的交接檔（本檔），或直接抓 GitHub `youtingyeh/python-ai-architect` 最新 `main`，接續專案。」
 2. **使用者不會讓兩個 AI 同時運作**：輪到你時，代表前一個 AI 的額度已用完，直接從 GitHub 最新版接著做；發現前一位的錯誤，確認後直接修正。
 3. **算力保護**：完成階段性修改、或察覺額度快用完前，**優先**把最新交接檔、`study-data.js` 與專案壓縮包同步到 Google Drive `Antigravity/python-ai-architect`。
-- 2026-12-01 全站檢查：21 項測試通過、CI 正常；逐一核對 1,037 處「第 N 課」交叉引用，修正 5 處（w28、w30、q3 的自我引用，w10 把「重試」誤指第 61 課改為第 28 課，ms-lesson-00 的「第 00 課」改為「對應課程的第 00 課」）；抽查新課 DOI（Willow、Aurora、Ocelot、6100 原子）皆正確。GitHub 寄來的 886dd03 失敗通知是 11/27 的中途草稿版本，已被後續成功部署取代，無需處理。
+- 2026-12-01 全站檢查：21 項測試通過、CI 正常；逐一核對 1,037 處「第 N 課」交叉引用，修正 5 處（w28、w30、q3 的自我引用，w10 把「重試」誤指第 66 課改為第 28 課，ms-lesson-00 的「第 00 課」改為「對應課程的第 00 課」）；抽查新課 DOI（Willow、Aurora、Ocelot、6100 原子）皆正確。GitHub 寄來的 886dd03 失敗通知是 11/27 的中途草稿版本，已被後續成功部署取代，無需處理。
 - 2026-12-08 圖解與精簡（Claude 接手，避開 Lean 檔案）：
   - 新增圖解機制：課文中單獨一行 `[[fig:名稱]]` 會由 `study.js` 的 `fmt()` 換成 `figs.js` 裡的 SVG 圖（含說明文字與 aria-label）。`figs.js` 由 `python3 scripts/build_figs.py` 產生（CI 會檢查產出一致）；要新增圖，在 `scripts/build_figs.py` 加 `reg(...)`，再把標記插進對應 `rewrite/<id>.txt`。`tests/figs.test.cjs` 檢查：標記都有對應圖、每張圖只用一次、SVG 格式、課頁真的會畫出圖。
   - 已加 25 張圖：ext-tensor（維度、廣播）、ext-autograd（計算圖）、ext-split、ext-classification（混淆矩陣）、ext-training（五步驟）、ext-overfit（兩條曲線）、ext-attention（因果遮罩）、ms-lesson-15（RAG 流程）、ms-lesson-17（Agent 迴圈）、ext-inference（Prefill/Decode）、w5（Git 區域）、w6（HTTP 旅程）、w10（ER）、w22（CI）、w24（C4）、w28（Cache-Aside）、w29（佇列）、w30（負載平衡）、w38（致命三件套）、q2（布洛赫球）、q3（貝爾電路）、q6（Grover 旋轉）、q8（Shor 分工）、q10（表面碼）。
@@ -97,7 +97,7 @@
 - 刻意沒加：Claude Code 指令/功能清單（/loop、--worktree、/effort 等，變動快、非概念）、第三方文章的實務者名單與事件案例（未驗證）。
 - 補充（同日）：使用者貼了 X 全文（rwayne 對 Anthropic〈How Anthropic's engineers turn ideas into AI agents〉的評論加中譯）。已對照原文（claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents，2026-12-07，Abby Sticha）後，在 ms-lesson-17 新增「從原型到上線」一節（5 階段 13 步精華、驗收標準事先書面確定、評測集規則、hill climbing、shadow mode、維運）並加 ref。評論者個人意見（混合模型、專業領域小模型）未寫入教材，因為屬個人觀點、非原文內容。
 
-## 2026-12-09 新增進階課 cc1／cc2（第 93、94 課）
+## 2026-12-09 新增進階課 cc1／cc2（第 98、99 課）
 - 使用者要求把 Claude Code 的指令與功能清單放進進階課。新增 `rewrite/cc1.txt`（請求 vs 強制、驗證檢查、CLAUDE.md、權限與沙盒、hooks、掌控對話）與 `rewrite/cc2.txt`（技能、子代理、MCP、無人值守五問、排程、worktree 平行、成本與 effort）。資料在 `scripts/study-data.orig.js` 結尾，id `cc1`、`cc2`，track `programming`，stage「AI 輔助開發（進階）」，排在陣列最後，所以既有課號（含 Lean 111–124）不變。
 - 內容依 code.claude.com 官方文件（best-practices、hooks、skills、sub-agents、scheduled-tasks）2026-12 版核對；產品指令常變，課文已標明以官方為準。**更新時要重新對照官方文件。** 沒有收錄第三方文章（idataagent）的未驗證項目。
 - 連動修改：tests/study.test.cjs（126 課、378 題、程式設計 35、Lean 切片 110–124）、study.html（進度 126、來源說明）、README。程式設計板塊現為 35 課（48–80 與 125–126）。
@@ -142,12 +142,20 @@
 - **已知不足：** 這 10 課文字偏短（每課約 2000 字，約 7–12 分鐘閱讀量，build 腳本標 SHORT），不像其他課 30 分鐘；範例是重點。可再擴充。沒有廣義相對論、凝聚態、標準模型、納維–斯托克斯的專課。
 - 給 ChatGPT（Lean 軌）：新增的 phys 課在 Lean 分頁尾端，不屬於 lean1–14 的證明教學；若新增 Lean 課請接在 lean14 之後、phys 之前或自行調整測試切片。
 
-- 2026-12-09 夜：新增第 145 課 setup1「Lean 環境設定」（track lean，附在 phys10 之後）：VS Code＋Lean 4 擴充套件＋Elan、lake new math、lake exe cache get、疑難排解、更新 Mathlib。指令取自 Lean 官方安裝頁與 leanprover-community 專案頁（2026-12-09 讀取），**未在本站執行**。聊天中口頭給過的建立指令寫法與官方頁略有不同，課文已更正為官方版本。全站 145 課／435 題，lean 軌 25；tests 同步更新。
+- 2026-12-09 夜：新增第 150 課 setup1「Lean 環境設定」（track lean，附在 phys10 之後）：VS Code＋Lean 4 擴充套件＋Elan、lake new math、lake exe cache get、疑難排解、更新 Mathlib。指令取自 Lean 官方安裝頁與 leanprover-community 專案頁（2026-12-09 讀取），**未在本站執行**。聊天中口頭給過的建立指令寫法與官方頁略有不同，課文已更正為官方版本。全站 145 課／435 題，lean 軌 25；tests 同步更新。
 
-### 2026-12-10：對照 ai.sat.cool 分級補 L4–L6（課 146–150）
+### 2026-12-10：對照 ai.sat.cool 分級補 L4–L6（現為第 60–64 課；原記為 146–150，見下方「重排」）
 - 使用者希望讀完 AI 教程達到 ai.sat.cool/assessment 的 L6。頁面定義 Starter 與 L1–L6（L1 基石、L2 造物、L3 分身、L4 流程、L5 產品、L6 進化），看的是「你與 AI 協作／交辦的方式」，不是模型知識；等級不等於證書，上課不等於取得等級；L6＝你設目標／分工／品質判準／自主邊界，AI 發現問題、修正、重驗，重複問題改進後**驗證才採用**，超出權限／資料不足／上限交給人。
 - 缺口分析：L1–L3 本站已涵蓋；L4 缺流程設計專課；L5 缺版本回復／改版關卡／回饋收件；L6 缺判準校準、自主邊界與驗證後才採用。仍無法由教材補的：跨部門協作、領域知識、真實運作經驗、方法庫（只在 adv2 一節帶過）。
-- 新增 5 課（track ai，stage「進階：自主系統與持續進化（L5–L6）」，id adv1–adv5，**附加在全站最後，課號 146–150**，不改既有課號；AI 分頁因此為 64 課，1–59 與 146–150）：adv1 工作流程設計；adv2 產品維運；adv3 判準校準（LLM 評審偏誤、一致率、kappa）；adv4 自主邊界與自我改進；adv5 L1–L6 對照與證據清單。
+- 新增 5 課（track ai，stage「進階：自主系統與持續進化（L5–L6）」，id adv1–adv5，最初附加在全站最後（146–150），**同日已依使用者要求移到 AI 課程之後，現為第 60–64 課**；AI 分頁為 64 課，連續 1–64）：adv1 工作流程設計；adv2 產品維運；adv3 判準校準（LLM 評審偏誤、一致率、kappa）；adv4 自主邊界與自我改進；adv5 L1–L6 對照與證據清單。
 - Python 範例（假模型／模擬資料，標準函式庫）已實際執行，輸出與課文一致。引用來源：Anthropic〈Building effective agents〉、〈Demystifying evals for AI agents〉、Zheng 等 LLM-as-a-Judge（arXiv 2306.05685，GPT-4 與人類一致率超過 80%，並記錄位置／冗長／自我偏好偏誤）、Huang 等〈LLMs Cannot Self-Correct Reasoning Yet〉、Kamoi 等〈When Can LLMs Actually Correct…〉。
-- 測試：150 課、450 題、ai 軌 64；study.test.cjs 加 adv 切片 145–150 檢查。README、study.html（進度 150＋說明段）已更新。
-- 已知不足：每課文字偏短（約 8–10 分鐘）；範例是模擬；我讀的是頁面整理，非官方完整評分細則。
+- 測試：150 課、450 題、ai 軌 64。README、study.html（進度 150＋說明段）已更新。
+- 已知不足：範例是模擬；我讀的是頁面整理，非官方完整評分細則。（文字長度已在下方「重排」一節補到 30 分鐘。）
+
+### 2026-12-10：L4–L6 五課移到 AI 課程之後並擴寫到 30 分鐘（**課號再次改變**）
+- 使用者要求：這五課要接在 AI 課程後面、不是附在全站最後；每課補到 30 分鐘；編目有問題就重排。
+- 新順序（課號）：**AI 1–64**（1–59 不變，adv1–adv5 = 60–64）→ **程式設計 65–99** → **量子 100–125** → **Lean lean1–14 = 126–139** → **物理 phys1–10 = 140–149** → **setup1 = 150**。總數仍為 150 課／450 題。
+- **課程 id、網址、書籤、成績不變。**「第 N 課」交叉引用已用腳本依 id 重新對應並驗證（0 個錯誤）；本檔更早條目用的是當時的舊課號，以課程 id 為準。
+- 測試：study.test.cjs 的分頁切片與順序斷言已更新（ai 64、programming 35、quantum 26、lean 25）；study.js 的 Lean 章節導覽只列有 proofSteps 的課。README 與 study.html（進度、各分頁課號範圍、AI 進階段落）已同步。
+- 擴寫：adv1–adv5 每課 build 字數 ≥9000（約 30 分鐘，指標＝sections 含標題＋walkthrough；`python3 -I scripts/build_rewrite.py | grep adv`）。新增內容：判準文件化與失敗模式、自主系統檢查清單、證據檔案範例結構、學習路徑建議、引用資料與可信度說明。
+- 仍短於 30 分鐘的課：phys1–phys10、setup1（Lean 軌，約 2–3.7k 字，build 腳本標 SHORT，屬已知）。

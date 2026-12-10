@@ -3,19 +3,19 @@ function boot(){const {window}=parseHTML(fs.readFileSync('study.html','utf8')),s
 test('all 150 reading lessons render with AI-first order, 30-minute reading depth, examples, and valid questions',()=>{
   const {window,ctx,d}=boot();
   assert.equal(window.STUDY.length,150);
-  // Order: AI track (59) first, then programming (35), quantum (26), lean (14) then physics (10, track lean); numbering follows this order.
-  for(let i=0;i<59;i++)assert.equal(window.STUDY[i].track,'ai',`Lesson ${i+1} (${window.STUDY[i].id}) should be AI track`);
-  for(let i=59;i<94;i++)assert.equal(window.STUDY[i].track,'programming',`Lesson ${i+1} (${window.STUDY[i].id}) should be programming track`);
-  for(let i=94;i<120;i++)assert.equal(window.STUDY[i].track,'quantum',`Lesson ${i+1} (${window.STUDY[i].id}) should be quantum track`);
-  assert.deepEqual(Array.from(window.STUDY.slice(120,134),l=>l.id),Array.from({length:14},(_,i)=>'lean'+(i+1)));
-  assert.deepEqual(Array.from(window.STUDY.slice(134,144),l=>l.id),Array.from({length:10},(_,i)=>'phys'+(i+1)));
-  for(let i=134;i<144;i++)assert.equal(window.STUDY[i].track,'lean');
-  assert.equal(window.STUDY[144].id,'setup1');assert.equal(window.STUDY[144].track,'lean');
-  assert.deepEqual(Array.from(window.STUDY.slice(145,150),l=>l.id),Array.from({length:5},(_,i)=>'adv'+(i+1)));
-  for(let i=145;i<150;i++)assert.equal(window.STUDY[i].track,'ai');
+  // Order: AI track (59 + 5 advanced adv lessons = 64) first, then programming (35), quantum (26), lean (14) then physics (10) and setup (track lean); numbering follows this order.
+  for(let i=0;i<64;i++)assert.equal(window.STUDY[i].track,'ai',`Lesson ${i+1} (${window.STUDY[i].id}) should be AI track`);
+  for(let i=64;i<99;i++)assert.equal(window.STUDY[i].track,'programming',`Lesson ${i+1} (${window.STUDY[i].id}) should be programming track`);
+  for(let i=99;i<125;i++)assert.equal(window.STUDY[i].track,'quantum',`Lesson ${i+1} (${window.STUDY[i].id}) should be quantum track`);
+  assert.deepEqual(Array.from(window.STUDY.slice(125,139),l=>l.id),Array.from({length:14},(_,i)=>'lean'+(i+1)));
+  assert.deepEqual(Array.from(window.STUDY.slice(139,149),l=>l.id),Array.from({length:10},(_,i)=>'phys'+(i+1)));
+  for(let i=139;i<149;i++)assert.equal(window.STUDY[i].track,'lean');
+  assert.equal(window.STUDY[149].id,'setup1');assert.equal(window.STUDY[149].track,'lean');
+  assert.deepEqual(Array.from(window.STUDY.slice(59,64),l=>l.id),Array.from({length:5},(_,i)=>'adv'+(i+1)));
+  for(let i=59;i<64;i++)assert.equal(window.STUDY[i].track,'ai');
   assert.equal(window.STUDY[0].id,'ext-orientation');
-  assert.equal(window.STUDY[59].id,'w1');
-  assert.equal(window.STUDY[94].id,'w41');
+  assert.equal(window.STUDY[64].id,'w1');
+  assert.equal(window.STUDY[99].id,'w41');
   let count=0;
   for(const l of window.STUDY){
     ctx.location.hash='#'+l.id;
