@@ -36,13 +36,21 @@ test('all 9 Google Career Certificates lessons have valid rewrite files, 30-min 
   const expectedIds = ['gda1', 'gda2', 'gda3', 'gsec1', 'gsec2', 'gpm1', 'gpm2', 'gai1', 'gai2'];
   assert.deepEqual(bundle.map(l => l.id), expectedIds);
 
-  // Load existing glossary keys to guarantee zero duplicate glossary entries on integration
+  // Load existing glossary keys and verify zero duplicate keys across glossary.js
   const gCtx = { window: {} };
   vm.createContext(gCtx);
   vm.runInContext(fs.readFileSync(path.join(root, 'glossary.js'), 'utf8'), gCtx);
-  const existingKeys = new Set(
-    gCtx.window.GLOSSARY.map(([t]) => t.replace(/（.*?）|\(.*?\)/g, '').trim().toLowerCase())
-  );
+  const sCtx = { window: {} };
+  vm.createContext(sCtx);
+  vm.runInContext(fs.readFileSync(path.join(root, 'study-data.js'), 'utf8'), sCtx);
+  const integrated = new Set(sCtx.window.STUDY.map(l => l.id));
+  const allIntegrated = expectedIds.every(id => integrated.has(id));
+  const existingKeys = new Set();
+  for (const [t] of gCtx.window.GLOSSARY) {
+    const k = t.replace(/（.*?）|\(.*?\)/g, '').trim().toLowerCase();
+    assert.equal(existingKeys.has(k), false, `duplicate glossary key: ${t}`);
+    existingKeys.add(k);
+  }
   const newKeys = new Set();
 
   const answerCounts = [0, 0, 0, 0];
@@ -65,7 +73,11 @@ test('all 9 Google Career Certificates lessons have valid rewrite files, 30-min 
       assert.ok(termDef.length >= 15, `${l.id}: short term def for ${termTitle}`);
       const norm = termTitle.replace(/（.*?）|\(.*?\)/g, '').trim().toLowerCase();
       assert.equal(SKIP_GLOSS_KEYS.has(norm), false, `${l.id}: term in SKIP_GLOSS_KEYS: ${termTitle}`);
-      assert.equal(existingKeys.has(norm), false, `${l.id}: duplicate against existing glossary: ${termTitle}`);
+      if (allIntegrated) {
+        assert.equal(existingKeys.has(norm), true, `${l.id}: integrated term missing from glossary.js: ${termTitle}`);
+      } else {
+        assert.equal(existingKeys.has(norm), false, `${l.id}: duplicate against existing glossary: ${termTitle}`);
+      }
       assert.equal(newKeys.has(norm), false, `${l.id}: duplicate within new bundle: ${termTitle}`);
       newKeys.add(norm);
     }
@@ -108,8 +120,10 @@ test('all 9 lessons render cleanly inside study.html + study.js with zero math o
   vm.runInContext(fs.readFileSync(path.join(root, 'study-data.js'), 'utf8'), ctx);
   vm.runInContext(fs.readFileSync(path.join(root, 'glossary.js'), 'utf8'), ctx);
 
-  // Inject the 9 new lessons & terms in-memory to verify real rendering without modifying tracked shared files
+  // Inject any not-yet-integrated lessons in-memory so the test works both pre- and post-integration
+  const loadedIds = new Set(ctx.window.STUDY.map(l => l.id));
   for (const raw of bundle) {
+    if (loadedIds.has(raw.id)) continue;
     const { sections, terms } = parseRewrite(raw.id);
     const quizVersion = crypto.createHash('sha256').update(JSON.stringify(raw.quiz)).digest('hex').slice(0, 16);
     ctx.window.STUDY.push({ ...raw, sections, quizVersion });
