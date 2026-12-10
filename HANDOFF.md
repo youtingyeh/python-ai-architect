@@ -143,3 +143,11 @@
 - 給 ChatGPT（Lean 軌）：新增的 phys 課在 Lean 分頁尾端，不屬於 lean1–14 的證明教學；若新增 Lean 課請接在 lean14 之後、phys 之前或自行調整測試切片。
 
 - 2026-12-09 夜：新增第 145 課 setup1「Lean 環境設定」（track lean，附在 phys10 之後）：VS Code＋Lean 4 擴充套件＋Elan、lake new math、lake exe cache get、疑難排解、更新 Mathlib。指令取自 Lean 官方安裝頁與 leanprover-community 專案頁（2026-12-09 讀取），**未在本站執行**。聊天中口頭給過的建立指令寫法與官方頁略有不同，課文已更正為官方版本。全站 145 課／435 題，lean 軌 25；tests 同步更新。
+
+### 2026-12-10：對照 ai.sat.cool 分級補 L4–L6（課 146–150）
+- 使用者希望讀完 AI 教程達到 ai.sat.cool/assessment 的 L6。頁面定義 Starter 與 L1–L6（L1 基石、L2 造物、L3 分身、L4 流程、L5 產品、L6 進化），看的是「你與 AI 協作／交辦的方式」，不是模型知識；等級不等於證書，上課不等於取得等級；L6＝你設目標／分工／品質判準／自主邊界，AI 發現問題、修正、重驗，重複問題改進後**驗證才採用**，超出權限／資料不足／上限交給人。
+- 缺口分析：L1–L3 本站已涵蓋；L4 缺流程設計專課；L5 缺版本回復／改版關卡／回饋收件；L6 缺判準校準、自主邊界與驗證後才採用。仍無法由教材補的：跨部門協作、領域知識、真實運作經驗、方法庫（只在 adv2 一節帶過）。
+- 新增 5 課（track ai，stage「進階：自主系統與持續進化（L5–L6）」，id adv1–adv5，**附加在全站最後，課號 146–150**，不改既有課號；AI 分頁因此為 64 課，1–59 與 146–150）：adv1 工作流程設計；adv2 產品維運；adv3 判準校準（LLM 評審偏誤、一致率、kappa）；adv4 自主邊界與自我改進；adv5 L1–L6 對照與證據清單。
+- Python 範例（假模型／模擬資料，標準函式庫）已實際執行，輸出與課文一致。引用來源：Anthropic〈Building effective agents〉、〈Demystifying evals for AI agents〉、Zheng 等 LLM-as-a-Judge（arXiv 2306.05685，GPT-4 與人類一致率超過 80%，並記錄位置／冗長／自我偏好偏誤）、Huang 等〈LLMs Cannot Self-Correct Reasoning Yet〉、Kamoi 等〈When Can LLMs Actually Correct…〉。
+- 測試：150 課、450 題、ai 軌 64；study.test.cjs 加 adv 切片 145–150 檢查。README、study.html（進度 150＋說明段）已更新。
+- 已知不足：每課文字偏短（約 8–10 分鐘）；範例是模擬；我讀的是頁面整理，非官方完整評分細則。
