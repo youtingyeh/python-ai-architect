@@ -129,19 +129,31 @@
     <p id="status" role="status"></p>
   </section>
 
-  <div class="workspace">
-    <aside>
-      <div class="track-tabs" role="group" aria-label="課程範圍快速篩選">
+  <div class="workspace" id="workspace">
+    <aside class="course-sidebar" id="course-sidebar" aria-label="課程目錄與篩選">
+      <div class="sidebar-top">
+        <div class="track-tabs" role="group" aria-label="課程範圍快速篩選"></div>
+        <div class="search-row">
+          <label for="search" class="sr-only">搜尋主題、關鍵字或教材來源</label>
+          <input id="search" type="search" placeholder="搜尋課名、關鍵字或來源…">
+          <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">篩選</button>
+        </div>
+        <div id="filter-panel" class="filter-panel" hidden>
+          <label for="stage">學習階段</label>
+          <select id="stage"><option value="">全部階段</option></select>
+          <label class="checkbox-label"><input type="checkbox" id="todo"> 只看尚未通過</label>
+        </div>
+        <div class="matches-row">
+          <p id="matches"></p>
+          <button id="sidebar-collapse" class="sidebar-collapse" type="button" aria-expanded="true" aria-controls="course-sidebar" title="收合左側目錄以專心閱讀">收合目錄</button>
+        </div>
       </div>
-      <label for="stage">學習階段</label>
-      <select id="stage"><option value="">全部階段</option></select>
-      <label for="search">搜尋主題、關鍵字或教材來源</label>
-      <input id="search" type="search" placeholder="例如：RAG、Python、量子、歸納法">
-      <label class="checkbox-label"><input type="checkbox" id="todo"> 只看尚未通過</label>
-      <p id="matches"></p>
       <nav id="units" aria-label="課程列表"></nav>
     </aside>
-    <article id="lesson" tabindex="-1"></article>
+    <div class="lesson-column">
+      <button id="sidebar-expand" class="sidebar-expand" type="button" hidden>☰ 顯示課程目錄</button>
+      <article id="lesson" tabindex="-1"></article>
+    </div>
   </div>
 
   <p class="muted footer-note">你的答案與進度只存在你自己的瀏覽器裡，不會上傳。換電腦或清除瀏覽器資料前，可用「備份進度」存成檔案。各課正文、示範和測驗均在站內，延伸閱讀與參考來源列在章末。</p>

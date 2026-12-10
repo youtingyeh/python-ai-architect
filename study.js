@@ -206,20 +206,38 @@ function list(){
     return blob.includes(term);
   });
   let html='',lastGroup='';
+  const showGroups=trackFilter==='all';
   for(const l of filtered){
     const idx=lessons.indexOf(l)+1;
-    const group=trackOf(l).name;
-    if(group!==lastGroup){
-      html+=`<div class="unit-group-header">${esc(group)}</div>`;
-      lastGroup=group;
+    if(showGroups){
+      const group=trackOf(l).name;
+      if(group!==lastGroup){
+        html+=`<div class="unit-group-header">${esc(group)}</div>`;
+        lastGroup=group;
+      }
     }
-    html+=`<a href="#${l.id}" class="${current?.id===l.id?'active':''}" ${current?.id===l.id?'aria-current="page"':''}>
+    const meta=l.stage+(l.source?' · '+l.source:'');
+    html+=`<a href="#${l.id}" class="${current?.id===l.id?'active':''}" ${current?.id===l.id?'aria-current="page"':''} title="${idx}. ${esc(l.title)}（${esc(meta)}）">
       <span class="unit-title">${passed(l)?'✓ ':''}${idx}. ${esc(l.title)}</span>
-      <small class="unit-meta">${esc(l.stage)}${l.source?' · '+esc(l.source):''}</small>
+      <small class="unit-meta">${esc(meta)}</small>
     </a>`;
   }
-  $('#units').innerHTML=html||'<p class="empty-msg">沒有符合的主題。</p>';
-  $('#matches').textContent=filtered.length+' 個主題';
+  const unitsEl=$('#units');
+  unitsEl.innerHTML=html||'<p class="empty-msg">沒有符合的主題。</p>';
+  const activeUnit=unitsEl.querySelector('a.active');
+  if(activeUnit&&unitsEl.clientHeight){
+    const top=activeUnit.offsetTop-unitsEl.offsetTop;
+    if(top<unitsEl.scrollTop||top+activeUnit.offsetHeight>unitsEl.scrollTop+unitsEl.clientHeight){
+      unitsEl.scrollTop=Math.max(0,top-Math.round((unitsEl.clientHeight-activeUnit.offsetHeight)/2));
+    }
+  }
+  const filterBtn=$('#filter-toggle');
+  if(filterBtn){
+    const activeCount=(phase?1:0)+($('#todo').checked?1:0);
+    filterBtn.classList.toggle('has-filter',activeCount>0);
+    filterBtn.textContent=activeCount?`篩選 (${activeCount})`:'篩選';
+  }
+  $('#matches').textContent='共 '+filtered.length+' 課';
   const n=lessons.filter(passed).length;
   $('#count').textContent=n+' / '+lessons.length+' 課通過';
   $('#progress').max=lessons.length;
@@ -545,6 +563,24 @@ document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e
 $('#stage').addEventListener('change',list);
 $('#todo').addEventListener('change',list);
 $('#search').addEventListener('input',list);
+const filterToggle=$('#filter-toggle'),filterPanel=$('#filter-panel');
+if(filterToggle&&filterPanel){
+  filterToggle.onclick=()=>{
+    const open=filterPanel.hidden;
+    filterPanel.hidden=!open;
+    filterToggle.setAttribute('aria-expanded',String(open));
+  };
+}
+const workspaceEl=$('#workspace'),collapseBtn=$('#sidebar-collapse'),expandBtn=$('#sidebar-expand');
+if(workspaceEl&&collapseBtn&&expandBtn){
+  const setCollapsed=collapsed=>{
+    workspaceEl.classList.toggle('sidebar-collapsed',collapsed);
+    collapseBtn.setAttribute('aria-expanded',String(!collapsed));
+    expandBtn.hidden=!collapsed;
+  };
+  collapseBtn.onclick=()=>setCollapsed(true);
+  expandBtn.onclick=()=>setCollapsed(false);
+}
 let resumeId=null;
 function scrollToBookmark(){
   document.getElementById('sec-'+record(current).bookmark)?.scrollIntoView?.({block:'start'});

@@ -205,3 +205,24 @@ test('quantum experiments distinguish phase and joint correlations without gradi
   assert.deepEqual(values(),['0%','0%','0%','0%','0%','0%','100%','100%']);
   assert.equal(saved['python-ai-reading-v1'],before);
 });
+
+test('sidebar filter drawer and collapse controls work without losing lesson filtering',()=>{
+  const {window,d}=boot();
+  const filterPanel=d.querySelector('#filter-panel');
+  const filterToggle=d.querySelector('#filter-toggle');
+  assert.equal(filterPanel.hidden,true);
+  filterToggle.click();
+  assert.equal(filterPanel.hidden,false);
+  assert.equal(filterToggle.getAttribute('aria-expanded'),'true');
+  d.querySelector('#todo').checked=true;
+  d.querySelector('#todo').dispatchEvent(new window.Event('change'));
+  assert.match(filterToggle.textContent,/篩選 \(1\)/);
+  assert.equal(filterToggle.classList.contains('has-filter'),true);
+  const ws=d.querySelector('#workspace');
+  d.querySelector('#sidebar-collapse').click();
+  assert.equal(ws.classList.contains('sidebar-collapsed'),true);
+  assert.equal(d.querySelector('#sidebar-expand').hidden,false);
+  d.querySelector('#sidebar-expand').click();
+  assert.equal(ws.classList.contains('sidebar-collapsed'),false);
+  assert.equal(d.querySelector('#sidebar-expand').hidden,true);
+});
