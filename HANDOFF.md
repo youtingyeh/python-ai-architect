@@ -178,3 +178,8 @@
 - 測試：study.test.cjs 改為 156 課、468 題、ai 70（adv 切片 65–70）、programming 70–105、quantum 105–131、lean 131–145、phys 145–155、setup1 index 155；npm test 30 pass。README 同步。
 - **誠實說明：**範例使用假資料／模擬，輸出與課文一致但不是真實實驗；數字（WEF、IMF、ILO、Anthropic、C2PA、Gender Shades）取自上述來源頁面摘要，我沒有逐頁讀完整份報告；Ng 課程只讀到課程頁與公開摘要，沒有看完影片；Myth 543 播放清單連結沿用舊檔，未重新驗證。ext-* 舊課中仍有數課 build 字數 8.3k–8.9k（略短於 9000，腳本標 SHORT），phys1–10 與 setup1 仍明顯偏短。
 - 給接手者：`rewrite/lean*.txt` 不要動（Lean 軌由 ChatGPT 負責）；新課入口 `scripts/study-data.orig.js`（以 id 為鍵）、正文 `rewrite/<id>.txt`；重建 `python3 -I scripts/build_rewrite.py` 與 `python3 scripts/build_figs.py`，CI 會檢查 `git diff --exit-code -- study-data.js glossary.js figs.js`。
+
+### 2026-12-10（下午）：讀 @RahulTechX〈How to Build Your Own LLM: The 5-Step Pipeline〉後補兩處
+- 使用者貼的 X 文章（無法用 WebFetch，robots 禁止；改用內建瀏覽器的 read_page 取得內文）：入門級的五階段總覽（資料、預訓練、SFT、獎勵模型、RLHF，文末提 RLAIF／Constitutional AI）。內容本站大多已涵蓋（第 14、16、20、21 課），文章本身沒有新事實；底下有留言說內容取自 Karpathy《Deep Dive into LLMs like ChatGPT》（未驗證）；文中夾有「rewritten version」的改寫殘句，屬轉述性質的貼文。
+- 因此只補兩個確實的缺口：第 16 課（ext-tiny-gpt）新增「先看更前面一步：訓練資料從哪裡來，怎麼變乾淨」（Common Crawl、FineWeb 15T／96 快照、WARC 抽文字→基本過濾→MinHash 去重→C4 過濾→自訂過濾、FineWeb-Edu 1.3T；並附「五階段→本站課號」對照）；第 20 課（ext-post-training）新增「偏好資料不一定要靠人：RLAIF 與 Constitutional AI」（Bai 2212.08073、Lee 2309.00267，含限制）。兩課 build 字數 9667／9833（OK）。
+- 新增 refs：FineWeb 論文、Karpathy Deep Dive 影片（YouTube 7xTGNNLPyMI，約 3.5 小時；我只依章節目錄與他人整理理解，沒有逐分鐘看完）、Constitutional AI、RLAIF。教材來源表的 Karpathy 列與論文列同步。課號未變。

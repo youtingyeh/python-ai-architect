@@ -65,7 +65,7 @@
     <details class="source-details">
       <summary>教材來源｜五門公開課骨架、其他主要參考與每課連結</summary>
       <p>本站不是任何一門課的翻譯或搬運：<strong>下表五門公開課是 AI 課程的骨架</strong>，第二張表列出各課另外引用的官方文件、論文與標準。每課底部的「參考資料」列出該課實際使用的連結（全站約 482 筆、364 個不同網址、99 個網域，2026 年 12 月統計）。案例、數據與範例由本站另行設計並實際執行；Lean 片段未在本站編譯。我是依課程頁面、目錄與公開摘要理解這些來源，沒有逐支影片看完，細節請以原課程為準。</p>
-      <p><strong>本次補強（第 13、19、38、46、47、53 課）：</strong>回頭檢查上面五門課，把當時遺漏、現在其實需要的內容補成六堂新課，每課約 30 分鐘。既有課也補了小節：第 29 課的 GitHub Models 退役與換供應商準備、第 40 課的流匹配與整流、第 56 課的 OWASP Agentic Top 10 對照。檢查後<strong>決定沒有另開課</strong>的內容：D2L 的 RNN、GAN 與推薦系統（與目前課程主線關聯較弱，之後視需要再補）、Karpathy 的 backprop ninja 與 WaveNet（只在第 13 課提及）、李宏毅課程中與本站主線無關的專題。</p>
+      <p><strong>本次補強（第 13、19、38、46、47、53 課）：</strong>回頭檢查上面五門課，把當時遺漏、現在其實需要的內容補成六堂新課，每課約 30 分鐘。既有課也補了小節：第 29 課的 GitHub Models 退役與換供應商準備、第 40 課的流匹配與整流、第 56 課的 OWASP Agentic Top 10 對照、第 16 課的訓練資料管線（FineWeb）、第 20 課的 RLAIF 與 Constitutional AI。檢查後<strong>決定沒有另開課</strong>的內容：D2L 的 RNN、GAN 與推薦系統（與目前課程主線關聯較弱，之後視需要再補）、Karpathy 的 backprop ninja 與 WaveNet（只在第 13 課提及）、李宏毅課程中與本站主線無關的專題。</p>
       <p><strong>一、五門公開課（AI 課程骨架）</strong></p>
       <div class="table-wrap">
         <table class="source-table">
@@ -94,8 +94,8 @@
             </tr>
             <tr>
               <td><strong>Andrej Karpathy — Neural Networks: Zero to Hero</strong></td>
-              <td><a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">官方課程網站 ↗</a><br><a href="https://github.com/karpathy/nn-zero-to-hero" target="_blank" rel="noopener">官方程式庫 ↗</a></td>
-              <td><strong>第 11～16、20～21 課（模型內部、語言模型與規模化訓練）：</strong>micrograd 反向傳播、makemore Bigram 與 NLL、<strong>從 Bigram 到神經網路語言模型：嵌入查表、初始化、正規化與訓練診斷（第 13 課，本次補強）</strong>、UTF-8 與 BPE Tokenizer、Q/K/V 自注意力與因果遮罩、小型 GPT 與自回歸生成、BF16 混合精度／Warmup＋Cosine／RMSNorm／Scaling Laws。</td>
+              <td><a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">官方課程網站 ↗</a><br><a href="https://github.com/karpathy/nn-zero-to-hero" target="_blank" rel="noopener">官方程式庫 ↗</a><br><a href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener">Deep Dive into LLMs like ChatGPT（YouTube） ↗</a></td>
+              <td><strong>第 11～16、20～21 課（模型內部、語言模型與規模化訓練）：</strong>micrograd 反向傳播、makemore Bigram 與 NLL、<strong>從 Bigram 到神經網路語言模型：嵌入查表、初始化、正規化與訓練診斷（第 13 課，本次補強）</strong>、UTF-8 與 BPE Tokenizer、Q/K/V 自注意力與因果遮罩、小型 GPT 與自回歸生成、BF16 混合精度／Warmup＋Cosine／RMSNorm／Scaling Laws。<br><strong>補充（第 16、20 課）：</strong>《Deep Dive into LLMs like ChatGPT》的預訓練資料→Token→基礎模型→後訓練→強化學習主線，對應第 16 課新增的「訓練資料從哪裡來」與第 20 課的後訓練。</td>
             </tr>
             <tr>
               <td><strong>Microsoft — Generative AI for Beginners 與 AI Agents for Beginners</strong></td>
@@ -157,7 +157,7 @@
               <td><strong>論文與預印本（arXiv、期刊）</strong></td>
               <td><a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv ↗</a><br><a href="https://arxiv.org/abs/1412.6572" target="_blank" rel="noopener">Goodfellow 等：對抗樣本 ↗</a><br><a href="https://arxiv.org/abs/2309.02427" target="_blank" rel="noopener">CoALA：語言代理的認知架構 ↗</a></td>
               <td>第 13、19、34、38、44、46～47、53、68～69 課</td>
-              <td>AI 課程引用的論文，例如 Bengio 2003、He 2015、Lost in the Middle、RULER、StreamingLLM、Mamba、ResNet、ViT、CLIP、OSWorld、MemGPT；量子與 Lean 課另有 arXiv 與期刊論文，各課「參考資料」分別列出。</td>
+              <td>AI 課程引用的論文，例如 Bengio 2003、He 2015、FineWeb、Constitutional AI、RLAIF、Lost in the Middle、RULER、StreamingLLM、Mamba、ResNet、ViT、CLIP、OSWorld、MemGPT；量子與 Lean 課另有 arXiv 與期刊論文，各課「參考資料」分別列出。</td>
             </tr>
             <tr>
               <td><strong>本機 AI</strong></td>
