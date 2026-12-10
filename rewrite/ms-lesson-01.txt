@@ -126,7 +126,7 @@ $$P_i = \frac{e^{z_i / T}}{\sum_j e^{z_j / T}}$$
 一次產生好幾個不同的回答，讓程式或使用者挑最好的。費用也會乘上 n 倍。
 
 @section 親手做實驗：感受溫度的差別
-如果你有任何一個能調整溫度的 AI 工具（例如 OpenAI Playground、Azure AI Foundry 的遊樂場，或在程式中呼叫 API），很建議做這個小實驗，十分鐘就能對溫度有深刻的體感：
+如果你有任何一個能調整溫度的 AI 工具（例如 OpenAI Playground、Microsoft Foundry（原名 Azure AI Foundry）的遊樂場，或在程式中呼叫 API），很建議做這個小實驗，十分鐘就能對溫度有深刻的體感：
 
 **實驗設計**：用同一個提示詞「用一句話形容秋天」，分別在溫度 0、0.7、1.5 下各產生 5 次。
 

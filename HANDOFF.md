@@ -173,7 +173,8 @@
 - **課號對應（舊→新）：**舊 1–12 不變；舊 13–17 → 14–18；舊 18–35 → 20–37；舊 36–42 → 39–45；舊 43–47 → 48–52；舊 48–150 → 54–156。「第 N 課」交叉引用已依 id 重新對應；adv1 的舊數字文字另已手動更正。
 - **教材來源表（study.html 的 details.source-details）已整份重寫：**一、五門公開課骨架（含本次補強課號）；二、其他主要參考來源（Anthropic、Claude Code、OWASP／MITRE、NIST／歐盟／台灣／C2PA、WEF／IMF／ILO、營運與架構、論文、本機 AI、程式／量子／Lean 官方文件、ai.sat.cool）。**表裡的課號範圍是寫死的，之後若再重排課號，要同步改。**移除了重複的 `<div class="table-wrap">`。進度顯示改為 156。每課實際引用連結仍以各課 refs 為準（全站 482 筆、364 個不同網址、99 個網域）。
 - **檢查後決定不另開課：**D2L 的 RNN／GAN／推薦系統、Karpathy 的 backprop ninja 與 WaveNet（只在第 13 課提及）。
-- **尚未做（可選）：**第 40 課（擴散模型）補 flow matching 一節；第 56 課（提示注入與 Agent 權限）加 OWASP Agentic Top 10 專節（目前由第 46 課涵蓋）；第 29 課（設定）補 Foundry Local／GitHub Models 的變動說明。
+- **同日追加的小節（已完成）：**第 29 課（ms-lesson-00）新增「GitHub Models 退役與換供應商的準備」（GitHub 2026-07-30 完全退役，來源為 GitHub 更新日誌）；第 40 課（ms-lesson-09）新增「流匹配與整流」（Lipman 2210.02747、Liu 2209.03003、Esser 2403.03206）；第 56 課（w38）新增「OWASP Agentic Top 10 ASI01–ASI10」對照；第 17 課的 Azure AI Foundry 改寫為「Microsoft Foundry（原名 Azure AI Foundry）」。
+- **仍未做：**Foundry Local 的說明（沒有查證到可靠來源，未寫）；第 25 課 orig 檔的舊 sections 欄位仍含 Azure AI Foundry 字樣，但建置會以 rewrite/ms-lesson-21.txt 覆蓋，不影響網站。
 - 測試：study.test.cjs 改為 156 課、468 題、ai 70（adv 切片 65–70）、programming 70–105、quantum 105–131、lean 131–145、phys 145–155、setup1 index 155；npm test 30 pass。README 同步。
 - **誠實說明：**範例使用假資料／模擬，輸出與課文一致但不是真實實驗；數字（WEF、IMF、ILO、Anthropic、C2PA、Gender Shades）取自上述來源頁面摘要，我沒有逐頁讀完整份報告；Ng 課程只讀到課程頁與公開摘要，沒有看完影片；Myth 543 播放清單連結沿用舊檔，未重新驗證。ext-* 舊課中仍有數課 build 字數 8.3k–8.9k（略短於 9000，腳本標 SHORT），phys1–10 與 setup1 仍明顯偏短。
 - 給接手者：`rewrite/lean*.txt` 不要動（Lean 軌由 ChatGPT 負責）；新課入口 `scripts/study-data.orig.js`（以 id 為鍵）、正文 `rewrite/<id>.txt`；重建 `python3 -I scripts/build_rewrite.py` 與 `python3 scripts/build_figs.py`，CI 會檢查 `git diff --exit-code -- study-data.js glossary.js figs.js`。
