@@ -1,0 +1,544 @@
+[
+  {
+    "id": "gda1",
+    "title": "探索性資料分析（EDA）、ROCCC 可信度審查與視覺化防誤導",
+    "track": "ai",
+    "stage": "資料分析與統計基礎",
+    "source": "Google Data Analytics & Advanced Data Analytics（依公開課綱整理，原創範例）",
+    "refs": [
+      [
+        "Google Data Analytics Professional Certificate（Coursera）",
+        "https://www.coursera.org/professional-certificates/google-data-analytics"
+      ],
+      [
+        "Google Advanced Data Analytics Professional Certificate（Coursera）",
+        "https://www.coursera.org/professional-certificates/google-advanced-data-analytics"
+      ]
+    ],
+    "sections": [],
+    "example": "import statistics\nfrom collections import Counter\n\nCHANNEL_MAP = {\"yt\": \"YouTube\", \"youtube\": \"YouTube\", \"ig\": \"Instagram\", \"instagram\": \"Instagram\"}\n\ndef run_eda_and_clean(rows: list[dict]) -> dict:\n    \"\"\"執行基礎 EDA、去重、正規化管道名稱並以 IQR 標記異常金額（不直接刪除）。\"\"\"\n    seen_ids = set()\n    duplicates = 0\n    test_rows = 0\n    missing_channel = 0\n    clean_rows = []\n\n    for r in rows:\n        if str(r.get(\"user_id\", \"\")).startswith(\"test_\"):\n            test_rows += 1\n            continue\n        oid = r.get(\"order_id\")\n        if oid in seen_ids:\n            duplicates += 1\n            continue\n        seen_ids.add(oid)\n\n        raw_ch = str(r.get(\"channel\") or \"\").strip().lower()\n        if not raw_ch:\n            missing_channel += 1\n            norm_ch = \"Unknown\"\n        else:\n            norm_ch = CHANNEL_MAP.get(raw_ch, raw_ch.title())\n\n        clean_rows.append({**r, \"channel\": norm_ch, \"amount\": float(r[\"amount\"])})\n\n    amounts = sorted(r[\"amount\"] for r in clean_rows)\n    q1 = statistics.quantiles(amounts, n=4)[0]\n    q3 = statistics.quantiles(amounts, n=4)[2]\n    iqr = q3 - q1\n    upper_fence = q3 + 1.5 * iqr\n    outliers = [r[\"order_id\"] for r in clean_rows if r[\"amount\"] > upper_fence]\n\n    return {\n        \"clean_count\": len(clean_rows),\n        \"removed_test\": test_rows,\n        \"removed_dup\": duplicates,\n        \"missing_channel\": missing_channel,\n        \"mean_amount\": round(statistics.mean(amounts), 2),\n        \"median_amount\": round(statistics.median(amounts), 2),\n        \"upper_fence\": round(upper_fence, 2),\n        \"flagged_outliers\": outliers,\n        \"by_channel\": dict(Counter(r[\"channel\"] for r in clean_rows)),\n    }\n\nsample = [\n    {\"order_id\": \"O1\", \"user_id\": \"u1\", \"channel\": \"YT \", \"amount\": 2000},\n    {\"order_id\": \"O1\", \"user_id\": \"u1\", \"channel\": \"YT \", \"amount\": 2000},\n    {\"order_id\": \"O2\", \"user_id\": \"test_qa\", \"channel\": \"youtube\", \"amount\": 2000},\n    {\"order_id\": \"O3\", \"user_id\": \"u2\", \"channel\": \"Youtube\", \"amount\": 2200},\n    {\"order_id\": \"O4\", \"user_id\": \"u3\", \"channel\": \"ig\", \"amount\": 1800},\n    {\"order_id\": \"O5\", \"user_id\": \"u4\", \"channel\": \"\", \"amount\": 2100},\n    {\"order_id\": \"O6\", \"user_id\": \"u5\", \"channel\": \"YouTube\", \"amount\": 65000},\n]\nprint(run_eda_and_clean(sample))\n",
+    "walkthrough": [
+      "先過濾以 test_ 開頭的內部測試帳號，再以 order_id 集合攔截重複寫入的訂單，並分別計數留下記錄。",
+      "透過 strip().lower() 與 CHANNEL_MAP 將 'YT '、'Youtube'、'youtube' 正規化為單一標籤 'YouTube'，缺失的管道標為 'Unknown' 而非直接刪列。",
+      "同時計算平均數（mean_amount）與中位數（median_amount），一眼看出單筆企業大單 65,000 元如何把平均數大幅拉高。",
+      "用四分位距 IQR 計算上界（Q3 + 1.5 × IQR）並將異常單號收進 flagged_outliers 供人工查證，不貿然刪除真實大客戶。",
+      "最後用 Counter 輸出正規化後的管道分佈，還原真實的主力流量來源。"
+    ],
+    "solution": "def audit_roccc_and_chart(source_meta: dict, chart_spec: dict) -> list[str]:\n    \"\"\"依 ROCCC 原則檢查資料來源，並檢查視覺化規格是否踩中常見誤導陷阱。\"\"\"\n    warnings = []\n    for key, label in [\n        (\"reliable\", \"缺少抽樣可靠性驗證 (Reliable)\"),\n        (\"original\", \"屬於二手轉載資料，請追溯原始來源 (Original)\"),\n        (\"comprehensive\", \"缺少分析所需關鍵欄位 (Comprehensive)\"),\n        (\"current\", \"資料時間過舊，恐不代表現況 (Current)\"),\n        (\"cited\", \"未標註出處與欄位定義 (Cited)\"),\n    ]:\n        if not source_meta.get(key):\n            warnings.append(label)\n\n    if chart_spec.get(\"type\") == \"bar\" and chart_spec.get(\"y_min\", 0) != 0:\n        warnings.append(\"長條圖截斷 Y 軸起點，會視覺誇大差異，請改從 0 開始\")\n    if chart_spec.get(\"type\") == \"pie\" and chart_spec.get(\"categories\", 0) > 4:\n        warnings.append(\"圓餅圖超過 4 個類別不易比較面積，建議改用排序後的水平長條圖\")\n    if chart_spec.get(\"dual_y_axis\"):\n        warnings.append(\"雙 Y 軸容易製造假相關錯覺，建議改為上下並排子圖\")\n    return warnings\n\nprint(audit_roccc_and_chart({\"reliable\": True, \"original\": False, \"comprehensive\": True, \"current\": False, \"cited\": True}, {\"type\": \"bar\", \"y_min\": 80}))\n",
+    "quiz": [
+      {
+        "prompt": "分析某部門 100 位員工的年薪時，其中 99 位年薪介於 90～120 萬元，但 1 位高階主管年薪 1,200 萬元。下列哪種報表呈現方式最誠實且不誤導讀者？",
+        "options": [
+          "把所有人的薪資都替換成最常出現的單一數字再算總預算",
+          "只呈現算術平均數即可，因為平均數涵蓋了所有人的薪資資訊",
+          "直接把該主管資料從薪資總支出報表中靜默刪除，不留任何紀錄",
+          "同時呈現平均數、中位數與四分位距，註明極端值"
+        ],
+        "answer": 3,
+        "explanation": "嚴重右偏的資料中，少數極端值會大幅拉高平均數；同時報告平均數、中位數與四分位距（IQR），既保留總支出真相，也誠實反映大多數員工的典型薪資水準。"
+      },
+      {
+        "prompt": "簡報中為了凸顯版本 A（滿意度 93%）勝過版本 B（滿意度 91%），將長條圖的 Y 軸起點設在 90%。這樣畫有什麼問題？",
+        "options": [
+          "會讓程式無法計算兩組數據的標準差與百分位數",
+          "違反 ROCCC 的即時性原則，代表資料年代過於久遠",
+          "會讓版本 A 的長條高度看起來是版本 B 的三倍，造成誇張差距錯覺",
+          "會導致圖表出現辛普森悖論，讓兩個版本的高低排名完全相反"
+        ],
+        "answer": 2,
+        "explanation": "人眼判讀長條圖依賴長條長度比例。Y 軸從 90% 起跳時，93%（高 3 單位）看起來是 91%（高 1 單位）的三倍高，嚴重扭曲實際 2 個百分點的差距；長條圖基準線應從 0 開始。"
+      },
+      {
+        "prompt": "在 Google 資料分析的 ROCCC 原則中，若團隊拿 2020 年某匿名論壇轉貼的截圖數據來規劃 2026 年的產品定價，最主要違反了哪幾項準則？",
+        "options": [
+          "只違反了編碼一致性，只要把圖片轉成 UTF-8 表格即可使用",
+          "只違反了 Comprehensive，代表只要補問論壇網友兩個問題即可定案",
+          "完全沒有違反 ROCCC，只要轉貼截圖裡有五個以上的欄位就夠全面",
+          "同時違反 Original、Current 與 Cited 三項準則"
+        ],
+        "answer": 3,
+        "explanation": "匿名論壇轉貼的舊截圖既不是一手原始來源（Original），也無法查證出處與口徑（Cited），且 2020 年數據難以反映 2026 年市場現況（Current），不宜直接做定價依據。"
+      }
+    ]
+  },
+  {
+    "id": "gda2",
+    "title": "統計推論與 A/B 測試：信賴區間、假設檢定、p 值與樣本數估算",
+    "track": "ai",
+    "stage": "資料分析與統計基礎",
+    "source": "Google Advanced Data Analytics（The Power of Statistics，依公開課綱整理）",
+    "refs": [
+      [
+        "Google Advanced Data Analytics Professional Certificate（Coursera）",
+        "https://www.coursera.org/professional-certificates/google-advanced-data-analytics"
+      ]
+    ],
+    "sections": [],
+    "example": "import math\n\ndef proportion_ci95(successes: int, n: int) -> tuple[float, float, float]:\n    \"\"\"計算比例點估計與 95% 信賴區間（大樣本常態近似）。\"\"\"\n    p = successes / n\n    se = math.sqrt(p * (1 - p) / n)\n    return round(p, 4), round(max(0.0, p - 1.96 * se), 4), round(min(1.0, p + 1.96 * se), 4)\n\ndef two_proportion_z_test(s1: int, n1: int, s2: int, n2: int) -> dict:\n    \"\"\"雙尾兩比例 Z 檢定（純標準函式庫實作，用 math.erfc 算 p 值）。\"\"\"\n    p1, p2 = s1 / n1, s2 / n2\n    p_pool = (s1 + s2) / (n1 + n2)\n    se = math.sqrt(p_pool * (1 - p_pool) * (1 / n1 + 1 / n2))\n    z = 0.0 if se == 0 else (p2 - p1) / se\n    p_value = math.erfc(abs(z) / math.sqrt(2.0))\n    return {\"p1\": round(p1, 4), \"p2\": round(p2, 4), \"diff\": round(p2 - p1, 4), \"z\": round(z, 3), \"p_value\": round(p_value, 4)}\n\ndef required_sample_per_group(p1: float, mde: float) -> int:\n    \"\"\"alpha=0.05（雙尾）、Power=0.80 下每組約需樣本數。\"\"\"\n    p2 = p1 + mde\n    return math.ceil(((1.96 + 0.84) ** 2) * (p1 * (1 - p1) + p2 * (1 - p2)) / (mde ** 2))\n\nprint(\"50 題對比：\", two_proportion_z_test(40, 50, 42, 50))\nprint(\"95% CI (42/50)：\", proportion_ci95(42, 50))\nprint(\"偵測 80% -> 85% 每組需：\", required_sample_per_group(0.80, 0.05))\n",
+    "walkthrough": [
+      "proportion_ci95 算出點估計 p 與標準誤 SE = sqrt(p(1-p)/n)，再給出 95% 信賴區間；50 題對 42 題的區間寬達 73.8%～94.2%。",
+      "two_proportion_z_test 計算合併比例 p_pool 與標準誤，求得 Z 統計量後，直接用 Python 內建的 math.erfc 精確算出雙尾 p 值。",
+      "把 40/50（80%）與 42/50（84%）代入後得到 p_value ≈ 0.6029，遠高於 0.05，證明這 4% 落差極可能只是抽樣運氣。",
+      "required_sample_per_group 在 alpha=0.05 與 Power=80% 條件下，反推偵測 5 個百分點進步每組約需 902 筆獨立樣本。",
+      "把這三個函式納入評測流程，就能在開跑實驗前鎖定樣本量，避免拿過小測試集貿然做上線決策。"
+    ],
+    "solution": "import math\n\ndef mcnemar_paired_check(old_ok_new_fail: int, old_fail_new_ok: int) -> dict:\n    \"\"\"同批考題成對評估的 McNemar 檢定（只看兩模型分歧題目，抵銷題目難度雜訊）。\"\"\"\n    b, c = old_ok_new_fail, old_fail_new_ok\n    discordant = b + c\n    if discordant == 0:\n        return {\"discordant\": 0, \"p_value\": 1.0, \"significant\": False}\n    # 連續性校正 McNemar 卡方統計量（自由度 1）\n    chi2 = ((abs(b - c) - 1) ** 2) / discordant if abs(b - c) >= 1 else 0.0\n    p_val = math.erfc(math.sqrt(chi2 / 2.0))\n    return {\"old_only_ok\": b, \"new_only_ok\": c, \"chi2\": round(chi2, 3), \"p_value\": round(p_val, 4), \"significant\": p_val < 0.05}\n\nprint(mcnemar_paired_check(old_ok_new_fail=4, old_fail_new_ok=18))\n",
+    "quiz": [
+      {
+        "prompt": "某次對照實驗算出雙尾 $p = 0.03$（顯著水準 $\\alpha = 0.05$）。下列哪一句對 $p = 0.03$ 的解讀在統計學上是正確的？",
+        "options": [
+          "代表新版本有 97% 的絕對機率比舊版本更好",
+          "代表新舊版本之間沒有差異的真實機率剛好等於 3%",
+          "代表這次實驗的樣本數一定已經超過 970 筆獨立資料",
+          "假設新舊版本其實沒差，單靠運氣抽到這麼極端差距的機率是 3%"
+        ],
+        "answer": 3,
+        "explanation": "p 值是條件機率 P(觀測到如此極端或更極端資料 | H0 為真)，不是 H0 或 H1 本身為真的機率；這是統計推論最常被誤用的概念。"
+      },
+      {
+        "prompt": "一個線上 A/B 測試原本規劃每組收集 2,000 人跑滿 14 天，但團隊每天都偷算一次 p 值，第 3 天看到 $p = 0.047$ 就立刻宣布新版勝利並提早結束。這種做法（Peeking）會造成什麼後果？",
+        "options": [
+          "會讓第一型錯誤（假陽性）的實際發生機率遠高於原本設定的 5%",
+          "會讓統計檢定力自動提升到 99%，完全不需要再收集剩餘樣本",
+          "只會增加第二型錯誤，但絕對不會誤判無效改版為有效改版",
+          "可以完全消除週末流量差異與老用戶的新奇效應干擾"
+        ],
+        "answer": 0,
+        "explanation": "反覆偷看 p 值並在某天碰巧低於 0.05 時立刻喊停，等同把多次抽樣中偶然波動的極端點當成結論，會讓實際假陽性率從 5% 膨脹到 20%～30% 以上。"
+      },
+      {
+        "prompt": "在比例估計中，如果想讓 95% 信賴區間的誤差帶寬度縮小為原本的一半，樣本數 $n$ 大約需要變成原來的幾倍？",
+        "options": [
+          "變成原來的 2 倍即可，因為誤差帶與樣本數成反比",
+          "變成原來的 10 倍，因為常態分布的臨界值是 1.96",
+          "維持原樣即可，只要把顯著水準改大就能縮小真實誤差",
+          "變成原來的 4 倍，因為標準誤的分母是樣本數的平方根"
+        ],
+        "answer": 3,
+        "explanation": "標準誤公式分母包含 $\\sqrt{n}$。想讓誤差砍半（除以 2），分母的 $\\sqrt{n}$ 必須變成 2 倍，因此樣本數 $n$ 需要放大為原來的 $2^2 = 4$ 倍。"
+      }
+    ]
+  },
+  {
+    "id": "gda3",
+    "title": "表格資料的實戰王者：決策樹、隨機森林與梯度提升樹（GBDT / XGBoost）",
+    "track": "ai",
+    "stage": "模型基礎與訓練",
+    "source": "Google Advanced Data Analytics（The Nuts and Bolts of Machine Learning，依公開課綱整理）",
+    "refs": [
+      [
+        "Google Advanced Data Analytics Professional Certificate（Coursera）",
+        "https://www.coursera.org/professional-certificates/google-advanced-data-analytics"
+      ],
+      [
+        "scikit-learn：Ensemble methods 文件",
+        "https://scikit-learn.org/stable/modules/ensemble.html"
+      ]
+    ],
+    "sections": [],
+    "example": "def gini_impurity(labels: list[int]) -> float:\n    \"\"\"計算一組二元／多元標籤的吉尼不純度：1 - sum(p_k^2)。\"\"\"\n    n = len(labels)\n    if n == 0:\n        return 0.0\n    counts = {}\n    for y in labels:\n        counts[y] = counts.get(y, 0) + 1\n    return 1.0 - sum((c / n) ** 2 for c in counts.values())\n\ndef best_stump_split(features: list[float], labels: list[int]) -> dict:\n    \"\"\"為單層決策樹（Decision Stump）找出讓吉尼不純度下降最多的切點。\"\"\"\n    base_gini = gini_impurity(labels)\n    n = len(labels)\n    best = {\"gain\": -1.0, \"threshold\": None, \"left_pred\": None, \"right_pred\": None}\n    for thr in sorted(set(features)):\n        left_y = [y for x, y in zip(features, labels) if x <= thr]\n        right_y = [y for x, y in zip(features, labels) if x > thr]\n        if not left_y or not right_y:\n            continue\n        weighted = (len(left_y) / n) * gini_impurity(left_y) + (len(right_y) / n) * gini_impurity(right_y)\n        gain = base_gini - weighted\n        if gain > best[\"gain\"]:\n            best = {\n                \"gain\": round(gain, 4),\n                \"threshold\": thr,\n                \"left_pred\": round(sum(left_y) / len(left_y), 3),\n                \"right_pred\": round(sum(right_y) / len(right_y), 3),\n            }\n    return best\n\n# 範例：開課前 7 天觀看課數 vs 是否退費 (1=退費, 0=未退費)\nlessons_watched = [0, 1, 1, 0, 2, 3, 4, 3, 5, 2]\nrefunded =        [1, 1, 1, 1, 0, 0, 0, 0, 0, 0]\nprint(\"根節點 Gini：\", round(gini_impurity(refunded), 4))\nprint(\"最佳切點：\", best_stump_split(lessons_watched, refunded))\n",
+    "walkthrough": [
+      "gini_impurity 實作公式 1 - sum(p_k^2)，當樣本 4 退費 6 未退費時得到 0.48。",
+      "best_stump_split 走訪所有候選門檻，把樣本拆成左堆（<= thr）與右堆（> thr）。",
+      "用左右堆人數占比算出分裂後的加權吉尼不純度，並以「分裂前 − 分裂後」作為純度增益 gain。",
+      "在觀看課數案例中，切點 threshold=1 把退費與未退費完全分開，加權不純度降為 0、gain 達到滿分 0.48。",
+      "這個單刀決策樹（Decision Stump）正是構成隨機森林與梯度提升樹的基本積木。"
+    ],
+    "solution": "def tiny_gradient_boosting_regression(xs: list[float], ys: list[float], lr: float = 0.5, rounds: int = 3) -> dict:\n    \"\"\"純 Python 示範梯度提升回歸（GBDT）：每輪用單刀樹擬合上一輪殘差並累加更新。\"\"\"\n    n = len(ys)\n    base_pred = sum(ys) / n\n    preds = [base_pred] * n\n    history = []\n\n    for r in range(1, rounds + 1):\n        residuals = [y - p for y, p in zip(ys, preds)]\n        best_sse = float(\"inf\")\n        best_tree = None\n        for thr in sorted(set(xs)):\n            l_idx = [i for i, x in enumerate(xs) if x <= thr]\n            r_idx = [i for i, x in enumerate(xs) if x > thr]\n            if not l_idx or not r_idx:\n                continue\n            l_val = sum(residuals[i] for i in l_idx) / len(l_idx)\n            r_val = sum(residuals[i] for i in r_idx) / len(r_idx)\n            sse = sum((residuals[i] - l_val) ** 2 for i in l_idx) + sum((residuals[i] - r_val) ** 2 for i in r_idx)\n            if sse < best_sse:\n                best_sse = sse\n                best_tree = (thr, l_val, r_val)\n        thr, l_val, r_val = best_tree\n        preds = [p + lr * (l_val if x <= thr else r_val) for p, x in zip(preds, xs)]\n        mse = sum((y - p) ** 2 for y, p in zip(ys, preds)) / n\n        history.append({\"round\": r, \"thr\": thr, \"mse\": round(mse, 2), \"preds\": [round(p, 2) for p in preds]})\n    return {\"base_pred\": round(base_pred, 2), \"history\": history}\n\nprint(tiny_gradient_boosting_regression([10, 20, 35], [100, 140, 210]))\n",
+    "quiz": [
+      {
+        "prompt": "比較集成學習兩大門派「隨機森林（Bagging）」與「梯度提升樹（Boosting）」的核心運作差異，下列哪一項敘述最準確？",
+        "options": [
+          "隨機森林必須嚴格順序串聯訓練，梯度提升樹則完全平行互不影響",
+          "隨機森林靠隨機抽樣降變異；梯度提升樹靠串聯修正殘差降偏差",
+          "兩者在訓練前都必須把全部特徵轉換成零均值與單位變異數才能分裂",
+          "梯度提升樹完全不會過擬合，所以不需要設定學習率與驗證集早停"
+        ],
+        "answer": 1,
+        "explanation": "隨機森林（Bagging）透過樣本與特徵隨機建立多棵低相關樹取平均，主要壓低變異（Variance）；梯度提升樹（Boosting）讓淺樹接力擬合前輩殘差，主要壓低偏差（Bias），但更需靠學習率與早停防過擬合。"
+      },
+      {
+        "prompt": "你在訓練集上檢視樹模型的內建分裂增益特徵重要性時，發現一個隨機產生的 6 位數訂單流水號排名第一。用什麼方法最能誠實檢驗它對預測是否真的有幫助？",
+        "options": [
+          "把決策樹深度調大到無限層，看看訓練集準確率有沒有上升",
+          "把該流水號欄位乘上 100 倍，觀察分裂增益有沒有變得更大",
+          "改在驗證集算置換重要性，打亂該欄看分數變化",
+          "直接把該欄位改成字串型態再做一次 One-Hot 編碼重新訓練"
+        ],
+        "answer": 2,
+        "explanation": "內建分裂增益容易偏愛取值極多的高基數特徵（切點多容易碰巧切出訓練假增益）。在驗證集上隨機打亂該特徵算置換重要性，若分數完全不降就能立刻證明它只是雜訊。"
+      },
+      {
+        "prompt": "某電商過去三年的月營收呈穩定成長（從 100 萬漲到 500 萬），工程師直接用「月份編號」當特徵訓練隨機森林來預測明年的月營收。最可能出現什麼現象？",
+        "options": [
+          "模型預測的未來月營收會卡在歷史最高點附近，無法外推超過 500 萬",
+          "模型會因為沒有做特徵標準化而直接拋出除以零的程式錯誤",
+          "模型會自動學出指數級成長曲線，精準外推預測三年後達到 2,000 萬",
+          "模型會把未來月份自動轉成負數並預測營收變成零"
+        ],
+        "answer": 0,
+        "explanation": "樹模型的葉節點輸出是訓練樣本的平均值，因此天生無法外推超出訓練集範圍的新高值。面對具持續趨勢的時間序列，應先轉為成長率或差值等去趨勢目標。"
+      }
+    ]
+  },
+  {
+    "id": "gsec1",
+    "title": "網路層防禦基礎：CIA 三元組、TCP/IP 攻擊面、防火牆、VPN 與 IDS/IPS",
+    "track": "programming",
+    "stage": "系統架構與可靠性",
+    "source": "Google Cybersecurity Professional Certificate（依公開課綱整理，原創範例）",
+    "refs": [
+      [
+        "Google Cybersecurity Professional Certificate（Coursera）",
+        "https://www.coursera.org/professional-certificates/google-cybersecurity"
+      ],
+      [
+        "NIST Cybersecurity Framework (CSF) 2.0",
+        "https://www.nist.gov/cyberframework"
+      ]
+    ],
+    "sections": [],
+    "example": "INTERNAL_ONLY_PORTS = {22: \"SSH\", 5432: \"PostgreSQL\", 6379: \"Redis\", 3306: \"MySQL\"}\n\ndef evaluate_firewall(rules: list[dict], packet: dict) -> dict:\n    \"\"\"模擬由上而下 First-Match 與預設拒絕（Default Deny）的防火牆評估器。\"\"\"\n    for idx, rule in enumerate(rules, start=1):\n        src_ok = rule[\"src\"] in (\"0.0.0.0/0\", packet[\"src\"])\n        proto_ok = rule[\"proto\"] == packet[\"proto\"]\n        port_ok = rule[\"port\"] == packet[\"dst_port\"]\n        if src_ok and proto_ok and port_ok:\n            return {\"action\": rule[\"action\"], \"matched_rule\": idx}\n    return {\"action\": \"DENY\", \"matched_rule\": \"DEFAULT_DENY\"}\n\ndef audit_security_group(rules: list[dict]) -> list[str]:\n    \"\"\"檢查防火牆規則是否誤把資料庫或管理連接埠對全世界公開。\"\"\"\n    findings = []\n    for idx, r in enumerate(rules, start=1):\n        if r[\"action\"] == \"ALLOW\" and r[\"src\"] == \"0.0.0.0/0\" and r[\"port\"] in INTERNAL_ONLY_PORTS:\n            svc = INTERNAL_ONLY_PORTS[r[\"port\"]]\n            findings.append(f\"規則 #{idx} 高危：將內部服務 {svc} (Port {r['port']}) 對 0.0.0.0/0 公開\")\n    return findings\n\nrules = [\n    {\"action\": \"ALLOW\", \"src\": \"0.0.0.0/0\", \"proto\": \"TCP\", \"port\": 443},\n    {\"action\": \"ALLOW\", \"src\": \"api-subnet\", \"proto\": \"TCP\", \"port\": 5432},\n    {\"action\": \"ALLOW\", \"src\": \"0.0.0.0/0\", \"proto\": \"TCP\", \"port\": 6379},\n]\nprint(\"審計發現：\", audit_security_group(rules))\nprint(\"外網連 DB：\", evaluate_firewall(rules, {\"src\": \"198.51.100.9\", \"proto\": \"TCP\", \"dst_port\": 5432}))\nprint(\"API 連 DB：\", evaluate_firewall(rules, {\"src\": \"api-subnet\", \"proto\": \"TCP\", \"dst_port\": 5432}))\n",
+    "walkthrough": [
+      "evaluate_firewall 依序掃描規則表，實作真實防火牆「命中第一條就結束（First-Match）」與找不到放行規則一律回傳 DEFAULT_DENY 的核心行為。",
+      "audit_security_group 專門檢查 ALLOW 規則是否誤把 SSH(22)、PostgreSQL(5432)、Redis(6379) 或 MySQL(3306) 對 0.0.0.0/0 全世界開放。",
+      "測試範例中，規則 #2 只允許 api-subnet 連入 5432，因此外部 IP 198.51.100.9 嘗試直連資料庫時會被 DEFAULT_DENY 自動阻擋。",
+      "規則 #3 不小心把 Redis Port 6379 對全世界公開，審計函式立刻回報高危警告。",
+      "這套邏輯正是雲端 Security Group 自動化資安合規掃描（CSPM）的縮小版核心。"
+    ],
+    "solution": "def classify_ids_ips_action(events: list[dict], mode: str = \"IDS\") -> list[dict]:\n    \"\"\"示範偵測 Port 掃描並比較 IDS（旁路告警）與 IPS（串接即時阻斷）的行為差異。\"\"\"\n    ports_by_ip: dict[str, set[int]] = {}\n    alerts = []\n    for ev in events:\n        ip = ev[\"src_ip\"]\n        ports_by_ip.setdefault(ip, set()).add(ev[\"dst_port\"])\n        if len(ports_by_ip[ip]) >= 5:\n            action = \"DROP_AND_BLOCK\" if mode == \"IPS\" else \"ALERT_ONLY\"\n            alerts.append({\"src_ip\": ip, \"distinct_ports\": len(ports_by_ip[ip]), \"mode\": mode, \"action\": action})\n    return alerts\n\nscan_logs = [{\"src_ip\": \"203.0.113.55\", \"dst_port\": p} for p in (22, 80, 443, 3306, 5432)]\nprint(\"IDS：\", classify_ids_ips_action(scan_logs, mode=\"IDS\"))\nprint(\"IPS：\", classify_ids_ips_action(scan_logs, mode=\"IPS\"))\n",
+    "quiz": [
+      {
+        "prompt": "某電商網站在大促銷期間遭大量殭屍主機發動 SYN Flood 攻擊，塞爆伺服器連線佇列導致所有正常顧客都連不上網頁，但沒有任何個資被偷走。這起事件主要破壞了 CIA 三元組中的哪一項？",
+        "options": [
+          "可用性（Availability），因為合法使用者在需要時無法正常取得服務",
+          "機密性（Confidentiality），因為所有顧客的密碼一定已被解密外洩",
+          "完整性（Integrity），因為攻擊者已經把商品價格資料庫全部竄改",
+          "三項完全都沒有被破壞，只要資料庫檔案沒被刪掉就不算資安事件"
+        ],
+        "answer": 0,
+        "explanation": "CIA 三元組中，可用性（Availability）確保授權使用者能即時存取系統與資料；SYN Flood 與 DDoS 雖未必竊取或竄改資料，但使服務癱瘓，直接打擊可用性。"
+      },
+      {
+        "prompt": "關於入侵偵測系統（IDS）與入侵防禦系統（IPS）的架構差異與取捨，下列哪一項說明正確？",
+        "options": [
+          "IDS 只能防護資料庫層，IPS 則只能用在瀏覽器前端檢查 JavaScript",
+          "IDS 旁路監控僅告警；IPS 串接路徑可即時阻斷但有誤報風險",
+          "只要裝了 IPS 就永遠不需要防火牆，也不用幫內部服務做子網分段",
+          "IDS 可以自動修補所有應用程式漏洞，IPS 則只會把日誌存成 CSV 檔案"
+        ],
+        "answer": 1,
+        "explanation": "IDS 屬於旁路監聽，發現異常發警報但不干預連線；IPS 串接於流量主幹（Inline）可秒級攔截惡意封包，但若規則誤報（False Positive）可能錯殺合法流量。"
+      },
+      {
+        "prompt": "團隊把 PostgreSQL 資料庫部署在雲端，下列哪一種網路存取架構最符合「預設拒絕與網路分段」原則？",
+        "options": [
+          "把 Port 5432 對 0.0.0.0/0 開放，只靠 12 碼英數密碼擋住外部掃描",
+          "把資料庫的 Port 從 5432 改成 15432 對外開放，讓攻擊者猜不到連接埠",
+          "放入私有子網無公開 IP，僅限 API 群組與 MFA VPN 連入",
+          "把資料庫與公開網頁放在同一台無防火牆主機，僅在前端隱藏連線按鈕"
+        ],
+        "answer": 2,
+        "explanation": "改 Port 號碼只是隱藏而非防護（自動化掃描器幾秒就掃得出）。私有子網搭配預設拒絕防火牆、來源安全群組限制與 MFA VPN 才是標準縱深防禦。"
+      }
+    ]
+  },
+  {
+    "id": "gsec2",
+    "title": "資安事件應變與藍隊實戰：NIST IR 生命週期、SIEM 日誌關聯、Playbook 與 Python 自動化稽核",
+    "track": "ai",
+    "stage": "AI 資安",
+    "source": "Google Cybersecurity Professional Certificate（Detection, Response & Python Automation，原創範例）",
+    "refs": [
+      [
+        "Google Cybersecurity Professional Certificate（Coursera）",
+        "https://www.coursera.org/professional-certificates/google-cybersecurity"
+      ],
+      [
+        "NIST SP 800-61：Computer Security Incident Handling Guide",
+        "https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final"
+      ]
+    ],
+    "sections": [],
+    "example": "from collections import defaultdict\n\ndef detect_auth_attacks(logs: list[dict], allowlist_ips: set[str]) -> list[dict]:\n    \"\"\"同時偵測單帳號暴力破解與多帳號密碼噴灑，並內建白名單防誤封。\"\"\"\n    by_ip = defaultdict(list)\n    for row in logs:\n        by_ip[row[\"src_ip\"]].append(row)\n\n    findings = []\n    for ip, events in by_ip.items():\n        fails = [e for e in events if e[\"status\"] == \"FAIL\"]\n        succs = [e for e in events if e[\"status\"] == \"SUCCESS\"]\n        distinct_users = {e[\"user\"] for e in events}\n        user_fail_counts = defaultdict(int)\n        for e in fails:\n            user_fail_counts[e[\"user\"]] += 1\n\n        is_brute_force = any(cnt >= 5 for cnt in user_fail_counts.values())\n        is_spray = len(distinct_users) >= 5 and (len(fails) / max(1, len(events))) >= 0.8\n        if not (is_brute_force or is_spray):\n            continue\n\n        compromised_users = sorted({e[\"user\"] for e in succs})\n        severity = \"CRITICAL_COMPROMISE\" if compromised_users else \"HIGH_ATTEMPT\"\n        action = \"MANUAL_REVIEW_ALLOWLISTED\" if ip in allowlist_ips else \"TEMP_BLOCK_AND_TRIAGE\"\n        findings.append({\n            \"src_ip\": ip,\n            \"attack_type\": \"PASSWORD_SPRAY\" if is_spray else \"BRUTE_FORCE\",\n            \"severity\": severity,\n            \"compromised_users\": compromised_users,\n            \"recommended_action\": action,\n        })\n    return findings\n\nauth_logs = [\n    {\"src_ip\": \"198.51.100.77\", \"user\": f\"emp{i}\", \"status\": \"FAIL\"} for i in range(1, 7)\n] + [{\"src_ip\": \"198.51.100.77\", \"user\": \"intern1\", \"status\": \"SUCCESS\"}]\nprint(detect_auth_attacks(auth_logs, allowlist_ips={\"203.0.113.1\"}))\n",
+    "walkthrough": [
+      "將登入日誌依來源 IP（src_ip）分組，避免密碼噴灑攻擊分散在多個帳號時逃過單帳號鎖定規則。",
+      "同時檢查兩種攻擊特徵：任一帳號累積失敗 >= 5 次（Brute Force），或同 IP 觸碰 >= 5 個不同帳號且失敗率 >= 80%（Password Spraying）。",
+      "進一步跨事件關聯：若同一個發動噴灑的 IP 竟然出現任何一次 SUCCESS，立刻將嚴重度升為 CRITICAL_COMPROMISE 並標記遭駭帳號。",
+      "套用 allowlist_ips 白名單保護：如果異常 IP 剛好是公司共用出口 NAT，標記為 MANUAL_REVIEW_ALLOWLISTED 而不盲目全自動封鎖以免鎖死全公司。",
+      "輸出的結構化告警可直接送入下一步的帳號接管 Playbook 執行 Session 撤銷與清查。"
+    ],
+    "solution": "def update_allowlist_and_blocklist(allowlist: set[str], blocklist: set[str], remove_from_allow: set[str], add_to_block: set[str]) -> dict:\n    \"\"\"安全更新允許清單與封鎖清單：先移除已離職／撤銷 IP，且封鎖時絕不誤封現行受保護白名單。\"\"\"\n    updated_allow = allowlist - remove_from_allow\n    skipped_protected = sorted(add_to_block & updated_allow)\n    applied_blocks = sorted(add_to_block - updated_allow)\n    updated_block = blocklist | set(applied_blocks)\n    return {\n        \"allowlist\": sorted(updated_allow),\n        \"blocklist\": sorted(updated_block),\n        \"applied_blocks\": applied_blocks,\n        \"skipped_protected_ips\": skipped_protected,\n    }\n\nprint(update_allowlist_and_blocklist({\"10.0.0.1\", \"10.0.0.9\"}, set(), {\"10.0.0.9\"}, {\"10.0.0.1\", \"198.51.100.77\"}))\n",
+    "quiz": [
+      {
+        "prompt": "值班人員在凌晨收到高危告警，確認一台網頁主機遭入侵並外洩資料。依 NIST 事件應變原則，圍堵（Containment）階段最不應該立刻做哪件事？",
+        "options": [
+          "立即把該主機的網路對外連線隔離，切斷資料繼續外傳",
+          "馬上把該主機硬碟格式化重裝，連帶抹除本機日誌與記憶體證據",
+          "立即撤銷遭竊帳號的所有有效 Session 與已外洩的 API 金鑰",
+          "針對受駭主機保留磁碟快照，並同步比對集中式 SIEM 日誌"
+        ],
+        "answer": 1,
+        "explanation": "直接格式化重灌會摧毀入侵路徑與鑑識證據，導致無法找出真正的漏洞根因（Eradication），重灌完極可能沿同一破口再次被攻陷。"
+      },
+      {
+        "prompt": "攻擊者為了避開「同一帳號連續輸錯密碼 5 次就鎖定」的規則，改拿同一組常見弱密碼對 200 位員工帳號每人各猜 1 次。這種手法叫什麼？該如何偵測？",
+        "options": [
+          "叫 SQL Injection；只要在查詢語句改用參數化綁定即可完全攔截",
+          "叫 ARP 欺騙；只要把網站從 HTTP 升級成 HTTPS 就會自動消失",
+          "叫緩衝區溢位；只要把每個使用者的密碼上限縮短成 6 碼即可防禦",
+          "密碼噴灑（Password Spraying）；需按來源 IP 統計多帳號失敗"
+        ],
+        "answer": 3,
+        "explanation": "密碼噴灑（Password Spraying）刻意分散到大量不同帳號以繞過單帳號鎖定；唯有在 SIEM 或日誌稽核腳本中以來源 IP 為分組維度統計不同目標帳號數與失敗率，才能精準揪出。"
+      },
+      {
+        "prompt": "為什麼在設計自動化日誌封鎖腳本時，必須內建「受保護白名單（Allowlist）」並讓關鍵處置留有人工審核門檻？",
+        "options": [
+          "避免公司共用出口 IP 誤觸門檻，把全公司正常員工鎖在門外",
+          "因為白名單裡的所有電腦天生免疫任何病毒，永遠不需要看它們的日誌",
+          "因為 Python 規定沒有白名單集合就無法讀取文字格式的登入日誌檔",
+          "因為只要把所有外部 IP 都放進白名單，SIEM 的告警數量就會自動降成零"
+        ],
+        "answer": 0,
+        "explanation": "企業常有數百人共用同一個對外 NAT IP。若無白名單保護，只要早上多位員工同時打錯密碼就可能觸發全自動封鎖，釀成自我阻斷服務（Self-DoS）；白名單 IP 觸發異常時應改發高優先人工核查告警。"
+      }
+    ]
+  },
+  {
+    "id": "gpm1",
+    "title": "AI 與軟體專案管理（上）：專案章程、SMART/OKR、WBS 拆解、RACI 權責矩陣與風險登錄表",
+    "track": "programming",
+    "stage": "系統架構與可靠性",
+    "source": "Google Project Management Professional Certificate（Initiation & Planning，原創範例）",
+    "refs": [
+      [
+        "Google Project Management Professional Certificate（Coursera）",
+        "https://www.coursera.org/professional-certificates/google-project-management"
+      ]
+    ],
+    "sections": [],
+    "example": "def audit_raci_matrix(tasks: dict[str, dict[str, str]]) -> list[str]:\n    \"\"\"驗證 RACI 權責矩陣：每項任務必須有且只有 1 位 A，且至少有 1 位 R。\"\"\"\n    issues = []\n    for task_name, roles in tasks.items():\n        a_holders = [role for role, code in roles.items() if code == \"A\"]\n        r_holders = [role for role, code in roles.items() if code == \"R\"]\n        if len(a_holders) == 0:\n            issues.append(f\"{task_name}：缺少最終負責人 (A)，容易變成三不管地帶\")\n        elif len(a_holders) > 1:\n            issues.append(f\"{task_name}：有 {len(a_holders)} 位 A ({a_holders})，違反唯一拍板原則\")\n        if not r_holders:\n            issues.append(f\"{task_name}：沒有指派任何實際執行者 (R)\")\n    return issues\n\ndef critical_path_days(wbs: dict[str, tuple[float, list[str]]]) -> dict:\n    \"\"\"計算 WBS 任務網路的總工期與關鍵路徑（Critical Path）。\"\"\"\n    memo = {}\n    def longest(node: str) -> tuple[float, list[str]]:\n        if node in memo:\n            return memo[node]\n        dur, deps = wbs[node]\n        if not deps:\n            memo[node] = (dur, [node])\n            return memo[node]\n        best_dur, best_path = max((longest(d) for d in deps), key=lambda x: x[0])\n        memo[node] = (best_dur + dur, best_path + [node])\n        return memo[node]\n    total, path = max((longest(t) for t in wbs), key=lambda x: x[0])\n    return {\"total_days\": total, \"critical_path\": path}\n\nraci = {\n    \"資料盤點與個資審查\": {\"PM\": \"A\", \"工程師\": \"R\", \"法務\": \"C\", \"業務\": \"I\"},\n    \"RAG 上線核准\": {\"PM\": \"A\", \"工程主管\": \"A\", \"工程師\": \"R\"},\n}\nwbs = {\n    \"1.1 文件盤點\": (1.0, []),\n    \"1.2 PDF清洗切塊\": (2.5, [\"1.1 文件盤點\"]),\n    \"1.3 黃金50題\": (2.0, [\"1.1 文件盤點\"]),\n    \"2.1 建向量索引\": (2.0, [\"1.2 PDF清洗切塊\"]),\n    \"3.1 驗收試跑\": (1.5, [\"2.1 建向量索引\", \"1.3 黃金50題\"]),\n}\nprint(\"RACI 檢核：\", audit_raci_matrix(raci))\nprint(\"關鍵路徑：\", critical_path_days(wbs))\n",
+    "walkthrough": [
+      "audit_raci_matrix 掃描每項任務的角色指派，嚴格強制「有且只有 1 位 A（Accountable）」且至少 1 位 R（Responsible）。",
+      "範例中「RAG 上線核准」同時指派了 PM 與工程主管兩位 A，函式立刻攔截雙頭馬車風險。",
+      "critical_path_days 讀取每個工作包的預估天數與前置相依清單，遞迴找出最長相依鏈。",
+      "雖然 1.3（黃金 50 題）與 1.2（PDF 清洗）可平行作業，但 1.1 → 1.2 → 2.1 → 3.1 共需 7.0 天，構成決定整體完工日的關鍵路徑。",
+      "透過這兩支小工具，開工前就能同時驗證責任歸屬與找出絕對不能延誤的瓶頸任務。"
+    ],
+    "solution": "def rank_risk_register(risks: list[dict]) -> list[dict]:\n    \"\"\"依風險分數（機率 × 衝擊）排序 Risk Register，並檢查高風險項目是否具備觸發訊號與負責人。\"\"\"\n    ranked = []\n    for r in risks:\n        score = r[\"probability\"] * r[\"impact\"]\n        missing = []\n        if score >= 12 and not r.get(\"mitigation\"):\n            missing.append(\"缺少緩解措施\")\n        if score >= 12 and not r.get(\"trigger\"):\n            missing.append(\"缺少觸發訊號\")\n        ranked.append({\"id\": r[\"id\"], \"score\": score, \"owner\": r[\"owner\"], \"warnings\": missing})\n    return sorted(ranked, key=lambda x: x[\"score\"], reverse=True)\n\nprint(rank_risk_register([\n    {\"id\": \"R1\", \"probability\": 4, \"impact\": 4, \"owner\": \"DataEng\", \"mitigation\": \"先抽測10份PDF\", \"trigger\": \"亂碼率>15%\"},\n    {\"id\": \"R2\", \"probability\": 3, \"impact\": 5, \"owner\": \"PM\", \"mitigation\": \"\", \"trigger\": \"\"},\n]))\n",
+    "quiz": [
+      {
+        "prompt": "在制定專案的 RACI 權責矩陣時，針對同一項任務的角色分配，下列哪一條是不可違反的核心原則？",
+        "options": [
+          "每項任務須有且僅有一位 A（拍板者），並至少一位 R（執行者）",
+          "為了展現團隊民主共識，每一項關鍵任務都應該指派三位以上的主管同時擔任 A",
+          "法務與資安團隊在任何資料專案中一律標成 I（上線後事後通知）即可節省時間",
+          "R 與 A 永遠不能指派給同一個人，即使在單人小型專案也必須強行拆開"
+        ],
+        "answer": 0,
+        "explanation": "每項任務若出現 0 位 A 會淪為三不管，出現多位 A 則會意見衝突互相推諉；因此必須鎖定唯一一位 A。法務與資安在涉及合規的任務則須列為事前諮詢（C）。"
+      },
+      {
+        "prompt": "專案進行到一半，某部門主管口頭要求工程師「順便幫忙多做一個報表匯出功能，很快就好」。最符合專案管理專業的處理方式為何？",
+        "options": [
+          "為了維持職場和諧，工程師默默加班趕完，不要把這件事寫進任何紀錄",
+          "直接把原本排好的自動化測試與安全驗收跳過，挪出時間先把新功能寫完",
+          "啟動變更控制，依鐵三角交由拍板者決定延時、換項或排下期",
+          "直接拒絕對方並宣布從此以後這個專案永遠不再接受任何第二期功能建議"
+        ],
+        "answer": 2,
+        "explanation": "口頭私下接單是範圍蔓延（Scope Creep）與壓縮測試品質的元兇。把真實工時代價攤開，交由拍板者依鐵三角做正式取捨，才能兼顧關係與交付品質。"
+      },
+      {
+        "prompt": "在 WBS 任務網路中，找出「關鍵路徑（Critical Path）」對專案經理最大的實務意義是什麼？",
+        "options": [
+          "找出全專案工時最短、最容易在第一天做完拿來向主管炫耀的小任務",
+          "找出總耗時最長的相依鏈，上面任一任務延誤都會拖慢總完工日",
+          "證明所有任務都必須照單一順序排隊做，完全不能安排兩個人平行工作",
+          "用來取代風險登錄表，確認路徑上的所有任務都不可能發生任何意外"
+        ],
+        "answer": 1,
+        "explanation": "關鍵路徑上的任務沒有緩衝浮時（Slack = 0）；非關鍵任務可平行作業或微幅延遲不影響大局，但關鍵路徑上只要延誤一天就會直接推遲整體上線日。"
+      }
+    ]
+  },
+  {
+    "id": "gpm2",
+    "title": "AI 與軟體專案管理（下）：敏捷開發（Agile / Scrum）、短週期 MVP 交付與覆盤",
+    "track": "programming",
+    "stage": "系統架構與可靠性",
+    "source": "Google Project Management Professional Certificate（Agile Project Management，原創範例）",
+    "refs": [
+      [
+        "Google Project Management Professional Certificate（Coursera）",
+        "https://www.coursera.org/professional-certificates/google-project-management"
+      ],
+      [
+        "Scrum Guide（官方精簡指南）",
+        "https://scrumguides.org/"
+      ]
+    ],
+    "sections": [],
+    "example": "import math\n\ndef plan_sprint_backlog(backlog: list[dict], capacity_points: int) -> dict:\n    \"\"\"依商業優先序挑選符合團隊速率容量、且已拆小（<= 8 點）的垂直切片任務。\"\"\"\n    selected, deferred, needs_split = [], [], []\n    used = 0\n    for item in backlog:\n        pts = item[\"points\"]\n        if pts > 8:\n            needs_split.append(item[\"id\"])\n            continue\n        if not item.get(\"vertical_slice\", True):\n            deferred.append({\"id\": item[\"id\"], \"reason\": \"非垂直切片，請改寫為可驗收增量\"})\n            continue\n        if used + pts <= capacity_points:\n            selected.append(item[\"id\"])\n            used += pts\n        else:\n            deferred.append({\"id\": item[\"id\"], \"reason\": \"超出本 Sprint 容量\"})\n    return {\"capacity\": capacity_points, \"committed_points\": used, \"selected\": selected, \"needs_split\": needs_split, \"deferred\": deferred}\n\ndef forecast_sprints(remaining_points: int, past_velocities: list[int]) -> dict:\n    \"\"\"依過去實測團隊速率（Velocity）估算剩餘 Backlog 所需 Sprint 數。\"\"\"\n    avg_v = sum(past_velocities) / len(past_velocities)\n    return {\"avg_velocity\": round(avg_v, 1), \"est_sprints\": math.ceil(remaining_points / avg_v)}\n\nitems = [\n    {\"id\": \"US-1\", \"points\": 5, \"vertical_slice\": True},\n    {\"id\": \"US-2\", \"points\": 13, \"vertical_slice\": True},\n    {\"id\": \"US-3\", \"points\": 8, \"vertical_slice\": True},\n    {\"id\": \"US-4\", \"points\": 5, \"vertical_slice\": False},\n    {\"id\": \"US-5\", \"points\": 5, \"vertical_slice\": True},\n]\nprint(\"Sprint 規劃：\", plan_sprint_backlog(items, capacity_points=18))\nprint(\"完工預估：\", forecast_sprints(80, [18, 19, 21]))\n",
+    "walkthrough": [
+      "plan_sprint_backlog 在拉任務進 Sprint 前先做兩道品質過濾：超過 8 點的巨大任務標為 needs_split，要求先拆細再進短衝。",
+      "標記為非垂直切片（例如純建表但完全無法展示驗證的水平工作）的項目會被攔截退回改寫。",
+      "依優先序累計故事點數，確保總承諾點數不超過團隊實測容量（capacity_points = 18），避免過度承諾導致什麼都做不完。",
+      "forecast_sprints 以過去三輪實測速率（18、19、21，平均 19.3 點）客觀推算剩餘 80 點約需 5 個 Sprint。",
+      "這樣團隊與利害關係人討論排程時，就能拿實測速率與範圍取捨對話，而不是憑感覺押日期。"
+    ],
+    "solution": "def check_definition_of_done(story: dict, required_gates: tuple[str, ...] = (\"tests_passed\", \"eval_no_regression\", \"code_reviewed\", \"deployed_staging\")) -> dict:\n    \"\"\"檢查使用者故事是否全部滿足團隊約定的完成定義（Definition of Done）。\"\"\"\n    missing = [g for g in required_gates if not story.get(g)]\n    return {\"story_id\": story[\"id\"], \"done\": len(missing) == 0, \"missing_gates\": missing}\n\nprint(check_definition_of_done({\"id\": \"US-1\", \"tests_passed\": True, \"eval_no_regression\": True, \"code_reviewed\": False, \"deployed_staging\": True}))\n",
+    "quiz": [
+      {
+        "prompt": "為什麼在 AI 產品開發中，第 1 個 Sprint 應優先採用「垂直切片（Vertical Slicing）」做出最小可行產品（MVP），而不是先花一個月把全部資料庫與登入權限全部做完？",
+        "options": [
+          "因為敏捷開發嚴格禁止系統使用任何關聯式資料庫或使用者登入功能",
+          "能在一兩週內打通核心 AI 價值鏈試用，提早驗證資料與模型假設",
+          "因為垂直切片可以讓團隊省掉所有測試與覆盤會議，一天就能上線正式版",
+          "因為故事點數只允許用在前端按鈕，後端程式碼無法用點數估算"
+        ],
+        "answer": 1,
+        "explanation": "AI 專案最大的不確定性在於「資料夠不夠乾淨、模型輸出對真實使用者有沒有用」。垂直切片能盡快產出可實際互動的滑板車 MVP，提早拿到真實回饋並大幅降低走錯方向的沉沒成本。"
+      },
+      {
+        "prompt": "在 Scrum 框架中，「Sprint Review（短衝審查會議）」與「Sprint Retrospective（短衝回顧會議）」的核心差別是什麼？",
+        "options": [
+          "兩場會議功能完全重複，團隊通常只需要挑其中一場開完即可",
+          "Sprint Review 用來懲罰進度落後的成員；Retrospective 用來向客戶報價",
+          "前者與利害關係人檢視真實可用產品並收集回饋；後者由團隊檢討協作流程與改進方法",
+          "前者只看簡報投影片估算總預算；後者只由產品負責人一個人自己填寫"
+        ],
+        "answer": 2,
+        "explanation": "Sprint Review 聚焦在「產品（What we built）」，透過展示真實可用的增量讓利害關係人驗收與調整待辦排序；Sprint Retrospective 聚焦在「流程（How we worked）」，讓團隊持續優化下一輪的工作方法。"
+      },
+      {
+        "prompt": "若你的團隊日常工作主要是處理隨時湧入、無法鎖定兩週不插單的客服急件、線上 Bug 修補與告警分流，哪一種敏捷實作方法比固定週期的 Scrum 更貼合？",
+        "options": [
+          "強迫所有緊急線上故障都排隊等兩週後的下一次 Sprint Planning 才處理",
+          "改回半年寫完百頁設計書才能動工的傳統瀑布式開發流程",
+          "完全取消任務看板與優先順序，讓每位成員同時開啟十件任務一起做",
+          "採用看板法（Kanban）並設定在製品上限（WIP Limit），限制同時進行的件數以加速完成"
+        ],
+        "answer": 3,
+        "explanation": "Kanban 專為連續流動與高突發工作設計，透過視覺化欄位與 WIP Limit 防止大家同時開太多戰場造成上下文切換內耗，讓高優先項目快速流向完成。"
+      }
+    ]
+  },
+  {
+    "id": "gai1",
+    "title": "知識工作者的 AI 工作流：反方壓力測試、多來源深度研究知識中心與跨受眾文件轉譯",
+    "track": "ai",
+    "stage": "起點與 AI 判斷",
+    "source": "Google AI Professional Certificate（Brainstorming, Research & Writing，原創範例）",
+    "refs": [
+      [
+        "Google AI Professional Certificate（Coursera）",
+        "https://www.coursera.org/professional-certificates/google-ai"
+      ]
+    ],
+    "sections": [],
+    "example": "import re\n\ndef verify_grounded_adaptation(fact_sheet: str, adapted_text: str) -> dict:\n    \"\"\"核對跨受眾轉譯稿中出現的數字，是否全部有出現在原始事實母稿中（防數字漂移與幻覺）。\"\"\"\n    num_pat = re.compile(r\"\\d+(?:[.,]\\d+)?%?\")\n    source_nums = set(num_pat.findall(fact_sheet))\n    adapted_nums = set(num_pat.findall(adapted_text))\n    ungrounded = sorted(adapted_nums - source_nums)\n    exaggeration_words = [w for w in (\"徹底消除\", \"百分之百保證\", \"零風險\", \"永遠不會\") if w in adapted_text and w not in fact_sheet]\n    return {\n        \"source_numbers\": sorted(source_nums),\n        \"ungrounded_numbers\": ungrounded,\n        \"exaggeration_flags\": exaggeration_words,\n        \"pass_check\": not ungrounded and not exaggeration_words,\n    }\n\nfact_sheet = \"過去 3 個月共 120 筆退件，測試集錯誤率減少 35%，預計投入 40 萬元、7 個月回本。\"\ndraft_bad = \"系統導入後可徹底消除報價錯誤，錯誤率降低 80%，只需 40 萬元、3 個月回本。\"\ndraft_good = \"依過去 3 個月 120 筆退件實測，錯誤率下降 35%，預算 40 萬元預估 7 個月回本。\"\nprint(\"壞轉譯檢查：\", verify_grounded_adaptation(fact_sheet, draft_bad))\nprint(\"好轉譯檢查：\", verify_grounded_adaptation(fact_sheet, draft_good))\n",
+    "walkthrough": [
+      "verify_grounded_adaptation 用正規表達式分別抽取出事實母稿（fact_sheet）與 AI 轉譯稿（adapted_text）中的所有數字與百分比。",
+      "計算差集 adapted_nums - source_nums，瞬間揪出 AI 為了語氣好看偷改成 80% 或 3 個月的「數字漂移（Ungrounded Numbers）」。",
+      "額外掃描誇大絕對字眼清單（如「徹底消除」、「百分之百保證」），只要母稿沒有卻被轉譯稿私自加上，立刻亮紅燈警告。",
+      "對比 draft_bad 與 draft_good，可以清楚看見跨受眾轉譯時如何用程式保底，防止把「預估」改寫成「保證」。",
+      "這個輕量檢核腳本同樣適用於檢查會議摘要與深度研究報告的數據一致性。"
+    ],
+    "solution": "def build_red_team_prompt(proposal_summary: str, personas: list[str]) -> str:\n    \"\"\"產生禁止討好、強制事前驗屍（Pre-mortem）的反方壓力測試提示詞。\"\"\"\n    roles = \"、\".join(personas)\n    return (\n        f\"你現在分別扮演以下挑剔角色：{roles}。\\n\"\n        \"規則：禁止任何客套稱讚或『整體很不錯』開場。\\n\"\n        \"請假設此提案上線 6 個月後已徹底失敗下架（事前驗屍 Pre-mortem），\\n\"\n        \"依『發生機率 × 致命程度』列出前 3 個最關鍵盲點，每點附上 1 個低成本事前驗證實驗。\\n\\n\"\n        f\"<proposal>\\n{proposal_summary.strip()}\\n</proposal>\"\n    )\n\nprint(build_red_team_prompt(\"預計花 40 萬導入 AI 報價核對工具給 20 位業務使用\", [\"財務長\", \"法務稽核\", \"時間最趕的業務\"]))\n",
+    "quiz": [
+      {
+        "prompt": "想用 AI 替一份新商業提案做「反方壓力測試」，最能有效打破語言模型天生「討好傾向（Sycophancy）」的提問方式是哪一種？",
+        "options": [
+          "請 AI 先稱讚三個優點，再順便溫柔提醒有沒有小細節可以潤飾",
+          "明文禁止誇獎，請它扮演挑剔財務長與客戶做「事前驗屍」找盲點",
+          "把提案貼進去直接問「你覺得這個想法是不是非常有創意、值得馬上執行？」",
+          "把模型溫度參數調成 0，它就絕對不會說出順從使用者的討好語句"
+        ],
+        "answer": 1,
+        "explanation": "直接問「好不好」容易觸發對齊模型的討好傾向（Sycophancy）。明文禁止誇獎、指定反方利害關係人視角並採用事前驗屍（Pre-mortem），能逼出真正尖銳的盲點與驗證測試。"
+      },
+      {
+        "prompt": "將 10 份內部專案 PDF 放進封閉式知識中心請 AI 當專屬顧問時，為了避免 AI 憑外部網路印象胡亂補充，應該設定什麼規則？",
+        "options": [
+          "把過期的舊版簡報與未確認草稿全部一起塞進去，讓資料總字數越多越好",
+          "只要在檔名開頭加上「機密」兩個字，模型就會自動拒絕使用外部知識",
+          "先策展只留最新版，要求嚴格錨定來源頁碼、資料未涵蓋即拒答",
+          "把所有 PDF 轉成圖片後刪掉標題日期，讓模型自由發揮聯想補充空白"
+        ],
+        "answer": 2,
+        "explanation": "個人知識中心的核心是資料策展（移除過期衝突檔案）加上錨定來源（Groundedness）與明確的「未涵蓋即拒答」規則，確保每句結論都可回頭查證。"
+      },
+      {
+        "prompt": "把同一份技術評估母稿用 AI 轉譯成「給總經理的 1 頁決策備忘錄」後，送出前最不該省略哪一項檢查？",
+        "options": [
+          "核對數字、比例與語氣，防 AI 把「預估降低 35%」誇大成保證",
+          "把結論移到最後一頁最底下，前兩頁先詳細列出所有底層函式庫名稱與程式碼",
+          "為了顯得專業，手動補回「賦能、顯著提升、無縫整合」等抽象口號",
+          "直接把 AI 轉譯完的內容不經閱讀群發給全公司與外部客戶以節省時間"
+        ],
+        "answer": 0,
+        "explanation": "跨受眾轉譯最常見的隱性失誤是「數字漂移」與「誇大承諾」（把測試集預估寫成保證）。對照事實母稿核對每一個數字與責任邊界，是人類作者不可外包的最後把關。"
+      }
+    ]
+  },
+  {
+    "id": "gai2",
+    "title": "Vibe Coding 到可上線工具實戰：工作流盤點、自然語言原型、刻意破測除錯與權限分享",
+    "track": "ai",
+    "stage": "整合專題、結業與資源",
+    "source": "Google AI Professional Certificate（AI for App Building & Deployment，原創範例）",
+    "refs": [
+      [
+        "Google AI Professional Certificate（Coursera）",
+        "https://www.coursera.org/professional-certificates/google-ai"
+      ]
+    ],
+    "sections": [],
+    "example": "import html\n\ndef parse_expense_lines(raw_text: str, approval_limit: int = 5000, max_lines: int = 2000) -> dict:\n    \"\"\"Vibe Coding 小工具核心：純確定性解析報帳清單、隔離髒資料並防 XSS 與超量輸入。\"\"\"\n    lines = [ln.strip() for ln in raw_text.splitlines() if ln.strip()]\n    if len(lines) > max_lines:\n        return {\"error\": f\"超過單次上限 {max_lines} 行，請分批處理\"}\n\n    valid, needs_review, need_approval = [], [], []\n    for idx, ln in enumerate(lines, start=1):\n        parts = [p.strip() for p in ln.replace(\"，\", \",\").split(\",\")]\n        if len(parts) != 3:\n            needs_review.append({\"line\": idx, \"raw\": html.escape(ln), \"reason\": \"欄位數不是 3 欄\"})\n            continue\n        item_name, raw_amt, category = parts\n        cleaned_amt = raw_amt.replace(\"NT$\", \"\").replace(\"元\", \"\").replace(\",\", \"\").strip()\n        try:\n            amt = int(cleaned_amt)\n            if amt <= 0:\n                raise ValueError(\"金額必須為正整數\")\n        except ValueError:\n            needs_review.append({\"line\": idx, \"raw\": html.escape(ln), \"reason\": \"金額格式錯誤或非正數\"})\n            continue\n        entry = {\"item\": html.escape(item_name), \"amount\": amt, \"category\": html.escape(category)}\n        valid.append(entry)\n        if amt >= approval_limit:\n            need_approval.append(entry)\n\n    return {\n        \"total\": sum(x[\"amount\"] for x in valid),\n        \"valid_count\": len(valid),\n        \"need_approval\": need_approval,\n        \"needs_review\": needs_review,\n    }\n\n# 刻意破測：空行、全形逗號、負數、惡意 script 標籤、臨界值 5000\ntorture_input = \"\\n便當，NT$120，餐費\\n螢幕, 5000, 設備\\n誤植, -200, 交通\\n<script>alert(1)</script>, 300, 雜支\\n半截資料\"\nprint(parse_expense_lines(torture_input))\n",
+    "walkthrough": [
+      "加上 max_lines 上限護欄，防止同事不小心貼入十萬行讓瀏覽器卡死。",
+      "主動處理真實髒資料：把全形逗號「，」轉半形、清掉幣別前綴（`NT$`）與「元」，但遇到非正數（如 `-200`）或欄位不足時不讓程式崩潰，而是收進 `needs_review` 區。",
+      "對所有使用者輸入欄位執行 html.escape，即使輸入 <script>alert(1)</script> 也不會觸發 XSS 執行。",
+      "嚴格驗證臨界條件 amt >= approval_limit（5,000 元本人就該進待簽核清單，不會因誤寫成 > 5000 而漏掉）。",
+      "示範「刻意破測」：用一份同時包含空行、負數、全形符號、XSS 字串與缺欄的資料一次驗證工具韌性。"
+    ],
+    "solution": "def evaluate_vibe_coding_boundary(project: dict) -> dict:\n    \"\"\"判斷一個工具是否適合維持 Vibe Coding 原型，或已踩線必須升級為正規 SDD 工程開發。\"\"\"\n    escalate_reasons = []\n    if project.get(\"multi_user_auth\"):\n        escalate_reasons.append(\"涉及多人登入與角色權限隔離\")\n    if project.get(\"persistent_shared_db\"):\n        escalate_reasons.append(\"涉及多人共用持久化資料庫與併發寫入\")\n    if project.get(\"handles_payments_or_sensitive_pii\"):\n        escalate_reasons.append(\"涉及金流扣款或高敏感個資\")\n    if project.get(\"embeds_paid_api_key_in_frontend\"):\n        escalate_reasons.append(\"嚴禁將付費 API 金鑰寫死在分享的前端頁面\")\n    return {\n        \"mode\": \"UPGRADE_TO_SDD_ENGINEERING\" if escalate_reasons else \"SAFE_FOR_VIBE_CODING_TOOL\",\n        \"reasons\": escalate_reasons,\n    }\n\nprint(evaluate_vibe_coding_boundary({\"multi_user_auth\": False, \"persistent_shared_db\": False, \"handles_payments_or_sensitive_pii\": False, \"embeds_paid_api_key_in_frontend\": False}))\nprint(evaluate_vibe_coding_boundary({\"multi_user_auth\": True, \"persistent_shared_db\": True, \"handles_payments_or_sensitive_pii\": False, \"embeds_paid_api_key_in_frontend\": True}))\n",
+    "quiz": [
+      {
+        "prompt": "用 Vibe Coding 做完一個每週報帳分類小網頁，正常範例資料都能跑出漂亮畫面了。在分享給同事之前，最重要的下一步動作是什麼？",
+        "options": [
+          "立刻把個人付費 OpenAI API Key 寫進 HTML 裡方便同事免費使用",
+          "把整個原始碼壓縮成單行文字，這樣就算有邏輯錯誤別人也看不出來",
+          "只看畫面配色有沒有對齊，既然正常範例能跑就代表不會有任何 Bug",
+          "切換破壞者心態做邊界測試（空輸入、負數、髒格式、XSS 字串、連點與手算對帳），發現異常追根因修補"
+        ],
+        "answer": 3,
+        "explanation": "AI 生成的原型常只在快樂路徑（正常範例）表現良好。刻意用空值、負數、亂碼、惡意標籤與手算對帳去把它弄壞，才能在分享前抓出隱藏漏洞並引導 AI 針對根因修復。"
+      },
+      {
+        "prompt": "以下哪一個職場需求**最不適合**直接用單頁 Vibe Coding 原型就上線給大家使用，而應該立刻升級成正規規格驅動開發（SDD）與後端審查？",
+        "options": [
+          "個人在瀏覽器本機把 CSV 報名表找出重複 Email 並匯出乾淨名單",
+          "全公司 300 人登入、串接資料庫管理請假扣薪與各部門主管簽核權限的系統",
+          "讓 5 位同事各自在本機貼上活動支出文字，自動試算分類小計的小網頁",
+          "社團幹部用來整理會議待辦清單格式、不存外部資料的純前端小工具"
+        ],
+        "answer": 1,
+        "explanation": "一旦跨入多人帳號認證、角色權限隔離、持久化共享資料庫與真實財務／薪資副作用，就超越了輕量 Vibe Coding 的安全邊界，必須由正規工程規格、後端授權與自動化測試守護。"
+      },
+      {
+        "prompt": "在 Vibe Coding 迭代過程中，改到第 5 輪時突然出現「修好按鈕 A、結果原本正常的計算 B 壞掉」的狀況。最有效的處理策略是什麼？",
+        "options": [
+          "回到最後一個已確認正常的存檔版本，開新對話附上精確重現輸入與最小修改範圍，並要求補上邊界測試",
+          "在同一個極長的混亂對話裡連續貼十次「又壞了，趕快幫我全部重寫一次」",
+          "把原本壞掉的按鈕 B 直接隱藏起來，假裝這支工具從來不需要那個功能",
+          "同時修改五個不相關的新需求，期待 AI 在大改寫時順便自動修好原本的錯誤"
+        ],
+        "answer": 0,
+        "explanation": "過長且充滿錯誤嘗試的對話上下文會干擾模型判斷。定期存檔（或 Git commit）、回到最後正常版開乾淨對話、提供精確重現案例與最小改動約束，是避免越改越壞的關鍵。"
+      }
+    ]
+  }
+]
