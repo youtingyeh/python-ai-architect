@@ -51,6 +51,9 @@ test('every [[demo:name]] exists in demos.js and renders on its lesson page',()=
         options[i].click();assert.ok(status.textContent.includes(expected));
         assert.equal(el.querySelectorAll('[aria-pressed=true]').length,1);
       }
+    }else if(name==='workshop-tools'){
+      const btn=el.querySelectorAll('button');assert.equal(btn.length,3);
+      for(const [i,msg] of [[1,'答對了'],[2,'版本'],[0,'CSV']]){btn[i].click();assert.ok(el.querySelector('[role=status]').textContent.includes(msg));}
     }else assert.ok(el.querySelector('input[type=range]'),name+' not initialised');
     assert.ok(!window.document.querySelector('#lesson').innerHTML.includes('[[demo:'),'leaked marker');
   }

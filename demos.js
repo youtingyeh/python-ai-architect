@@ -106,6 +106,27 @@ D.grover=function(el){
   body.append(a.row,kslider.row,svg,out);draw();
 };
 
+function choiceFeedback(group,result,choices){
+  for(const [label,feedback] of choices){
+    const btn=h('button',{type:'button','aria-pressed':'false'},label);
+    btn.onclick=()=>{
+      group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      result.textContent=feedback;
+    };
+    group.append(h('p',{},btn));
+  }
+}
+D['workshop-tools']=function(el){
+  const body=shell(el,'週報有準時啟動，為什麼名單還是舊的？','選一個處理方式，立即查看理由。這是練習，不改變章末成績。');
+  const group=h('div',{role:'group','aria-label':'選擇資料取得方式'}),result=h('p',{role:'status'});
+  body.append(h('p',{},'任務每週一整理報名人數。本週 CSV 只在未連線的筆電上，雲端只有上週檔案。該怎麼做？'),group,result);
+  choiceFeedback(group,result,[
+    ['A．改用更深入的思考模式，推估本週差額。','思考模式不會取得新的 CSV。推估值不能當作本週實際報名人數。'],
+    ['B．先回報缺檔，待本週檔案出現在已授權的位置，再核對日期和人數。','答對了。排程負責開始，資料權限和檔案版本決定能不能交付本週的結果。'],
+    ['C．將上週名單存入記憶，之後每週直接使用。','記住舊資料無法知道新報名。即使回答一致，資料版本仍然不對。']
+  ]);
+};
+
 D['summary-review']=function(el){
   const body=shell(el,'哪一版摘要能交給主管？','教學情境為虛構；點選即看解析，可重試，不影響章末測驗成績。');
   const group=h('div',{role:'group','aria-label':'選擇忠於原始紀錄的摘要'});
@@ -116,14 +137,7 @@ D['summary-review']=function(el){
     ['B．改版當週工單比上週少 20%；現有資料無法區分改版與連假的影響。','答對了。這版保留比較期間、指標和限制。若要判斷負擔，可再查總處理工時；若要研究改版效果，還需要適當的比較。'],
     ['C．連假讓工單減少，因此這次改版沒有效果。','再看一次：連假只是另一種可能解釋。沒有證據證明連假造成下降，也不能斷言改版無效。']
   ];
-  for(const [label,feedback] of choices){
-    const btn=h('button',{type:'button','aria-pressed':'false'},label);
-    btn.onclick=()=>{
-      group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-      result.textContent=feedback;
-    };
-    group.append(h('p',{},btn));
-  }
+  choiceFeedback(group,result,choices);
 };
 
 window.DEMOS=D;
