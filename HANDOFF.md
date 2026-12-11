@@ -184,3 +184,13 @@
 - 使用者貼的 X 文章（無法用 WebFetch，robots 禁止；改用內建瀏覽器的 read_page 取得內文）：入門級的五階段總覽（資料、預訓練、SFT、獎勵模型、RLHF，文末提 RLAIF／Constitutional AI）。內容本站大多已涵蓋（第 14、16、20、21 課），文章本身沒有新事實；底下有留言說內容取自 Karpathy《Deep Dive into LLMs like ChatGPT》（未驗證）；文中夾有「rewritten version」的改寫殘句，屬轉述性質的貼文。
 - 因此只補兩個確實的缺口：第 16 課（ext-tiny-gpt）新增「先看更前面一步：訓練資料從哪裡來，怎麼變乾淨」（Common Crawl、FineWeb 15T／96 快照、WARC 抽文字→基本過濾→MinHash 去重→C4 過濾→自訂過濾、FineWeb-Edu 1.3T；並附「五階段→本站課號」對照）；第 20 課（ext-post-training）新增「偏好資料不一定要靠人：RLAIF 與 Constitutional AI」（Bai 2212.08073、Lee 2309.00267，含限制）。兩課 build 字數 9667／9833（OK）。
 - 新增 refs：FineWeb 論文、Karpathy Deep Dive 影片（YouTube 7xTGNNLPyMI，約 3.5 小時；我只依章節目錄與他人整理理解，沒有逐分鐘看完）、Constitutional AI、RLAIF。教材來源表的 Karpathy 列與論文列同步。課號未變。
+
+### 2026-12-11：修正 Google 證照合併後的課號引用，並整合 Katelyn Lesse 的多代理工程文章
+- **課號引用修正（commit d6d1481）：**Google 證照九課合併（ede4ef8）後全站 165 課，但正文的「第 N 課」沒有重新對應。已依課程 id 重新對應：原 71～105 → 77～111、原 106～156 → 115～165（AI 1～70 不變），涵蓋 rewrite 正文、study-data.orig.js、study.html 來源表；Lean 正文與 study.html 的 Google 證照列不動。Google 九課本身沿用更早的課號（例如 SDD 寫成第 55 課），已逐條依主題改為現行課號。README 改為 165 課、495 題與現行各板塊課號。**之後的 Integrator 合併新課時，若插在中間，記得重新對應「第 N 課」**（id 對照法見本檔 2026-12-10 條目）。
+- **文章整合：**使用者貼的 X 文章 Katelyn Lesse（Anthropic 平台負責人）〈The new set of problems for engineers to solve〉（2026-10-26；WebFetch 被 X 擋，用內建瀏覽器讀全文）。觀點文、無數據；四類問題：基礎設施、身分與存取、安全與隔離、監控與停止。補成四個小節（課號不變）：
+  - 第 46 課（ext-agent-patterns）「從幾個 Agent 到幾千個：平台工程要解的四類問題」：地圖與對應課號。
+  - 第 50 課（cloud1）「Agent 不是一般的服務」：Deployment／StatefulSet 對比、閒置成本粗估（附可執行程式，假設數字）、Google Agent Sandbox（2026-05）／Agent Substrate（暫停＋記憶體與檔案快照、gVisor；GKE 2026-09；捐 CNCF 2026-11-05；十倍密度為廠商宣稱）。
+  - 第 56 課（w38）「Agent 的身分與授權」：SPIFFE 短效身分、RFC 8693 委派與冒用（act）、IETF AI Agent 代理授權草案（非標準）、長時間系統的同意、權限逐層縮小的委派鏈程式、多代理注入的爆炸半徑。
+  - 第 49 課（obs1）「多代理系統的追蹤與緊急停止」：OTel GenAI 代理範圍（Development）、追蹤脈絡傳遞、紀錄放沙盒外＋雜湊鏈示範程式、機群級緊急開關（撤銷憑證、關對外連線、凍結佇列、演練）、堅持與惡意的分級反應。
+- 文中兩段程式（委派鏈、雜湊鏈）與閒置成本粗估都已在本機實際執行過，輸出與課文一致。
+- 第 49、50 課原本就偏短（4.4k／4.3k），補完後 6.4k／5.9k，仍標 SHORT，可再擴寫。
