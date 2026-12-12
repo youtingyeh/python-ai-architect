@@ -38,7 +38,38 @@ window.ARTIST_BIO = {
     "life": "1849–1916",
     "bio": "生於印第安納州，1870年代赴慕尼黑受訓，返美後在紐約任教。1891年創辦辛納科克夏季藝術學校，推廣戶外寫生，同時擅長肖像、室內與靜物。希勒曾受其教導。",
     "connection": "從家庭庭院到開闊海岸，觀察他如何依題材調整構圖。",
-    "url": ""
+    "url": "",
+    "relations": [
+      [
+        "畫家交流",
+        "1881年與比利時畫家Alfred Stevens相識；其風俗畫與肖像結合的方式受到蔡斯重視。"
+      ],
+      [
+        "學生",
+        "查爾斯・希勒在賓州美術學院接受他的指導。"
+      ],
+      [
+        "藝術合作",
+        "1890年John Singer Sargent安排舞者Carmencita在蔡斯畫室表演；蔡斯以她為主角完成肖像。"
+      ]
+    ],
+    "sources": [
+      [
+        "大都會：蔡斯",
+        "https://www.metmuseum.org/zh/essays/william-merritt-chase-1849-1916"
+      ],
+      [
+        "美國國家藝廊：希勒",
+        "https://www.nga.gov/artists/2745-charles-sheeler"
+      ],
+      [
+        "大都會：Carmencita",
+        "https://www.metmuseum.org/art/collection/search/10465"
+      ]
+    ],
+    "development": [
+      "從慕尼黑訓練的深色調肖像及室內場景，發展至戶外寫生和長島海岸。肖像中的局部高光與風景中的分散光色並非彼此排斥，而是因題材不同而安排。"
+    ]
   },
   "路德・愛默生・范戈德 Luther Emerson van Gorder": {
     "life": "",
@@ -314,13 +345,55 @@ window.ARTIST_BIO = {
     "life": "1868–1940",
     "bio": "在巴黎求學，1890年代加入那比派，與博納爾等人探索平面、圖案及室內生活；後來亦創作大型裝飾作品及肖像。",
     "connection": "1922年展廳畫顯示裝飾語彙如何延續到後期室內題材。",
-    "url": ""
+    "url": "",
+    "relations": [
+      [
+        "藝術團體與畫友",
+        "博納爾、塞呂西耶、丹尼等那比派成員；共同發展裝飾繪畫，但各人的空間與題材不盡相同。"
+      ],
+      [
+        "家庭與創作",
+        "母親經營服飾相關生意，室內布料、壁紙與縫紉活動成為其早期畫面的具體來源。"
+      ]
+    ],
+    "sources": [
+      [
+        "大都會：那比派裝飾畫",
+        "https://www.metmuseum.org/essays/the-nabis-and-decorative-painting"
+      ],
+      [
+        "大都會：窗邊縫紉的維亞爾夫人",
+        "https://www.metmuseum.org/art/collection/search/459174"
+      ]
+    ],
+    "development": [
+      "早期室內畫讓人物融入圖案，後來將高密度裝飾性延續至展廳、肖像和大型室內裝飾。"
+    ]
   },
   "喬治・德・基里科 Giorgio de Chirico": {
     "life": "1888–1978",
     "bio": "生於希臘沃洛斯的義大利家庭，曾在慕尼黑學畫，受古典文化和哲學影響。1910年代發展形而上繪畫，影響超現實主義，後重新探索古典技法及肖像。",
     "connection": "約1922年自畫像使古典形體與陌生並置交會。",
-    "url": ""
+    "url": "",
+    "relations": [
+      [
+        "評論與藝術交流",
+        "Guillaume Apollinaire以形而上概念討論其創作；1910年代作品亦深刻影響1920年代超現實主義者。"
+      ]
+    ],
+    "sources": [
+      [
+        "MoMA：德・基里科",
+        "https://www.moma.org/artists/1106-giorgio-de-chirico"
+      ],
+      [
+        "MoMA：愛之歌",
+        "https://www.moma.org/collection/works/80419/"
+      ]
+    ],
+    "development": [
+      "1914年將古典雕像、手套與現代城市並置，後來自畫像延續對古典形象與現代藝術家身分的關注。"
+    ]
   },
   "費爾南・雷捷 Fernand Léger": {
     "life": "1881–1955",
@@ -332,7 +405,22 @@ window.ARTIST_BIO = {
     "life": "1879–1940",
     "bio": "生於瑞士伯恩近郊的音樂家庭，在慕尼黑學畫，接觸藍騎士及現代藝術，1914年突尼西亞之行深化色彩探索，1921年起任教包浩斯，1933年離開德國。",
     "connection": "木偶別墅是包浩斯時期形式生成及想像力的案例。",
-    "url": ""
+    "url": "",
+    "relations": [
+      [
+        "包浩斯同事",
+        "費寧格、康丁斯基、莫霍利・納吉與亞伯斯等；共同的學校環境不代表個別創作方法相同。"
+      ]
+    ],
+    "sources": [
+      [
+        "MoMA：包浩斯1919–1933",
+        "https://www.moma.org/calendar/exhibitions/303?locale=en"
+      ]
+    ],
+    "development": [
+      "從線條、色彩與音樂經驗出發，讓簡化形體與符號生成畫面秩序；建築可由記憶和想像組成，而非單純描摹實物。"
+    ]
   },
   "伊夫・唐吉 Yves Tanguy": {
     "life": "1900–1955",
@@ -399,7 +487,22 @@ window.ARTIST_BIO = {
     "life": "1871–1956",
     "bio": "生於紐約音樂家庭，1887年赴德國，先以漫畫與插畫聞名，後投入現代繪畫。1919年成為包浩斯首批教師，1937年因納粹迫害現代藝術返美，晚年重構德國及波羅的海記憶。",
     "connection": "1947年海景由流亡經歷、記憶及早期素描理解。",
-    "url": ""
+    "url": "",
+    "relations": [
+      [
+        "包浩斯同事",
+        "克利、康丁斯基等包浩斯教師；共同參與現代藝術與設計的教學環境。"
+      ]
+    ],
+    "sources": [
+      [
+        "MoMA：包浩斯三位大師",
+        "https://www.moma.org/calendar/exhibitions/417"
+      ]
+    ],
+    "development": [
+      "從漫畫、插畫的輪廓與節奏，走向木刻與幾何化建築，再於晚期海景中以簡化帆面及垂直色帶重建記憶。"
+    ]
   },
   "喬治・莫蘭迪 Giorgio Morandi": {
     "life": "1890–1964",
@@ -446,7 +549,26 @@ window.ARTIST_BIO = {
     "life": "1883–1965",
     "bio": "生於費城，在工業藝術學校及賓州美術學院學習，曾師從蔡斯。兼具攝影與繪畫身分，1927年拍攝福特魯日河工廠，1939年MoMA舉辦回顧展，1940年代後期逐步走向抽象重組。",
     "connection": "紅色變奏正是此轉變的個案。",
-    "url": "https://www.nga.gov/artists/2745-charles-sheeler"
+    "url": "https://www.nga.gov/artists/2745-charles-sheeler",
+    "relations": [
+      [
+        "直接師承",
+        "威廉・梅里特・蔡斯：賓州美術學院主要教師。"
+      ],
+      [
+        "畫友",
+        "Morton Schamberg：兩人曾共同租用賓州Doylestown的石屋。"
+      ]
+    ],
+    "sources": [
+      [
+        "美國國家藝廊：希勒",
+        "https://www.nga.gov/artists/2745-charles-sheeler"
+      ]
+    ],
+    "development": [
+      "攝影及建築題材使希勒以清晰邊界和精確比例形成工業形體，後期將這種秩序進一步轉為抽象色面。"
+    ]
   },
   "羅爾斯頓・克勞福德 Ralston Crawford": {
     "life": "1906–1978",
@@ -470,7 +592,22 @@ window.ARTIST_BIO = {
     "life": "1895–1946",
     "bio": "生於匈牙利，曾學法律，一戰後投入藝術，1923年任教包浩斯，將構成主義、攝影、光及工業材料引入設計教育。1937年赴芝加哥主持新包浩斯。",
     "connection": "Am2是其幾何、光感與透明知覺研究的一部分。",
-    "url": ""
+    "url": "",
+    "relations": [
+      [
+        "包浩斯同事",
+        "克利、費寧格、亞伯斯等同在包浩斯教學環境中。"
+      ]
+    ],
+    "sources": [
+      [
+        "MoMA：包浩斯1919–1933",
+        "https://www.moma.org/calendar/exhibitions/303?locale=en"
+      ]
+    ],
+    "development": [
+      "由構成主義的形體組織發展至攝影、透明材質與光的實驗，將觀看方式與媒材本身共同納入藝術研究。"
+    ]
   },
   "約瑟夫・亞伯斯 Josef Albers": {
     "life": "1888–1976",
@@ -573,7 +710,26 @@ window.ARTIST_BIO = {
     "life": "1814–1875",
     "bio": "生於諾曼第農村，在瑟堡及巴黎習畫，早期創作肖像及其他題材。1849年移居巴比松，持續描繪農民與勞動生活，1857年拾穗者成為重要代表。後世畫家如梵谷曾研究其作品。",
     "connection": "採石工人早於移居巴比松，已出現對普通勞工的關注。",
-    "url": ""
+    "url": "",
+    "relations": [
+      [
+        "後世影響",
+        "梵谷長期研究米勒的農民題材，並以自己的筆觸與色彩重新詮釋其畫作；兩人不是直接師徒。"
+      ]
+    ],
+    "sources": [
+      [
+        "美國國家藝廊：米勒館藏",
+        "https://www.nga.gov/artists/1720-jean-francois-millet"
+      ],
+      [
+        "大都會：後印象派",
+        "https://www.metmuseum.org/essays/post-impressionism"
+      ]
+    ],
+    "development": [
+      "由早期肖像、神話及勞動題材轉至巴比松時期的農村日常。採石工人的施力姿勢和拾穗者的彎腰反覆動作，顯示他持續研究勞動如何支配身體與土地。"
+    ]
   },
   "愛德加・竇加 Edgar Degas": {
     "life": "1834–1917",
@@ -682,12 +838,46 @@ window.ARTIST_BIO = {
     "life": "1867–1947",
     "bio": "生於法國豐特奈奧羅斯，早年學法律並習畫，1890年代參與那比派，吸收日本版畫與高更的平面語彙。後長期研究室內、庭園與地中海景觀，常從記憶與素描重新組織色彩。",
     "connection": "1919年歐羅巴的劫掠把神話與地中海光色融合。",
-    "url": ""
+    "url": "",
+    "relations": [
+      [
+        "藝術團體與畫友",
+        "塞呂西耶、莫里斯・丹尼、維亞爾等那比派畫家；高更的平面色彩與象徵觀念經塞呂西耶傳入團體。"
+      ]
+    ],
+    "sources": [
+      [
+        "大都會：博納爾晚期室內畫",
+        "https://www.metmuseum.org/essays/pierre-bonnard-1867-1947-the-late-interiors"
+      ],
+      [
+        "大都會：那比派",
+        "https://www.metmuseum.org/essays/the-nabis-and-decorative-painting"
+      ]
+    ],
+    "development": [
+      "那比派時期以圖案與裝飾色面打破主角與背景的等級；晚期以室內、庭園與窗框組織色彩及記憶，而不必服從單一寫生瞬間。"
+    ]
   },
   "羅伯特・亨利 Robert Henri": {
     "life": "1865–1929",
     "bio": "生於辛辛那提，在費城及巴黎接受藝術訓練，返美後推動描繪現代生活的繪畫，1908年與其他七位畫家辦獨立聯展。長期教學，亦畫海岸、風景和肖像。",
     "connection": "1911年森林畫顯示城市寫實之外的戲劇性外光探索。",
-    "url": ""
+    "url": "",
+    "relations": [
+      [
+        "藝術團體",
+        "八人畫派（The Eight）：1908年獨立聯展的核心組織者之一，反對學院展覽限制；團體成員並非風格完全一致。"
+      ]
+    ],
+    "sources": [
+      [
+        "史密森尼：亨利",
+        "https://americanart.si.edu/artist/robert-henri-2171"
+      ]
+    ],
+    "development": [
+      "肖像的深色背景、直接筆觸與林間強光風景顯示其寫實主張不限定題材；畫家可依對象而改變光色與畫面組織。"
+    ]
   }
 };
