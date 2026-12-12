@@ -1,4 +1,4 @@
-/* 2026-12-12 r2：館藏查證與形式比較；卡耶博特圖像修復。 */
+/* 2026-12-12 r4：已開啟核對奧賽館對照作品圖片，保留先前研究。 */
 window.RESEARCH_EXPANSION = {
   "works": [
     {
@@ -268,15 +268,16 @@ window.RESEARCH_EXPANSION = {
       "year": "1857",
       "museum": "奧賽美術館",
       "url": "https://www.musee-orsay.fr/en/artworks/des-glaneuses-342",
-      "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Fran%C3%A7ois%20Millet%20-%20Gleaners%20-%20Google%20Art%20Project%202.jpg?width=1000",
-      "imageSource": "Wikimedia Commons（公開領域原作重製）",
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg/960px-Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg",
+      "imageSource": "Wikimedia Commons（公開領域原作重製，已開啟圖像確認）",
       "backupSource": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg",
       "backupLicense": "Public Domain Mark 1.0",
       "dimensions": "83.5 × 110 cm",
       "external": true,
       "style": "寫實主義",
       "theme": "延伸研究",
-      "verified": "2026-12-12"
+      "verified": "2026-12-12",
+      "backupPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Fran%C3%A7ois%20Millet%20-%20Gleaners%20-%20Google%20Art%20Project%202.jpg?width=1000"
     },
     {
       "id": "breton-gleaners",
@@ -286,15 +287,16 @@ window.RESEARCH_EXPANSION = {
       "year": "1859",
       "museum": "奧賽美術館",
       "url": "https://www.musee-orsay.fr/en/artworks/le-rappel-des-glaneuses-888",
-      "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jules%20Breton-Le%20Rappel%20des%20glaneuses.jpg?width=1000",
-      "imageSource": "Wikimedia Commons（公開領域原作重製）",
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Jules_Breton-Le_Rappel_des_glaneuses.jpg/960px-Jules_Breton-Le_Rappel_des_glaneuses.jpg",
+      "imageSource": "Wikimedia Commons（公開領域原作重製，已開啟圖像確認）",
       "backupSource": "https://commons.wikimedia.org/wiki/File:Jules_Breton-Le_Rappel_des_glaneuses.jpg",
       "backupLicense": "Public Domain Mark 1.0",
       "dimensions": "90.5 × 176 cm",
       "external": true,
       "style": "寫實主義",
       "theme": "延伸研究",
-      "verified": "2026-12-12"
+      "verified": "2026-12-12",
+      "backupPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Jules%20Breton-Le%20Rappel%20des%20glaneuses.jpg?width=1000"
     }
   ],
   "artists": {
