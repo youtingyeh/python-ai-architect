@@ -1433,3 +1433,23 @@ window.EXTENDED_ART=window.EXTENDED_ART.concat([
     "external": true
   }
 ]);
+
+/* r20：經館方公開圖像核對的展外版畫。 */
+window.EXTENDED_ART=window.EXTENDED_ART.concat([
+  {
+    "id": "hiroshige-rain",
+    "artist": "歌川廣重 Utagawa Hiroshige",
+    "title": "大橋安宅驟雨",
+    "en": "Sudden Shower over Shin-Ōhashi Bridge and Atake",
+    "year": "1857",
+    "museum": "大都會藝術博物館",
+    "url": "https://www.metmuseum.org/art/collection/search/37386",
+    "photo": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/37386/131706/main-image",
+    "imageSource": "大都會藝術博物館（Public Domain）",
+    "look": "斜向橋面與密集雨線以不同方向交錯；高視點使人物、橋與河面呈現清楚色區。",
+    "relation": "梵谷1887年曾以這個廣重版畫母題重新創作油畫；館藏這一印本不必然是梵谷收藏的同一張紙本。",
+    "style": "浮世繪",
+    "theme": "跨文化交流",
+    "external": true
+  }
+]);
