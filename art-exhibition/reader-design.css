@@ -114,3 +114,41 @@ h2,.artist-header h3,.comparison-article>h3{font-family:var(--display);font-weig
   .compare-study-visual{margin-bottom:1rem}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* r17 — original artwork and live interactive study share a visual stage. */
+.work-visual-pair{min-width:0;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start;scroll-margin-top:calc(var(--nav-height) + 16px)}
+.work-original,.work-labs{min-width:0}
+.visual-kicker{font-size:.78rem;letter-spacing:.12em;font-weight:600;color:var(--muted);margin:0 0 .65rem;line-height:1.4}
+#cards .artwork-reader.has-visual-labs .work-visual{position:static;top:auto}
+.work-labs .embedded-labs{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin:0}
+.work-labs .embedded-lab{min-width:0;margin:0;padding:1rem;background:#faf8f1;border:1px solid #ded9cf;border-radius:4px;box-shadow:none}
+.work-labs .embedded-lab h4{margin:.4rem 0 .5rem;font-size:1.08rem;line-height:1.45}
+.work-labs .embedded-lab p{font-size:.91rem;line-height:1.65;margin:.35rem 0 .8rem}
+.work-labs .inline-svg{min-width:0;display:grid;place-items:center;background:#eeebe3;border-radius:2px;overflow:hidden}
+.work-labs .inline-svg svg{display:block;width:100%;height:auto;max-height:clamp(220px,35vh,390px)}
+.work-labs .embedded-lab label{font-size:.84rem;margin-top:.75rem}
+.work-labs input[type=range]{width:100%;min-width:0;margin:.4rem 0;cursor:pointer}
+.work-labs .embedded-lab .actions{gap:.5rem;margin-top:.5rem}
+.work-labs .embedded-lab button{min-height:40px;font-size:.88rem}
+.work-labs .embedded-lab output{font-variant-numeric:tabular-nums}
+#cards .has-visual-labs .work-analysis{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.25rem}
+#cards .has-visual-labs .work-analysis .study-text{max-width:none!important}
+.study-part{min-width:0;break-inside:avoid}
+.study-part h4{margin-top:1.2rem}
+.study-lab-link{font-size:.84rem;color:var(--green);display:inline-block;margin:.15rem 0 .5rem}
+@media(min-width:1000px){
+  #cards .artwork-reader.has-visual-labs .work-visual-pair{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.4rem,2.6vw,2.8rem)}
+  #cards .artwork-reader.has-visual-labs .work-original{position:sticky;top:calc(var(--nav-height) + 18px);align-self:start}
+  #cards .artwork-reader.has-visual-labs .work-visual .image-shell .artimg{max-height:min(58vh,610px)!important}
+  #cards .has-visual-labs .work-analysis .study-text:not(details){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(1.5rem,3vw,3.25rem);row-gap:.65rem;align-items:start}
+  #cards .has-visual-labs .work-analysis .study-text:not(details)>.muted{grid-column:1/-1;font-size:.84rem;margin:0}
+  #cards .has-visual-labs .study-part h4{margin:.3rem 0 .55rem}
+  #cards .has-visual-labs .study-part p{margin:.3rem 0 .85rem}
+}
+@media(max-width:999px){
+  #cards .artwork-reader.has-visual-labs .work-original{position:static}
+  .work-visual-pair{gap:1.3rem}
+  .work-labs .inline-svg svg{max-height:320px}
+  .work-labs .embedded-lab{padding:.85rem}
+  #cards .has-visual-labs .work-analysis{padding-top:1rem}
+}
