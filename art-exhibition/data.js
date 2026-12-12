@@ -331,8 +331,8 @@ window.ART = [
     "relation": "與馬諦斯的輪廓、哈蒂根的黑線比較其功能差異。",
     "question": "追蹤人物動作與視線走向。",
     "lab": "",
-    "dimensions": "",
-    "photo": "",
+    "dimensions": "196.5 × 84.1 cm；油彩、畫布",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32396/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/54785/the-trapeze"
   },
   {
@@ -765,7 +765,8 @@ window.ART = [
     "lab": "肌理",
     "dimensions": "76.5 × 101.9 cm；油彩、畫布",
     "photo": "",
-    "url": "https://emuseum.toledomuseum.org/objects/55820/projecting-planes"
+    "url": "https://emuseum.toledomuseum.org/objects/55820/projecting-planes",
+    "number": "160"
   },
   {
     "id": "2225",
@@ -886,5 +887,42 @@ window.ART = [
     "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/64989/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/79684/still-life-with-flowers-and-peaches",
     "number": "108"
+  },
+  {
+    "id": "bonnard",
+    "title": "歐羅巴的劫掠",
+    "en": "The Abduction of Europa",
+    "artist": "皮耶・博納爾 Pierre Bonnard",
+    "year": "1919",
+    "style": "那比派延伸",
+    "theme": "色彩自主",
+    "dimensions": "117.5 × 153 cm；油彩、畫布",
+    "number": "126",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/82649/full?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54796/the-abduction-of-europa",
+    "photoKey": "2233",
+    "lab": "冷暖",
+    "look": "藍色海面佔據大部分畫幅，橙黃岩岸及粉紫遠山形成冷暖對照；左下白牛與歐羅巴、右下牧神的輪廓融入環境。海水以短筆觸和色彩層疊組織，人物不再是唯一焦點。",
+    "relation": "博納爾早年參與那比派，吸收高更的平面色彩與裝飾構成。館方說明本作取神話中歐羅巴登上宙斯化身白牛的時刻，而非遭劫走的激烈場面。與馬諦斯《休憩中的舞者》、維亞爾《克拉拉克展廳》比較人物和背景的關係；與席涅克比較海景色彩的組織。",
+    "question": "先遮住人物想像只剩海岸，構圖是否仍成立？再辨認白牛、歐羅巴與牧神，思考柔和色彩如何改變神話敘事的感受。",
+    "context": "神話原有欺騙與劫掠，本畫選擇較平靜的前段情節；畫面呈現的愉悅不等於事件本身正當。與提香同題作品的戲劇性敘事可形成對照。"
+  },
+  {
+    "id": "henri",
+    "title": "蒙希根島的大教堂森林",
+    "en": "Cathedral Woods, Monhegan Island",
+    "artist": "羅伯特・亨利 Robert Henri",
+    "year": "1911",
+    "style": "美國寫實主義／垃圾桶畫派相關",
+    "theme": "光色與日常",
+    "dimensions": "81 × 65.7 cm；油彩、畫布",
+    "number": "127",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48204/full?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55725/cathedral-woods-monhegan-island",
+    "lab": "光色",
+    "look": "深灰、黑褐的垂直樹幹形成如柱廊的節奏，亮黃斑塊由中央延伸至右下，綠色樹冠與粗厚斜向地面筆觸造成強烈明暗反差。畫面沒有教堂建築，題名來自樹冠拱覆步道的形態。",
+    "relation": "館方記載1903年初訪蒙希根島、1911年9月第二次到訪時繪製本作。展牌指出亨利於1908年與另外七位藝術家在紐約馬克白畫廊聯展，挑戰保守藝術體制。與蔡斯《辛納科克海灘附近》比較美國印象派與亨利的強烈明暗，與塞尚《尚蒂伊的林蔭大道》比較垂直樹幹、空間結構與筆觸。",
+    "question": "追蹤上方樹冠亮綠、中央受光樹幹至右下金黃地面，觀察光如何引導視線；比較暗部並不是單一黑色。",
+    "context": "亨利是八人畫派的重要成員及藝術教育者；八人畫派與垃圾桶畫派有交集但不完全等同。本作是自然風景，不應僅因其身分而稱作都市寫實題材。"
   }
 ];
