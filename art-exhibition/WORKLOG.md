@@ -49,3 +49,81 @@
 2. data.js 為展品與早期展外資料；artist-bio.js 為生平；study-1/2/3.js 為原逐幅研究；analysis-rewrite-1/2.js 為已修訂段落；career-works.js 為創作歷程；artist-portraits.js 為肖像；comparison-articles.js 為18篇原文；research-expansion.js 為增補（works、artists、comparisons）。新增作品須唯一 ID、館藏 URL、圖像 URL、來源與權利；不可用同名判定同件作品。
 3. 更新 index.html 的資料版本參數與頁尾版本，保留本展 ID 及互動、收藏、複習、本機照片功能。只改 art-exhibition/；提交前檢查差異，提交後重讀並記錄 commit。
 4. 每次工作完成追加本檔：新增/修改檔案、commit、已核對來源、實測方法與結果、未完成項目。未實測標為待驗，不得將資料存在當作圖片可用。
+
+
+# 畫家與作品｜工作紀錄與交接
+
+更新：2026-12-12（台灣時間）｜網頁版本 2026.12.12-r3  
+正式站：https://youtingyeh.github.io/python-ai-architect/art-exhibition/  
+儲存庫：youtingyeh/python-ai-architect，main，art-exhibition/  
+本工作紀錄是持續交接入口，不是所有工作已完成的聲明。
+
+## 1. 原始工作與保留原則
+
+原始對話「富邦美術館展覽導覽」（2026-12-12）；新專案接續原站，不重建。已取回對話索引與部分歷次修改要求，未取回原始對話全文、私人展牌照片、錄音與逐字稿。原始私人資料不得公開。
+展覽：現代藝術百年：從莫內到馬諦斯，富邦美術館 × 托雷多藝術博物館珍藏展 II。
+以藝術家為章節；保留原有 57 件、53 位畫家、18 篇比較、作品個別研究、29 種互動、收藏與複習。
+保留館藏資料、既有文字及原始 ID；不以推測替代館藏圖，不將形式相似等同師承。
+
+## 2. 版本及程式結構
+
+- index.html：藝術家索引、閱讀區、圖像載入及備援、互動、收藏、來源、比較文章渲染。
+- data.js：展品及早期展外作品資料；career-works.js：其他時期作品與跨期文章。
+- artist-bio.js、artist-portraits.js：生平與肖像；study-1.js、study-2.js、study-3.js：完整研究。
+- analysis-rewrite-1.js、analysis-rewrite-2.js：原有作品研究增修。
+- comparison-articles.js：18 篇主題文章原稿；research-expansion.js：新增館藏資料、跨時期分析及比較段落，保留原稿。
+- 工作底本 index.html 原 blob 0bd12bab5a4c7313786c231655e0bb3c53f0b8c1。
+- r1 介面修改 commit ebe2e8cce1c22a82bf53e0b5e49a7b31ba553b4b；比較深化 commit 7aab0548957407fc5c1bddb8589be98dc64a3542；新增作品研究 commit b1bb603007111aaa31a37c4b6f187105d47b8759；r3 介面 commit 3b8ec243bd0f519ac706e7a318aff2448f8f6e07。
+- 讀取 main 時曾發現 r2 等交錯更新，已重讀最新 blob 再修改，保留其成果。接手者請重新 fetch main，勿假設上述 commit 仍是 HEAD。
+
+## 3. 本次完成
+
+- 統一網站名稱「畫家與作品」，索引以藝術家為單位，點選直接顯示全篇；藝術家跨展區作品維持完整章節。
+- 同作者延伸作品合併；同一館藏物件與相同圖片 URL 去重；別名 ID 保留供比較文章引用。修復比較圖像失敗時可能覆蓋圖說的問題。
+- 原本缺少的 image-cache.js 引用移除，改載入 research-expansion.js。
+- 18 篇原主題文章皆增補跨作品的形式分析：構圖、色彩、光照、邊緣、筆觸、空間、觀看方式。
+- 新增／深化畢沙羅、梵谷、卡耶博特、莫內、馬諦斯、塞尚、莫莉索、雷諾瓦、竇加、馬內等跨時期研究；main 同時保有其他增修。
+- 手機 CSS 雙欄縮圖、按鈕最小高度、換行及段落間距修整；不宣稱實機驗收完成。
+- 目前渲染層檢查：53 個藝術家、57 件展品完整研究無缺、18 篇比較無失效 ID、全體生平資料存在、49 筆展外 ID 經去重後 42 筆畫作／參照記錄；21 位藝術家章節含額外可產生的作品圖像標記（未等同圖片實際載入）。
+
+## 4. 資料來源與查證紀錄
+
+原展官方：https://www.fubonartmuseum.org/ExhibitionDetail?PKNO=X008CJZR
+托雷多藝術博物館：https://emuseum.toledomuseum.org/
+逐件館藏來源保存在 data.js、career-works.js、artist-portraits.js、research-expansion.js 的 url 與 photo 欄位。
+本次直接核對館藏標題、年代、館方公開領域原圖並成功讀取圖像：
+- 畢沙羅《冬日早晨的蒙馬特大道》1897，Met 437310：https://www.metmuseum.org/art/collection/search/437310
+- 梵谷《有絲柏的麥田》1889，Met 436535：https://www.metmuseum.org/art/collection/search/436535
+- 塞尚《蘋果與梨的靜物》約1891–92，Met 435883：https://www.metmuseum.org/art/collection/search/435883
+- 莫莉索《粉紅洋裝》約1870，Met 438009：https://www.metmuseum.org/art/collection/search/438009
+- 雷諾瓦《海濱》1883，Met 437430：https://www.metmuseum.org/art/collection/search/437430
+- 竇加《舞蹈課》1874，Met 438817：https://www.metmuseum.org/art/collection/search/438817
+- 馬內《西班牙歌手》1860，Met 436944：https://www.metmuseum.org/art/collection/search/436944
+卡耶博特《巴黎街道：雨天》1877，芝加哥藝術博物館：https://archive.artic.edu/500ways/artwork/20684；館方作品頁已核，原圖連線未成功驗證。
+莫內系列技術研究：https://publications.artic.edu/node/135598
+馬諦斯河畔浴者技術研究：https://publications.artic.edu/matisse/reader/works/section/61
+馬諦斯游泳池原作保存研究：https://www.moma.org/interactives/exhibitions/2014/matisse/the-swimming-pool.html
+保留舊版來源但本次未逐一重新查證其館藏內容、權利或圖片 URL。
+
+## 5. 驗收紀錄與阻礙
+
+- [x] 讀取 main 的所有 11 個外部 JS 檔；語法與內嵌 JS 解析通過。
+- [x] 使用 JavaScript DOM 模擬環境實際執行 render()，逐一渲染 53 位藝術家；57 件展品 ID 無遺漏或重複，57 件皆有 STUDY，53 位皆有 BIO。
+- [x] 逐一執行 18 個 openArticle()；比較作品 ID 均有資料、文章標題均成功產生。
+- [x] 七件新增 Met 圖像從館方頁面連結直接讀取並目視核對。
+- [ ] 真實 GitHub Pages 瀏覽與手機 viewport 截圖：本次 web 無法開啟正式站、容器 DNS 無法解析，未完成；DOM 模擬不能替代瀏覽器驗收。
+- [ ] 所有現存外部圖片 HTTP 載入、圖像與作品對應及圖像使用權；本次未完成全量驗證。
+- [ ] 互動滑桿、播放、燈箱、收藏與 IndexedDB 匯入在真實瀏覽器的回歸測試。
+- [ ] 缺原圖的 5 筆：突出的平面、麥堆夏末、麥堆雪景夕照、河畔浴者、游泳池；不得用別作替代。
+- [ ] 所有 53 位畫家補足有圖跨期研究（目前 21 位有額外圖片標記；其餘優先逐一研究）；避免僅有傳記或展品文字。
+- [ ] 歷次原始對話和私人照片／展牌、錄音的完整交接仍待持有人提供；展區與編號未核者保留標記。
+- [ ] 後續比較文章需持續檢查是否有重複敘述、逐幅流水帳或未回答提問；本次以保留既有段落、增加橫向分析為主，未完成逐段整合重寫。
+
+## 6. 接手規則
+
+1. 讀取此檔及 main HEAD，核對最新差異與 GitHub Pages 部署。
+2. 先處理缺圖及圖片錯配，建立逐作來源、年代、收藏、授權與 HTTP 結果清單。
+3. 按藝術家分批補跨期作品（至少早、中、晚或有明確轉折的作品）；圖像放在對應論述旁，事實與形式詮釋分開。
+4. 維持既有 ID 與收藏資料，新增時先核對館藏物件是否重複。
+5. 瀏覽器逐一點選藝術家、比較文章，使用 320／390／430／768／1440px 檢查橫向溢出、圖片與文字、鍵盤及觸控；測試全部互動，記錄實際通過與失敗。
+6. 每次修改後更新本檔：日期、commit、改動、來源、驗收、待辦；不得以對話摘要替代原檔與測試紀錄。
