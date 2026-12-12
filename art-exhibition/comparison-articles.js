@@ -105,10 +105,12 @@ window.COMPARE_ARTICLES=[
       "2224",
       "degas",
       "dubourg",
-      "2127",
-      "2138",
+      "manet-singer",
+      "morisot-pink",
       "picasso-blind-meal",
-      "modigliani-head"
+      "modigliani-head",
+      "2127",
+      "2138"
     ],
     "pairs": [
       2,
@@ -129,11 +131,14 @@ window.COMPARE_ARTICLES=[
         [
           "2224",
           "degas",
-          "dubourg"
+          "dubourg",
+          "manet-singer",
+          "morisot-pink"
         ],
         [
           "馬內的普魯斯特肖像以站姿、黑色衣裝及少量明亮配件集中視線。黑衣不是沒有顏色的空白，而是由不同深淺及冷暖的暗部維持體積。普魯斯特的公共身分因此能以現代服裝而非古典權力象徵呈現。竇加描繪杜布爾時，則讓人物偏離典型正面肖像的中心：前傾的坐姿、空椅、右側花卉與大片裙襬，使室內空間承擔敘事功能。觀者須在人物與周遭物件之間移動，並非只與一張臉對視。杜布爾自己的靜物畫更使她不只是男性畫家筆下的對象。",
-          "比較兩幅肖像的視線高度，站立全身像使觀者面對完整的社會形象，坐姿肖像讓目光落在人物與椅子之間的空隙。黑衣與棕裙都是大片低明度區，但馬內用領口及配件打破黑色的連續性，竇加則讓裙襬的範圍決定人物與空椅之間的比例。這些都是構圖策略，不應由黑色直接推論人物悲傷。托雷多館指出杜布爾肖像經過習作和修改，畫面保留被覆蓋的畫框痕跡，說明看似自然的姿態也是反覆設計的結果。"
+          "比較兩幅肖像的視線高度，站立全身像使觀者面對完整的社會形象，坐姿肖像讓目光落在人物與椅子之間的空隙。黑衣與棕裙都是大片低明度區，但馬內用領口及配件打破黑色的連續性，竇加則讓裙襬的範圍決定人物與空椅之間的比例。這些都是構圖策略，不應由黑色直接推論人物悲傷。托雷多館指出杜布爾肖像經過習作和修改，畫面保留被覆蓋的畫框痕跡，說明看似自然的姿態也是反覆設計的結果。",
+          "馬內1860年西班牙歌手以深色衣裝和明亮白部凸顯表演者的存在，莫莉索約1870年粉紅洋裝則讓面部與衣服、周圍空間形成更細微的色調關係。兩者補充肖像如何在個人身分與繪畫表面之間取得不同平衡。"
         ]
       ],
       [
@@ -182,11 +187,14 @@ window.COMPARE_ARTICLES=[
     "title": "家庭、女性與戶外光色",
     "ids": [
       "2222",
-      "2227",
-      "2097",
       "2091",
+      "2097",
+      "met-manet-monet-family",
+      "met-morisot-pink",
+      "met-renoir-seashore",
       "morisot-sofa",
       "renoir-piano",
+      "2227",
       "morisot-cat-drypoint"
     ],
     "pairs": [
@@ -225,11 +233,15 @@ window.COMPARE_ARTICLES=[
         [
           "2222",
           "2091",
-          "2097"
+          "2097",
+          "met-manet-monet-family",
+          "met-morisot-pink",
+          "met-renoir-seashore"
         ],
         [
           "莫莉索的庭園不是為主角預備的裝飾背景：人物輪廓在鄰近草木的色筆中變得開放，使女性與孩子的日常活動具有自身節奏。弗斯曼的背向人物取消正面表情，白衣與桌面變成光照、布料和方向的比較。蔡斯的戶外早餐則以桌布作明度中心，屏風、空椅、植物與人物分配構圖重量，並保留家庭收藏與物質文化的線索。三者都處理私人生活，卻分別把觀看重點放在關係、光線與生活空間，而非同一種親密感。",
-          "觀看位置與社會位置亦有關。十九世紀資產階級家庭庭園、客廳與音樂活動是現代生活題材，並非所有階級都享有同樣休閒條件。莫莉索身為女性藝術家，對家庭及親密空間的接觸方式與男性同儕不同；但不能將所有柔和筆觸歸因於性別。蔡斯家庭庭園中的器物則顯示收藏及跨文化裝飾趣味，這些資訊在純粹光色分析中容易被忽略。"
+          "觀看位置與社會位置亦有關。十九世紀資產階級家庭庭園、客廳與音樂活動是現代生活題材，並非所有階級都享有同樣休閒條件。莫莉索身為女性藝術家，對家庭及親密空間的接觸方式與男性同儕不同；但不能將所有柔和筆觸歸因於性別。蔡斯家庭庭園中的器物則顯示收藏及跨文化裝飾趣味，這些資訊在純粹光色分析中容易被忽略。",
+          "馬內1874年描繪莫內一家，提供畫家彼此交往的作品證據；與莫莉索早期粉紅洋裝及雷諾瓦海邊人物畫並讀，也可看出家庭、女性肖像和現代休閒雖有題材交集，並不必然共享同樣的觀看位置。"
         ]
       ],
       [
@@ -270,11 +282,11 @@ window.COMPARE_ARTICLES=[
       "2089",
       "2108",
       "2119",
-      "bonnard",
-      "2157",
       "signac-cassis",
       "signac-marseille",
       "pissarro-peasant-women",
+      "bonnard",
+      "2157",
       "louis-alpha-pi"
     ],
     "pairs": [
@@ -342,9 +354,9 @@ window.COMPARE_ARTICLES=[
     "ids": [
       "2117",
       "2107",
-      "2166",
       "monet-bridge",
-      "2130"
+      "2130",
+      "2166"
     ],
     "pairs": [
       10,
@@ -406,14 +418,14 @@ window.COMPARE_ARTICLES=[
     "ids": [
       "2099",
       "2110",
-      "2128",
-      "2135",
-      "henri",
       "pissarro-jalais",
       "met-cezanne-viaduct",
       "met-cezanne-mountain",
+      "2128",
       "vangogh-cypresses",
-      "millet-haystacks"
+      "2135",
+      "millet-haystacks",
+      "henri"
     ],
     "pairs": [
       13,
@@ -456,7 +468,8 @@ window.COMPARE_ARTICLES=[
           "met-cezanne-viaduct",
           "met-cezanne-mountain",
           "2128",
-          "vangogh-cypresses"
+          "vangogh-cypresses",
+          "2135"
         ],
         [
           "塞尚的聖維克多山系列讓樹幹、山體與天空透過相鄰色面互相支撐。遠景山體不僅靠大氣透視退後，也與前景筆觸建立整幅畫的均衡。梵谷的麥田則讓筆觸沿草木、雲與丘陵的不同方向展開，線條具有動勢，輪廓有時被強化而非消融。塞尚不是把自然簡化成幾何公式，梵谷也不是毫無控制地宣洩情緒；前者的色筆傾向建構形體間關係，後者以方向和色彩對比強化自然的生命感。",
@@ -488,13 +501,14 @@ window.COMPARE_ARTICLES=[
     "title": "城市與機械如何成為抽象符號",
     "ids": [
       "2101",
+      "caillebotte-rain",
       "2105",
+      "pissarro-boulevard",
       "2147",
+      "leger-three-women",
       "sheeler-landscape",
       "sheeler",
-      "crawford",
-      "caillebotte-rain",
-      "leger-three-women"
+      "crawford"
     ],
     "pairs": [
       16,
@@ -515,11 +529,13 @@ window.COMPARE_ARTICLES=[
         [
           "2101",
           "caillebotte-rain",
-          "2105"
+          "2105",
+          "pissarro-boulevard"
         ],
         [
           "范戈德的花市用街道走向維持人群及貨物的空間秩序，花攤的色塊像分散的視覺節點。卡耶博特的雨天巴黎把近景行人裁切在畫框，路燈和地面透視提供穩定幾何架構。芝加哥藝術博物館的技術研究顯示他曾精細調整透視及草圖，不應將印象派都市畫理解為必須即興完成。華納的紐約河岸則用水面、碼頭及建築輪廓表現固定設施與變動交通的交界。",
-          "雨天巴黎的地面透視與人物裁切尤其值得注意：近處人物被畫框截斷，街道向遠方展開，但這種瞬時感是經過構圖安排形成。技術研究辨認出透視調整與作畫階段，因此不能用都市生活的流動性推論畫家必定現場迅速完成全部畫布。這與花市中碎筆表現人群的視覺效果，是兩個不同層次的問題。"
+          "雨天巴黎的地面透視與人物裁切尤其值得注意：近處人物被畫框截斷，街道向遠方展開，但這種瞬時感是經過構圖安排形成。技術研究辨認出透視調整與作畫階段，因此不能用都市生活的流動性推論畫家必定現場迅速完成全部畫布。這與花市中碎筆表現人群的視覺效果，是兩個不同層次的問題。",
+          "畢沙羅1897年蒙馬特大道將視點移至高處，行人、車輛縮成短筆與色點，街道仍有方向性，卻不像卡耶博特的近景人物那樣提供身體尺度。兩種取景分別讓觀者感受置身街道與俯瞰整體交通的經驗。"
         ]
       ],
       [
@@ -565,13 +581,15 @@ window.COMPARE_ARTICLES=[
     "title": "高更、那比派與馬諦斯：裝飾是結構",
     "ids": [
       "2115",
-      "2112",
-      "bonnard",
-      "2141",
-      "matisse-red",
-      "2132",
       "gauguin-brittany-farm",
-      "bonnard-breakfast"
+      "2141",
+      "met-gauguin-maria",
+      "met-vangogh-berceuse",
+      "bonnard",
+      "bonnard-breakfast",
+      "matisse-red",
+      "2112",
+      "2132"
     ],
     "pairs": [
       17,
@@ -606,11 +624,14 @@ window.COMPARE_ARTICLES=[
         [
           "2115",
           "gauguin-brittany-farm",
-          "2141"
+          "2141",
+          "met-gauguin-maria",
+          "met-vangogh-berceuse"
         ],
         [
           "高更以較完整的色區和輪廓組織景物，使色彩不必逐點服從自然光；1894年布列塔尼農舍仍保留局部碎筆，顯示形式轉變不是徹底捨棄過去。那比派藉塞呂西耶等人吸收這種平面構成，並將其擴展至壁畫、屏風與室內裝飾。維亞爾展廳中的圖案、物件及人物互相競逐注意，畫面不再要求背景永遠退到主角之後。此處平面化本身是組織方式，不是尚未掌握透視。",
-          "高更對那比派的影響有團體史料支持；那比派也受到日本版畫的裁切、平面配置與圖案觀影響。這些方法不只是把東方圖案搬入西方畫布，而是改變了主體與背景的從屬關係。大都會的那比派研究指出，裝飾繪畫可以跨越架上畫與生活環境的傳統界線。"
+          "高更對那比派的影響有團體史料支持；那比派也受到日本版畫的裁切、平面配置與圖案觀影響。這些方法不只是把東方圖案搬入西方畫布，而是改變了主體與背景的從屬關係。大都會的那比派研究指出，裝飾繪畫可以跨越架上畫與生活環境的傳統界線。",
+          "高更的萬福瑪利亞與梵谷的搖籃曲都使用大色面和圖案，但前者將宗教圖像置入大溪地殖民語境，後者將人物與花紋背景相配合；不能僅因輪廓強烈就將其創作思想視為相同。"
         ]
       ],
       [
@@ -653,10 +674,10 @@ window.COMPARE_ARTICLES=[
       "monet-rouen",
       "2130",
       "2119",
-      "matisse-hat",
-      "2132",
       "signac-marseille",
-      "matisse-red"
+      "matisse-hat",
+      "matisse-red",
+      "2132"
     ],
     "pairs": [
       22,
@@ -729,11 +750,11 @@ window.COMPARE_ARTICLES=[
     "title": "色彩節奏與音樂類比",
     "ids": [
       "2124",
+      "delaunay-windows",
       "synchromy",
+      "macdonald-blue",
       "matisse-dance",
       "2132",
-      "delaunay-windows",
-      "macdonald-blue",
       "2117",
       "whistler-duret"
     ],
@@ -796,15 +817,15 @@ window.COMPARE_ARTICLES=[
     "category": "形體與空間",
     "title": "塞尚、畢卡索與布拉克：重組觀看",
     "ids": [
+      "met-cezanne-viaduct",
+      "met-cezanne-mountain",
+      "cezanne-pears",
       "2135",
       "2138",
       "braque-mandolin",
       "braque-collage",
       "2172",
-      "2147",
-      "met-cezanne-viaduct",
-      "met-cezanne-mountain",
-      "cezanne-pears"
+      "2147"
     ],
     "pairs": [
       26,
@@ -878,10 +899,11 @@ window.COMPARE_ARTICLES=[
     "title": "人體輪廓、舞蹈及表演",
     "ids": [
       "2139",
-      "2132",
       "matisse-dance",
+      "2132",
       "degas-combed",
       "leger-three-women",
+      "met-degas-dance",
       "beckmann-daydream"
     ],
     "pairs": [
@@ -911,11 +933,13 @@ window.COMPARE_ARTICLES=[
         "從人體情緒到動作的構成",
         [
           "degas-combed",
-          "leger-three-women"
+          "leger-three-women",
+          "met-degas-dance"
         ],
         [
           "竇加的梳髮女子透過坐姿、長髮方向及另一人手勢，讓身體成為日常行動中的存在，粉彩疊線使皮膚與衣料有不同表面質感。雷捷的三名女子以圓柱和明暗塑形使身體近似工業造型，室內家具也使用類似幾何語彙。前者研究動作、觀看及私人生活，後者重新定義人體與現代物質環境的關係。兩者的差異不是人體是否漂亮，而是形體所承擔的構圖與思想任務。",
-          "竇加的粉彩可藉疊加排線保留局部色差，雷捷的圓柱造型則利用較連續的明暗塑造體積。前者的梳髮動作有具體身體重量與人物關係，後者使人體和器物採用相近幾何語彙。這種處理不只是畫風差異，也關係到藝術家究竟把人體視為日常行動中的主體、機械時代的形體，或一個獨立構圖單位。"
+          "竇加的粉彩可藉疊加排線保留局部色差，雷捷的圓柱造型則利用較連續的明暗塑造體積。前者的梳髮動作有具體身體重量與人物關係，後者使人體和器物採用相近幾何語彙。這種處理不只是畫風差異，也關係到藝術家究竟把人體視為日常行動中的主體、機械時代的形體，或一個獨立構圖單位。",
+          "竇加的舞蹈課補足排練與表演的差異：舞者並非只在舞台上供觀看，休息、調整姿勢與教師指導也可成為題材。畫面空間與裁切讓觀者注意群體中不同的身體活動，而非僅以單一完美姿態代表舞蹈。"
         ]
       ],
       [
@@ -941,13 +965,13 @@ window.COMPARE_ARTICLES=[
     "category": "形體與空間",
     "title": "陌生世界：具象線索與未知形體",
     "ids": [
+      "chirico-love",
       "2144",
+      "tanguy-mama",
       "2151",
       "2152",
-      "2149",
-      "chirico-love",
-      "tanguy-mama",
-      "klee-twittering"
+      "klee-twittering",
+      "2149"
     ],
     "pairs": [
       30,
@@ -1014,16 +1038,16 @@ window.COMPARE_ARTICLES=[
     "category": "形體與空間",
     "title": "靜物百年：物質、視角與間距",
     "ids": [
-      "2170",
       "dubourg",
-      "2172",
-      "2168",
-      "2192",
       "dubourg-flowers-tokyo",
+      "2170",
       "cezanne-pears",
       "gauguin-teapot",
+      "2172",
       "morandi-1916",
-      "morandi-1949"
+      "morandi-1949",
+      "2168",
+      "2192"
     ],
     "pairs": [
       32,
@@ -1098,13 +1122,13 @@ window.COMPARE_ARTICLES=[
       "2149",
       "2166",
       "2191",
-      "2184",
-      "greene",
-      "2181",
-      "pereira-shadows",
-      "greene-white",
       "moholy-photogram",
+      "2184",
       "pereira-transfluent",
+      "pereira-shadows",
+      "greene",
+      "greene-white",
+      "2181",
       "nicholson-white-1935"
     ],
     "pairs": [
@@ -1172,16 +1196,16 @@ window.COMPARE_ARTICLES=[
     "category": "工業與幾何",
     "title": "幾何抽象的不同規則：比例、色差與構圖生成",
     "ids": [
-      "mondrian",
-      "bolotowsky",
-      "2192",
-      "2174",
-      "2156",
       "mondrian-gray",
       "mondrian-apple",
+      "mondrian",
+      "bolotowsky",
       "bolo-blue",
+      "2192",
       "reinhardt-red",
       "reinhardt-black",
+      "2174",
+      "2156",
       "diebenkorn-landscape"
     ],
     "pairs": [
@@ -1251,12 +1275,12 @@ window.COMPARE_ARTICLES=[
     "ids": [
       "2130",
       "2154",
-      "2157",
-      "2161",
-      "2192",
       "frankenthaler-jacob",
+      "2157",
       "louis-alpha-pi",
-      "hofmann-spring"
+      "2161",
+      "hofmann-spring",
+      "2192"
     ],
     "pairs": [
       46,
@@ -1327,14 +1351,14 @@ window.COMPARE_ARTICLES=[
     "title": "馬諦斯、迪本科恩與戰後繪畫的多條道路",
     "ids": [
       "2132",
-      "2156",
-      "2192",
-      "2162",
-      "2161",
-      "2164",
       "matisse-red",
+      "2156",
+      "2162",
       "rauschenberg-bed",
-      "hartigan-jacket"
+      "2192",
+      "2164",
+      "hartigan-jacket",
+      "2161"
     ],
     "pairs": [
       51,
