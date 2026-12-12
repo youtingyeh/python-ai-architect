@@ -338,6 +338,24 @@ figure figcaption>.work-status{display:table;margin:.4rem 0 .45rem}
 .network-no-links{font-size:.85rem;color:var(--muted);align-self:center;margin:.65rem}
 @media(min-width:1250px){.network-diagram-grid:not(.is-focused){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.network-diagram-grid.is-focused .network-diagram{max-width:850px;width:100%;margin:auto}.network-node-fullname{font-size:.94rem}}
 @media(max-width:699px){.network-diagram{grid-template-columns:minmax(0,1fr);padding:.75rem;gap:.65rem}.network-hub{padding:0;justify-content:center}.network-diagram:has(.network-branches) .network-hub:after{top:auto;bottom:-.65rem;left:50%;right:auto;width:0;height:.65rem;border-top:0;border-left:2px solid #aeb9ae}.network-diagram:has(.network-branches) .network-branches{border-top:2px solid #aeb9ae;padding-top:.45rem}.network-hub>.network-node-button{width:min(100%,250px)}.network-branches{margin-left:.35rem;padding-left:.55rem}.network-branch{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:.4rem}.network-branch-label:before{left:-.55rem;right:-.4rem}.network-node-fullname{font-size:.86rem}#relationships .network-edge-label{font-size:.78rem}#relationships .network-node-button{min-height:60px;padding:.5rem .35rem}#relationships .network-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style id="network-lineage-r32">
+#relationships .network-layout{display:flex;flex-direction:column;align-items:stretch}
+#relationships .network-main{width:100%;min-width:0}
+#relationships .network-atlas{width:100%;min-width:0;overflow:visible;margin:1rem 0 1.6rem;background:transparent}
+#relationships .network-lineage-svg{display:block;width:100%;height:auto;min-width:0!important;max-width:none;max-height:none;overflow:visible;background:transparent;margin:0;border:0}
+#relationships .network-component-bg{fill:var(--white);stroke:var(--line);stroke-width:1}
+#relationships .network-edge{stroke:var(--edge,#678274);stroke-width:1.4;fill:none;opacity:.8}
+#relationships .network-edge.k-education{stroke-width:1.9;opacity:1}
+#relationships .network-edge.k-influence{stroke-dasharray:5 4}
+#relationships .network-edge-caption rect{fill:var(--white);stroke:var(--line);stroke-width:.7}
+#relationships .network-edge-caption text{fill:var(--edge,#345a48);font-weight:600;pointer-events:none}
+#relationships .network-node .network-node-name{font-size:inherit;font-weight:650;fill:#24332e}
+#relationships .network-node .network-node-sub{font-size:10px;fill:#4d6057}
+#relationships .network-node.n-exhibited .network-node-sub{fill:#345a48;font-weight:650}
+#relationships .network-people{max-height:none!important;overflow:visible!important}
+#relationships .network-direction-key{display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-size:.82rem;color:var(--muted);margin:.7rem 0}
+#relationships .network-direction-key b{color:var(--green);font-size:.95rem;margin-right:.2rem}
+@media(max-width:699px){#relationships .network-direction-key{display:grid;gap:.3rem}#relationships .network-atlas{margin-top:.65rem}}
 </style></head><body>
 <header><div class="eyebrow">Exhibition study guide · 2026.12.12</div><h1 class="exhibition-title">現代藝術百年：<wbr>莫內到馬諦斯<span>─托雷多美術館珍藏展 II</span></h1><p>本導覽介紹 53 位藝術家的創作歷程、57 件本展作品及跨流派比較。從畫家的形式語言出發，結合其他時期作品、館藏圖像與對應互動。</p><div class="stats"><div><b id="count">57</b><small>本展作品</small></div><div><b id="comparecount">25</b><small>多畫比較文章</small></div><div><b id="labcount">29</b><small>內嵌互動類型</small></div></div><p><a href="https://www.fubonartmuseum.org/ExhibitionDetail?PKNO=X008CJZR" target="_blank" rel="noopener">官方展覽資訊</a> · 展期 2026.12.12–2027.04.13 · 非官方藝術史學習導覽</p></header>
 <nav><span class="site-wordmark" aria-hidden="true">現代藝術百年</span><a href="#gallery" data-index-return>畫家與作品</a><a href="#compare" data-compare-menu>作品比較</a><a href="#movements" data-movement>畫派流變</a><a href="#relationships" data-network-nav>人物關係圖</a><a href="#sources" data-source-view>來源</a></nav>
@@ -469,17 +487,17 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-reading-toggle]
 const NETWORK_GROUPS=[["france","印象派與後印象派",["2089","2135","2115","2128","2119","2130","2108","2107","2224","2222","degas","dubourg","2225","2231","2117"]],["modern","歐洲前衛藝術",["2132","2138","2172","2124","2147","2127","bonnard","2141","2144","2151","2168","2139"]],["american","美國藝術與教育",["2091","2097","2101","2105","2110","2112","henri","sheeler","crawford","synchromy"]],["design","包浩斯與幾何抽象",["2149","2166","2191","2192","mondrian","2181","bolotowsky","greene","2184","2174"]],["postwar","戰後抽象",["2161","2154","2157","2156","2162","2164"]]];
 const NETWORK_TOPICS=[["畢沙羅、塞尚與高更","pissarro-network","2089"],["卡耶博特的收藏網絡","caillebotte-patronage","2107"],["印象派女性與瓦拉東","women-impressionists-valadon","2222"],["塞尚、畢卡索與布拉克","cubism","2138"],["高更與那比派","decor","2115"],["蔡斯、希勒與美國藝術教育","city","2097"],["克利、莫霍利・納吉與亞伯斯","bauhaus","2149"],["霍夫曼、弗蘭肯特爾與路易斯","field","2154"],["馬諦斯與迪本科恩","postwar","2156"],["德・基里科、莫蘭迪與唐吉","surreal","2144"],["蒙德里安與尼可森","geometry","2181"]];
 const NETWORK_KINDS=[["all","全部關係"],["education","師生與指導"],["exchange","合作與交流"],["friend","親友與伴侶"],["model","模特兒與肖像"],["influence","藝術影響"],["patron","收藏與贊助"],["institution","機構與聯展"]];
-let networkGroup="france",networkKind="all",networkFocus="";
+let networkGroup="all",networkKind="all",networkFocus="";
 function networkData(){
  const nodes=new Map(),edges=[],aliases=new Map(),names=new Map(),seen=new Set();
  const short=n=>n.split(/ (?=[A-Za-zÀ-ÿ])/)[0];
  for(const a of A){if(!names.has(a.artist)){names.set(a.artist,a.id);nodes.set(a.id,{id:a.id,name:a.artist,label:short(a.artist),status:"exhibited",art:a.id})}aliases.set(a.id,names.get(a.artist))}
  const canon=id=>aliases.get(id)||id;
  const ext=(name,status="external")=>{const alias={"卡米耶・柯羅":"卡米耶・柯羅 Camille Corot","瑪麗・卡莎特":"瑪麗・卡莎特 Mary Cassatt","瑪麗・布拉克蒙":"瑪麗・布拉克蒙 Marie Bracquemond","蘇珊・瓦拉東":"蘇珊・瓦拉東 Suzanne Valadon","方丹－拉圖":"亨利・方丹－拉圖 Henri Fantin-Latour"};name=alias[name]||name;const id="ext:"+name;if(!nodes.has(id))nodes.set(id,{id,name,label:short(name),status});return id};
- const kind=t=>/模特兒|肖像/.test(t)?"model":/夫妻|親屬|兄弟|伴侶|好友|同窗/.test(t)?"friend":/老師|師生|學生|導師|指導/.test(t)?"education":/收藏|贊助|藝術商|遺囑/.test(t)?"patron":/影響|再詮釋/.test(t)?"influence":/機構|聯展|團體|同事/.test(t)?"institution":"exchange";
+ const kind=t=>t==="共同研究與藝術影響"?"exchange":t==="前輩指導與交流"?"influence":/模特兒|肖像/.test(t)?"model":/夫妻|親屬|兄弟|伴侶|好友|同窗/.test(t)?"friend":/老師|師生|學生|導師|指導/.test(t)?"education":/收藏|贊助|藝術商|遺囑/.test(t)?"patron":/影響|再詮釋/.test(t)?"influence":/機構|聯展|團體|同事/.test(t)?"institution":"exchange";
  const add=(f,t,type,period,note,url)=>{f=canon(f);t=canon(t);if(f===t||!nodes.has(f)||!nodes.has(t))return;const key=[f,t,type,period,note].join("|");if(seen.has(key))return;seen.add(key);edges.push({f,t,type,kind:kind(type),period,note,url})};
  const data=window.ARTIST_RELATIONSHIPS||{};for(const e of data.edges||[])add(...e);
- for(const [id,items] of Object.entries(data.outside||{}))for(const [type,name,note,url] of items){const inst=/機構/.test(type);for(const n of (inst?[name]:name.split("、"))){const status=inst?"institution":/贊助者|藝術商|肖像對象/.test(type)||/Meyer Schapiro/.test(n)?"person":"external",p=ext(n.trim(),status),incoming=/老師|導師|影響來源|前輩/.test(type);add(incoming?p:id,incoming?id:p,type,"",note,url)}}
+ for(const [id,items] of Object.entries(data.outside||{}))for(const [type,name,note,url] of items){const inst=/機構/.test(type);for(const n of (inst?[name]:name.split("、"))){const status=inst?"institution":/贊助者|藝術商|肖像對象/.test(type)||/Meyer Schapiro/.test(n)?"person":"external",p=ext(n.trim(),status),incoming=/老師|導師|影響來源|前輩|藝術指導/.test(type),roleType=/George Bellows/.test(n)?"學生":type==="前輩指導與交流"?"早期風景影響":type;add(incoming?p:id,incoming?id:p,roleType,"",note,url)}}
  const ca=ext("瑪麗・卡莎特"),br=ext("瑪麗・布拉克蒙"),va=ext("蘇珊・瓦拉東"),fa=ext("方丹－拉圖"),si=ext("阿爾弗雷德・西斯萊 Alfred Sisley"),martial=ext("馬夏爾・卡耶博特 Martial Caillebotte","person");
  const met="https://www.metmuseum.org/de/essays/paul-gauguin-1848-1903",or="https://www.musee-orsay.fr/en/program/whats-on/exhibitions/caillebotte-bequest",az="https://www.artizon.museum/en/collection/search/detail/25604",mo="https://www.moma.org/artists/6055-suzanne-valadon";
  add("2135","2115","藝術影響與交流","1870年代後","高更經畢沙羅認識塞尚，並收藏作品研究其筆觸。",met);
@@ -497,6 +515,73 @@ function networkData(){
 }
 const networkStatusText={exhibited:"本展畫家",external:"展外畫家",person:"展外關係人",institution:"機構"};
 function networkBadge(n){return '<span class="network-badge n-'+n.status+'">'+networkStatusText[n.status]+'</span>'}
+
+function networkDirectional(e){return e.kind==="education"||e.kind==="influence"}
+function networkLineageGraph(order,edges,nodes,W){
+ const mobile=W<520,cols=mobile?1:Math.max(2,Math.min(5,Math.floor(W/248))),margin=mobile?16:24,step=(W-2*margin)/cols;
+ const nw=mobile?Math.min(152,W*.44):Math.min(186,step-72);
+ const centerX=c=>mobile?W-margin-nw/2-5:margin+step*(c+.5);
+ const font=mobile?12:14,edgeFont=mobile?11:12,track=24;
+ const textWidth=(t,size)=>[...t].reduce((n,c)=>n+(/[\u0020-\u007e]/.test(c)?(c===" "? .35:.62)*size:size),0);
+ const wrap=(t,limit,size)=>{const out=[];let line="";for(const c of t){if(line&&textWidth(line+c,size)>limit){out.push(line.trim());line=""}line+=c}if(line.trim())out.push(line.trim());return out.length?out:[""]};
+ const adj=new Map(order.map(n=>[n.id,new Set()]));
+ for(const e of edges){adj.get(e.f)?.add(e.t);adj.get(e.t)?.add(e.f)}
+ const comps=[],seen=new Set();for(const n of order){if(seen.has(n.id))continue;const q=[n.id],c=[];seen.add(n.id);while(q.length){const id=q.shift();c.push(id);for(const v of adj.get(id)||[])if(!seen.has(v)){seen.add(v);q.push(v)}}comps.push(c)}
+ comps.sort((a,b)=>b.length-a.length);
+ const singles=comps.filter(c=>c.length===1).flat(),parts=comps.filter(c=>c.length>1);if(singles.length)parts.push(singles);
+ const allPos=new Map(),allPaths=[],allLabels=[],blocks=[];let cursor=24;
+ const recs=edges.map((e,record)=>({...e,record}));
+ for(const comp of parts){
+  const set=new Set(comp),ce=recs.filter(e=>set.has(e.f)&&set.has(e.t)),ranks=new Map(comp.map(id=>[id,0])),indeg=new Map(comp.map(id=>[id,0])),next=new Map(comp.map(id=>[id,[]])),prev=new Map(comp.map(id=>[id,[]]));
+  for(const e of ce)if(networkDirectional(e)){next.get(e.f).push(e.t);prev.get(e.t).push(e.f);indeg.set(e.t,indeg.get(e.t)+1)}
+  const queue=comp.filter(id=>!indeg.get(id));let visited=0;
+  while(queue.length){const id=queue.shift();visited++;for(const v of next.get(id)){ranks.set(v,Math.max(ranks.get(v),ranks.get(id)+1));indeg.set(v,indeg.get(v)-1);if(!indeg.get(v))queue.push(v)}}
+  const cyclic=visited!==comp.length;
+  for(let pass=0;pass<3;pass++)for(const id of comp){if(next.get(id).length||prev.get(id).length)continue;const peers=[...adj.get(id)].map(v=>ranks.get(v)).sort((a,b)=>a-b);if(peers.length)ranks.set(id,peers[Math.floor(peers.length/2)])}
+  const levels=new Map();for(const id of comp){const rank=ranks.get(id);if(!levels.has(rank))levels.set(rank,[]);levels.get(rank).push(id)}
+  const ordered=[...levels.entries()].sort((a,b)=>a[0]-b[0]);
+  const index=new Map(comp.map((id,i)=>[id,i]));
+  for(let sweep=0;sweep<5;sweep++){const ls=sweep%2?[...ordered].reverse():ordered;for(const [rank,list] of ls){const bary=id=>{const ns=[...adj.get(id)].filter(v=>ranks.get(v)!==rank);return ns.length?ns.reduce((n,v)=>n+index.get(v),0)/ns.length:index.get(id)};list.sort((a,b)=>bary(a)-bary(b)||index.get(a)-index.get(b));list.forEach((id,i)=>index.set(id,i/Math.max(1,list.length-1)*Math.max(1,comp.length-1)))}}
+  const rows=[];for(const [rank,list] of ordered)for(let j=0;j<list.length;j+=cols){const rowIds=list.slice(j,j+cols);rows.push({rank,ids:rowIds,out:[],incoming:[],h:Math.max(58,...rowIds.map(id=>wrap(nodes.get(id).label,nw-14,font).length*(font+4)+29))})}
+  const rowOf=new Map();rows.forEach((r,i)=>r.ids.forEach((id,c)=>rowOf.set(id,{r:i,c})));
+  const routes=ce.map(e=>{const f=rowOf.get(e.f),t=rowOf.get(e.t),direct=networkDirectional(e),swap=f.r>t.r,a=swap?e.t:e.f,b=swap?e.f:e.t,ra=rowOf.get(a).r,rb=rowOf.get(b).r;const route={e,a,b,ra,rb,direct,swap};rows[ra].out.push(route);if(ra!==rb)rows[rb].incoming.push(route);return route});
+  const top=cursor;
+  for(const row of rows){
+    row.y=cursor+row.incoming.length*9+12;
+    row.ids.forEach((id,c)=>{const n=nodes.get(id),x=centerX(c),lines=wrap(n.label,nw-14,font);allPos.set(id,{id,x,y:row.y,w:nw,h:row.h,lines,rank:row.rank})});
+    row.incoming.forEach((r,j)=>r.inY=cursor+5+j*9);
+    row.out.forEach((r,j)=>r.outY=row.y+row.h+16+j*track);
+    cursor=row.y+row.h+24+row.out.length*track;
+  }
+  const ports=new Map();
+  for(const r of routes){for(const [id,side] of [[r.a,"bottom"],[r.b,r.ra===r.rb?"bottom":"top"]]){const k=id+":"+side;if(!ports.has(k))ports.set(k,[]);ports.get(k).push(r.e.record)}}
+  const port=(id,side,record)=>{const p=allPos.get(id),arr=ports.get(id+":"+side),i=arr.indexOf(record);return p.x+(i-(arr.length-1)/2)*Math.min(10,(p.w-18)/Math.max(1,arr.length-1))};
+  const lanes=mobile?[margin+4,margin+12,margin+20,margin+28]:[...new Set(Array.from({length:cols+1},(_,i)=>margin+i*step).flatMap(x=>[-12,-4,4,12].map(dx=>Math.max(9,Math.min(W-9,x+dx)))))];
+  const occupancy=new Map(lanes.map(x=>[x,[]]));
+  for(const r of routes){
+    const a=allPos.get(r.a),b=allPos.get(r.b),x1=port(r.a,"bottom",r.e.record),x2=port(r.b,r.ra===r.rb?"bottom":"top",r.e.record),y1=a.y+a.h,y2=r.ra===r.rb?b.y+b.h:b.y;
+    const label=r.e.type==="正式老師"||r.e.type==="學生"?"正式師生":r.e.type,tw=Math.min(W-20,Math.ceil(textWidth(label,edgeFont))+12),ly=r.outY;
+    let d,lx;
+    if(r.ra===r.rb){d="M"+x1+" "+y1+" V"+ly+" H"+x2+" V"+y2;lx=(x1+x2)/2}
+    else{
+      const iy=r.inY,score=x=>{const enough=Math.abs(x-x1)>=tw+10;const used=(occupancy.get(x)||[]).filter(([lo,hi])=>lo<iy&&hi>ly).length;return (enough?0:10000)+used*100+Math.abs(x-x1)+Math.abs(x-x2)};
+      const lane=[...lanes].sort((a,b)=>score(a)-score(b))[0];occupancy.get(lane).push([ly,iy]);
+      d="M"+x1+" "+y1+" V"+ly+" H"+lane+" V"+iy+" H"+x2+" V"+y2;lx=(x1+lane)/2;
+    }
+    lx=Math.max(tw/2+4,Math.min(W-tw/2-4,lx));
+    allPaths.push({record:r.e.record,d,kind:r.e.kind,direct:r.direct,swap:r.swap,cyclic:cyclic&&r.direct&&r.ra>=r.rb,e:r.e});
+    allLabels.push({record:r.e.record,x:lx,y:ly,w:tw,label,kind:r.e.kind});
+  }
+  blocks.push({top,bottom:cursor,isolated:ce.length===0});cursor+=38;
+ }
+ const height=Math.max(120,cursor);
+ const colors={education:"#345a48",influence:"#a47153"};
+ const marker='<defs>'+["education","influence"].map(k=>'<marker id="net-arrow-'+k+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="'+colors[k]+'"/></marker>').join("")+'</defs>';
+ const pathHtml=allPaths.map(r=>'<path class="network-edge k-'+r.kind+'" data-network-edge-record="'+r.record+'" data-source="'+esc(r.e.f)+'" data-target="'+esc(r.e.t)+'" data-directed="'+r.direct+'" d="'+r.d+'"'+(r.direct&&!r.cyclic?' marker-'+(r.swap?'start':'end')+'="url(#net-arrow-'+r.kind+')"':'')+'><title>'+esc(nodes.get(r.e.f).label+(r.direct?" → ":" — ")+nodes.get(r.e.t).label+"："+r.e.type+"。"+r.e.note)+'</title></path>').join("");
+ const labelHtml=allLabels.map(l=>'<g class="network-edge-caption k-'+l.kind+'" data-network-label-record="'+l.record+'"><rect x="'+(l.x-l.w/2)+'" y="'+(l.y-10)+'" width="'+l.w+'" height="20" rx="3"/><text x="'+l.x+'" y="'+(l.y+4)+'" text-anchor="middle" font-size="'+edgeFont+'">'+esc(l.label)+'</text></g>').join("");
+ const nodeHtml=[...allPos.values()].map(p=>{const n=nodes.get(p.id),status=networkStatusText[n.status],yy=p.y+(p.h-(p.lines.length*(font+4)+17))/2+font;return '<g class="network-node n-'+n.status+'" role="button" tabindex="0" data-network-person="'+esc(p.id)+'" aria-label="'+esc(n.name+" "+status)+'"><title>'+esc(n.name)+'</title><rect x="'+(p.x-p.w/2)+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="5"/><text class="network-node-name" x="'+p.x+'" y="'+yy+'" text-anchor="middle" font-size="'+font+'">'+p.lines.map((line,i)=>'<tspan x="'+p.x+'" dy="'+(i?font+4:0)+'">'+esc(line)+'</tspan>').join("")+'</text><text class="network-node-sub" x="'+p.x+'" y="'+(yy+(p.lines.length-1)*(font+4)+18)+'" text-anchor="middle">'+status+'</text></g>'}).join("");
+ return '<svg class="network-svg network-lineage-svg" viewBox="0 0 '+W+' '+height+'" width="'+W+'" height="'+height+'" role="group" aria-label="完整藝術家關係網絡，由上至下呈現師承與影響">'+marker+blocks.map(b=>'<rect class="network-component-bg" x="3" y="'+(b.top-8)+'" width="'+(W-6)+'" height="'+(b.bottom-b.top+8)+'" rx="8"/>').join("")+pathHtml+labelHtml+nodeHtml+'</svg>';
+}
 function renderNetwork(){
  const {nodes,edges,canon}=networkData();const group=NETWORK_GROUPS.find(g=>g[0]===networkGroup);
  const base=new Set(group?group[2].map(canon):[...nodes.keys()]),ids=new Set(base);
@@ -509,26 +594,15 @@ function renderNetwork(){
  const order=[...graphIds].map(id=>nodes.get(id)).filter(Boolean);
  const name=id=>nodes.get(id)?.label||id;
  const totals={};for(const n of nodes.values())totals[n.status]=(totals[n.status]||0)+1;
- // Each relationship is assigned to one hub. Repeated people are cross-references, not new entities.
- const pending=filtered.map((e,i)=>({...e,record:i})),groups=[],covered=new Set();
- const degree=new Map();for(const e of pending){degree.set(e.f,(degree.get(e.f)||0)+1);degree.set(e.t,(degree.get(e.t)||0)+1)}
- while(pending.length){
-   const remaining=new Map();for(const e of pending){remaining.set(e.f,(remaining.get(e.f)||0)+1);remaining.set(e.t,(remaining.get(e.t)||0)+1)}
-   const hub=networkFocus||[...remaining.keys()].sort((a,b)=>(remaining.get(b)-remaining.get(a))||(Number(nodes.get(b).status==="exhibited")-Number(nodes.get(a).status==="exhibited"))||(degree.get(b)-degree.get(a))||name(a).localeCompare(name(b),"zh-Hant"))[0];
-   const links=pending.filter(e=>e.f===hub||e.t===hub);
-   if(!links.length)throw Error("Network edge assignment failed");
-   groups.push({hub,links});covered.add(hub);
-   for(const e of links){covered.add(e.f);covered.add(e.t)}
-   for(let i=pending.length-1;i>=0;i--)if(pending[i].f===hub||pending[i].t===hub)pending.splice(i,1);
- }
- for(const n of order)if(!covered.has(n.id))groups.push({hub:n.id,links:[]});
- const nodeButton=(id,extra="")=>{const n=nodes.get(id);return '<button type="button" class="network-node network-node-button n-'+n.status+' '+extra+'" data-network-person="'+esc(id)+'" aria-label="'+esc(n.name+" "+networkStatusText[n.status])+'"><span class="network-node-fullname">'+esc(n.label)+'</span>'+networkBadge(n)+'</button>'};
- const diagrams=groups.map(({hub,links})=>'<section class="network-diagram" aria-label="'+esc(name(hub)+" 的關係")+'"><div class="network-hub">'+nodeButton(hub,"network-hub-node")+'</div>'+(links.length?'<div class="network-branches">'+links.map(e=>{const other=e.f===hub?e.t:e.f;return '<div class="network-branch" data-network-edge-record="'+e.record+'"><div class="network-branch-label k-'+e.kind+'"><span class="network-edge-label">'+esc(e.type)+'</span></div>'+nodeButton(other,"network-neighbor")+'</div>'}).join("")+'</div>':'<p class="network-no-links">目前篩選條件下無其他關係紀錄</p>')+'</section>').join("");
+ const width=Math.max(280,Math.floor($("#networkBody").clientWidth||1200)-2);
+ const diagrams=networkLineageGraph(order,filtered,nodes,width);
  const rows=filtered.map(e=>'<article class="network-relation"><div class="network-pair"><button data-network-person="'+esc(e.f)+'">'+esc(name(e.f))+networkBadge(nodes.get(e.f))+'</button><span class="network-type k-'+e.kind+'">'+esc(e.type)+'</span><button data-network-person="'+esc(e.t)+'">'+esc(name(e.t))+networkBadge(nodes.get(e.t))+'</button></div>'+(e.period?'<small>'+esc(e.period)+'</small>':'')+'<p>'+esc(e.note)+'</p>'+(e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">史料來源</a>':'')+'</article>').join("");
  const picker=[...ids].map(id=>nodes.get(id)).filter(Boolean).sort((a,b)=>Number(b.status==="exhibited")-Number(a.status==="exhibited")||a.label.localeCompare(b.label,"zh-Hant"));
  const focused=nodes.get(networkFocus);
- $("#networkBody").innerHTML='<div class="network-counts"><span><b>'+totals.exhibited+'</b> 本展畫家</span><span><b>'+(totals.external||0)+'</b> 展外畫家</span><span><b>'+((totals.person||0)+(totals.institution||0))+'</b> 關係人與機構</span><span><b>'+edges.length+'</b> 關係紀錄</span></div><div class="network-legend">'+Object.keys(networkStatusText).map(status=>networkBadge({status})).join("")+'</div><div class="network-tabs" role="group" aria-label="藝術網絡分組">'+[["all","全部人物"],...NETWORK_GROUPS].map(([id,l])=>'<button data-network-group="'+id+'" aria-pressed="'+(networkGroup===id)+'">'+l+'</button>').join("")+'</div><div class="network-tabs network-kind-tabs" role="group" aria-label="關係類型">'+NETWORK_KINDS.map(([id,l])=>'<button class="k-'+id+'" data-network-kind="'+id+'" aria-pressed="'+(networkKind===id)+'">'+l+'</button>').join("")+'</div><div class="network-layout"><aside class="network-picker"><h3>人物索引</h3><button data-network-clear aria-pressed="'+(!networkFocus)+'">顯示群組總覽</button><div class="network-people">'+picker.map(n=>'<button data-network-person="'+esc(n.id)+'" aria-pressed="'+(networkFocus===n.id)+'">'+esc(n.label)+networkBadge(n)+'</button>').join("")+'</div></aside><div class="network-main"><h3>'+esc(focused?focused.name:group?group[1]:"全體人物關係總覽")+'</h3>'+(focused?networkBadge(focused)+(focused.art?' <a data-jump="'+esc(focused.art)+'" href="#art-'+esc(focused.art)+'">閱讀本展作品 ›</a>':''):'')+'<p class="muted network-instruction">'+(focused?"點選相連人物切換中心。":"每個分支顯示完整關係名稱；同一人物可在不同分支重複出現，點選即可查看其直接關係。")+' 共 '+filtered.length+' 條關係。</p>'+'<div class="network-diagram-grid'+(focused?' is-focused':'')+'" role="group" aria-label="藝術家人物關係圖">'+diagrams+'</div><h4>關係詳解與史料</h4><div class="network-evidence">'+(rows||'<p>目前沒有符合篩選條件的已整理關係，不代表沒有藝術交往。</p>')+'</div></div></div><section class="network-topics"><h3>相關作品比較</h3><div class="network-topic-grid">'+NETWORK_TOPICS.map(([title,id,person])=>'<article><h4>'+title+'</h4><button data-network-person="'+person+'" data-network-topic>查看關係</button> <a href="#compare-'+id+'" data-article="'+id+'">閱讀比較 ›</a></article>').join("")+'</div></section><p class="muted">展出身分依本站本展57件作品名錄判定。關係線不全是師承；機構、收藏與模特兒關係另行標示。既有史料尚待逐條複核；未有紀錄者保留節點。</p>';
+ $("#networkBody").innerHTML='<div class="network-counts"><span><b>'+totals.exhibited+'</b> 本展畫家</span><span><b>'+(totals.external||0)+'</b> 展外畫家</span><span><b>'+((totals.person||0)+(totals.institution||0))+'</b> 關係人與機構</span><span><b>'+edges.length+'</b> 關係紀錄</span></div><div class="network-legend">'+Object.keys(networkStatusText).map(status=>networkBadge({status})).join("")+'</div><div class="network-tabs" role="group" aria-label="藝術網絡分組">'+[["all","全部人物"],...NETWORK_GROUPS].map(([id,l])=>'<button data-network-group="'+id+'" aria-pressed="'+(networkGroup===id)+'">'+l+'</button>').join("")+'</div><div class="network-tabs network-kind-tabs" role="group" aria-label="關係類型">'+NETWORK_KINDS.map(([id,l])=>'<button class="k-'+id+'" data-network-kind="'+id+'" aria-pressed="'+(networkKind===id)+'">'+l+'</button>').join("")+'</div><div class="network-layout"><aside class="network-picker"><h3>人物索引</h3><button data-network-clear aria-pressed="'+(!networkFocus)+'">顯示群組總覽</button><div class="network-people">'+picker.map(n=>'<button data-network-person="'+esc(n.id)+'" aria-pressed="'+(networkFocus===n.id)+'">'+esc(n.label)+networkBadge(n)+'</button>').join("")+'</div></aside><div class="network-main"><h3>'+esc(focused?focused.name:group?group[1]:"全體人物關係總覽")+'</h3>'+(focused?networkBadge(focused)+(focused.art?' <a data-jump="'+esc(focused.art)+'" href="#art-'+esc(focused.art)+'">閱讀本展作品 ›</a>':''):'')+'<p class="muted network-instruction">'+(focused?"點選相連人物切換中心。":"完整關係網絡：每人只出現一次。師承與單向影響由上往下；其他交往不代表世代順序。")+' 共 '+filtered.length+' 條關係。</p><div class="network-direction-key"><span><b>↓</b>實線箭頭：師承與指導</span><span><b>⇣</b>虛線箭頭：單向藝術影響</span><span><b>—</b>無箭頭：其他交往，沒有世代方向</span></div>'+'<div class="network-atlas" role="group" aria-label="藝術家人物關係圖">'+diagrams+'</div><h4>關係詳解與史料</h4><div class="network-evidence">'+(rows||'<p>目前沒有符合篩選條件的已整理關係，不代表沒有藝術交往。</p>')+'</div></div></div><section class="network-topics"><h3>相關作品比較</h3><div class="network-topic-grid">'+NETWORK_TOPICS.map(([title,id,person])=>'<article><h4>'+title+'</h4><button data-network-person="'+person+'" data-network-topic>查看關係</button> <a href="#compare-'+id+'" data-article="'+id+'">閱讀比較 ›</a></article>').join("")+'</div></section><p class="muted">展出身分依本站本展57件作品名錄判定。關係線不全是師承；機構、收藏與模特兒關係另行標示。既有史料尚待逐條複核；未有紀錄者保留節點。</p>';
 }
+let networkResizeWidth=0;
+window.addEventListener("resize",()=>{const host=$("#networkBody");if(!host||$("#relationships").hidden)return;const w=host.clientWidth;if(Math.abs(w-networkResizeWidth)>8){networkResizeWidth=w;renderNetwork()}});
 function openNetwork(scroll=true){showView("relationships");renderNetwork();if(scroll){history.replaceState(null,"","#relationships");$("#relationships").scrollIntoView({behavior:"smooth",block:"start"})}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-network-nav]")){e.preventDefault();openNetwork();return}const b=e.target.closest("[data-network-group],[data-network-kind],[data-network-person],[data-network-clear]");if(!b)return;e.preventDefault();const topic=b.hasAttribute("data-network-topic");if(b.dataset.networkGroup){networkGroup=b.dataset.networkGroup;networkFocus=""}else if(b.dataset.networkKind){networkKind=b.dataset.networkKind}else if(b.hasAttribute("data-network-clear")){networkFocus=""}else{networkFocus=b.dataset.networkPerson;if(topic)networkGroup="all"}renderNetwork();if(topic||b.dataset.networkPerson||b.hasAttribute("data-network-clear"))$("#relationships .network-main").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("g[data-network-person]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
