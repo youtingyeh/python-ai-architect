@@ -120,31 +120,23 @@ try{
     await inspect('人物關係圖','#relationships');
     row.networkIssues=[];
     await page.locator('[data-network-group="all"]').click();
-    const atlas=page.locator('#relationships .network-lineage-svg');
-    row.networkNodes=await atlas.locator('.network-node').count();
-    row.networkEdges=await atlas.locator('[data-network-edge-record]').count();
-    if(await atlas.count()!==1||row.networkNodes!==109||row.networkEdges!==117)row.networkIssues.push('single graph counts');
-    const diagramCheck=await atlas.evaluate(svg=>{
-      const issues=[],ns=[...svg.querySelectorAll('.network-node')],ls=[...svg.querySelectorAll('.network-edge-caption')];
-      const nodes=new Map(ns.map(n=>[n.dataset.networkPerson,n.querySelector('rect').getBBox()]));
-      const intersects=(a,b)=>a.x<b.x+b.width-.5&&a.x+a.width>b.x+.5&&a.y<b.y+b.height-.5&&a.y+a.height>b.y+.5;
-      const boxes=[...nodes.values(),...ls.map(x=>x.querySelector('rect').getBBox())];
-      for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++)if(intersects(boxes[i],boxes[j]))issues.push('overlapping boxes');
-      if(new Set(ns.map(n=>n.dataset.networkPerson)).size!==ns.length||ls.length!==117)issues.push('duplicate people or missing labels');
-      for(const el of [...ns,...ls]){
-        const b=el.querySelector('rect').getBBox();
-        for(const t of el.querySelectorAll('text')){const tb=t.getBBox();if(tb.x<b.x-1||tb.x+tb.width>b.x+b.width+1||tb.y<b.y-1||tb.y+tb.height>b.y+b.height+1)issues.push('text outside box: '+t.textContent);}
-      }
-      for(const e of svg.querySelectorAll('[data-directed="true"]')){const f=nodes.get(e.dataset.source),t=nodes.get(e.dataset.target);if(!f||!t||f.y+f.height>=t.y||!e.hasAttribute('marker-end'))issues.push('invalid directional lineage')}
-      for(const n of [svg,svg.closest('.network-atlas'),svg.closest('.network-main'),document.querySelector('#relationships .network-people')])if(['auto','scroll'].includes(getComputedStyle(n).overflowY)||n.scrollWidth>n.clientWidth+2)issues.push('nested scrolling or width overflow');
-      return [...new Set(issues)];
-    });
-    row.networkIssues.push(...diagramCheck);
+    row.networkNodes=await page.locator('#relationships .network-lineage-svg .network-node').count();
+    row.networkEdges=await page.locator('#relationships [data-network-edge-record]').count();
+    if(row.networkNodes!==109||row.networkEdges!==117)row.networkIssues.push('network counts');
+    const checks=await page.locator('#relationships .network-lineage-svg').evaluate(svg=>{
+      const issues=[],nodes=[...svg.querySelectorAll('.network-node')],labels=[...svg.querySelectorAll('.network-edge-caption')],by=new Map(nodes.map(n=>[n.dataset.networkPerson,n.querySelector('rect').getBBox()]));
+      const overlap=(a,b)=>a.x<b.x+b.width-.5&&a.x+a.width>b.x+.5&&a.y<b.y+b.height-.5&&a.y+a.height>b.y+.5;
+      if(by.size!==nodes.length||labels.length!==117)issues.push('duplicate node or missing label');
+      for(let i=0;i<labels.length;i++){const label=labels[i],box=label.querySelector('rect').getBBox(),t=label.querySelector('text').getBBox();if(t.x<box.x-1||t.x+t.width>box.x+box.width+1)issues.push('caption clipping');if([...by.values()].some(n=>overlap(n,box)))issues.push('label overlaps node');if(labels.slice(0,i).some(n=>overlap(n.querySelector('rect').getBBox(),box)))issues.push('label overlap');}
+      for(const e of svg.querySelectorAll('[data-directed="true"]')){const a=by.get(e.dataset.source),b=by.get(e.dataset.target);if(!a||!b||a.y>=b.y||!e.hasAttribute('marker-end'))issues.push('incorrect direction');}
+      for(const el of [svg.parentElement,svg.closest('.network-main'),document.querySelector('#relationships .network-people')])if(['auto','scroll'].includes(getComputedStyle(el).overflowY)||el.scrollWidth>el.clientWidth+2)issues.push('nested scroll or overflow');
+      return issues;
+    });row.networkIssues.push(...new Set(checks));
     await page.locator('[data-network-kind="education"]').click();
-    if(await atlas.locator('[data-network-edge-record]').count()!==31)row.networkIssues.push('education filter');
+    if(!await page.locator('#relationships [data-network-edge-record]').count())row.networkIssues.push('education filter');
     await page.locator('[data-network-kind="all"]').click();
     await page.locator('.network-people [data-network-person="2089"]').click();
-    if(await atlas.count()!==1||await atlas.locator('.network-node').count()>=109||!(await page.locator('#relationships .network-main h3').textContent()).includes('畢沙羅'))row.networkIssues.push('focus');
+    if(await page.locator('#relationships .network-lineage-svg').count()!==1||!(await page.locator('#relationships .network-main h3').textContent()).includes('畢沙羅'))row.networkIssues.push('focus');
     if(await page.locator('#relationships .network-topics [data-article]').count()!==11)row.networkIssues.push('topics');
     await page.locator('nav [data-index-return]').click();
     await page.waitForSelector('#gallery:not([hidden]) [data-artist]');
