@@ -87,13 +87,13 @@ window.ARTIST_BIO = {
     ]
   },
   "路德・愛默生・范戈德 Luther Emerson van Gorder": {
-    "life": "",
+    "life": "1857或1861–1931（館方記載不一）",
     "bio": "曾在托雷多工作，後在巴黎習畫，以街道、市場及都市生活等題材探索印象派光色。不同館藏對其生年記載有差異，暫不列定年。",
     "connection": "本展巴黎花市顯示美國畫家如何吸收法國都市繪畫方法。",
     "url": "",
     "development": [
       "巴黎花市在其創作中不是孤立題材：代頓館另藏同題河岸作品，顯示畫家反覆觀察城市街道、人群與花攤。兩館作品需分別辨識，不以一幅照片代替另一幅。",
-      "現存可核館藏以巴黎城市景為主，尚不足建立明確的早中晚分期；不同館方生年與出生地記錄亦不一致，保留異說。"
+      "現存可核館藏以巴黎城市景為主，尚不足建立明確的早中晚分期；不同館方生年與出生地記錄亦不一致，保留異說。 托雷多館記1857年、代頓館記1861年，兩者皆記1931年逝世。"
     ],
     "sources": [
       [
@@ -103,6 +103,14 @@ window.ARTIST_BIO = {
       [
         "巴黎花市河岸（代頓版本）｜館藏資料",
         "https://daytonart.emuseum.com/objects/1217/quai-aux-fleurs-paris"
+      ],
+      [
+        "代頓藝術學院：畫家及館藏",
+        "https://daytonart.emuseum.com/people/2675/luther-emerson-van-gorder/objects"
+      ],
+      [
+        "托雷多藝術博物館：另一版本及生年",
+        "https://emuseum.toledomuseum.org/objects/55698/quai-aux-fleurs-paris"
       ]
     ]
   },
