@@ -40,6 +40,9 @@ try{
     for(const name of names){
       await page.evaluate(n=>{const b=[...document.querySelectorAll('[data-artist]')].find(x=>x.dataset.artist===n);b.click()},name);
       await inspect(name,'#artistReading');row.checkedArtists++;
+      const viewing=await page.locator('#artistReading [data-art-view]').evaluateAll(nodes=>nodes.map(el=>{const v=el.closest('.work-visual'),buttons=[...el.querySelectorAll('[data-art-filter]')],issues=[];for(const b of buttons){b.click();if(v.dataset.artFilter!==b.dataset.artFilter||b.getAttribute('aria-pressed')!=='true'||buttons.filter(x=>x.getAttribute('aria-pressed')==='true').length!==1)issues.push(b.dataset.artFilter)}buttons[0]?.click();return {issues,count:buttons.length}}));
+      row.checkedViewingTools=(row.checkedViewingTools||0)+viewing.length;
+      row.viewingIssues=(row.viewingIssues||[]).concat(viewing.filter(x=>x.issues.length||x.count!==3).map(x=>({name,...x})));
       const labs=page.locator('#artistReading [data-inline-lab]');
       row.checkedLabs=(row.checkedLabs||0)+await labs.count();
       row.labIssues??=[];
@@ -88,7 +91,7 @@ try{
     row.visibleMapLabels=await page.locator('#movementIndex .map-edge-caption:visible').count();
     row.mapIssues=[];
     if(row.mapLabels!==20||row.visibleMapLabels!==(viewport.width<700?7:20))row.mapIssues.push('relationship labels');
-    if(await page.locator('#search,#compareSearch').count())row.mapIssues.push('removed search still exists');
+    if(await page.locator('#search,#compareSearch').count())row.mapIssues.push('removed search still exists');if(await page.locator('#done,[data-review]').count())row.mapIssues.push('removed review still exists');
     const movements=await page.locator('#movementIndex .movement-index [data-movement]').evaluateAll(ns=>ns.map(n=>n.dataset.movement));
     row.movements=movements.length;row.checkedMovements=0;row.movementIssues=[];
     for(const id of movements){
@@ -118,4 +121,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==23||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==91||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==23||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==91||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.checkedViewingTools!==57||x.viewingIssues?.length)||report.imageFailures.length)process.exitCode=1;
