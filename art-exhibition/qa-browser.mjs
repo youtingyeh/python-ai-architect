@@ -54,8 +54,9 @@ try{
         const lab=labs.nth(i),kind=await lab.getAttribute('data-inline-lab');
         const result=await lab.evaluate(el=>{
           const range=el.querySelector('[data-inline-range]'),original=el.closest('.work-visual-pair')?.querySelector('.work-original');
-          const issues=[],states=[];
-          if(!original||!el.querySelector('.lab-work-guide')||!el.querySelector('.lab-interpretation'))issues.push('missing work linkage');
+          const issues=[],states=[],densities=[];
+          if(!original||!el.querySelector('.lab-model-explanation'))issues.push('missing work linkage');
+          if(el.querySelector('.lab-work-guide,.lab-interpretation,[data-lab-original]'))issues.push('removed guide still exists');
           if(el.querySelector('[data-lab-detail],[data-detail-zoom],[data-detail-focus]'))issues.push('removed zoom panel still exists');
           if(!range)return ['missing range'];
           const initial=range.value;
@@ -64,8 +65,10 @@ try{
             const svg=el.querySelector('.inline-svg svg');
             if(!svg||/NaN|undefined|Infinity/.test(svg.outerHTML))issues.push('invalid SVG '+v);
             states.push(svg?.outerHTML||'');
+            if(el.dataset.inlineLab==='分色'){const p=svg?.querySelector('[data-division-panel="adjustable"]'),near=svg?.querySelector('[data-division-panel="near"]'),d=1+3*v/100;if(!p||!near||svg.querySelector('filter')||Math.abs(Number(p.dataset.relativeDensity)-d*d)>.006||Math.abs(Number(p.dataset.angularPitch)-12/d)>1e-8||Number(near.dataset.relativeDensity)!==1)issues.push('division density '+v);densities.push(Number(p?.dataset.relativeDensity));}
           }
           if(new Set(states).size<2)issues.push('static model');
+          if(densities.length&&densities.some((d,i)=>i&&!(d>densities[i-1])))issues.push('density did not increase');
           el.querySelector('[data-inline-reset]')?.click();
           if(range.value!==initial)issues.push('reset failed');
           return issues;
