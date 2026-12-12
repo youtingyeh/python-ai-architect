@@ -10,7 +10,7 @@ const server=createServer(async(req,res)=>{
     const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname.replace(/\/$/,'/index.html'));
     if(!path.startsWith(root+'/'))throw Error('invalid path');
     const b=await readFile(path);
-    res.setHeader('Content-Type',extname(path)==='.js'?'text/javascript; charset=utf-8':extname(path)==='.html'?'text/html; charset=utf-8':'application/octet-stream');
+    res.setHeader('Content-Type',extname(path)==='.js'?'text/javascript; charset=utf-8':extname(path)==='.html'?'text/html; charset=utf-8':extname(path)==='.css'?'text/css; charset=utf-8':'application/octet-stream');
     res.end(b);
   }catch{res.statusCode=404;res.end('not found')}
 });
@@ -26,8 +26,8 @@ try{
     await page.goto(base,{waitUntil:'domcontentloaded'});
     await page.waitForSelector('[data-artist]');
     const names=await page.locator('[data-artist]').evaluateAll(ns=>ns.map(n=>n.dataset.artist));
-    const articles=await page.locator('#compareTopic option').evaluateAll(ns=>ns.map(n=>n.value));
-    const row={width:viewport.width,artists:names.length,articles:articles.length,checkedArtists:0,checkedArticles:0,overflow:[],missing:[]};
+    const articles=await page.locator('#compareTopic option').evaluateAll(ns=>ns.map(n=>n.value).filter(Boolean));
+    const row={width:viewport.width,artists:names.length,articles:articles.length,checkedArtists:0,checkedArticles:0,overflow:[],missing:[],columnIssues:[],checkedColumnGroups:0};
     async function inspect(label,selector){
       const d=await page.evaluate(sel=>{
         const el=document.querySelector(sel);
@@ -42,8 +42,22 @@ try{
       await inspect(name,'#artistReading');row.checkedArtists++;
     }
     for(const id of articles){
-      await page.selectOption('#compareTopic',id);
+      await page.locator('nav [data-compare-menu]').click();
+      await page.locator('#compareIndex [data-article]').evaluateAll((nodes,id)=>{const a=nodes.find(n=>n.dataset.article===id);if(!a)throw Error('Missing comparison card '+id);a.click()},id);
+      await page.waitForSelector('#compareArticle:not([hidden])');
       await inspect(id,'#compareArticle');row.checkedArticles++;
+      const groups=await page.locator('#compareArticle .compare-study-layout:not([data-count="1"]) .compare-study-text:has(>p:nth-child(2))').evaluateAll(nodes=>nodes.map(el=>{
+        const ps=[...el.querySelectorAll(':scope > p')],style=getComputedStyle(el),rect=el.getBoundingClientRect();
+        const pairs=ps.filter((p,i)=>i%2===1).map(p=>({border:parseFloat(getComputedStyle(p).borderLeftWidth)||0,offset:p.getBoundingClientRect().left-rect.left}));
+        const last=ps.at(-1);
+        return {display:style.display,width:rect.width,pairs,odd:ps.length%2===1,lastWidth:last.getBoundingClientRect().width};
+      }));
+      row.checkedColumnGroups+=groups.length;
+      for(const g of groups){
+        if(viewport.width>=1000){
+          if(g.display!=='grid'||g.pairs.some(p=>p.border<2||Math.abs(p.offset-g.width/2)>2)||(g.odd&&Math.abs(g.lastWidth-g.width)>2))row.columnIssues.push({id,group:g});
+        }else if(g.pairs.some(p=>p.border>0||Math.abs(p.offset)>2))row.columnIssues.push({id,group:g});
+      }
     }
     report.layout.push(row);
     await page.close();
@@ -60,4 +74,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==18||x.overflow.length||x.missing.length)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||!x.checkedColumnGroups)||report.imageFailures.length)process.exitCode=1;
