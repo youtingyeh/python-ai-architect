@@ -40,6 +40,33 @@ try{
     for(const name of names){
       await page.evaluate(n=>{const b=[...document.querySelectorAll('[data-artist]')].find(x=>x.dataset.artist===n);b.click()},name);
       await inspect(name,'#artistReading');row.checkedArtists++;
+      const labs=page.locator('#artistReading [data-inline-lab]');
+      row.checkedLabs=(row.checkedLabs||0)+await labs.count();
+      row.labIssues??=[];
+      for(let i=0;i<await labs.count();i++){
+        const lab=labs.nth(i),kind=await lab.getAttribute('data-inline-lab');
+        const result=await lab.evaluate(el=>{
+          const range=el.querySelector('[data-inline-range]'),detail=el.querySelector('[data-lab-detail]'),original=el.closest('.work-visual-pair')?.querySelector('.work-original img.artimg');
+          const issues=[],states=[];
+          if(!detail||!el.querySelector('.lab-work-guide')||!el.querySelector('.lab-interpretation'))issues.push('missing work linkage');
+          if(!range)return ['missing range'];
+          const initial=range.value;
+          for(const v of [0,25,50,75,100]){
+            range.value=String(v);range.dispatchEvent(new Event('input',{bubbles:true}));
+            const svg=el.querySelector('.inline-svg svg');
+            if(!svg||/NaN|undefined|Infinity/.test(svg.outerHTML))issues.push('invalid SVG '+v);
+            states.push(svg?.outerHTML||'');
+          }
+          if(new Set(states).size<2)issues.push('static model');
+          el.querySelector('[data-inline-reset]')?.click();
+          if(range.value!==initial)issues.push('reset failed');
+          const preview=detail?.querySelector('img');
+          if(original?.naturalWidth&&original.complete&&preview&&!preview.hidden&&preview.dataset.originalSrc!==(original.currentSrc||original.src))issues.push('different artwork source');
+          if(detail){const zoom=detail.querySelector('[data-detail-zoom]');zoom.value='3';zoom.dispatchEvent(new Event('input',{bubbles:true}));if(preview.style.transform!=='scale(3)')issues.push('zoom failed');detail.querySelector('[data-detail-reset]').click();if(zoom.value!=='1')issues.push('detail reset failed')}
+          return issues;
+        });
+        if(result.length)row.labIssues.push({name,kind,issues:result});
+      }
     }
     for(const id of articles){
       await page.locator('nav [data-compare-menu]').click();
@@ -89,4 +116,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||!x.checkedColumnGroups||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||!x.checkedColumnGroups||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43)||report.imageFailures.length)process.exitCode=1;
