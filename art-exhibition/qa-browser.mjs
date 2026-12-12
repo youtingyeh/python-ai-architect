@@ -118,6 +118,8 @@ try{
       if(d.desktopToc!==desktop||d.mobileToc===desktop||d.layoutCols!==(desktop?2:1)||d.heroCols!==(desktop||tablet?2:1)||d.chapterCols!==(desktop?2:1)||d.galleryCols!==(desktop?3:tablet?2:1)||d.chapters<3||!d.research||!d.sourcesClosed||!d.heading)row.movementIssues.push({id,...d});
     }
 
+    const aliasIssues=await page.evaluate(()=>{const aliases=ARTICLES.flatMap(a=>(a.aliases||[]).map(id=>[id,a.id]));return aliases.length!==9||aliases.some(([id,target])=>resolveArticle(id)?.id!==target)||MOVEMENTS.some(m=>m.comparisons.some(id=>!resolveArticle(id)))});
+    if(aliasIssues)row.mapIssues.push('merged article links');
     await page.locator('nav [data-network-nav]').click();
     await page.waitForSelector('#relationships:not([hidden]) .network-lineage-svg');
     await inspect('人物關係圖','#relationships');
@@ -166,4 +168,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==30||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==123||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.checkedViewingTools!==57||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==21||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==123||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.checkedViewingTools!==57||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
