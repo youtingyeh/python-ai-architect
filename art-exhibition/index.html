@@ -349,7 +349,7 @@ figure figcaption>.work-status{display:table;margin:.4rem 0 .45rem}
 #relationships .network-edge.k-influence{stroke-dasharray:5 4}
 #relationships .network-edge-caption rect{fill:var(--white);stroke:var(--line);stroke-width:.7}
 #relationships .network-edge-caption text{fill:var(--edge,#345a48);font-weight:600;pointer-events:none}
-#relationships .network-node .network-node-name{font-size:inherit;font-weight:650;fill:#24332e}
+#relationships .network-node .network-node-name{font-weight:650;fill:#24332e}
 #relationships .network-node .network-node-sub{font-size:10px;fill:#4d6057}
 #relationships .network-node.n-exhibited .network-node-sub{fill:#345a48;font-weight:650}
 #relationships .network-people{max-height:none!important;overflow:visible!important}
@@ -490,7 +490,7 @@ const NETWORK_KINDS=[["all","全部關係"],["education","師生與指導"],["ex
 let networkGroup="all",networkKind="all",networkFocus="";
 function networkData(){
  const nodes=new Map(),edges=[],aliases=new Map(),names=new Map(),seen=new Set();
- const short=n=>n.split(/ (?=[A-Za-zÀ-ÿ])/)[0];
+ const short=n=>/^[\u3400-\u9fff]/.test(n)?n.split(/ (?=[A-Za-zÀ-ÿ])/)[0]:n;
  for(const a of A){if(!names.has(a.artist)){names.set(a.artist,a.id);nodes.set(a.id,{id:a.id,name:a.artist,label:short(a.artist),status:"exhibited",art:a.id})}aliases.set(a.id,names.get(a.artist))}
  const canon=id=>aliases.get(id)||id;
  const ext=(name,status="external")=>{const alias={"卡米耶・柯羅":"卡米耶・柯羅 Camille Corot","瑪麗・卡莎特":"瑪麗・卡莎特 Mary Cassatt","瑪麗・布拉克蒙":"瑪麗・布拉克蒙 Marie Bracquemond","蘇珊・瓦拉東":"蘇珊・瓦拉東 Suzanne Valadon","方丹－拉圖":"亨利・方丹－拉圖 Henri Fantin-Latour"};name=alias[name]||name;const id="ext:"+name;if(!nodes.has(id))nodes.set(id,{id,name,label:short(name),status});return id};
@@ -518,20 +518,23 @@ function networkBadge(n){return '<span class="network-badge n-'+n.status+'">'+ne
 
 function networkDirectional(e){return e.kind==="education"||e.kind==="influence"}
 function networkLineageGraph(order,edges,nodes,W){
- const mobile=W<520,cols=mobile?1:Math.max(2,Math.min(5,Math.floor(W/248))),margin=mobile?16:24,step=(W-2*margin)/cols;
- const nw=mobile?Math.min(152,W*.44):Math.min(186,step-72);
- const centerX=c=>mobile?W-margin-nw/2-5:margin+step*(c+.5);
- const font=mobile?12:14,edgeFont=mobile?11:12,track=24;
- const textWidth=(t,size)=>[...t].reduce((n,c)=>n+(/[\u0020-\u007e]/.test(c)?(c===" "? .35:.62)*size:size),0);
+ const mobile=W<520,font=mobile?12:14,edgeFont=mobile?11:12,track=24;
+ const textWidth=(t,size)=>[...t].reduce((n,c)=>n+(/[\u0020-\u007e]/.test(c)?(c===" "? .35:/[MW]/.test(c)?.95:/[A-Z]/.test(c)?.75:.66)*size:size),0);
  const wrap=(t,limit,size)=>{const out=[];let line="";for(const c of t){if(line&&textWidth(line+c,size)>limit){out.push(line.trim());line=""}line+=c}if(line.trim())out.push(line.trim());return out.length?out:[""]};
  const adj=new Map(order.map(n=>[n.id,new Set()]));
  for(const e of edges){adj.get(e.f)?.add(e.t);adj.get(e.t)?.add(e.f)}
  const comps=[],seen=new Set();for(const n of order){if(seen.has(n.id))continue;const q=[n.id],c=[];seen.add(n.id);while(q.length){const id=q.shift();c.push(id);for(const v of adj.get(id)||[])if(!seen.has(v)){seen.add(v);q.push(v)}}comps.push(c)}
  comps.sort((a,b)=>b.length-a.length);
  const singles=comps.filter(c=>c.length===1).flat(),parts=comps.filter(c=>c.length>1);if(singles.length)parts.push(singles);
- const allPos=new Map(),allPaths=[],allLabels=[],blocks=[];let cursor=24;
+ const allPos=new Map(),allPaths=[],allLabels=[],blocks=[];let cursor=24,halfBottom=24,halfSlot=0;
  const recs=edges.map((e,record)=>({...e,record}));
- for(const comp of parts){
+ for(const [partIndex,comp] of parts.entries()){
+  const half=W>=1050&&comp.length<=8, localW=half?Math.floor((W-14)/2):W, offset=half&&halfSlot?W-localW:0;
+  if(!half&&halfSlot){cursor=halfBottom+14;halfSlot=0}
+  const blockTop=cursor;
+  const cols=localW<338?1:localW<520?2:Math.max(2,Math.min(5,Math.floor(localW/248))),margin=localW<520?13:24,step=(localW-2*margin)/cols;
+  const nw=cols===1?Math.min(152,localW*.46):localW<520?Math.min(156,step-30):Math.min(186,step-72);
+  const centerX=c=>offset+(cols===1?localW-margin-nw/2-5:margin+step*(c+.5));
   const set=new Set(comp),ce=recs.filter(e=>set.has(e.f)&&set.has(e.t)),ranks=new Map(comp.map(id=>[id,0])),indeg=new Map(comp.map(id=>[id,0])),next=new Map(comp.map(id=>[id,[]])),prev=new Map(comp.map(id=>[id,[]]));
   for(const e of ce)if(networkDirectional(e)){next.get(e.f).push(e.t);prev.get(e.t).push(e.f);indeg.set(e.t,indeg.get(e.t)+1)}
   const queue=comp.filter(id=>!indeg.get(id));let visited=0;
@@ -556,11 +559,12 @@ function networkLineageGraph(order,edges,nodes,W){
   const ports=new Map();
   for(const r of routes){for(const [id,side] of [[r.a,"bottom"],[r.b,r.ra===r.rb?"bottom":"top"]]){const k=id+":"+side;if(!ports.has(k))ports.set(k,[]);ports.get(k).push(r.e.record)}}
   const port=(id,side,record)=>{const p=allPos.get(id),arr=ports.get(id+":"+side),i=arr.indexOf(record);return p.x+(i-(arr.length-1)/2)*Math.min(10,(p.w-18)/Math.max(1,arr.length-1))};
-  const lanes=mobile?[margin+4,margin+12,margin+20,margin+28]:[...new Set(Array.from({length:cols+1},(_,i)=>margin+i*step).flatMap(x=>[-12,-4,4,12].map(dx=>Math.max(9,Math.min(W-9,x+dx)))))];
+  const laneOffsets=localW<520?[-8,-3,3,8]:[-12,-4,4,12];
+  const lanes=cols===1?[margin+4,margin+12,margin+20,margin+28].map(x=>x+offset):[...new Set(Array.from({length:cols+1},(_,i)=>margin+i*step).flatMap(x=>laneOffsets.map(dx=>offset+Math.max(7,Math.min(localW-7,x+dx)))))];
   const occupancy=new Map(lanes.map(x=>[x,[]]));
   for(const r of routes){
     const a=allPos.get(r.a),b=allPos.get(r.b),x1=port(r.a,"bottom",r.e.record),x2=port(r.b,r.ra===r.rb?"bottom":"top",r.e.record),y1=a.y+a.h,y2=r.ra===r.rb?b.y+b.h:b.y;
-    const label=r.e.type==="正式老師"||r.e.type==="學生"?"正式師生":r.e.type,tw=Math.min(W-20,Math.ceil(textWidth(label,edgeFont))+12),ly=r.outY;
+    const label=r.e.type==="正式老師"||r.e.type==="學生"?"正式師生":r.e.type,tw=Math.min(localW-20,Math.ceil(textWidth(label,edgeFont))+14),ly=r.outY;
     let d,lx;
     if(r.ra===r.rb){d="M"+x1+" "+y1+" V"+ly+" H"+x2+" V"+y2;lx=(x1+x2)/2}
     else{
@@ -568,19 +572,21 @@ function networkLineageGraph(order,edges,nodes,W){
       const lane=[...lanes].sort((a,b)=>score(a)-score(b))[0];occupancy.get(lane).push([ly,iy]);
       d="M"+x1+" "+y1+" V"+ly+" H"+lane+" V"+iy+" H"+x2+" V"+y2;lx=(x1+lane)/2;
     }
-    lx=Math.max(tw/2+4,Math.min(W-tw/2-4,lx));
+    lx=Math.max(offset+tw/2+4,Math.min(offset+localW-tw/2-4,lx));
     allPaths.push({record:r.e.record,d,kind:r.e.kind,direct:r.direct,swap:r.swap,cyclic:cyclic&&r.direct&&r.ra>=r.rb,e:r.e});
     allLabels.push({record:r.e.record,x:lx,y:ly,w:tw,label,kind:r.e.kind});
   }
-  blocks.push({top,bottom:cursor,isolated:ce.length===0});cursor+=38;
+  blocks.push({top,bottom:cursor,x:offset,w:localW,isolated:ce.length===0});
+  if(half){halfBottom=Math.max(halfBottom,cursor);if(halfSlot||partIndex===parts.length-1){cursor=halfBottom+24;halfSlot=0}else{cursor=blockTop;halfSlot=1}}
+  else{cursor+=30;halfBottom=cursor;halfSlot=0}
  }
  const height=Math.max(120,cursor);
  const colors={education:"#345a48",influence:"#a47153"};
  const marker='<defs>'+["education","influence"].map(k=>'<marker id="net-arrow-'+k+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="'+colors[k]+'"/></marker>').join("")+'</defs>';
  const pathHtml=allPaths.map(r=>'<path class="network-edge k-'+r.kind+'" data-network-edge-record="'+r.record+'" data-source="'+esc(r.e.f)+'" data-target="'+esc(r.e.t)+'" data-directed="'+r.direct+'" d="'+r.d+'"'+(r.direct&&!r.cyclic?' marker-'+(r.swap?'start':'end')+'="url(#net-arrow-'+r.kind+')"':'')+'><title>'+esc(nodes.get(r.e.f).label+(r.direct?" → ":" — ")+nodes.get(r.e.t).label+"："+r.e.type+"。"+r.e.note)+'</title></path>').join("");
  const labelHtml=allLabels.map(l=>'<g class="network-edge-caption k-'+l.kind+'" data-network-label-record="'+l.record+'"><rect x="'+(l.x-l.w/2)+'" y="'+(l.y-10)+'" width="'+l.w+'" height="20" rx="3"/><text x="'+l.x+'" y="'+(l.y+4)+'" text-anchor="middle" font-size="'+edgeFont+'">'+esc(l.label)+'</text></g>').join("");
- const nodeHtml=[...allPos.values()].map(p=>{const n=nodes.get(p.id),status=networkStatusText[n.status],yy=p.y+(p.h-(p.lines.length*(font+4)+17))/2+font;return '<g class="network-node n-'+n.status+'" role="button" tabindex="0" data-network-person="'+esc(p.id)+'" aria-label="'+esc(n.name+" "+status)+'"><title>'+esc(n.name)+'</title><rect x="'+(p.x-p.w/2)+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="5"/><text class="network-node-name" x="'+p.x+'" y="'+yy+'" text-anchor="middle" font-size="'+font+'">'+p.lines.map((line,i)=>'<tspan x="'+p.x+'" dy="'+(i?font+4:0)+'">'+esc(line)+'</tspan>').join("")+'</text><text class="network-node-sub" x="'+p.x+'" y="'+(yy+(p.lines.length-1)*(font+4)+18)+'" text-anchor="middle">'+status+'</text></g>'}).join("");
- return '<svg class="network-svg network-lineage-svg" viewBox="0 0 '+W+' '+height+'" width="'+W+'" height="'+height+'" role="group" aria-label="完整藝術家關係網絡，由上至下呈現師承與影響">'+marker+blocks.map(b=>'<rect class="network-component-bg" x="3" y="'+(b.top-8)+'" width="'+(W-6)+'" height="'+(b.bottom-b.top+8)+'" rx="8"/>').join("")+pathHtml+labelHtml+nodeHtml+'</svg>';
+ const nodeHtml=[...allPos.values()].map(p=>{const n=nodes.get(p.id),status=networkStatusText[n.status],yy=p.y+(p.h-(p.lines.length*(font+4)+17))/2+font;return '<g class="network-node n-'+n.status+'" role="button" tabindex="0" data-network-person="'+esc(p.id)+'" aria-label="'+esc(n.name+" "+status)+'"><title>'+esc(n.name)+'</title><rect x="'+(p.x-p.w/2)+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="5"/><text class="network-node-name" x="'+p.x+'" y="'+yy+'" text-anchor="middle" style="font-size:'+font+'px">'+p.lines.map((line,i)=>'<tspan x="'+p.x+'" dy="'+(i?font+4:0)+'">'+esc(line)+'</tspan>').join("")+'</text><text class="network-node-sub" x="'+p.x+'" y="'+(yy+(p.lines.length-1)*(font+4)+18)+'" text-anchor="middle">'+status+'</text></g>'}).join("");
+ return '<svg class="network-svg network-lineage-svg" viewBox="0 0 '+W+' '+height+'" width="'+W+'" height="'+height+'" role="group" aria-label="完整藝術家關係網絡，由上至下呈現師承與影響">'+marker+blocks.map(b=>'<rect class="network-component-bg" x="'+(b.x+3)+'" y="'+(b.top-8)+'" width="'+(b.w-6)+'" height="'+(b.bottom-b.top+8)+'" rx="8"/>').join("")+pathHtml+labelHtml+nodeHtml+'</svg>';
 }
 function renderNetwork(){
  const {nodes,edges,canon}=networkData();const group=NETWORK_GROUPS.find(g=>g[0]===networkGroup);
@@ -603,7 +609,7 @@ function renderNetwork(){
 }
 let networkResizeWidth=0;
 window.addEventListener("resize",()=>{const host=$("#networkBody");if(!host||$("#relationships").hidden)return;const w=host.clientWidth;if(Math.abs(w-networkResizeWidth)>8){networkResizeWidth=w;renderNetwork()}});
-function openNetwork(scroll=true){showView("relationships");renderNetwork();if(scroll){history.replaceState(null,"","#relationships");$("#relationships").scrollIntoView({behavior:"smooth",block:"start"})}}
+function openNetwork(scroll=true){showView("relationships");networkResizeWidth=$("#networkBody").clientWidth;renderNetwork();if(scroll){history.replaceState(null,"","#relationships");$("#relationships").scrollIntoView({behavior:"smooth",block:"start"})}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-network-nav]")){e.preventDefault();openNetwork();return}const b=e.target.closest("[data-network-group],[data-network-kind],[data-network-person],[data-network-clear]");if(!b)return;e.preventDefault();const topic=b.hasAttribute("data-network-topic");if(b.dataset.networkGroup){networkGroup=b.dataset.networkGroup;networkFocus=""}else if(b.dataset.networkKind){networkKind=b.dataset.networkKind}else if(b.hasAttribute("data-network-clear")){networkFocus=""}else{networkFocus=b.dataset.networkPerson;if(topic)networkGroup="all"}renderNetwork();if(topic||b.dataset.networkPerson||b.hasAttribute("data-network-clear"))$("#relationships .network-main").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("g[data-network-person]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 function showView(view){currentView=view;for(const key of ["gallery","compare","movements","relationships","sources"])$("#"+key).hidden=key!==view;document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(view!=="gallery")document.querySelectorAll("[data-inline-lab]").forEach(stopInline)}
