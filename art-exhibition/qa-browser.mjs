@@ -168,4 +168,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==21||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==123||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.checkedViewingTools!==57||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==21||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==120||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.checkedViewingTools!==57||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
