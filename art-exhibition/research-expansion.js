@@ -1,4 +1,4 @@
-// 2026-12-12 r1: 館藏查證與新增形式比較，既有研究保留。
+/* 2026-12-12 r3：新增奧賽館對照作品，保留先前研究。 */
 window.RESEARCH_EXPANSION = {
   "works": [
     {
@@ -255,6 +255,42 @@ window.RESEARCH_EXPANSION = {
       "external": true,
       "style": "創作歷程參照",
       "theme": "延伸研究"
+    },
+    {
+      "id": "millet-gleaners",
+      "artist": "尚－法蘭索瓦・米勒 Jean-François Millet",
+      "title": "拾穗",
+      "en": "Des glaneuses",
+      "year": "1857",
+      "museum": "奧賽美術館",
+      "url": "https://www.musee-orsay.fr/en/artworks/des-glaneuses-342",
+      "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Fran%C3%A7ois%20Millet%20-%20Gleaners%20-%20Google%20Art%20Project%202.jpg?width=1000",
+      "imageSource": "Wikimedia Commons（公開領域原作重製）",
+      "backupSource": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg",
+      "backupLicense": "Public Domain Mark 1.0",
+      "dimensions": "83.5 × 110 cm",
+      "external": true,
+      "style": "寫實主義",
+      "theme": "延伸研究",
+      "verified": "2026-12-12"
+    },
+    {
+      "id": "breton-gleaners",
+      "artist": "朱爾・布勒東 Jules Breton",
+      "title": "召回拾穗者（暫譯）",
+      "en": "Le Rappel des glaneuses",
+      "year": "1859",
+      "museum": "奧賽美術館",
+      "url": "https://www.musee-orsay.fr/en/artworks/le-rappel-des-glaneuses-888",
+      "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jules%20Breton-Le%20Rappel%20des%20glaneuses.jpg?width=1000",
+      "imageSource": "Wikimedia Commons（公開領域原作重製）",
+      "backupSource": "https://commons.wikimedia.org/wiki/File:Jules_Breton-Le_Rappel_des_glaneuses.jpg",
+      "backupLicense": "Public Domain Mark 1.0",
+      "dimensions": "90.5 × 176 cm",
+      "external": true,
+      "style": "寫實主義",
+      "theme": "延伸研究",
+      "verified": "2026-12-12"
     }
   ],
   "artists": {
