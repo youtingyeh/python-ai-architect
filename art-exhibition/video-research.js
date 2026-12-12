@@ -1,4 +1,4 @@
-/* r14：影片證據等級分離；分析為本站觀畫研究，非逐字稿。 */
+/* r18：個別畫家影片及證據狀態。 */
 window.VIDEO_RESEARCH={
   "channels": [
     [
@@ -118,12 +118,137 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 1,
-      "title": "有點藝思哦：頻道作品查找",
-      "url": "https://www.youtube.com/@YouDianYiSi/videos",
-      "status": "頻道目錄未能讀取；尚未核實個別影片",
-      "artists": [],
-      "movements": [],
-      "summary": "以指定頻道為準，避免混入名稱相近的其他創作者。待取得個別影片或字幕後再列入對應畫家文章。"
+      "title": "梵高的绘画到底好在哪",
+      "url": "https://www.youtube.com/watch?v=djqyJzEOBkg",
+      "artists": [
+        "2128"
+      ],
+      "movements": [
+        "postimp"
+      ],
+      "status": "已核對原頻道發布頁及第三方摘要，未讀完整字幕",
+      "summary": "第三方摘要將其論述概括為由學院寫實轉向主觀表達；不能據此確認完整論證。",
+      "analysis": "比較1885年農婦與1887年自畫像的同一畫布兩面，辨認技術訓練與表現性風格如何並存；不把梵谷簡化為反技術或情緒宣洩。",
+      "sources": [
+        [
+          "第三方摘要索引",
+          "https://podwise.ai/podcasts/19890"
+        ]
+      ]
+    },
+    {
+      "channel": 1,
+      "title": "梵高的素描到底好在哪",
+      "url": "https://www.youtube.com/watch?v=JGw-GnBI8n4",
+      "artists": [
+        "2128"
+      ],
+      "movements": [
+        "postimp"
+      ],
+      "status": "已核對發布頁，正文待讀",
+      "summary": "專題聚焦梵谷素描；目前未取得影片正文。",
+      "analysis": "本站觀畫：比較早期農民輪廓、晚期風景線條的方向性與密度；不能因油畫色彩著名而忽略其素描訓練。"
+    },
+    {
+      "channel": 1,
+      "title": "毕加索的画好在哪里？",
+      "url": "https://www.youtube.com/watch?v=Kdg9FRHxucA",
+      "artists": [
+        "2138"
+      ],
+      "movements": [
+        "cubism"
+      ],
+      "status": "已核對發布頁，正文待讀",
+      "summary": "個別畫家鑑賞影片，不能由題名推斷講者結論。",
+      "analysis": "本站觀畫：由藍色時期的具象造型、亞維儂少女、1909年肖像及三個樂師，區分解剖造型、視點重組和符號拼合。"
+    },
+    {
+      "channel": 1,
+      "title": "如何看懂塞尚",
+      "url": "https://www.youtube.com/watch?v=akXoAp0qgoI",
+      "artists": [
+        "2135"
+      ],
+      "movements": [
+        "postimp",
+        "cubism"
+      ],
+      "status": "已核對發布頁，正文待讀",
+      "summary": "個別畫家鑑賞影片。",
+      "analysis": "本站觀畫：比較山景與靜物，注意筆觸如何使相鄰色面共同建構體積，而不只是描摹光斑。"
+    },
+    {
+      "channel": 1,
+      "title": "万字解析莫奈",
+      "url": "https://www.bilibili.com/video/BV1yK421y71X/",
+      "artists": [
+        "2130"
+      ],
+      "movements": [
+        "impressionism"
+      ],
+      "status": "YouTube 頻道目錄確認同名片；此為作者本人其他平台發布頁，正文待讀",
+      "summary": "完整莫內專題；作者標註個人觀點。",
+      "analysis": "本站觀畫：以芝加哥館麥堆技術研究對照同題作品，檢查底色、顏料覆蓋和構圖修改。"
+    },
+    {
+      "channel": 1,
+      "title": "万字解析-莫兰迪到底在画啥",
+      "url": "https://www.bilibili.com/video/BV1G31iY3EWA/",
+      "artists": [
+        "2168"
+      ],
+      "movements": [
+        "postimp",
+        "surreal"
+      ],
+      "status": "作者本人其他平台發布頁，YouTube 同片未核實，正文待讀",
+      "summary": "莫蘭迪專題，作者標註個人觀點。",
+      "analysis": "本站觀畫：比較1916、1949及本展晚期靜物，觀察器物間距、遮擋和微小明度差如何構成空間。"
+    },
+    {
+      "channel": 0,
+      "title": "十五分鐘把西門町畫成梵谷風格｜那些你一定要知道的，梵爺畫畫的小撇步",
+      "url": "https://www.youtube.com/watch?v=wthU-NjtwIE",
+      "artists": [
+        "2128"
+      ],
+      "movements": [
+        "postimp"
+      ],
+      "status": "已核對原頻道發布頁，正文待讀",
+      "summary": "以當代街景進行梵谷風格的實作示範。",
+      "analysis": "本站觀畫：臨摹風格時可區分筆勢方向、互補色及輪廓三項操作；現代示範並不是梵谷原作的製作證據。"
+    },
+    {
+      "channel": 2,
+      "title": "藝術大師｜梵高：於苦難的生活中，找到最絢麗的景色（上）",
+      "url": "https://daydaynews.cc/video/2669823.html",
+      "artists": [
+        "2128"
+      ],
+      "movements": [
+        "postimp"
+      ],
+      "status": "第三方索引及作者莫內影片提及梵谷兩集；原 YouTube 直連與字幕待核",
+      "summary": "個別梵谷生平影片索引，暫不引用其中論點。",
+      "analysis": "本站觀畫：以書信、地理分期及實際作品確認生涯與技法，避免用疾病或悲劇解釋全部形式。"
+    },
+    {
+      "channel": 3,
+      "title": "AAAAA梵高博物館攻略",
+      "url": "https://jingxuan.douyin.com/m/video/7561725033933065515",
+      "artists": [
+        "2128"
+      ],
+      "movements": [
+        "postimp"
+      ],
+      "status": "作者其他平台發布頁，YouTube 同片及正文待核",
+      "summary": "梵谷博物館參觀主題。",
+      "analysis": "可與梵谷美術館的生涯分期並讀；不將參觀攻略視為學術傳記。"
     }
   ]
 };
