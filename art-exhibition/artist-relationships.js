@@ -1,4 +1,4 @@
-/* r9：有來源的人物關係，區分方向及類型。 */
+/* r10：有來源的人物關係，區分方向及類型。 */
 window.ARTIST_RELATIONSHIPS={
   "edges": [
     [
@@ -368,6 +368,14 @@ window.ARTIST_RELATIONSHIPS={
       "1885年後",
       "據畫廊引用2001年藝術家研究，范戈德在紐約藝術學生聯盟師從蔡斯與Charles Yardley Turner；此條依次級研究，待原始校籍補核。",
       "https://www.questroyalfineart.com/artist/luther-emerson-van-gorder/"
+    ],
+    [
+      "2110",
+      "henri",
+      "正式師生",
+      "賓州美術學院學習時期",
+      "美國國家藝廊對亨利《福倫丹街景》的館藏研究，明確稱希區考克為亨利在賓州美術學院的老師。",
+      "https://www.nga.gov/research/publications/online-editions/american-paintings-1900-1945-volendam-street-scene-1910"
     ]
   ],
   "outside": {
