@@ -118,4 +118,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==85||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==23||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==91||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43)||report.imageFailures.length)process.exitCode=1;
