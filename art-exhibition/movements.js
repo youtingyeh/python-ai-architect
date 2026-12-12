@@ -1,4 +1,4 @@
-/* r19：18個畫派的歷史背景、技法比較與本展作品定位；保留原有作品、人物及來源。新增文字含本站形式分析，並非館方原文。 */
+/* r20：新增影音可讀片段與學術文章綜合研究；摘要與本站形式分析分列。 */
 window.ART_MOVEMENTS=[
   {
     "id": "realism",
@@ -57,6 +57,10 @@ window.ART_MOVEMENTS=[
       [
         "大都會：庫爾貝與寫實主義",
         "https://www.metmuseum.org/de/essays/gustave-courbet-1819-1877"
+      ],
+      [
+        "庫爾貝的《採石工人》與米勒《拾穗者》｜Smarthistory",
+        "https://smarthistory.org/courbet-the-stonebreakers/"
       ]
     ],
     "sections": [
@@ -81,6 +85,16 @@ window.ART_MOVEMENTS=[
           "與印象派對照：寫實主義首先改變畫什麼與誰能被觀看，印象派進一步改變如何組織觀看時的光、色與瞬間。兩者存在重疊，不能用筆觸粗細作唯一分界。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "庫爾貝的《採石工人》與米勒《拾穗者》｜Smarthistory",
+        "url": "https://smarthistory.org/courbet-the-stonebreakers/",
+        "type": "藝術史文章",
+        "summary": "庫爾貝以近處山坡阻斷遠景，米勒則以大氣透視把收割後的田野延伸至遠方。兩種空間設計使勞動者與環境形成不同關係。",
+        "analysis": "前景石塊的重量與身體關節的角度讓人感覺勞動本身的阻力。米勒《採石工人》可先看工具、手臂與石面之間的方向，再轉看《拾穗者》反覆彎腰的節奏。布勒東的低地平線則使人物更容易成為獨立的紀念碑形象。不要只以貧窮程度分類，而要看作品如何分配人的尺度、景觀的深度與勞動成果。",
+        "extension": "若把人物縮小，土地就可能成為主題；若把背景堵住，勞動者便難以從工作環境中抽離。這是寫實主義內部的構圖選擇，也說明後來的印象派並非首次發現普通人的生活，而是重新分配人物與環境光的關係。"
+      }
     ]
   },
   {
@@ -155,6 +169,10 @@ window.ART_MOVEMENTS=[
       [
         "大都會：十九世紀法國女性藝術家",
         "https://www.metmuseum.org/essays/women-artists-in-nineteenth-century-france"
+      ],
+      [
+        "莫內早期創作與雷諾瓦的蛙塘｜謝拉克洛瓦",
+        "https://lilys.ai/zh/notes/nano-banana/art-master-monet-capturing-light-losing-you-part-1"
       ]
     ],
     "sections": [
@@ -179,6 +197,16 @@ window.ART_MOVEMENTS=[
           "莫內《睡蓮》（約1922）遠晚於八次聯展，是成熟系列的晚期發展。水面反射壓縮遠近關係，觀看不再依賴傳統地平線；它與戰後抽象畫具有可比較的沉浸感，但歷史身分與作畫出發點仍不同。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "莫內早期創作與雷諾瓦的蛙塘｜謝拉克洛瓦",
+        "url": "https://lilys.ai/zh/notes/nano-banana/art-master-monet-capturing-light-losing-you-part-1",
+        "type": "第三方轉錄可讀片段",
+        "summary": "講者將攝影以外的社會與技術條件納入印象派的形成，並比較莫內與雷諾瓦同地描繪的蛙塘：雷諾瓦相對重視植物及人物衣著，莫內的注意力有不同分配。",
+        "analysis": "這個比較可延伸到莫內的水面與雷諾瓦的道路。本展《瓦爾熱蒙之路》仍藉道路收束和植被輪廓定位深度；《睡蓮》把反光及水面物象疊入同一平面。兩者差異不在何者更像照片，而在景觀是否需要穩定的空間座標。",
+        "extension": "進一步比較畢沙羅與莫莉索：兩者都可讓短筆觸跨越物體邊界，但前者的農村場景涉及人物與土地，後者的庭園則涉及親密生活與觀看位置。印象派的色筆不是單純畫得快，而是重新決定哪些視覺資訊應保留、哪些應由觀者整合。"
+      }
     ]
   },
   {
@@ -259,6 +287,10 @@ window.ART_MOVEMENTS=[
       [
         "大都會：席涅克與新印象派藝術圈",
         "https://www.metmuseum.org/exhibitions/listings/2001/paul-signac-circle"
+      ],
+      [
+        "秀拉《大碗島》｜Smarthistory",
+        "https://smarthistory.org/georges-seurat-a-sunday-on-la-grande-jatte-1884/"
       ]
     ],
     "sections": [
@@ -282,6 +314,16 @@ window.ART_MOVEMENTS=[
           "馬諦斯在1904年接觸分色研究，後來放鬆規則並以更大的色域構成畫面；德勞內以相鄰色的動勢構成抽象空間。這條歷史關係是方法的再發展，不是所有色彩抽象都出自單一源頭。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "秀拉《大碗島》｜Smarthistory",
+        "url": "https://smarthistory.org/georges-seurat-a-sunday-on-la-grande-jatte-1884/",
+        "type": "影片逐字稿可讀片段",
+        "summary": "講解者指出秀拉嘗試將科學觀念引進印象派，畫中的人物卻不像傳統敘事畫那樣彼此形成清楚的情感故事。",
+        "analysis": "把畫面拆成色筆與人物配置兩個尺度：近看辨識色筆，遠看則觀察人群的輪廓、重複姿勢及間隔。規律的局部顏色不代表整體構圖由公式自動生成。席涅克《威尼斯大運河入口》的色片更大，水面和建築保留地點線索，卻可形成更獨立的裝飾節奏。",
+        "extension": "再看畢沙羅1881年《農民休憩》，其不規則短筆能在人物及草地間延續。秀拉的局部筆點、席涅克的色片、畢沙羅的鬆散色筆是不同尺度的控制，不應只用點是否圓形區別畫派。"
+      }
     ]
   },
   {
@@ -344,6 +386,10 @@ window.ART_MOVEMENTS=[
       [
         "MoMA：藝術術語與後印象派",
         "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/glossary/"
+      ],
+      [
+        "塞尚《聖維克多山》｜Smarthistory",
+        "https://smarthistory.org/cezanne-mont-sainte-victoire/"
       ]
     ],
     "sections": [
@@ -367,6 +413,16 @@ window.ART_MOVEMENTS=[
           "塞尚的形體研究提供立體主義的重要前史，高更的綜合主義經塞呂西耶影響那比派，梵谷的表現性色彩影響後來的表現主義與野獸派。這些關係可以交錯，不是一位畫家對應唯一後繼流派。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "塞尚《聖維克多山》｜Smarthistory",
+        "url": "https://smarthistory.org/cezanne-mont-sainte-victoire/",
+        "type": "影片逐字稿可讀片段",
+        "summary": "講解指出塞尚開始打開物體輪廓，而布拉克與畢卡索後來把這項形式問題推得更遠。",
+        "analysis": "對照本展《尚蒂伊的林蔭大道》，不要把每棵樹視為封閉獨立物件，而看相鄰色面如何跨過原有輪廓。梵谷的麥田則以方向一致又變動的筆勢建立節奏；高更的街道更適合由色塊邊界及人物配置分析。三人都超越純粹的瞬間光感，但分別對結構、動勢和色彩象徵提出答案。",
+        "extension": "塞尚的開放輪廓可以讓背景色參與物體體積，梵谷的筆觸能在不改變物體可辨識度時提高張力，高更的色面則可把敘事空間變成近似裝飾設計的平面。這三種選擇不構成線性的進步階序，而是後來現代藝術可採用的不同方法。"
+      }
     ]
   },
   {
@@ -426,6 +482,10 @@ window.ART_MOVEMENTS=[
       [
         "大都會：那比派及裝飾繪畫",
         "https://www.metmuseum.org/es/essays/the-nabis-and-decorative-painting"
+      ],
+      [
+        "那比派的裝飾藝術｜Smarthistory",
+        "https://smarthistory.org/nabis-decorative-art/"
       ]
     ],
     "sections": [
@@ -449,6 +509,16 @@ window.ART_MOVEMENTS=[
           "高更《大溪地街道》（1891）是上游思想的比較；普倫德加斯特《旋轉飛馬》可比較圖案化人群與色片，但不能因此把美國畫家視為那比派成員。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "那比派的裝飾藝術｜Smarthistory",
+        "url": "https://smarthistory.org/nabis-decorative-art/",
+        "type": "藝術史文章",
+        "summary": "文章將維亞爾的平面圖案與設計觀念放入那比派的裝飾藝術脈絡，並討論畫家如何把現代題材引入室內裝飾。",
+        "analysis": "維亞爾的畫面不一定要求觀者立刻分辨人物與家具；牆面、衣飾和地毯能共享圖案密度。博納爾則可藉窗框和色彩重複把室內外相連。比較本展《克拉拉克展廳》與《歐羅巴的劫掠》，應先追蹤大色區和畫面分割，然後才辨認敘事。",
+        "extension": "同樣的平面化在高更可能服務象徵，在那比派可以服務裝飾環境，在普倫德加斯特則可能成為公共休閒場景的節奏。題材相異不妨礙形式比較，形式相似卻不能用來證明團體成員身分。"
+      }
     ]
   },
   {
@@ -518,6 +588,10 @@ window.ART_MOVEMENTS=[
       [
         "大都會：美國印象派",
         "https://www.metmuseum.org/it/essays/american-impressionism"
+      ],
+      [
+        "美國都市藝術的不同觀看位置｜Smarthistory",
+        "https://smarthistory.org/the-ashcan-school-an-introduction/"
       ]
     ],
     "sections": [
@@ -541,6 +615,16 @@ window.ART_MOVEMENTS=[
           "惠斯勒《特魯維爾的蛋白石色暮光》（1865）較適合從色調統一理解；普倫德加斯特《旋轉飛馬》以色片、重複輪廓及人群節奏組織畫面。兩者是相鄰的藝術史道路，而不是外光印象派的標準範例。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "美國都市藝術的不同觀看位置｜Smarthistory",
+        "url": "https://smarthistory.org/the-ashcan-school-an-introduction/",
+        "type": "藝術史文章",
+        "summary": "文章以蔡斯、哈薩姆等美國印象派畫家關注的較富裕都市生活，對比垃圾桶畫派所描繪的普通勞動者及娛樂場所。",
+        "analysis": "從蔡斯《戶外早餐》與弗斯曼《花園裡》觀察私人庭園、白衣與桌面，再看華納《紐約河岸》如何把交通設施納入光色景觀。這些畫家共享戶外觀察的技術資源，但描繪的生活範圍並不相同。",
+        "extension": "比較時應追問畫家讓何種生活成為可見的景觀：家庭庭院、港口與花市涉及不同的觀看者和社會空間。印象派技法不必然導向某一種社會立場，美國畫家的選擇也不能被視為法國模式的直接複製。"
+      }
     ]
   },
   {
@@ -613,6 +697,10 @@ window.ART_MOVEMENTS=[
       [
         "大都會：兩個團體的關係",
         "https://www.metmuseum.org/perspectives/ashcan-school"
+      ],
+      [
+        "史隆《電影》｜Smarthistory",
+        "https://smarthistory.org/sloan-movies/"
       ]
     ],
     "sections": [
@@ -635,6 +723,16 @@ window.ART_MOVEMENTS=[
           "亨利以自然環境中的筆勢、色調與形體研究風景，提醒我們垃圾桶畫派畫家並非只畫都市貧困。普倫德加斯特的公共娛樂題材也不因此等同於都市社會寫實。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "史隆《電影》｜Smarthistory",
+        "url": "https://smarthistory.org/sloan-movies/",
+        "type": "影片頁可讀內容",
+        "summary": "該頁將史隆1908年參加獨立聯展與1913年參與軍械庫展的活動放在美國現代藝術的展覽制度中理解。",
+        "analysis": "1908年聯展的歷史意義在於藝術家可以自行決定展出作品，不必擁有共同畫風。本展普倫德加斯特的《旋轉飛馬》以重複色片建立娛樂場景，亨利的森林畫則以樹木與筆勢形成自然空間。",
+        "extension": "若從風格出發，這兩人未必構成緊密的一組；若從藝術制度出發，他們卻有清楚的聯展交集。這也是閱讀藝術團體時必須區別成員關係、形式相似性與歷史合作的原因。"
+      }
     ]
   },
   {
@@ -700,6 +798,10 @@ window.ART_MOVEMENTS=[
       [
         "史密森尼：八人展原始名單",
         "https://www.aaa.si.edu/collections/items/detail/exhibition-paintings-arthur-b-davies-william-j-glackens-robert-henri-ernest-lawson-george-luks-maurice-b-prendergast-everett-shinn-john-sloan-6211"
+      ],
+      [
+        "垃圾桶畫派導論｜Smarthistory",
+        "https://smarthistory.org/the-ashcan-school-an-introduction/"
       ]
     ],
     "sections": [
@@ -722,6 +824,16 @@ window.ART_MOVEMENTS=[
           "1908年八人展與垃圾桶畫派具有五位核心畫家交集；貝洛斯屬相關後輩，未參加八人展。將兩個概念分開，才能區別畫家網絡、展覽制度與風格。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "垃圾桶畫派導論｜Smarthistory",
+        "url": "https://smarthistory.org/the-ashcan-school-an-introduction/",
+        "type": "藝術史文章",
+        "summary": "文章強調移民、普通工人、酒館、拳擊及街頭生活等題材如何與當時較講究的都市印象派景觀形成對照。",
+        "analysis": "看都市作品時，注意觀者站在哪裡：遠處鳥瞰可能讓人群成為城市秩序的一部分，近處的裁切則可能讓觀者感到與街上人物共享空間。亨利的森林畫並不是典型都市題材，但其處理色調與筆勢的方法可與其他作品比較。",
+        "extension": "與庫爾貝和米勒的農村寫實相比，紐約的勞動及娛樂題材具有更密集的交通、人群與人工照明條件。這些差異會影響人物的姿勢、畫面的速度感及光線配置。"
+      }
     ]
   },
   {
@@ -786,6 +898,10 @@ window.ART_MOVEMENTS=[
       [
         "MoMA：《紅色畫室》",
         "https://www.moma.org/collection/works/78389/"
+      ],
+      [
+        "馬諦斯《紅色畫室》｜Smarthistory",
+        "https://smarthistory.org/matisse-the-red-studio/"
       ]
     ],
     "sections": [
@@ -810,6 +926,16 @@ window.ART_MOVEMENTS=[
           "布拉克《靜物與魚》（1941）也晚於其野獸派階段；席涅克《威尼斯大運河入口》（1905）雖同年創作，仍屬分色法。畫家的歷史經歷和本展單件作品的實際風格必須分開。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "馬諦斯《紅色畫室》｜Smarthistory",
+        "url": "https://smarthistory.org/matisse-the-red-studio/",
+        "type": "影片逐字稿可讀片段",
+        "summary": "講解將馬諦斯的空間觀與塞尚及二十世紀初對文藝復興幻覺式空間的重新思考連結起來。",
+        "analysis": "從《戴帽子的女人》到《紅色畫室》，色彩的功能由局部塑形進一步轉向整體空間的組織。大面積紅色將牆、地板及家具所在的區域連為一體，但物件仍靠線條與不同色區保持辨識度。本展1940年《休憩中的舞者》則可從人體輪廓、色面和留白的關係理解。",
+        "extension": "這種方法與立體主義並非完全相反：兩者都重新安排傳統再現空間，只是馬諦斯傾向以色面及輪廓統整，畢卡索與布拉克則更著重形體及視點的解構。鮮豔只是可能的外觀，不是野獸派創新的充分條件。"
+      }
     ]
   },
   {
@@ -871,6 +997,10 @@ window.ART_MOVEMENTS=[
       [
         "大都會：立體主義",
         "https://www.metmuseum.org/it/essays/cubism"
+      ],
+      [
+        "布拉克《埃斯塔克高架橋》與畢卡索的立體主義｜Smarthistory",
+        "https://smarthistory.org/georges-braque-le-viaduc-a-lestaque-the-viaduct-at-lestaque/"
       ]
     ],
     "sections": [
@@ -894,6 +1024,16 @@ window.ART_MOVEMENTS=[
           "塞尚1888年《尚蒂伊的林蔭大道》是前史，莫迪里亞尼1915年《保羅・紀堯姆》則是同時期獨立的肖像探索。相近的簡化形體不足以確定畫派身分。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "布拉克《埃斯塔克高架橋》與畢卡索的立體主義｜Smarthistory",
+        "url": "https://smarthistory.org/georges-braque-le-viaduc-a-lestaque-the-viaduct-at-lestaque/",
+        "type": "影片逐字稿可讀片段",
+        "summary": "講解指出布拉克赴埃斯塔克研究塞尚的畫法，並在與畢卡索的交流中發展出日後分析立體主義的形體處理。",
+        "analysis": "本展畢卡索《戴黑帽的女子》可用帽子、頭部與背景的邊界辨認分面如何破壞單一輪廓；布拉克《靜物與魚》則讓我們看見戰時成熟作品仍可保留靜物的辨識線索。塞尚先打開輪廓，立體主義則把物件與背景的交錯推向更複雜的結構。",
+        "extension": "再與雷捷《城市》習作及德勞內《巴黎城》比較：同一種分面資源可以被用於描繪機械、標誌、都市動勢或色彩對比。不能把立體主義的所有結果都簡化成從不同角度畫同一物件。"
+      }
     ]
   },
   {
@@ -949,6 +1089,10 @@ window.ART_MOVEMENTS=[
       [
         "史密森尼：麥克唐納－萊特與色彩交響研究",
         "https://americanart.si.edu/blog/eye-level/2014/22/526/q-and-art-stanton-macdonald-wright-and-his-kinetic-art-machine"
+      ],
+      [
+        "德勞內的同時主義｜Smarthistory",
+        "https://smarthistory.org/simultanism-robert-delaunay/"
       ]
     ],
     "sections": [
@@ -972,6 +1116,16 @@ window.ART_MOVEMENTS=[
           "與席涅克1905年《威尼斯大運河入口》相比，後者仍有清楚的地點及光照參照；與亞伯斯1959年方形系列相比，色彩交響畫具有更流動的形體。相似色彩問題可以透過不同幾何和材料處理。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "德勞內的同時主義｜Smarthistory",
+        "url": "https://smarthistory.org/simultanism-robert-delaunay/",
+        "type": "藝術史文章",
+        "summary": "文章追蹤德勞內由新印象派式小色筆逐漸改用大片色面，並將色彩關係本身視為組織觀看的方法。",
+        "analysis": "《巴黎城》中的建築與人體仍提供具象參照，但鄰近色面也能形成視覺連續性。麥克唐納－萊特《色彩交響：藍綠》則可從色彩如何形成方向、體積與節奏入手。兩者不必藉故事來維持畫面結構。",
+        "extension": "觀察席涅克的分色法與德勞內的色域大小差異：縮小色筆會增加局部混合的可能，大色面則能使相鄰色邊界成為注意力焦點。色彩交響的音樂類比主要是構成關係，而非顏色和音高之間的固定物理換算。"
+      }
     ]
   },
   {
@@ -1031,6 +1185,10 @@ window.ART_MOVEMENTS=[
       [
         "MoMA：表現主義",
         "https://www.moma.org/collection/terms/expressionism"
+      ],
+      [
+        "新即物主義導論｜Smarthistory",
+        "https://smarthistory.org/neue-sachlichkeit-new-objectivity-introduction/"
       ]
     ],
     "sections": [
@@ -1054,6 +1212,16 @@ window.ART_MOVEMENTS=[
           "費寧格《波羅的海：回憶》（1947）是晚期回憶性風景；梵谷《奧維的麥田與收割者》（1890）是前史比較。二者皆不宜當成1925年新即物主義的作品。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "新即物主義導論｜Smarthistory",
+        "url": "https://smarthistory.org/neue-sachlichkeit-new-objectivity-introduction/",
+        "type": "藝術史文章",
+        "summary": "文章確認貝克曼參與1925年新即物主義展覽，同時指出其1920年代畫風仍具有強烈表現主義特色。",
+        "analysis": "本展《空中飛人》可比較畫中肢體的交錯、空間的壓縮與人物所處的表演環境。誇張輪廓不一定表示純粹內心表達，也可能在具象題材中製造社會性或敘事張力。",
+        "extension": "與克利《木偶別墅》及費寧格的回憶性風景比較，三者都可能簡化可辨識的世界，但克利把線轉成符號，費寧格強化幾何空間，貝克曼則保留人物戲劇性。這些差異比一概標作表現主義更能說明作品。"
+      }
     ]
   },
   {
@@ -1115,6 +1283,10 @@ window.ART_MOVEMENTS=[
       [
         "MoMA：超現實主義的創作策略",
         "https://www.moma.org/collection/terms/surrealism/surrealist-strategies"
+      ],
+      [
+        "超現實主義導論｜Smarthistory",
+        "https://smarthistory.org/surrealism-intro/"
       ]
     ],
     "sections": [
@@ -1139,6 +1311,16 @@ window.ART_MOVEMENTS=[
           "莫蘭迪《靜物與瓶子》（約1951）遠晚於早期形而上繪畫探索。把這件作品放在長期靜物研究中，才能區別歷史影響和成熟創作的實際目的。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "超現實主義導論｜Smarthistory",
+        "url": "https://smarthistory.org/surrealism-intro/",
+        "type": "藝術史文章",
+        "summary": "文章討論自動性方法如何減少有意識的控制，並指出唐吉的創作曾由不預先規劃的色區開始。",
+        "analysis": "唐吉的本展兩件作品可以從生成方法和完成後的描繪分開理解：即使起始形狀沒有明確計畫，後續的陰影、比例、地面與細部仍能建立具體空間感。這與把畫面完全交給偶然不同。",
+        "extension": "德・基里科的陌生並置多使用仍可辨認的建築或物件，唐吉則可讓陌生形體本身成為主角。莫蘭迪的成熟靜物雖也能造成不尋常的距離感，主要問題卻是器物配置與微妙色調，而不是夢境敘事。"
+      }
     ]
   },
   {
@@ -1220,6 +1402,10 @@ window.ART_MOVEMENTS=[
       [
         "MoMA：包浩斯基礎課程",
         "https://www.moma.org/calendar/exhibitions/3007"
+      ],
+      [
+        "莫霍利・納吉《電話畫》｜Smarthistory",
+        "https://smarthistory.org/moholy-telephone/"
       ]
     ],
     "sections": [
@@ -1244,6 +1430,16 @@ window.ART_MOVEMENTS=[
           "佩雷拉《突出的平面》（1947）、格林《構圖》（1940）與尼可森《三月十五日》（1952）提供美國及英國材料、幾何方法的比較。勞森伯格曾受亞伯斯指導，但不曾就讀已關閉的包浩斯。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "莫霍利・納吉《電話畫》｜Smarthistory",
+        "url": "https://smarthistory.org/moholy-telephone/",
+        "type": "影片逐字稿可讀片段",
+        "summary": "講解把莫霍利・納吉的作品與包浩斯試圖打破藝術家、工匠之間的傳統階序連結。",
+        "analysis": "這提供理解本展《Am2》的另一角度：觀看幾何平面不應只問它像什麼，而要研究形式能否透過比例、方向、材料與製作程序獨立成立。費寧格、克利和亞伯斯則各自把建築、線條或相鄰色變成可持續研究的問題。",
+        "extension": "若將藝術家的主觀構想與製作程序分開，便能理解設計教育何以影響現代藝術，也能辨別實驗方法和作品意義的差異。佩雷拉的玻璃、格林的木浮雕及尼可森的刻劃可作材料對照，但不是包浩斯學員作品的同義分類。"
+      }
     ]
   },
   {
@@ -1312,6 +1508,10 @@ window.ART_MOVEMENTS=[
       [
         "MoMA：風格派",
         "https://www.moma.org/collection/terms/de-stijl"
+      ],
+      [
+        "亞伯斯《向方形致敬》｜Smarthistory",
+        "https://smarthistory.org/albers-homage-to-the-square/"
       ]
     ],
     "sections": [
@@ -1335,6 +1535,16 @@ window.ART_MOVEMENTS=[
           "亞伯斯1959年方形、萊因哈特1951年作品及迪本科恩《海洋公園第三十二號》（1970）則分別研究知覺、形式限制與反覆修正。不能只因都有幾何形體，就說它們是風格派作品。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "亞伯斯《向方形致敬》｜Smarthistory",
+        "url": "https://smarthistory.org/albers-homage-to-the-square/",
+        "type": "藝術史專題",
+        "summary": "專題以亞伯斯的方形系列及包浩斯教育脈絡為切入點。",
+        "analysis": "本展亞伯斯《白色配置》適合觀察非常細微的相鄰色差：同樣接近白色的區域會因背景不同而顯得冷暖有別。蒙德里安用線、色塊面積及位置研究不對稱均衡，亞伯斯則保持相對固定的形狀，把注意力轉向色彩知覺。",
+        "extension": "格林與尼可森的作品再加入實際凹凸，讓光源改變可見陰影。迪本科恩保留反覆修正的痕跡，則使幾何不只是精確製作的結果，也成為試探與修訂的紀錄。四種方法都可能呈現簡化形狀，但研究對象截然不同。"
+      }
     ]
   },
   {
@@ -1380,6 +1590,10 @@ window.ART_MOVEMENTS=[
       [
         "大都會：精確主義",
         "https://www.metmuseum.org/essays/precisionism"
+      ],
+      [
+        "立體主義城市：德勞內與雷捷｜Smarthistory",
+        "https://smarthistory.org/cubist-city-robert-delaunay-fernand-leger/"
       ]
     ],
     "sections": [
@@ -1403,6 +1617,16 @@ window.ART_MOVEMENTS=[
           "與雷捷1919年《城市》習作比較，可從輪廓辨識度、色面交錯與尺度感分辨三種機械時代的構成方法，而非假定同一題材必然使用同一流派。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "立體主義城市：德勞內與雷捷｜Smarthistory",
+        "url": "https://smarthistory.org/cubist-city-robert-delaunay-fernand-leger/",
+        "type": "藝術史文章",
+        "summary": "文章指出德勞內使用分面和小色筆建立都市的閃動色光，並比較雷捷的現代城市語言。",
+        "analysis": "以此回看美國精確主義：希勒《紅色變奏》與克勞福德《山鳥丸》都可用硬邊、裁切和可辨認工業形體來研究抽象化。雷捷的《城市》習作可以讓不同物件在畫面中交疊，而希勒和克勞福德則有各自從工業物件提取形式的方式。",
+        "extension": "不能由畫得整齊便判斷畫家在讚頌機器。應看人是否被省略、場地是否保留、物件如何被裁切以及繪畫是否將攝影觀察轉為平面關係。這些是理解精確主義與後續幾何抽象關係的具體問題。"
+      }
     ]
   },
   {
@@ -1477,6 +1701,10 @@ window.ART_MOVEMENTS=[
       [
         "MoMA：抽象表現主義的材料與過程",
         "https://www.moma.org/collection/terms/abstract-expressionism/the-processes-and-materials-of-abstract-expressionist-painting"
+      ],
+      [
+        "弗蘭肯特爾《山與海》｜Smarthistory",
+        "https://smarthistory.org/frankenthaler-sea/"
       ]
     ],
     "sections": [
@@ -1501,6 +1729,16 @@ window.ART_MOVEMENTS=[
           "勞森伯格《整數》（1964）、弗蘭肯特爾《冠藍鴉》（1963）與迪本科恩《海洋公園第三十二號》（1970）則展示戰後藝術如何轉向媒體圖像、滲染或幾何修正。它們與抽象表現主義有關，但不等同於第一代紐約畫派。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "弗蘭肯特爾《山與海》｜Smarthistory",
+        "url": "https://smarthistory.org/frankenthaler-sea/",
+        "type": "影片逐字稿可讀片段",
+        "summary": "講解將滲染視為讓色彩與畫布本身結合的一種方法，並連結路易斯、諾蘭及弗蘭肯特爾的後續探索。",
+        "analysis": "與霍夫曼《夜之魔咒》比較時，前者的色面推拉依賴形體、顏色與相鄰關係，滲染則把顏料吸收及色邊也變成構成因素。哈蒂根《收割者》讓題名與畫面有機形之間產生聯想，不必將物象重新還原成寫實輪廓。",
+        "extension": "萊因哈特以形式縮減反對過多外部聯想；勞森伯格以日常物件及媒體圖像重新引入外部世界。兩種近乎相反的選擇提示我們：戰後藝術並不是朝向愈來愈抽象的單一演化。"
+      }
     ]
   },
   {
@@ -1567,6 +1805,10 @@ window.ART_MOVEMENTS=[
       [
         "弗蘭肯特爾基金會：生平",
         "https://www.frankenthalerfoundation.org/biography"
+      ],
+      [
+        "弗蘭肯特爾《山與海》｜Smarthistory",
+        "https://smarthistory.org/frankenthaler-sea/"
       ]
     ],
     "sections": [
@@ -1591,6 +1833,16 @@ window.ART_MOVEMENTS=[
           "莫內晚期《睡蓮》（約1922）可提供大面積光色與沉浸觀看的歷史對照；但莫內仍從自然景觀、反射與系列觀察出發，並非色域畫派成員。"
         ]
       ]
+    ],
+    "research": [
+      {
+        "title": "弗蘭肯特爾《山與海》｜Smarthistory",
+        "url": "https://smarthistory.org/frankenthaler-sea/",
+        "type": "影片逐字稿可讀片段",
+        "summary": "講解強調滲染使畫面呈現顏料嵌入底材的平面性，而非把色彩當作浮在畫布上的厚重物質。",
+        "analysis": "本展《冠藍鴉》與路易斯《達列特與泰特》可先辨認色域的透明度、邊界與空白，再檢查相鄰色的作用。不同程度的吸收會影響色邊是否清楚，未上色的部分也可決定整體觀看方向。",
+        "extension": "與莫內晚期睡蓮比較，兩者都可弱化傳統遠近焦點，但莫內從水面、反射及自然光出發；色域畫家則把色彩與材料的關係推成獨立問題。形式上的沉浸感相似不等於存在直接流派傳承。"
+      }
     ]
   }
 ];
