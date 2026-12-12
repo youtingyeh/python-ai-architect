@@ -793,13 +793,14 @@ window.ART = [
     "style": "現代肖像",
     "theme": "形體與空間",
     "look": "棕色長裙、向前傾的姿態、空椅和右上丁香花構成看似隨意的肖像。館方指出有多件習作、畫面上方兩幅被覆蓋的畫框痕跡。",
-    "relation": "杜布爾本人是靜物畫家，與亨利・方丹－拉圖交往並於1878年結婚。比較馬內肖像的即興外觀與實際修訂。",
-    "question": "看頭上原來畫框的痕跡、椅背和裙襬；現場只補拍展牌，原畫採館方圖。",
+    "relation": "杜布爾本人是靜物畫家，與亨利・方丹－拉圖於羅浮宮臨摹同一作品時相識，1869年訂婚；與她自己的《花卉與桃子靜物》及馬內肖像並看。不同資料對結婚年份有分歧，暫不指定。",
+    "question": "觀察前傾姿態、交疊的手、大片裙襬、左側空椅和右上丁香畫作；尋找上方被覆蓋的畫框痕跡。現已有展場原畫照片。",
     "lab": "迭代",
     "dimensions": "81.3 × 64.1 cm（館方）；展牌約81.3 × 64.8 cm；油彩、畫布",
     "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32990/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/55168/victoria-dubourg",
-    "number": "109"
+    "number": "109",
+    "photoKey": "2220"
   },
   {
     "id": "2224",
@@ -854,7 +855,7 @@ window.ART = [
   },
   {
     "id": "2231",
-    "title": "牧羊人的星辰（暫譯）",
+    "title": "牧羊人之星",
     "en": "The Shepherd’s Star",
     "artist": "朱爾・布勒東 Jules Breton",
     "year": "1887",
@@ -867,6 +868,23 @@ window.ART = [
     "dimensions": "102.9 × 78.7 cm；油彩、畫布",
     "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32746/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/55124/the-shepherds-star",
-    "number": ""
+    "number": "102"
+  },
+  {
+    "id": "dubourg",
+    "title": "花卉與桃子靜物",
+    "en": "Still Life with Flowers and Peaches",
+    "artist": "維多利亞・杜布爾 Victoria Dubourg",
+    "year": "1874",
+    "style": "十九世紀靜物畫",
+    "theme": "形體與空間",
+    "look": "中央柳條籃內的桃子、左側散置桃子及右側白玫瑰，各構成近似金字塔的形體，三組物件又形成整體三角構圖。深色背景突出明暗與物件質感，暖色水果與白花平衡。展牌指出她延續夏丹傳統，重視室內自然光。",
+    "relation": "與竇加所畫的本人肖像並看（展品108與109）；杜布爾和方丹－拉圖同為靜物畫家，曾參與巴黎沙龍及倫敦皇家藝術學院展覽，1920年獲法國榮譽軍團勳章。與同時期畢沙羅的調色刀厚塗、布拉克的多視角及莫蘭迪的色調關係比較。",
+    "question": "找出三個局部金字塔與整體金字塔；比較桃子表皮、白花、柳條籃的質感。現場已取得展牌，作品圖像使用館方原圖。",
+    "lab": "間距",
+    "dimensions": "43.2 × 50.2 cm；油彩、畫布",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/64989/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/79684/still-life-with-flowers-and-peaches",
+    "number": "108"
   }
 ];
