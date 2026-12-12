@@ -1,4 +1,4 @@
-/* r10：有來源的人物關係，區分方向及類型。 */
+/* r11：人物關係與作品證據 */
 window.ARTIST_RELATIONSHIPS={
   "edges": [
     [
@@ -376,9 +376,33 @@ window.ARTIST_RELATIONSHIPS={
       "賓州美術學院學習時期",
       "美國國家藝廊對亨利《福倫丹街景》的館藏研究，明確稱希區考克為亨利在賓州美術學院的老師。",
       "https://www.nga.gov/research/publications/online-editions/american-paintings-1900-1945-volendam-street-scene-1910"
+    ],
+    [
+      "2108",
+      "2222",
+      "作品再詮釋",
+      "1889",
+      "莫莉索以乾刻版畫重新詮釋雷諾瓦所作的茱莉・馬內肖像，為兩人實際藝術交流提供作品證據。不是正式師生。",
+      "https://www.metmuseum.org/art/collection/search/336671"
+    ],
+    [
+      "2107",
+      "2108",
+      "收藏關係",
+      "1892年後",
+      "卡耶博特曾收藏雷諾瓦《鋼琴前的兩位少女》的另一版本，與大都會Lehman版本近似，不是同一幅。",
+      "https://www.metmuseum.org/art/collection/search/459112"
     ]
   ],
   "outside": {
+    "2089": [
+      [
+        "前輩指導與交流",
+        "卡米耶・柯羅 Camille Corot",
+        "大都會對1867年《蓬圖瓦茲的雅萊山丘》的館藏研究指出柯羅對其早期風景畫的影響。",
+        "https://www.metmuseum.org/art/collection/search/437299"
+      ]
+    ],
     "2091": [
       [
         "學習與教學機構",
@@ -393,6 +417,12 @@ window.ARTIST_RELATIONSHIPS={
         "愛德華・霍普 Edward Hopper",
         "霍普也曾受蔡斯指導。",
         "https://www.metmuseum.org/it/essays/edward-hopper-1882-1967"
+      ],
+      [
+        "藝術影響來源",
+        "安托萬・沃隆 Antoine Vollon",
+        "蔡斯晚年魚類靜物受到沃隆及17世紀西班牙靜物傳統的啟發，不宜推定為直接師承。",
+        "https://www.metmuseum.org/art/collection/search/10476"
       ]
     ],
     "2105": [
@@ -419,6 +449,14 @@ window.ARTIST_RELATIONSHIPS={
         "https://nationalacademy.emuseum.com/people/1540/george-hitchcock"
       ]
     ],
+    "2112": [
+      [
+        "贊助者",
+        "莎拉・喬特・西爾斯 Sarah Choate Sears",
+        "大都會指出她資助普倫德加斯特首次威尼斯之行（1898–1899年），使他得以深入探索水彩。",
+        "https://www.metmuseum.org/art/collection/search/11812"
+      ]
+    ],
     "2115": [
       [
         "好友與交流",
@@ -433,6 +471,12 @@ window.ARTIST_RELATIONSHIPS={
         "夏爾・格萊爾 Charles Gleyre",
         "1850年代短期巴黎畫室訓練，早於莫內與雷諾瓦。",
         "https://www.metmuseum.org/essays/james-mcneill-whistler-1834-1903"
+      ],
+      [
+        "肖像對象與藝壇交流",
+        "泰奧多爾・杜雷 Théodore Duret",
+        "1883年於惠斯勒倫敦畫室坐像，杜雷為支持庫爾貝、馬內及印象派的評論家及收藏者。",
+        "https://www.metmuseum.org/art/collection/search/13211"
       ]
     ],
     "2124": [
