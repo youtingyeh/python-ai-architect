@@ -138,6 +138,14 @@ try{
     await page.locator('.network-people [data-network-person="2089"]').click();
     if(await page.locator('#relationships .network-lineage-svg').count()!==1||!(await page.locator('#relationships .network-main h3').textContent()).includes('畢沙羅'))row.networkIssues.push('focus');
     if(await page.locator('#relationships .network-topics [data-article]').count()!==11)row.networkIssues.push('topics');
+    await page.locator('.network-picker [data-network-clear]').click();
+    const profiles=await page.evaluate(()=>{const {nodes,edges}=networkData();return [...nodes.values()].filter(n=>n.status!=='exhibited').map(n=>({id:n.id,label:n.label,profile:!!n.profile&&networkProfile(n,edges,nodes).includes('與本展的連結')}))});
+    if(profiles.length!==56||profiles.some(n=>!n.profile||/^(Arthur|Burgoyne|David|Design|Dorothy|Edmund|Ernest|Everett|George|Hobart|Isaac|John|Lee|Richard|Wells|William)$/.test(n.label)))row.networkIssues.push('external name or biography missing');
+    await page.locator('.network-people [data-network-person="ext:Wells Sawyer"]').click();
+    const profile=page.locator('.network-profile');
+    if(await profile.count()!==1||!(await profile.textContent()).includes('Wells Moses Sawyer'))row.networkIssues.push('external biography display');
+    await inspect('展外人物介紹','#relationships');
+
     await page.locator('nav [data-index-return]').click();
     await page.waitForSelector('#gallery:not([hidden]) [data-artist]');
         report.layout.push(row);
