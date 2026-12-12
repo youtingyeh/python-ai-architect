@@ -1,0 +1,21 @@
+name: Art exhibition browser QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'art-exhibition/**'
+      - '.github/workflows/art-exhibition-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node art-exhibition/qa-browser.mjs
