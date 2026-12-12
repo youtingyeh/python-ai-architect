@@ -1,6 +1,6 @@
 # 畫家與作品｜持續更新工作紀錄
 
-更新：2026-12-12（台灣時間）｜版本：2026.12.12-r2
+更新：2026-12-12（台灣時間）｜版本：2026.12.12-r3
 網站：https://youtingyeh.github.io/python-ai-architect/art-exhibition/
 倉庫：youtingyeh/python-ai-architect，main 分支，art-exhibition/。不修改 AI 教材其他目錄。
 
@@ -47,7 +47,7 @@
 
 1. 先讀本檔、最新 main commit 及 index.html 的 script 清單；勿以舊對話摘要當最新狀態。
 2. data.js 為展品與早期展外資料；artist-bio.js 為生平；study-1/2/3.js 為原逐幅研究；analysis-rewrite-1/2.js 為已修訂段落；career-works.js 為創作歷程；artist-portraits.js 為肖像；comparison-articles.js 為18篇原文；research-expansion.js 為增補（works、artists、comparisons）。新增作品須唯一 ID、館藏 URL、圖像 URL、來源與權利；不可用同名判定同件作品。
-3. 更新 index.html 的資料版本參數與頁尾版本，保留本展 ID 及互動、收藏、複習、本機照片功能。只改 art-exhibition/；提交前檢查差異，提交後重讀並記錄 commit。
+3. 更新 index.html 的資料版本參數與頁尾版本，保留本展 ID 及互動、收藏、複習、本機照片功能。內容只改 art-exhibition/（另有專用 QA workflow）；提交前檢查差異，提交後重讀並記錄 commit。
 4. 每次工作完成追加本檔：新增/修改檔案、commit、已核對來源、實測方法與結果、未完成項目。未實測標為待驗，不得將資料存在當作圖片可用。
 
 
@@ -127,3 +127,12 @@
 4. 維持既有 ID 與收藏資料，新增時先核對館藏物件是否重複。
 5. 瀏覽器逐一點選藝術家、比較文章，使用 320／390／430／768／1440px 檢查橫向溢出、圖片與文字、鍵盤及觸控；測試全部互動，記錄實際通過與失敗。
 6. 每次修改後更新本檔：日期、commit、改動、來源、驗收、待辦；不得以對話摘要替代原檔與測試紀錄。
+
+## r3 與真實瀏覽器測試追加紀錄（2026-12-12）
+
+- 新增可重複執行的 Playwright QA：art-exhibition/qa-browser.mjs，commit 14408aafdb0a81a9c628d3d82bbddadac26c54a5；專用 GitHub Actions workflow .github/workflows/art-exhibition-qa.yml，commit 066ecf579c61730799d403dd17e0164f7b7c1cc5。原 AI 教材的內容未修改。
+- 實際 Chromium 瀏覽器執行結果：https://github.com/youtingyeh/python-ai-architect/actions/runs/48968899361 。在 390×844、430×932、768×1024、1440×900 各遍歷 53 個藝術家章節及 18 篇比較文章（共 284 次頁面檢查）；無水平溢出、空白文章、pageerror。此為實際瀏覽器 DOM/尺寸檢查，非 iPhone Safari 真機或逐頁人工截圖驗收。
+- 圖像 URL 檢查：108 個 URL，48 個回傳成功圖像，60 個未通過（59 個托雷多 HTTP 429、1 個芝加哥舊圖 HTTP 403）。因此整體 QA 標為 failure。429 表示測試環境遭限流，不等同作品不存在，也不能推定一般使用者全部無法載入。須後續確認部署快取、備援、實際自然瀏覽與權利。
+- 403 修正：卡耶博特《巴黎街道：雨天》改用館方原圖的 CC0 Wikimedia Commons 版本，來源 https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street,_Rainy_Day_-_1964.336_-_Art_Institute_of_Chicago.jpg ，已直接開啟 960px 圖像；commit f9ce93d396714a732d50097ef456ac80436073bf。
+- r3 介面：commit ae182ad29dd1c9843f29716489866e62c85e70ca，保留館方快取優先、館方 preview 後先嘗試已知備援／本機照片，再嘗試 full；比較圖延遲載入，減少對館方連續重複請求。inline JS 語法檢查通過；r3 完整瀏覽器回歸測試尚未取得結果。部署及 iOS 真機仍待核。
+- 本輪尚未完成 32 位藝術家的展外作品研究、所有既有圖像的權利與實際載入確認。後續先處理限流／授權備援，再依上列待辦繼續補文。
