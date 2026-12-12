@@ -1,4 +1,4 @@
-/* r8：有來源的藝術家關係；第一欄至第二欄為方向性關係；非師承關係依標籤解讀。 */
+/* r9：有來源的人物關係，區分方向及類型。 */
 window.ARTIST_RELATIONSHIPS={
   "edges": [
     [
@@ -224,15 +224,159 @@ window.ARTIST_RELATIONSHIPS={
       "1920年代",
       "包浩斯教學網絡中的同事。",
       "https://www.moma.org/calendar/exhibitions/3007"
+    ],
+    [
+      "2107",
+      "2108",
+      "收藏與遺囑執行",
+      "1894年後",
+      "雷諾瓦是卡耶博特遺囑執行人，與家屬和館方協商收藏遺贈。",
+      "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/caillebotte-bequest"
+    ],
+    [
+      "2107",
+      "2135",
+      "收藏關係",
+      "19世紀後半",
+      "卡耶博特收藏其作品；此關係不表示兩人是師生或私交。",
+      "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/caillebotte-bequest"
+    ],
+    [
+      "2107",
+      "degas",
+      "收藏關係",
+      "19世紀後半",
+      "卡耶博特收藏其作品；此關係不表示兩人是師生或私交。",
+      "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/caillebotte-bequest"
+    ],
+    [
+      "2107",
+      "2224",
+      "收藏關係",
+      "19世紀後半",
+      "卡耶博特收藏其作品；此關係不表示兩人是師生或私交。",
+      "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/caillebotte-bequest"
+    ],
+    [
+      "2107",
+      "2225",
+      "收藏關係",
+      "19世紀後半",
+      "卡耶博特收藏其作品；此關係不表示兩人是師生或私交。",
+      "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/caillebotte-bequest"
+    ],
+    [
+      "2107",
+      "2130",
+      "收藏關係",
+      "19世紀後半",
+      "卡耶博特收藏其作品；此關係不表示兩人是師生或私交。",
+      "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/caillebotte-bequest"
+    ],
+    [
+      "2107",
+      "2089",
+      "收藏關係",
+      "19世紀後半",
+      "卡耶博特收藏其作品；此關係不表示兩人是師生或私交。",
+      "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/caillebotte-bequest"
+    ],
+    [
+      "henri",
+      "2112",
+      "藝術團體同儕",
+      "1908",
+      "同參加八人聯展，拒絕學院限制，風格則有顯著差異。",
+      "https://www.nga.gov/artists/5270-maurice-prendergast"
+    ],
+    [
+      "2117",
+      "2224",
+      "藝術交遊",
+      "1850年代後",
+      "惠斯勒在巴黎前衛藝術圈認識馬內。",
+      "https://americanart.si.edu/artist/james-mcneill-whistler-5349"
+    ],
+    [
+      "2117",
+      "degas",
+      "藝術交遊",
+      "1850年代後",
+      "惠斯勒在巴黎藝術圈與竇加相識。",
+      "https://americanart.si.edu/artist/james-mcneill-whistler-5349"
+    ],
+    [
+      "2124",
+      "2147",
+      "好友",
+      "1907年後",
+      "雷捷遷入巴黎蒙帕納斯的蜂巢藝術家聚落後與德勞內交好。",
+      "https://musees-nationaux-alpesmaritimes.fr/fleger/en/fernand-leger-biography"
+    ],
+    [
+      "2132",
+      "2156",
+      "藝術影響",
+      "20世紀中期",
+      "迪本科恩長期從馬諦斯作品研究色彩與空間。",
+      "https://www.sfmoma.org/exhibition/matisse-diebenkorn/"
+    ],
+    [
+      "2144",
+      "2168",
+      "藝術影響",
+      "1910年代末",
+      "莫蘭迪短期探索德・基里科所發展的形而上繪畫。",
+      "https://www.metmuseum.org/press-releases/modern-master-giorgio-morandi-featured-in-retrospective-exhibition-at-metropolitan-museum-2008-exhibitions"
+    ],
+    [
+      "2135",
+      "2168",
+      "藝術影響",
+      "早期創作",
+      "塞尚的繪畫啟發莫蘭迪的形體與靜物研究。",
+      "https://www.metmuseum.org/press-releases/modern-master-giorgio-morandi-featured-in-retrospective-exhibition-at-metropolitan-museum-2008-exhibitions"
+    ],
+    [
+      "greene",
+      "bolotowsky",
+      "藝術團體與工作交流",
+      "1930年代",
+      "同處美國抽象藝術家協會；格林曾告知博洛托夫斯基抽象壁畫計畫。",
+      "https://americanart.si.edu/artist/ilya-bolotowsky-489"
+    ],
+    [
+      "bolotowsky",
+      "2174",
+      "藝術團體同儕",
+      "1937年後",
+      "兩人均為美國抽象藝術家協會成員，不據此推定師生或好友。",
+      "https://www.guggenheim.org/artwork/artist/ad-reinhardt"
     ]
   ],
   "outside": {
+    "2091": [
+      [
+        "學習與教學機構",
+        "芝加哥藝術學院、索格塔克夏季繪畫學校",
+        "先在芝加哥及法國習畫，1910年成立夏季學校並長期任教。",
+        "https://americanart.si.edu/artist/frederick-f-fursman-1705"
+      ]
+    ],
     "2097": [
       [
         "學生",
         "愛德華・霍普 Edward Hopper",
         "霍普也曾受蔡斯指導。",
         "https://www.metmuseum.org/it/essays/edward-hopper-1882-1967"
+      ]
+    ],
+    "2105": [
+      [
+        "正式老師",
+        "Edmund Clarence Messer、Hobart Nichols、Wells Sawyer",
+        "1890年代在華盛頓的藝術學校受訓。",
+        "https://nationalacademy.emuseum.com/people/1255/everett-longley-warner"
       ]
     ],
     "2108": [
@@ -243,12 +387,36 @@ window.ARTIST_RELATIONSHIPS={
         "https://www.metmuseum.org/essays/auguste-renoir-1841-1919"
       ]
     ],
+    "2110": [
+      [
+        "好友",
+        "加里・梅爾徹斯 Gari Melchers",
+        "1884年赴荷蘭與希區考克共同處於當地畫家圈。",
+        "https://nationalacademy.emuseum.com/people/1540/george-hitchcock"
+      ]
+    ],
     "2115": [
       [
         "好友與交流",
         "埃米爾・貝爾納 Émile Bernard",
         "1888年蓬塔旺的綜合主義實驗。",
         "https://www.metmuseum.org/it/essays/paul-gauguin-1848-1903"
+      ]
+    ],
+    "2117": [
+      [
+        "正式老師",
+        "夏爾・格萊爾 Charles Gleyre",
+        "1850年代短期巴黎畫室訓練，早於莫內與雷諾瓦。",
+        "https://www.metmuseum.org/essays/james-mcneill-whistler-1834-1903"
+      ]
+    ],
+    "2124": [
+      [
+        "伴侶與共同創作",
+        "索妮亞・德勞內 Sonia Delaunay",
+        "長期的創作合作，探索色彩對比及藝術與設計。",
+        "https://www.metmuseum.org/research-centers/leonard-a-lauder-research-center/research-resources/modern-art-index-project/s-delaunay"
       ]
     ],
     "2127": [
@@ -293,6 +461,14 @@ window.ARTIST_RELATIONSHIPS={
         "https://www.metmuseum.org/essays/fauvism"
       ]
     ],
+    "2139": [
+      [
+        "學習及教學機構",
+        "魏瑪藝術學校、法蘭克福施泰德藝術學校",
+        "在魏瑪受訓，後於法蘭克福任教，1933年遭解除教職。",
+        "https://www.pinakothek.de/en/the-museums/research/max-beckmann-archive"
+      ]
+    ],
     "2141": [
       [
         "藝術團體同儕",
@@ -301,12 +477,42 @@ window.ARTIST_RELATIONSHIPS={
         "https://www.metmuseum.org/essays/the-nabis-and-decorative-painting"
       ]
     ],
+    "2144": [
+      [
+        "共同探索",
+        "卡洛・卡拉 Carlo Carrà",
+        "1917年費拉拉相識，形而上繪畫形成藝術運動。",
+        "https://www.magnanirocca.it/en/giorgio-de-chirico-and-the-enigma-of-departure/"
+      ]
+    ],
     "2154": [
       [
         "藝術影響",
         "肯尼斯・諾蘭 Kenneth Noland",
         "《山與海》啟發其色域繪畫。",
         "https://www.frankenthalerfoundation.org/biography"
+      ]
+    ],
+    "2164": [
+      [
+        "正式老師",
+        "Isaac Lane Muse",
+        "1942年開始學畫。",
+        "https://www.guggenheim-venice.it/en/art/artists/grace-hartigan/"
+      ],
+      [
+        "藝術指導與交流",
+        "傑克遜・波洛克、Lee Krasner",
+        "在紐約抽象表現主義圈尋求兩人的藝術建議。",
+        "https://www.moma.org/artists/2520-grace-hartigan"
+      ]
+    ],
+    "2174": [
+      [
+        "正式老師",
+        "邁耶・夏皮羅 Meyer Schapiro",
+        "1931–1935年哥倫比亞大學藝術史學習。",
+        "https://emuseum.delart.org/people/231/ad-reinhardt"
       ]
     ],
     "2181": [
@@ -381,6 +587,22 @@ window.ARTIST_RELATIONSHIPS={
         "愛德華・霍普 Edward Hopper",
         "紐約藝術教育與現代生活寫實。",
         "https://www.metmuseum.org/it/essays/edward-hopper-1882-1967"
+      ]
+    ],
+    "synchromy": [
+      [
+        "合作與交流",
+        "摩根・羅素 Morgan Russell",
+        "共同發展色彩交響主義，1913年在歐洲展出。",
+        "https://whitney.org/artists/816"
+      ]
+    ],
+    "greene": [
+      [
+        "伴侶與藝術組織",
+        "巴爾科姆・格林 Balcomb Greene",
+        "共同參與美國抽象藝術家協會及藝術家權益工作。",
+        "https://americanart.si.edu/artist/gertrude-greene-1931"
       ]
     ]
   },
