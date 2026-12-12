@@ -1,3 +1,4 @@
+/* r10：53位畫家生平與創作發展；館藏來源隨段落補充。 */
 window.ARTIST_BIO = {
   "卡米耶・畢沙羅 Camille Pissarro": {
     "life": "1830–1903",
@@ -32,7 +33,21 @@ window.ARTIST_BIO = {
     "life": "1874–1943",
     "bio": "在芝加哥藝術學院及法國學習，後於芝加哥與密爾瓦基繪畫及教學，1910年創辦索格塔克夏季繪畫學校，長期推動美國戶外繪畫教育。",
     "connection": "1909年花園題材呈現法國印象派方法在美國的延續。",
-    "url": "https://americanart.si.edu/artist/frederick-f-fursman-1705"
+    "url": "https://americanart.si.edu/artist/frederick-f-fursman-1705",
+    "development": [
+      "1908–1909年的兩件戶外人物畫顯示，弗斯曼把人物造型和戶外色光並置：陽傘與衣裙提供集中而明亮的色區，庭園畫則讓人物退入日常環境。",
+      "1910年後的夏季藝術教育使他的戶外寫生不只是一種畫風，也是可傳授的觀察方法。現有館藏不足以判斷其晚年風格是否發生根本改變。"
+    ],
+    "sources": [
+      {
+        "label": "花園裡（暫譯）｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/55029/in-the-garden"
+      },
+      {
+        "label": "持綠色陽傘的女子｜館藏資料",
+        "url": "https://americanart.si.edu/artwork/woman-green-parasol-8739"
+      }
+    ]
   },
   "威廉・梅里特・蔡斯 William Merritt Chase": {
     "life": "1849–1916",
@@ -75,19 +90,65 @@ window.ARTIST_BIO = {
     "life": "",
     "bio": "曾在托雷多工作，後在巴黎習畫，以街道、市場及都市生活等題材探索印象派光色。不同館藏對其生年記載有差異，暫不列定年。",
     "connection": "本展巴黎花市顯示美國畫家如何吸收法國都市繪畫方法。",
-    "url": ""
+    "url": "",
+    "development": [
+      "巴黎花市在其創作中不是孤立題材：代頓館另藏同題河岸作品，顯示畫家反覆觀察城市街道、人群與花攤。兩館作品需分別辨識，不以一幅照片代替另一幅。",
+      "現存可核館藏以巴黎城市景為主，尚不足建立明確的早中晚分期；不同館方生年與出生地記錄亦不一致，保留異說。"
+    ],
+    "sources": [
+      {
+        "label": "巴黎花市｜館藏資料",
+        "url": "https://www.si.edu/object/flower-market-paris-painting%3Asiris_ari_53665"
+      },
+      {
+        "label": "巴黎花市河岸（代頓版本）｜館藏資料",
+        "url": "https://daytonart.emuseum.com/objects/1217/quai-aux-fleurs-paris"
+      }
+    ]
   },
   "艾弗瑞特・朗利・華納 Everett Longley Warner": {
     "life": "1877–1963",
     "bio": "美國畫家，曾赴歐洲工作，創作風景及城市景觀，後在卡內基理工學院教學，也參與軍事偽裝相關工作。",
     "connection": "1912年紐約河岸呈現都市交通景觀與外光畫法交會。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1904年《威尼斯》以建築細部及水面組織都市風景，1912年《紐約河岸》則轉向現代港口與城市輪廓。題材的轉變不等於完全放棄歐洲畫法。",
+      "1922年《紐約飄雪》讓天候降低遠景辨識度，與近處深色物象構成空間層次。其軍事偽裝工作也涉及視覺辨識，但不能據此推定每幅風景都直接受偽裝技術影響。"
+    ],
+    "sources": [
+      {
+        "label": "紐約河岸｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/55846/along-the-river-front-new-york"
+      },
+      {
+        "label": "威尼斯｜館藏資料",
+        "url": "https://americanart.si.edu/artwork/venice-26728"
+      },
+      {
+        "label": "紐約飄雪｜館藏資料",
+        "url": "https://americanart.si.edu/artwork/falling-snow-new-york-26727"
+      }
+    ]
   },
   "古斯塔夫・卡耶博特 Gustave Caillebotte": {
     "life": "1848–1894",
     "bio": "生於巴黎富裕家庭，接受法律及藝術訓練。1876年起參加印象派展覽，描繪都市街道、室內與航海；其收藏及遺贈成為法國公共印象派收藏的重要來源。",
     "connection": "帆船賽連結其航海興趣與現代休閒題材。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1870年代巴黎街道題材以不尋常取景、近距離人物及透視展現城市經驗；1880年代轉向帆船、河岸與航海活動。",
+      "其畫家、收藏家和帆船愛好者三種身分相互交織。作為印象派展覽參與者及重要收藏者，他在藝術史上的作用不只限於個人筆法。"
+    ],
+    "sources": [
+      {
+        "label": "特魯維爾帆船賽｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/55135/regatta-at-trouville"
+      },
+      {
+        "label": "巴黎街道：雨天｜館藏資料",
+        "url": "https://archive.artic.edu/500ways/artwork/20684"
+      }
+    ]
   },
   "皮耶－奧古斯特・雷諾瓦 Pierre-Auguste Renoir": {
     "life": "1841–1919",
@@ -118,13 +179,41 @@ window.ARTIST_BIO = {
     "life": "1850–1913",
     "bio": "生於美國普羅維登斯，早年學法律，後赴歐洲學畫並定居荷蘭，以花田、鄉村人物及自然光色聞名。",
     "connection": "花田是地景、耕作秩序和色彩條帶的交會。",
-    "url": ""
+    "url": "",
+    "development": [
+      "由法律轉向藝術、赴歐學習後，荷蘭鄉村成為重要題材。花田不是未經組織的自然切片，而由田畦方向、地平線及大面積色彩構成。",
+      "《聖母領報》則把同一類植物與自然光研究轉入宗教象徵。兩者顯示戶外觀察與傳統人物圖像可以共存，不能只以印象派風景概括其創作。"
+    ],
+    "sources": [
+      {
+        "label": "萊頓附近的花田｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/55787/flower-field-near-leiden"
+      },
+      {
+        "label": "聖母領報｜館藏資料",
+        "url": "https://www.pafa.org/museum/collection/item/annunciation"
+      }
+    ]
   },
   "莫里斯・巴西爾・普倫德加斯特 Maurice Brazil Prendergast": {
     "life": "1858–1924",
     "bio": "生於紐芬蘭，在波士頓長大，早年從事商業藝術，1890年代赴巴黎學習。吸收後印象派與裝飾藝術，常以城市公園、海濱和遊樂場為題，1908年參加八人畫派聯展。",
     "connection": "旋轉飛馬顯示群眾活動如何轉化為平面節奏。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1890年代巴黎學習使他接觸後印象派與裝飾性的平面構成；回到美國後，城市休閒及公共空間成為常見題材。",
+      "從約1902–1906年的旋轉飛馬到約1914–1915年的中央公園，人物越來越可以被視為彼此呼應的色彩單位，而非各自獨立的肖像；群體活動的節奏是兩期共同主題。"
+    ],
+    "sources": [
+      {
+        "label": "旋轉飛馬｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/54834/the-flying-horses"
+      },
+      {
+        "label": "中央公園｜館藏資料",
+        "url": "https://www.metmuseum.org/art/collection/search/11804"
+      }
+    ]
   },
   "保羅・高更 Paul Gauguin": {
     "life": "1848–1903",
@@ -155,7 +244,21 @@ window.ARTIST_BIO = {
     "life": "1834–1903",
     "bio": "生於美國麻薩諸塞州，童年曾居俄羅斯，1850年代赴巴黎，後以倫敦為主要活動地。擅長版畫、肖像與海景，逐步發展以音樂術語命名的色調研究，1870年代夜曲引發藝術自主性的論爭。",
     "connection": "1865年海景是其色調研究的前史。",
-    "url": ""
+    "url": "",
+    "development": [
+      "早期版畫及寫實訓練使他熟悉線條與明暗，1860年代海景逐漸把自然景物簡化為相鄰色調與水平分區。",
+      "1870年代夜曲及都市休閒題材進一步降低敘事細節，強調色調安排。以音樂命名作品是對繪畫形式自主性的表態，而非要把某首樂曲直接翻譯成圖像。"
+    ],
+    "sources": [
+      {
+        "label": "特魯維爾的蛋白石色暮光｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/55038"
+      },
+      {
+        "label": "克雷莫恩花園第二號｜館藏資料",
+        "url": "https://www.metmuseum.org/art/collection/search/13223"
+      }
+    ]
   },
   "保羅・席涅克 Paul Signac": {
     "life": "1863–1935",
@@ -190,13 +293,41 @@ window.ARTIST_BIO = {
     "life": "1885–1941",
     "bio": "生於巴黎，從裝飾設計及後印象派出發，探索立體主義和城市題材。與索妮亞・德勞內發展色彩對比研究，1910年代走向奧費主義相關形式，晚年亦製作大型公共裝飾。",
     "connection": "巴黎城保留城市及古典人物線索，是色彩自主化的中間階段。",
-    "url": ""
+    "url": "",
+    "development": [
+      "由後印象派色彩研究進入立體主義後，他以巴黎建築與艾菲爾鐵塔探索多重視點和城市動勢。1912年《窗戶》系列將研究推向相鄰色彩所形成的運動感。",
+      "與索妮亞共同研究色彩對比，是其抽象化的重要脈絡；但兩人各有獨立創作，不能將索妮亞僅視為助手。後來的大型裝飾延續色彩與空間節奏。"
+    ],
+    "sources": [
+      {
+        "label": "巴黎城｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/54786/the-city-of-paris"
+      },
+      {
+        "label": "窗戶｜館藏資料",
+        "url": "https://www.moma.org/collection/works/80024"
+      }
+    ]
   },
   "亞美迪歐・莫迪里亞尼 Amedeo Modigliani": {
     "life": "1884–1920",
     "bio": "生於義大利利佛諾，1906年赴巴黎。1910年代初期探索雕塑，後集中於肖像與人體畫，以拉長比例、簡化五官及連續輪廓建立個人語言。",
     "connection": "紀堯姆肖像同時見證藝術商與現代藝術家的關係。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1906年抵達巴黎後接觸當地前衛藝術圈，約1909至1914年間集中探索雕塑。石刻頭像的垂直延伸、眼鼻簡化和連續輪廓，成為後續肖像的重要形式資源。",
+      "1915年保羅・紀堯姆肖像顯示雕塑性造型轉化為色面與輪廓，同時保留特定人物的姿態及身分。其肖像不能簡化為對某一族群藝術形式的直接模仿。"
+    ],
+    "sources": [
+      {
+        "label": "保羅・紀堯姆｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/54794/paul-guillaume"
+      },
+      {
+        "label": "女子頭像｜館藏資料",
+        "url": "https://www.metmuseum.org/art/collection/search/486837"
+      }
+    ]
   },
   "文森・梵谷 Vincent van Gogh": {
     "life": "1853–1890",
@@ -339,7 +470,25 @@ window.ARTIST_BIO = {
     "life": "1884–1950",
     "bio": "生於萊比錫，一戰期間任醫療勤務，戰後發展強烈輪廓與人物變形。1937年因納粹文化政策移居阿姆斯特丹，1947年赴美任教。",
     "connection": "1923年馬戲畫可放在戰後人物與表演題材中理解。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1911年自畫像仍以臉部明暗及心理凝視為主；一戰醫療勤務經歷及戰後德國社會環境，是理解其後來密集構圖與人物變形的重要背景。",
+      "1923年空中飛人將人體置於表演情境；1937年流亡後，1946年《日與夢》版畫以密集線條和舞台性框架重訪自我形象。媒材雖不同，人物與觀者的緊張關係一以貫之。"
+    ],
+    "sources": [
+      {
+        "label": "空中飛人｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/54785/the-trapeze"
+      },
+      {
+        "label": "自畫像（1911）｜館藏資料",
+        "url": "https://www.moma.org/collection/works/69605"
+      },
+      {
+        "label": "《日與夢》之自畫像｜館藏資料",
+        "url": "https://www.moma.org/collection/works/111176"
+      }
+    ]
   },
   "愛德華・維亞爾 Édouard Vuillard": {
     "life": "1868–1940",
@@ -399,7 +548,21 @@ window.ARTIST_BIO = {
     "life": "1881–1955",
     "bio": "生於法國阿讓唐，早期接受建築相關訓練，後赴巴黎作畫。1910年代參與立體主義，一戰服役後更加關注機械、都市及現代生活，亦涉足電影及壁畫。",
     "connection": "1919年城市習作將現代生活轉為視覺節奏。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1910年代立體主義研究讓雷捷發展圓柱、圓弧及對比色面；一戰之後，機械部件與都市標誌成為現代生活的構成語彙。",
+      "1919年城市習作與1921–1922年三名女子證明這套語彙可從街景轉用於人體及室內空間。此後的電影及公共壁畫進一步將藝術與現代大眾生活相連。"
+    ],
+    "sources": [
+      {
+        "label": "「城市」習作｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/58454/esquisse-pour-la-ville-sketch-for-the-city"
+      },
+      {
+        "label": "三名女子｜館藏資料",
+        "url": "https://www.moma.org/collection/works/79078"
+      }
+    ]
   },
   "保羅・克利 Paul Klee": {
     "life": "1879–1940",
@@ -426,31 +589,105 @@ window.ARTIST_BIO = {
     "life": "1900–1955",
     "bio": "生於巴黎，早年曾任商船海員，1920年代加入超現實主義藝術圈，發展空曠景觀及未知有機形體。1939年移居美國，後與藝術家凱・塞奇共同生活。",
     "connection": "1935與1947年作品可追蹤跨大西洋前後的空間研究。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1927年作品已出現廣闊、缺少明確地標的空間；1935年《微笑的掠影》及1947年《原初之石》延續以精密明暗塑造無法辨認的有機物。",
+      "其超現實方法不同於純粹即興筆觸：形體本身陌生，陰影及透視卻有近似可感世界的可信度。移居美國後仍持續這種矛盾，不宜把所有形式變化歸因於移民。"
+    ],
+    "sources": [
+      {
+        "label": "微笑的掠影｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/54815/passage-of-a-smile"
+      },
+      {
+        "label": "原初之石｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/55873/pierre-premiere"
+      },
+      {
+        "label": "媽媽，爸爸受傷了！（暫譯）｜館藏資料",
+        "url": "https://www.moma.org/collection/works/78701"
+      }
+    ]
   },
   "海倫・弗蘭肯特爾 Helen Frankenthaler": {
     "life": "1928–2011",
     "bio": "生於紐約，1949年畢業於班寧頓學院，1950年短期師從霍夫曼，1952年以山與海開展滲染探索，1953年路易斯及諾蘭參觀工作室；後研究多種顏料與版畫。",
     "connection": "冠藍鴉是理解油彩與畫布滲染關係的個案。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1952年《山與海》的未打底畫布滲染，令顏料與布料纖維成為共同的畫面結構；1957年《雅各的天梯》並非只靠偶然流動，而同時包含受控制的線條。",
+      "1960年代轉向丙烯顏料的實驗使色域邊界、透明度和覆蓋方式更多樣。《冠藍鴉》提示自然聯想仍可與抽象並存，不必把題名當成具象鳥形的解碼提示。"
+    ],
+    "sources": [
+      {
+        "label": "冠藍鴉｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/55777/blue-jay"
+      },
+      {
+        "label": "雅各的天梯｜館藏資料",
+        "url": "https://www.moma.org/collection/works/78722"
+      }
+    ]
   },
   "理查・迪本科恩 Richard Diebenkorn": {
     "life": "1922–1993",
     "bio": "生於波特蘭，在舊金山灣區長大，1950年代在抽象和具象間往返，成為灣區具象繪畫的重要人物，1967年起在南加州發展海洋公園系列。",
     "connection": "1970年作品呈現空間、色面與修改痕跡的整合。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1950年代抽象風景與灣區具象探索並非兩個互不相關的階段：道路、窗框和海岸線早已提供幾何分割的來源。",
+      "1967年開始海洋公園系列，將這些空間經驗重新組織為色區及線條。保留修改痕跡使畫面呈現逐步調整的過程，不能只理解為預先設計的硬邊幾何。"
+    ],
+    "sources": [
+      {
+        "label": "海洋公園第三十二號｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/75805/ocean-park-32"
+      },
+      {
+        "label": "無題（風景）｜館藏資料",
+        "url": "https://www.nga.gov/artworks/112552-untitled-landscape"
+      }
+    ]
   },
   "莫里斯・路易斯 Morris Louis": {
     "life": "1912–1962",
     "bio": "生於巴爾的摩，曾在馬里蘭學習藝術，後於華盛頓地區工作。1953年參觀弗蘭肯特爾工作室後發展滲染式抽象，1950年代後期以帷幕系列、後來以色帶及條紋探索色域。",
     "connection": "1959年達列特與泰特可與弗蘭肯特爾的滲染作比較。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1953年接觸弗蘭肯特爾滲染方法後，他逐步發展重疊薄色的《帷幕》系列，1959年本展作品屬此研究脈絡。",
+      "1960年前後《展開》系列把顏料流移向畫布兩側，讓原色畫布居於中心，之後的條紋系列又縮減色帶組織。其發展不是由具象走向抽象，而是抽象內部對材料、尺度與留白的重新配置。"
+    ],
+    "sources": [
+      {
+        "label": "達列特與泰特｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/59399/dalet-tet"
+      },
+      {
+        "label": "阿爾法—派｜館藏資料",
+        "url": "https://www.metmuseum.org/art/collection/search/489653"
+      }
+    ]
   },
   "漢斯・霍夫曼 Hans Hofmann": {
     "life": "1880–1966",
     "bio": "生於德國，早期曾居巴黎，1915年於慕尼黑創辦藝術學校。1930年代定居美國教學，1958年停止正式授課以集中創作。其推拉概念關注色面及空間，學生包括弗蘭肯特爾。",
     "connection": "夜之魔咒是晚期矩形色面與手勢筆觸並置的案例。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1940年代《春天》可見滴流與自由手勢，顯示他在色塊幾何化之前已研究顏料動勢。1958年停止正式授課後仍持續創作。",
+      "晚年色面實驗以色彩相互作用產生視覺前後關係；所謂推拉是相對知覺效果，不是所有暖色必前進、冷色必後退的固定公式。"
+    ],
+    "sources": [
+      {
+        "label": "夜之魔咒｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/54799/night-spell"
+      },
+      {
+        "label": "春天｜館藏資料",
+        "url": "https://www.moma.org/collection/works/80670"
+      }
+    ]
   },
   "羅伯特・勞森伯格 Robert Rauschenberg": {
     "life": "1925–2008",
@@ -481,7 +718,21 @@ window.ARTIST_BIO = {
     "life": "1922–2008",
     "bio": "生於紐澤西州，1940年代投入繪畫，後在紐約抽象表現主義圈發展。1950年代以抽象形式轉化具象題材，1958–1959年參與MoMA國際巡展，後在巴爾的摩創作及教學。",
     "connection": "收割者以有機色面和黑色輪廓轉化現實題材。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1950年代將肖像、服裝及城市生活等形象融入抽象筆勢，《波斯外套》清楚保留人物線索，因此並未把具象和抽象視為絕對對立。",
+      "1960年代《收割者》讓題名與色面提供較間接的指涉。後來長期任教，延續其在可辨形象和繪畫自主性間的探索。"
+    ],
+    "sources": [
+      {
+        "label": "收割者｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/81572/harvester"
+      },
+      {
+        "label": "波斯外套｜館藏資料",
+        "url": "https://www.moma.org/collection/works/79636"
+      }
+    ]
   },
   "萊昂內爾・費寧格 Lyonel Feininger": {
     "life": "1871–1956",
@@ -508,7 +759,25 @@ window.ARTIST_BIO = {
     "life": "1890–1964",
     "bio": "生於波隆那，在當地美術學院受訓，早年接觸塞尚及形而上繪畫，後建立個人化靜物及風景方法，1930至1956年教授版畫。",
     "connection": "約1951年作品顯示有限物件的反覆配置和微細色調研究。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1910年代作品較清楚交代物件輪廓及桌面方向，曾接觸形而上繪畫及塞尚的造形研究。",
+      "1940至1950年代的瓶罐靜物反覆改變器物間隙、重疊及色調，讓日常物品成為持續的觀看研究。這種細微變化並非單純重複同一畫面。"
+    ],
+    "sources": [
+      {
+        "label": "靜物與瓶子｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/54816/still-life-with-a-bottle"
+      },
+      {
+        "label": "靜物（1916）｜館藏資料",
+        "url": "https://www.moma.org/collection/works/79411"
+      },
+      {
+        "label": "靜物（1949）｜館藏資料",
+        "url": "https://www.moma.org/collection/works/80607"
+      }
+    ]
   },
   "喬治・布拉克 Georges Braque": {
     "life": "1882–1963",
@@ -543,7 +812,25 @@ window.ARTIST_BIO = {
     "life": "1913–1967",
     "bio": "生於水牛城，曾在哥倫比亞大學學習藝術史，1930年代加入美國抽象藝術家協會，從事藝術評論及教學。1950年代由彩色抽象逐步限制色彩和形狀，晚期以低對比黑色繪畫聞名。",
     "connection": "1951年第一號是彩色矩形與後期極簡形式之間的發展線索。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1930年代美國抽象藝術家協會的背景，及其後對繪畫自主性的評論，提供其1950年代逐步縮減形式的思想脈絡。",
+      "從1951年本展作品到1952年紅色抽象，再到1963年近黑畫面，色彩差異與構圖變化逐漸受限；晚期仍有極低對比的色面，需要較長時間觀看。"
+    ],
+    "sources": [
+      {
+        "label": "第一號，1951｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/54801/number-1-1951"
+      },
+      {
+        "label": "抽象畫：紅｜館藏資料",
+        "url": "https://www.moma.org/collection/works/78723"
+      },
+      {
+        "label": "抽象畫｜館藏資料",
+        "url": "https://www.moma.org/collection/works/78976"
+      }
+    ]
   },
   "查爾斯・希勒 Charles Sheeler": {
     "life": "1883–1965",
@@ -574,19 +861,61 @@ window.ARTIST_BIO = {
     "life": "1906–1978",
     "bio": "生於加拿大，少年移居美國，曾在海上工作並接受藝術訓練。1930年代以精確主義聞名，二戰期間從事氣象工作，1946年見證比基尼環礁核試，後逐步發展更抽象的個人形式。",
     "connection": "山鳥丸保留船舶文字及符號，降低具象辨識度。",
-    "url": "https://www.nga.gov/artists/1180-ralston-crawford"
+    "url": "https://www.nga.gov/artists/1180-ralston-crawford",
+    "development": [
+      "1930年代以精確主義方式整理工業設施及道路結構，《海外公路》的版畫版本仍可追溯此題材。",
+      "戰後《山鳥丸》及後來的抽象實驗保留工業形體的銳利分割，卻不再要求描繪完整物件。1946年目睹核試驗是生涯史實，但不據此將每幅作品讀成戰爭隱喻。"
+    ],
+    "sources": [
+      {
+        "label": "山鳥丸｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/55760/mountain-bird-maru"
+      },
+      {
+        "label": "海外公路（絲網版畫）｜館藏資料",
+        "url": "https://whitney.org/collection/works/38855"
+      }
+    ]
   },
   "史坦頓・麥克唐納－萊特 Stanton Macdonald-Wright": {
     "life": "1890–1973",
     "bio": "生於維吉尼亞州，青年赴巴黎研究現代藝術，與摩根・羅素共同發展色彩交響主義，1913年前後在歐洲展出，返美後在紐約及加州創作教學，亦研究亞洲藝術。",
     "connection": "1916年藍綠色彩交響是其早期抽象色彩探索。",
-    "url": "https://www.nga.gov/artists/14611-stanton-macdonald-wright"
+    "url": "https://www.nga.gov/artists/14611-stanton-macdonald-wright",
+    "development": [
+      "1910年代與摩根・羅素在巴黎發展色彩交響主義，試圖讓相鄰色彩本身建立體積、深度及運動。1916年藍綠構成與約1917–1918年藍色交響屬早期實驗。",
+      "返回美國後，創作擴及教學及亞洲藝術研究；不能把色彩交響主義等同於同時期歐洲所有色彩抽象流派。"
+    ],
+    "sources": [
+      {
+        "label": "色彩交響：藍綠｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/55958/synchromy-bluegreen"
+      },
+      {
+        "label": "藍色交響｜館藏資料",
+        "url": "https://www.moma.org/collection/works/80131"
+      }
+    ]
   },
   "班・尼可森 Ben Nicholson": {
     "life": "1894–1982",
     "bio": "生於英國藝術家家庭，早期畫靜物與風景，1930年代與歐洲前衛藝術圈交流，發展白色浮雕及幾何構成，戰時移居聖艾夫斯，持續探索具象與抽象。",
     "connection": "三月十五日可由長期平面及表面研究理解。",
-    "url": ""
+    "url": "",
+    "development": [
+      "早期靜物與風景中的器物輪廓逐步簡化，1930年代白色浮雕把形體關係轉化為真正的表面高低及光影。",
+      "1952年本展作品延續刻劃、幾何與材質探索。其具象與抽象創作長期並存，不是轉向純幾何後便停止觀察自然。"
+    ],
+    "sources": [
+      {
+        "label": "三月十五日｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/54813/ides-of-march"
+      },
+      {
+        "label": "1935（白色浮雕）｜館藏資料",
+        "url": "https://www.nationalgalleries.org/art-and-artists/734/1935-white"
+      }
+    ]
   },
   "拉斯洛・莫霍利・納吉 László Moholy-Nagy": {
     "life": "1895–1946",
@@ -646,19 +975,65 @@ window.ARTIST_BIO = {
     "life": "1907–1981",
     "bio": "生於俄羅斯，1923年移居紐約，曾於國家設計學院學習，1930年代吸收米羅與蒙德里安形式語彙，參與創立美國抽象藝術家協會，後持續探索新造型主義。",
     "connection": "1936–1937年無題呈現有機形與幾何形並存。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1930年代早期構成吸收有機形態與幾何分割；1936–1937年習作和正式作品可用來觀察同一構圖的推敲。",
+      "後期受到新造型主義影響，1975年大型藍色橫向構圖展現較嚴整的色面與線條秩序。可辨其變化在空間組織，而不是僅由小畫變成大畫。"
+    ],
+    "sources": [
+      {
+        "label": "無題｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/59858/untitled"
+      },
+      {
+        "label": "大型藍色橫向構圖｜館藏資料",
+        "url": "https://www.metmuseum.org/art/collection/search/481484"
+      },
+      {
+        "label": "無題習作｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/59859/study-for-untitled"
+      }
+    ]
   },
   "皮特・蒙德里安 Piet Mondrian": {
     "life": "1872–1944",
     "bio": "生於荷蘭，早年描繪自然風景，1911年後在巴黎吸收立體主義，從樹木等題材走向幾何抽象。1917年參與創立風格派，1920年代建立新造型主義，1940年移居紐約，晚年發展更具節奏感的構圖。",
     "connection": "1922年作品屬成熟新造型主義早期。",
-    "url": ""
+    "url": "",
+    "development": [
+      "早年風景和樹木研究，經1911年灰樹、1912年開花的蘋果樹，到1914年構圖第四號，逐漸將自然物分解為線條與色區。",
+      "1920年代新造型主義以垂直水平及不對稱均衡建立繪畫秩序。1940年後紐約時期的節奏研究再次改變線條及色帶關係，顯示其抽象並非凝固為單一公式。"
+    ],
+    "sources": [
+      {
+        "label": "紅、藍、黃、黑與灰的構圖｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/54824/composition-with-red-blue-yellow-black-and-gray"
+      },
+      {
+        "label": "灰樹｜館藏資料",
+        "url": "https://www.kunstmuseum.nl/en/exhibitions/discovery-mondrian"
+      }
+    ]
   },
   "葛楚德・格拉斯・格林 Gertrude Glass Greene": {
     "life": "1904–1956",
     "bio": "生於紐約，1930年代發展幾何抽象木浮雕，與丈夫巴爾科姆等人參與創立美國抽象藝術家協會，亦積極參與藝術家權益及公共藝術活動。",
     "connection": "1940年構圖將平面繪畫與真實浮雕結合。",
-    "url": "https://americanart.si.edu/artist/gertrude-greene-1931"
+    "url": "https://americanart.si.edu/artist/gertrude-greene-1931",
+    "development": [
+      "1930年代參與美國抽象藝術家協會，在抽象繪畫尚未普遍獲得展覽機會的背景下發展木質浮雕。",
+      "1940年構圖及1943年白色焦慮使觀看同時依賴形體、凹凸與實際受光，而非僅依賴平面透視。她的組織活動和個人媒材探索須分別理解。"
+    ],
+    "sources": [
+      {
+        "label": "構圖｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/59860/composition"
+      },
+      {
+        "label": "白色焦慮｜館藏資料",
+        "url": "https://www.moma.org/collection/works/81755"
+      }
+    ]
   },
   "艾琳・萊斯・佩雷拉 Irene Rice Pereira": {
     "life": "1902–1971",
@@ -826,13 +1201,41 @@ window.ARTIST_BIO = {
     "life": "1827–1906",
     "bio": "生於法國庫里耶爾，曾在根特、安特衛普與巴黎接受藝術訓練。1850年代起以農民題材受到沙龍肯定，將農村生活、古典人物構圖及日出日落光線結合。其方法與米勒同樣重視勞動者，但較強調理想化的紀念碑式形象。",
     "connection": "1887年牧羊人之星以中央直立農婦及低地平線建立人物尊嚴；不是蒙德里安式的幾何抽象。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1850年代沙龍農村人物畫建立其聲譽，1859年《召回拾穗者》以群體、地景及儀式感安排農作生活。",
+      "1887年《牧羊人之星》轉為更集中的單一人物與暮光；勞動題材持續，但集體敘事逐漸讓位於個人形象和象徵氣氛。"
+    ],
+    "sources": [
+      {
+        "label": "牧羊人之星｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/55124/the-shepherds-star"
+      },
+      {
+        "label": "召回拾穗者（暫譯）｜館藏資料",
+        "url": "https://www.musee-orsay.fr/en/artworks/le-rappel-des-glaneuses-888"
+      }
+    ]
   },
   "維多利亞・杜布爾 Victoria Dubourg": {
     "life": "1840–1926",
     "bio": "生於巴黎，曾在羅浮宮臨摹舊大師，與馬內、竇加及方丹－拉圖等藝術家交往，1876年與方丹－拉圖結婚。她有獨立靜物畫生涯，長期參與沙龍等展覽。",
     "connection": "1874年靜物與竇加所畫她的肖像同展，能從被畫者身分回到其創作。",
-    "url": ""
+    "url": "",
+    "development": [
+      "1874年本展花卉與桃子靜物早於她與方丹－拉圖結婚，說明她已有自身的繪畫活動，不能將其生涯僅作為丈夫作品的附屬。",
+      "東京國立西洋美術館的《花卉》提供另一件可核實靜物，兩者皆關注植物、色調及光線。館方未載創作年，暫不強行建立早晚風格分期。"
+    ],
+    "sources": [
+      {
+        "label": "花卉與桃子靜物｜館藏資料",
+        "url": "https://emuseum.toledomuseum.org/objects/79684/still-life-with-flowers-and-peaches"
+      },
+      {
+        "label": "花卉｜館藏資料",
+        "url": "https://collection.nmwa.go.jp/en/P.1959-0088.html"
+      }
+    ]
   },
   "皮耶・博納爾 Pierre Bonnard": {
     "life": "1867–1947",
