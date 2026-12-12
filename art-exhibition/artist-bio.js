@@ -39,14 +39,14 @@ window.ARTIST_BIO = {
       "1910年後的夏季藝術教育使他的戶外寫生不只是一種畫風，也是可傳授的觀察方法。現有館藏不足以判斷其晚年風格是否發生根本改變。"
     ],
     "sources": [
-      {
-        "label": "花園裡（暫譯）｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/55029/in-the-garden"
-      },
-      {
-        "label": "持綠色陽傘的女子｜館藏資料",
-        "url": "https://americanart.si.edu/artwork/woman-green-parasol-8739"
-      }
+      [
+        "花園裡（暫譯）｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/55029/in-the-garden"
+      ],
+      [
+        "持綠色陽傘的女子｜館藏資料",
+        "https://americanart.si.edu/artwork/woman-green-parasol-8739"
+      ]
     ]
   },
   "威廉・梅里特・蔡斯 William Merritt Chase": {
@@ -96,14 +96,14 @@ window.ARTIST_BIO = {
       "現存可核館藏以巴黎城市景為主，尚不足建立明確的早中晚分期；不同館方生年與出生地記錄亦不一致，保留異說。"
     ],
     "sources": [
-      {
-        "label": "巴黎花市｜館藏資料",
-        "url": "https://www.si.edu/object/flower-market-paris-painting%3Asiris_ari_53665"
-      },
-      {
-        "label": "巴黎花市河岸（代頓版本）｜館藏資料",
-        "url": "https://daytonart.emuseum.com/objects/1217/quai-aux-fleurs-paris"
-      }
+      [
+        "巴黎花市｜館藏資料",
+        "https://www.si.edu/object/flower-market-paris-painting%3Asiris_ari_53665"
+      ],
+      [
+        "巴黎花市河岸（代頓版本）｜館藏資料",
+        "https://daytonart.emuseum.com/objects/1217/quai-aux-fleurs-paris"
+      ]
     ]
   },
   "艾弗瑞特・朗利・華納 Everett Longley Warner": {
@@ -116,18 +116,18 @@ window.ARTIST_BIO = {
       "1922年《紐約飄雪》讓天候降低遠景辨識度，與近處深色物象構成空間層次。其軍事偽裝工作也涉及視覺辨識，但不能據此推定每幅風景都直接受偽裝技術影響。"
     ],
     "sources": [
-      {
-        "label": "紐約河岸｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/55846/along-the-river-front-new-york"
-      },
-      {
-        "label": "威尼斯｜館藏資料",
-        "url": "https://americanart.si.edu/artwork/venice-26728"
-      },
-      {
-        "label": "紐約飄雪｜館藏資料",
-        "url": "https://americanart.si.edu/artwork/falling-snow-new-york-26727"
-      }
+      [
+        "紐約河岸｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/55846/along-the-river-front-new-york"
+      ],
+      [
+        "威尼斯｜館藏資料",
+        "https://americanart.si.edu/artwork/venice-26728"
+      ],
+      [
+        "紐約飄雪｜館藏資料",
+        "https://americanart.si.edu/artwork/falling-snow-new-york-26727"
+      ]
     ]
   },
   "古斯塔夫・卡耶博特 Gustave Caillebotte": {
@@ -140,14 +140,14 @@ window.ARTIST_BIO = {
       "其畫家、收藏家和帆船愛好者三種身分相互交織。作為印象派展覽參與者及重要收藏者，他在藝術史上的作用不只限於個人筆法。"
     ],
     "sources": [
-      {
-        "label": "特魯維爾帆船賽｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/55135/regatta-at-trouville"
-      },
-      {
-        "label": "巴黎街道：雨天｜館藏資料",
-        "url": "https://archive.artic.edu/500ways/artwork/20684"
-      }
+      [
+        "特魯維爾帆船賽｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/55135/regatta-at-trouville"
+      ],
+      [
+        "巴黎街道：雨天｜館藏資料",
+        "https://archive.artic.edu/500ways/artwork/20684"
+      ]
     ]
   },
   "皮耶－奧古斯特・雷諾瓦 Pierre-Auguste Renoir": {
@@ -185,14 +185,14 @@ window.ARTIST_BIO = {
       "《聖母領報》則把同一類植物與自然光研究轉入宗教象徵。兩者顯示戶外觀察與傳統人物圖像可以共存，不能只以印象派風景概括其創作。"
     ],
     "sources": [
-      {
-        "label": "萊頓附近的花田｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/55787/flower-field-near-leiden"
-      },
-      {
-        "label": "聖母領報｜館藏資料",
-        "url": "https://www.pafa.org/museum/collection/item/annunciation"
-      }
+      [
+        "萊頓附近的花田｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/55787/flower-field-near-leiden"
+      ],
+      [
+        "聖母領報｜館藏資料",
+        "https://www.pafa.org/museum/collection/item/annunciation"
+      ]
     ]
   },
   "莫里斯・巴西爾・普倫德加斯特 Maurice Brazil Prendergast": {
@@ -205,14 +205,14 @@ window.ARTIST_BIO = {
       "從約1902–1906年的旋轉飛馬到約1914–1915年的中央公園，人物越來越可以被視為彼此呼應的色彩單位，而非各自獨立的肖像；群體活動的節奏是兩期共同主題。"
     ],
     "sources": [
-      {
-        "label": "旋轉飛馬｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/54834/the-flying-horses"
-      },
-      {
-        "label": "中央公園｜館藏資料",
-        "url": "https://www.metmuseum.org/art/collection/search/11804"
-      }
+      [
+        "旋轉飛馬｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/54834/the-flying-horses"
+      ],
+      [
+        "中央公園｜館藏資料",
+        "https://www.metmuseum.org/art/collection/search/11804"
+      ]
     ]
   },
   "保羅・高更 Paul Gauguin": {
@@ -250,14 +250,14 @@ window.ARTIST_BIO = {
       "1870年代夜曲及都市休閒題材進一步降低敘事細節，強調色調安排。以音樂命名作品是對繪畫形式自主性的表態，而非要把某首樂曲直接翻譯成圖像。"
     ],
     "sources": [
-      {
-        "label": "特魯維爾的蛋白石色暮光｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/55038"
-      },
-      {
-        "label": "克雷莫恩花園第二號｜館藏資料",
-        "url": "https://www.metmuseum.org/art/collection/search/13223"
-      }
+      [
+        "特魯維爾的蛋白石色暮光｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/55038"
+      ],
+      [
+        "克雷莫恩花園第二號｜館藏資料",
+        "https://www.metmuseum.org/art/collection/search/13223"
+      ]
     ]
   },
   "保羅・席涅克 Paul Signac": {
@@ -299,14 +299,14 @@ window.ARTIST_BIO = {
       "與索妮亞共同研究色彩對比，是其抽象化的重要脈絡；但兩人各有獨立創作，不能將索妮亞僅視為助手。後來的大型裝飾延續色彩與空間節奏。"
     ],
     "sources": [
-      {
-        "label": "巴黎城｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/54786/the-city-of-paris"
-      },
-      {
-        "label": "窗戶｜館藏資料",
-        "url": "https://www.moma.org/collection/works/80024"
-      }
+      [
+        "巴黎城｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/54786/the-city-of-paris"
+      ],
+      [
+        "窗戶｜館藏資料",
+        "https://www.moma.org/collection/works/80024"
+      ]
     ]
   },
   "亞美迪歐・莫迪里亞尼 Amedeo Modigliani": {
@@ -319,14 +319,14 @@ window.ARTIST_BIO = {
       "1915年保羅・紀堯姆肖像顯示雕塑性造型轉化為色面與輪廓，同時保留特定人物的姿態及身分。其肖像不能簡化為對某一族群藝術形式的直接模仿。"
     ],
     "sources": [
-      {
-        "label": "保羅・紀堯姆｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/54794/paul-guillaume"
-      },
-      {
-        "label": "女子頭像｜館藏資料",
-        "url": "https://www.metmuseum.org/art/collection/search/486837"
-      }
+      [
+        "保羅・紀堯姆｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/54794/paul-guillaume"
+      ],
+      [
+        "女子頭像｜館藏資料",
+        "https://www.metmuseum.org/art/collection/search/486837"
+      ]
     ]
   },
   "文森・梵谷 Vincent van Gogh": {
@@ -476,18 +476,18 @@ window.ARTIST_BIO = {
       "1923年空中飛人將人體置於表演情境；1937年流亡後，1946年《日與夢》版畫以密集線條和舞台性框架重訪自我形象。媒材雖不同，人物與觀者的緊張關係一以貫之。"
     ],
     "sources": [
-      {
-        "label": "空中飛人｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/54785/the-trapeze"
-      },
-      {
-        "label": "自畫像（1911）｜館藏資料",
-        "url": "https://www.moma.org/collection/works/69605"
-      },
-      {
-        "label": "《日與夢》之自畫像｜館藏資料",
-        "url": "https://www.moma.org/collection/works/111176"
-      }
+      [
+        "空中飛人｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/54785/the-trapeze"
+      ],
+      [
+        "自畫像（1911）｜館藏資料",
+        "https://www.moma.org/collection/works/69605"
+      ],
+      [
+        "《日與夢》之自畫像｜館藏資料",
+        "https://www.moma.org/collection/works/111176"
+      ]
     ]
   },
   "愛德華・維亞爾 Édouard Vuillard": {
@@ -554,14 +554,14 @@ window.ARTIST_BIO = {
       "1919年城市習作與1921–1922年三名女子證明這套語彙可從街景轉用於人體及室內空間。此後的電影及公共壁畫進一步將藝術與現代大眾生活相連。"
     ],
     "sources": [
-      {
-        "label": "「城市」習作｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/58454/esquisse-pour-la-ville-sketch-for-the-city"
-      },
-      {
-        "label": "三名女子｜館藏資料",
-        "url": "https://www.moma.org/collection/works/79078"
-      }
+      [
+        "「城市」習作｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/58454/esquisse-pour-la-ville-sketch-for-the-city"
+      ],
+      [
+        "三名女子｜館藏資料",
+        "https://www.moma.org/collection/works/79078"
+      ]
     ]
   },
   "保羅・克利 Paul Klee": {
@@ -595,18 +595,18 @@ window.ARTIST_BIO = {
       "其超現實方法不同於純粹即興筆觸：形體本身陌生，陰影及透視卻有近似可感世界的可信度。移居美國後仍持續這種矛盾，不宜把所有形式變化歸因於移民。"
     ],
     "sources": [
-      {
-        "label": "微笑的掠影｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/54815/passage-of-a-smile"
-      },
-      {
-        "label": "原初之石｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/55873/pierre-premiere"
-      },
-      {
-        "label": "媽媽，爸爸受傷了！（暫譯）｜館藏資料",
-        "url": "https://www.moma.org/collection/works/78701"
-      }
+      [
+        "微笑的掠影｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/54815/passage-of-a-smile"
+      ],
+      [
+        "原初之石｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/55873/pierre-premiere"
+      ],
+      [
+        "媽媽，爸爸受傷了！（暫譯）｜館藏資料",
+        "https://www.moma.org/collection/works/78701"
+      ]
     ]
   },
   "海倫・弗蘭肯特爾 Helen Frankenthaler": {
@@ -619,14 +619,14 @@ window.ARTIST_BIO = {
       "1960年代轉向丙烯顏料的實驗使色域邊界、透明度和覆蓋方式更多樣。《冠藍鴉》提示自然聯想仍可與抽象並存，不必把題名當成具象鳥形的解碼提示。"
     ],
     "sources": [
-      {
-        "label": "冠藍鴉｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/55777/blue-jay"
-      },
-      {
-        "label": "雅各的天梯｜館藏資料",
-        "url": "https://www.moma.org/collection/works/78722"
-      }
+      [
+        "冠藍鴉｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/55777/blue-jay"
+      ],
+      [
+        "雅各的天梯｜館藏資料",
+        "https://www.moma.org/collection/works/78722"
+      ]
     ]
   },
   "理查・迪本科恩 Richard Diebenkorn": {
@@ -639,14 +639,14 @@ window.ARTIST_BIO = {
       "1967年開始海洋公園系列，將這些空間經驗重新組織為色區及線條。保留修改痕跡使畫面呈現逐步調整的過程，不能只理解為預先設計的硬邊幾何。"
     ],
     "sources": [
-      {
-        "label": "海洋公園第三十二號｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/75805/ocean-park-32"
-      },
-      {
-        "label": "無題（風景）｜館藏資料",
-        "url": "https://www.nga.gov/artworks/112552-untitled-landscape"
-      }
+      [
+        "海洋公園第三十二號｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/75805/ocean-park-32"
+      ],
+      [
+        "無題（風景）｜館藏資料",
+        "https://www.nga.gov/artworks/112552-untitled-landscape"
+      ]
     ]
   },
   "莫里斯・路易斯 Morris Louis": {
@@ -659,14 +659,14 @@ window.ARTIST_BIO = {
       "1960年前後《展開》系列把顏料流移向畫布兩側，讓原色畫布居於中心，之後的條紋系列又縮減色帶組織。其發展不是由具象走向抽象，而是抽象內部對材料、尺度與留白的重新配置。"
     ],
     "sources": [
-      {
-        "label": "達列特與泰特｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/59399/dalet-tet"
-      },
-      {
-        "label": "阿爾法—派｜館藏資料",
-        "url": "https://www.metmuseum.org/art/collection/search/489653"
-      }
+      [
+        "達列特與泰特｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/59399/dalet-tet"
+      ],
+      [
+        "阿爾法—派｜館藏資料",
+        "https://www.metmuseum.org/art/collection/search/489653"
+      ]
     ]
   },
   "漢斯・霍夫曼 Hans Hofmann": {
@@ -679,14 +679,14 @@ window.ARTIST_BIO = {
       "晚年色面實驗以色彩相互作用產生視覺前後關係；所謂推拉是相對知覺效果，不是所有暖色必前進、冷色必後退的固定公式。"
     ],
     "sources": [
-      {
-        "label": "夜之魔咒｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/54799/night-spell"
-      },
-      {
-        "label": "春天｜館藏資料",
-        "url": "https://www.moma.org/collection/works/80670"
-      }
+      [
+        "夜之魔咒｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/54799/night-spell"
+      ],
+      [
+        "春天｜館藏資料",
+        "https://www.moma.org/collection/works/80670"
+      ]
     ]
   },
   "羅伯特・勞森伯格 Robert Rauschenberg": {
@@ -724,14 +724,14 @@ window.ARTIST_BIO = {
       "1960年代《收割者》讓題名與色面提供較間接的指涉。後來長期任教，延續其在可辨形象和繪畫自主性間的探索。"
     ],
     "sources": [
-      {
-        "label": "收割者｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/81572/harvester"
-      },
-      {
-        "label": "波斯外套｜館藏資料",
-        "url": "https://www.moma.org/collection/works/79636"
-      }
+      [
+        "收割者｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/81572/harvester"
+      ],
+      [
+        "波斯外套｜館藏資料",
+        "https://www.moma.org/collection/works/79636"
+      ]
     ]
   },
   "萊昂內爾・費寧格 Lyonel Feininger": {
@@ -765,18 +765,18 @@ window.ARTIST_BIO = {
       "1940至1950年代的瓶罐靜物反覆改變器物間隙、重疊及色調，讓日常物品成為持續的觀看研究。這種細微變化並非單純重複同一畫面。"
     ],
     "sources": [
-      {
-        "label": "靜物與瓶子｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/54816/still-life-with-a-bottle"
-      },
-      {
-        "label": "靜物（1916）｜館藏資料",
-        "url": "https://www.moma.org/collection/works/79411"
-      },
-      {
-        "label": "靜物（1949）｜館藏資料",
-        "url": "https://www.moma.org/collection/works/80607"
-      }
+      [
+        "靜物與瓶子｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/54816/still-life-with-a-bottle"
+      ],
+      [
+        "靜物（1916）｜館藏資料",
+        "https://www.moma.org/collection/works/79411"
+      ],
+      [
+        "靜物（1949）｜館藏資料",
+        "https://www.moma.org/collection/works/80607"
+      ]
     ]
   },
   "喬治・布拉克 Georges Braque": {
@@ -818,18 +818,18 @@ window.ARTIST_BIO = {
       "從1951年本展作品到1952年紅色抽象，再到1963年近黑畫面，色彩差異與構圖變化逐漸受限；晚期仍有極低對比的色面，需要較長時間觀看。"
     ],
     "sources": [
-      {
-        "label": "第一號，1951｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/54801/number-1-1951"
-      },
-      {
-        "label": "抽象畫：紅｜館藏資料",
-        "url": "https://www.moma.org/collection/works/78723"
-      },
-      {
-        "label": "抽象畫｜館藏資料",
-        "url": "https://www.moma.org/collection/works/78976"
-      }
+      [
+        "第一號，1951｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/54801/number-1-1951"
+      ],
+      [
+        "抽象畫：紅｜館藏資料",
+        "https://www.moma.org/collection/works/78723"
+      ],
+      [
+        "抽象畫｜館藏資料",
+        "https://www.moma.org/collection/works/78976"
+      ]
     ]
   },
   "查爾斯・希勒 Charles Sheeler": {
@@ -867,14 +867,14 @@ window.ARTIST_BIO = {
       "戰後《山鳥丸》及後來的抽象實驗保留工業形體的銳利分割，卻不再要求描繪完整物件。1946年目睹核試驗是生涯史實，但不據此將每幅作品讀成戰爭隱喻。"
     ],
     "sources": [
-      {
-        "label": "山鳥丸｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/55760/mountain-bird-maru"
-      },
-      {
-        "label": "海外公路（絲網版畫）｜館藏資料",
-        "url": "https://whitney.org/collection/works/38855"
-      }
+      [
+        "山鳥丸｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/55760/mountain-bird-maru"
+      ],
+      [
+        "海外公路（絲網版畫）｜館藏資料",
+        "https://whitney.org/collection/works/38855"
+      ]
     ]
   },
   "史坦頓・麥克唐納－萊特 Stanton Macdonald-Wright": {
@@ -887,14 +887,14 @@ window.ARTIST_BIO = {
       "返回美國後，創作擴及教學及亞洲藝術研究；不能把色彩交響主義等同於同時期歐洲所有色彩抽象流派。"
     ],
     "sources": [
-      {
-        "label": "色彩交響：藍綠｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/55958/synchromy-bluegreen"
-      },
-      {
-        "label": "藍色交響｜館藏資料",
-        "url": "https://www.moma.org/collection/works/80131"
-      }
+      [
+        "色彩交響：藍綠｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/55958/synchromy-bluegreen"
+      ],
+      [
+        "藍色交響｜館藏資料",
+        "https://www.moma.org/collection/works/80131"
+      ]
     ]
   },
   "班・尼可森 Ben Nicholson": {
@@ -907,14 +907,14 @@ window.ARTIST_BIO = {
       "1952年本展作品延續刻劃、幾何與材質探索。其具象與抽象創作長期並存，不是轉向純幾何後便停止觀察自然。"
     ],
     "sources": [
-      {
-        "label": "三月十五日｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/54813/ides-of-march"
-      },
-      {
-        "label": "1935（白色浮雕）｜館藏資料",
-        "url": "https://www.nationalgalleries.org/art-and-artists/734/1935-white"
-      }
+      [
+        "三月十五日｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/54813/ides-of-march"
+      ],
+      [
+        "1935（白色浮雕）｜館藏資料",
+        "https://www.nationalgalleries.org/art-and-artists/734/1935-white"
+      ]
     ]
   },
   "拉斯洛・莫霍利・納吉 László Moholy-Nagy": {
@@ -981,18 +981,18 @@ window.ARTIST_BIO = {
       "後期受到新造型主義影響，1975年大型藍色橫向構圖展現較嚴整的色面與線條秩序。可辨其變化在空間組織，而不是僅由小畫變成大畫。"
     ],
     "sources": [
-      {
-        "label": "無題｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/59858/untitled"
-      },
-      {
-        "label": "大型藍色橫向構圖｜館藏資料",
-        "url": "https://www.metmuseum.org/art/collection/search/481484"
-      },
-      {
-        "label": "無題習作｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/59859/study-for-untitled"
-      }
+      [
+        "無題｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/59858/untitled"
+      ],
+      [
+        "大型藍色橫向構圖｜館藏資料",
+        "https://www.metmuseum.org/art/collection/search/481484"
+      ],
+      [
+        "無題習作｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/59859/study-for-untitled"
+      ]
     ]
   },
   "皮特・蒙德里安 Piet Mondrian": {
@@ -1005,14 +1005,14 @@ window.ARTIST_BIO = {
       "1920年代新造型主義以垂直水平及不對稱均衡建立繪畫秩序。1940年後紐約時期的節奏研究再次改變線條及色帶關係，顯示其抽象並非凝固為單一公式。"
     ],
     "sources": [
-      {
-        "label": "紅、藍、黃、黑與灰的構圖｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/54824/composition-with-red-blue-yellow-black-and-gray"
-      },
-      {
-        "label": "灰樹｜館藏資料",
-        "url": "https://www.kunstmuseum.nl/en/exhibitions/discovery-mondrian"
-      }
+      [
+        "紅、藍、黃、黑與灰的構圖｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/54824/composition-with-red-blue-yellow-black-and-gray"
+      ],
+      [
+        "灰樹｜館藏資料",
+        "https://www.kunstmuseum.nl/en/exhibitions/discovery-mondrian"
+      ]
     ]
   },
   "葛楚德・格拉斯・格林 Gertrude Glass Greene": {
@@ -1025,14 +1025,14 @@ window.ARTIST_BIO = {
       "1940年構圖及1943年白色焦慮使觀看同時依賴形體、凹凸與實際受光，而非僅依賴平面透視。她的組織活動和個人媒材探索須分別理解。"
     ],
     "sources": [
-      {
-        "label": "構圖｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/59860/composition"
-      },
-      {
-        "label": "白色焦慮｜館藏資料",
-        "url": "https://www.moma.org/collection/works/81755"
-      }
+      [
+        "構圖｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/59860/composition"
+      ],
+      [
+        "白色焦慮｜館藏資料",
+        "https://www.moma.org/collection/works/81755"
+      ]
     ]
   },
   "艾琳・萊斯・佩雷拉 Irene Rice Pereira": {
@@ -1207,14 +1207,14 @@ window.ARTIST_BIO = {
       "1887年《牧羊人之星》轉為更集中的單一人物與暮光；勞動題材持續，但集體敘事逐漸讓位於個人形象和象徵氣氛。"
     ],
     "sources": [
-      {
-        "label": "牧羊人之星｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/55124/the-shepherds-star"
-      },
-      {
-        "label": "召回拾穗者（暫譯）｜館藏資料",
-        "url": "https://www.musee-orsay.fr/en/artworks/le-rappel-des-glaneuses-888"
-      }
+      [
+        "牧羊人之星｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/55124/the-shepherds-star"
+      ],
+      [
+        "召回拾穗者（暫譯）｜館藏資料",
+        "https://www.musee-orsay.fr/en/artworks/le-rappel-des-glaneuses-888"
+      ]
     ]
   },
   "維多利亞・杜布爾 Victoria Dubourg": {
@@ -1227,14 +1227,14 @@ window.ARTIST_BIO = {
       "東京國立西洋美術館的《花卉》提供另一件可核實靜物，兩者皆關注植物、色調及光線。館方未載創作年，暫不強行建立早晚風格分期。"
     ],
     "sources": [
-      {
-        "label": "花卉與桃子靜物｜館藏資料",
-        "url": "https://emuseum.toledomuseum.org/objects/79684/still-life-with-flowers-and-peaches"
-      },
-      {
-        "label": "花卉｜館藏資料",
-        "url": "https://collection.nmwa.go.jp/en/P.1959-0088.html"
-      }
+      [
+        "花卉與桃子靜物｜館藏資料",
+        "https://emuseum.toledomuseum.org/objects/79684/still-life-with-flowers-and-peaches"
+      ],
+      [
+        "花卉｜館藏資料",
+        "https://collection.nmwa.go.jp/en/P.1959-0088.html"
+      ]
     ]
   },
   "皮耶・博納爾 Pierre Bonnard": {
