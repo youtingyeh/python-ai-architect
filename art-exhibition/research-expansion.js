@@ -1,4 +1,4 @@
-/* r8：佩雷拉不同時期館藏研究，既有資料保留。 */
+/* r8：生平與創作歷程研究；既有資料保留。 */
 window.RESEARCH_EXPANSION = {
   "works": [
     {
@@ -342,6 +342,81 @@ window.RESEARCH_EXPANSION = {
       "style": "創作歷程參照",
       "theme": "延伸研究",
       "imageSource": "美國國家藝廊（館方圖像；原作權利依館方標示）"
+    },
+    {
+      "id": "chase-carmencita",
+      "artist": "威廉・梅里特・蔡斯 William Merritt Chase",
+      "title": "卡門西塔",
+      "en": "Carmencita",
+      "year": "1890",
+      "museum": "大都會藝術博物館",
+      "url": "https://www.metmuseum.org/art/collection/search/10465",
+      "photo": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/10465/43386/main-image",
+      "relation": "背景低反差，黑金舞裙與手臂的弧線突出表演者。與戶外早餐及海岸畫並讀，可見蔡斯亦擅長深色調、人物姿態及室內光線。",
+      "external": true,
+      "style": "創作歷程參照",
+      "theme": "延伸研究",
+      "imageSource": "大都會藝術博物館（Public Domain）"
+    },
+    {
+      "id": "henri-wagstaff",
+      "artist": "羅伯特・亨利 Robert Henri",
+      "title": "多蘿西・瓦格斯塔夫肖像（暫譯）",
+      "en": "Portrait of Dorothy Wagstaff",
+      "year": "1911",
+      "museum": "史密森尼美國藝術博物館",
+      "url": "https://americanart.si.edu/artwork/portrait-dorothy-wagstaff-10304",
+      "photo": "https://ids.si.edu/ids/deliveryService?id=SAAM-1968.42_1&max=960",
+      "relation": "深色背景與藍衣建立強明度對比，衣褶以長筆和色塊概括，顯示他除了林間風景，也以直接的人物塑造探索現代肖像。",
+      "external": true,
+      "style": "創作歷程參照",
+      "theme": "延伸研究",
+      "imageSource": "史密森尼美國藝術博物館（館方標示 Free to use）"
+    },
+    {
+      "id": "vuillard-sewing",
+      "artist": "愛德華・維亞爾 Édouard Vuillard",
+      "title": "窗邊縫紉的維亞爾夫人（暫譯）",
+      "en": "Mme Vuillard Sewing by the Window, rue Truffaut",
+      "year": "約1899",
+      "museum": "大都會藝術博物館",
+      "url": "https://www.metmuseum.org/art/collection/search/459174",
+      "photo": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/459174/2275537/restricted",
+      "relation": "人物融入壁紙、桌布及室內暖褐色面，白布使她的工作可被辨認。與本展展廳的高密度圖案對照，可見他如何從親密家庭空間延續裝飾性構圖。",
+      "external": true,
+      "style": "創作歷程參照",
+      "theme": "延伸研究",
+      "imageSource": "大都會藝術博物館（館方限閱圖像；權利依館方標示）"
+    },
+    {
+      "id": "tanguy-mama",
+      "artist": "伊夫・唐吉 Yves Tanguy",
+      "title": "媽媽，爸爸受傷了！（暫譯）",
+      "en": "Mama, Papa Is Wounded!",
+      "year": "1927",
+      "museum": "紐約現代藝術博物館",
+      "url": "https://www.moma.org/collection/works/78701",
+      "photo": "https://www.moma.org/media/W1siZiIsIjQwMDg1NSJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=4d83d08369ce9be7",
+      "relation": "灰色空曠地景、尖銳投影與漂浮形體，已建立其超現實空間。與1935及1947年展品對照，可見未知物件及景深語言的長期延續。",
+      "external": true,
+      "style": "創作歷程參照",
+      "theme": "延伸研究",
+      "imageSource": "紐約現代藝術博物館（館方圖像；權利依館方標示）"
+    },
+    {
+      "id": "chirico-love",
+      "artist": "喬治・德・基里科 Giorgio de Chirico",
+      "title": "愛之歌",
+      "en": "The Song of Love",
+      "year": "1914",
+      "museum": "紐約現代藝術博物館",
+      "url": "https://www.moma.org/collection/works/80419/",
+      "photo": "https://www.moma.org/media/W1siZiIsIjE1MDkxNiJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=806e5bfe83a65e46",
+      "relation": "古典雕塑頭部、手套與球體在不相稱的尺度和建築空間中並置。後來的自畫像與胸像仍延續對古典形象及現代身分關係的探索。",
+      "external": true,
+      "style": "創作歷程參照",
+      "theme": "延伸研究",
+      "imageSource": "紐約現代藝術博物館（館方圖像；權利依館方標示）"
     }
   ],
   "artists": {
