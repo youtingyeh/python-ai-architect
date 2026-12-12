@@ -1,4 +1,4 @@
-/* r13：畫派研究；藝術運動、展覽聯盟及學校分開標示。 */
+/* r18：畫派與新增創作分期比較交叉連結 */
 window.ART_MOVEMENTS=[
   {
     "id": "realism",
@@ -117,7 +117,8 @@ window.ART_MOVEMENTS=[
     "comparisons": [
       "light",
       "domestic",
-      "water"
+      "water",
+      "monet-series"
     ],
     "sources": [
       [
@@ -180,7 +181,9 @@ window.ART_MOVEMENTS=[
     ],
     "comparisons": [
       "light",
-      "color"
+      "color",
+      "vangogh-evolution",
+      "matisse-evolution"
     ],
     "sources": [
       [
@@ -241,7 +244,9 @@ window.ART_MOVEMENTS=[
     "comparisons": [
       "land",
       "cubism",
-      "decor"
+      "decor",
+      "vangogh-evolution",
+      "picasso-evolution"
     ],
     "sources": [
       [
@@ -300,7 +305,8 @@ window.ART_MOVEMENTS=[
       "2112"
     ],
     "comparisons": [
-      "decor"
+      "decor",
+      "matisse-evolution"
     ],
     "sources": [
       [
@@ -561,7 +567,8 @@ window.ART_MOVEMENTS=[
     ],
     "comparisons": [
       "color",
-      "decor"
+      "decor",
+      "matisse-evolution"
     ],
     "sources": [
       [
@@ -626,7 +633,8 @@ window.ART_MOVEMENTS=[
     "comparisons": [
       "cubism",
       "stilllife",
-      "portrait"
+      "portrait",
+      "picasso-evolution"
     ],
     "sources": [
       [
@@ -1122,7 +1130,8 @@ window.ART_MOVEMENTS=[
     ],
     "comparisons": [
       "field",
-      "light"
+      "light",
+      "monet-series"
     ],
     "sources": [
       [
