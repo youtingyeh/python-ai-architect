@@ -40,6 +40,10 @@ try{
     for(const name of names){
       await page.evaluate(n=>{const b=[...document.querySelectorAll('[data-artist]')].find(x=>x.dataset.artist===n);b.click()},name);
       await inspect(name,'#artistReading');row.checkedArtists++;
+      row.statusIssues??=[];
+      const statusIssues=await page.locator('#artistReading [data-artwork-id],#artistReading .artwork-reader').evaluateAll(nodes=>nodes.flatMap(el=>{const id=el.dataset.artworkId||el.id.replace(/^art-/,'');const w=by(id),tag=el.matches('.artwork-reader')?el.querySelector('.work-heading>.work-status'):el.querySelector('figcaption>.work-status');const expected=exhibitWork(w)?'exhibited':'external';return !w||!tag||tag.dataset.exhibitStatus!==expected?[{id,expected,actual:tag?.dataset.exhibitStatus}]:[]}));
+      row.statusIssues.push(...statusIssues);
+
       const viewing=await page.locator('#artistReading [data-art-view]').evaluateAll(nodes=>nodes.map(el=>{const v=el.closest('.work-visual'),buttons=[...el.querySelectorAll('[data-art-filter]')],issues=[];for(const b of buttons){b.click();if(v.dataset.artFilter!==b.dataset.artFilter||b.getAttribute('aria-pressed')!=='true'||buttons.filter(x=>x.getAttribute('aria-pressed')==='true').length!==1)issues.push(b.dataset.artFilter)}buttons[0]?.click();return {issues,count:buttons.length}}));
       row.checkedViewingTools=(row.checkedViewingTools||0)+viewing.length;
       row.viewingIssues=(row.viewingIssues||[]).concat(viewing.filter(x=>x.issues.length||x.count!==3).map(x=>({name,...x})));
@@ -76,6 +80,12 @@ try{
       await page.locator('#compareIndex [data-article]').evaluateAll((nodes,id)=>{const a=nodes.find(n=>n.dataset.article===id);if(!a)throw Error('Missing comparison card '+id);a.click()},id);
       await page.waitForSelector('#compareArticle:not([hidden])');
       await inspect(id,'#compareArticle');row.checkedArticles++;
+      row.statusIssues??=[];
+      row.statusIssues.push(...await page.locator('#compareArticle [data-artwork-id]').evaluateAll(nodes=>nodes.flatMap(el=>{const id=el.dataset.artworkId,w=by(id),tag=el.querySelector('figcaption>.work-status'),expected=exhibitWork(w)?'exhibited':'external';return !w||!tag||tag.dataset.exhibitStatus!==expected?[{id,expected,actual:tag?.dataset.exhibitStatus}]:[]})));
+      if(id==='women-impressionists-valadon'){
+        const graph=await page.locator('#women-relations').evaluate(el=>({nodes:el.querySelectorAll('.women-graph-node').length,lines:el.querySelectorAll('.women-edge-history,.women-edge-compare').length,rows:el.querySelectorAll('.women-relation-list li').length,svgVisible:!!el.querySelector('svg').getClientRects().length,listVisible:!!el.querySelector('.women-relation-list').getClientRects().length}));
+        if(graph.nodes!==9||graph.lines!==13||graph.rows!==13||graph.svgVisible!==(viewport.width>=900)||graph.listVisible!==(viewport.width<900)||await page.locator('#compare-part-0 [data-compare-work]').count()!==4)row.statusIssues.push({id,graph});
+      }
       const sections=await page.locator('#compareArticle .compare-study-section').evaluateAll(nodes=>nodes.map(el=>{
         const grid=el.querySelector('.compare-work-grid'),summary=el.querySelector('.compare-section-summary'),brief=el.querySelector('.compare-section-brief'),cards=[...el.querySelectorAll('[data-compare-work]')];
         const rect=e=>e.getBoundingClientRect(),cols=grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0;
@@ -121,4 +131,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==23||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==91||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.checkedViewingTools!==57||x.viewingIssues?.length)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==23||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==91||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.checkedViewingTools!==57||x.viewingIssues?.length||x.statusIssues?.length)||report.imageFailures.length)process.exitCode=1;
