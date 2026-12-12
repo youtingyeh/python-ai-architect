@@ -116,7 +116,26 @@ try{
       const desktop=viewport.width>=1100,tablet=viewport.width>=700&&!desktop;
       if(d.desktopToc!==desktop||d.mobileToc===desktop||d.layoutCols!==(desktop?2:1)||d.heroCols!==(desktop||tablet?2:1)||d.chapterCols!==(desktop?2:1)||d.galleryCols!==(desktop?3:tablet?2:1)||d.chapters<3||!d.research||!d.sourcesClosed||!d.heading)row.movementIssues.push({id,...d});
     }
-    report.layout.push(row);
+
+    await page.locator('nav [data-network-nav]').click();
+    await page.waitForSelector('#relationships:not([hidden]) .network-svg');
+    await inspect('人物關係圖','#relationships');
+    row.networkIssues=[];
+    await page.locator('[data-network-group="all"]').click();
+    row.networkNodes=await page.locator('#relationships .network-node').count();
+    row.networkEdges=await page.locator('#relationships .network-relation').count();
+    if(row.networkNodes!==109||row.networkEdges!==117)row.networkIssues.push('network counts');
+    await page.locator('[data-network-labels]').click();
+    if(!await page.locator('#relationships .network-edge-label').count())row.networkIssues.push('edge labels');
+    await page.locator('[data-network-kind="education"]').click();
+    if(await page.locator('#relationships .network-relation').count()!==31)row.networkIssues.push('education filter');
+    await page.locator('[data-network-kind="all"]').click();
+    await page.locator('.network-people [data-network-person="2089"]').click();
+    if(await page.locator('#relationships .network-node').count()>=109||!await page.locator('#relationships .network-main h3').textContent().then(x=>x.includes('畢沙羅')))row.networkIssues.push('focus');
+    if(await page.locator('#relationships .network-topics [data-article]').count()!==11)row.networkIssues.push('topics');
+    await page.locator('nav [data-index-return]').click();
+    await page.waitForSelector('#gallery:not([hidden]) [data-artist]');
+        report.layout.push(row);
     await page.close();
   }
   // External URLs are checked separately; browser UI can still show fallback if an origin denies requests.
@@ -131,4 +150,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==23||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==91||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.checkedViewingTools!==57||x.viewingIssues?.length||x.statusIssues?.length)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==25||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==97||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.checkedViewingTools!==57||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
