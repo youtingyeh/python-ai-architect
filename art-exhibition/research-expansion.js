@@ -1,4 +1,4 @@
-/* 2026-12-12 r3：新增奧賽館對照作品，保留先前研究。 */
+/* 2026-12-12 r2：館藏查證與形式比較；卡耶博特圖像修復。 */
 window.RESEARCH_EXPANSION = {
   "works": [
     {
@@ -39,11 +39,15 @@ window.RESEARCH_EXPANSION = {
       "year": "1877",
       "museum": "芝加哥藝術博物館",
       "url": "https://archive.artic.edu/500ways/artwork/20684",
-      "photo": "https://archive.artic.edu/500ways/images/215300_3365286.jpg",
-      "imageSource": "芝加哥藝術博物館（原圖連線待核）",
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Gustave_Caillebotte_-_Paris_Street%2C_Rainy_Day_-_1964.336_-_Art_Institute_of_Chicago.jpg/960px-Gustave_Caillebotte_-_Paris_Street%2C_Rainy_Day_-_1964.336_-_Art_Institute_of_Chicago.jpg",
+      "imageSource": "芝加哥藝術博物館原圖／Wikimedia Commons（CC0）",
       "external": true,
       "style": "創作歷程參照",
-      "theme": "延伸研究"
+      "theme": "延伸研究",
+      "backupSource": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street,_Rainy_Day_-_1964.336_-_Art_Institute_of_Chicago.jpg",
+      "backupLicense": "CC0 1.0",
+      "verified": "2026-12-12",
+      "relation": "街道消失點與近乎等身的前景人物形成沉浸視角；與畢沙羅高視點大道系列對比，城市空間的觀看位置不同。"
     },
     {
       "id": "met-manet-monet-family",
