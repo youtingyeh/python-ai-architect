@@ -352,6 +352,22 @@ window.ARTIST_RELATIONSHIPS={
       "1937年後",
       "兩人均為美國抽象藝術家協會成員，不據此推定師生或好友。",
       "https://www.guggenheim.org/artwork/artist/ad-reinhardt"
+    ],
+    [
+      "2144",
+      "2151",
+      "藝術影響",
+      "1923",
+      "唐吉看到德・基里科畫作後決定投入繪畫；其自學背景不應被誤稱為直接師承。",
+      "https://www.museothyssen.org/en/collection/artists/tanguy-yves"
+    ],
+    [
+      "2097",
+      "2101",
+      "正式師生",
+      "1885年後",
+      "據畫廊引用2001年藝術家研究，范戈德在紐約藝術學生聯盟師從蔡斯與Charles Yardley Turner；此條依次級研究，待原始校籍補核。",
+      "https://www.questroyalfineart.com/artist/luther-emerson-van-gorder/"
     ]
   ],
   "outside": {
@@ -603,6 +619,14 @@ window.ARTIST_RELATIONSHIPS={
         "巴爾科姆・格林 Balcomb Greene",
         "共同參與美國抽象藝術家協會及藝術家權益工作。",
         "https://americanart.si.edu/artist/gertrude-greene-1931"
+      ]
+    ],
+    "crawford": [
+      [
+        "正式老師",
+        "休・布雷肯里奇 Hugh Breckenridge",
+        "賓州美術學院的主要老師，啟發其現代主義與抽象探索。",
+        "https://collection.mmfa.org/artist-maker/info/32?sort=3"
       ]
     ]
   },
