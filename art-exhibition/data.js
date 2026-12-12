@@ -1680,3 +1680,23 @@ window.EXTENDED_ART=window.EXTENDED_ART.concat([
     "external": true
   }
 ]);
+
+window.EXTENDED_ART=window.EXTENDED_ART.concat([
+  {
+    "id": "chase-kimono",
+    "artist": "威廉・梅里特・蔡斯 William Merritt Chase",
+    "title": "穿日本服裝的女子：和服",
+    "en": "A Girl in Japanese Gown. The Kimono",
+    "year": "約1887（依館方）",
+    "museum": "提森－波涅米薩國立美術館",
+    "url": "https://www.museothyssen.org/en/collection/artists/chase-william-merritt/girl-japanese-gown-kimono",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/William_Merritt_Chase_-_The_Kimono.jpg?width=1000",
+    "backupSource": "https://commons.wikimedia.org/wiki/File:William_Merritt_Chase_-_The_Kimono.jpg",
+    "imageSource": "Wikimedia Commons（作品圖像；館方館藏號501）",
+    "look": "坐姿女子穿著和服，竹椅、屏風、散落的版畫與深色背景構成室內空間。",
+    "relation": "提森館方明確將此作與惠斯勒的日本趣味繪畫相連；館方導覽定年約1887，部分舊圖像資料定年約1895。",
+    "style": "美國印象派與日本主義",
+    "theme": "形式與技法",
+    "external": true
+  }
+]);
