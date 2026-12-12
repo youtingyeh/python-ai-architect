@@ -111,7 +111,10 @@
 #compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(p:nth-child(2)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.7rem}
 #compare .compare-study-layout:not([data-count="1"]) .compare-study-text p{margin:0}
 #compare .compare-study-layout:not([data-count="1"]) .compare-study-text p:last-child:nth-child(odd){grid-column:1/-1}
-#compare .article-sources{columns:2;column-gap:2rem}
+/* Keep the divider centered in the existing desktop text-column gap. */
+#compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(p:nth-child(2))>p:nth-child(even){position:relative;align-self:stretch}
+#compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(p:nth-child(2))>p:nth-child(even)::before{content:"";position:absolute;left:-.85rem;top:0;bottom:0;width:1px;background:var(--line);pointer-events:none}
+#compare .article-sources{columns:2;column-gap:2rem;column-rule:1px solid var(--line)}
 #compare .article-sources h4{column-span:all}
 #compare .article-sources a{break-inside:avoid}
 }
