@@ -997,14 +997,17 @@ window.EXTENDED_ART = [
     "year": "1890–1891",
     "museum": "芝加哥藝術博物館",
     "url": "https://publications.artic.edu/node/135599",
-    "photo": "",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/6/68/Claude_Monet_-_Stacks_of_Wheat_(End_of_Summer)_-_1985.1103_-_Art_Institute_of_Chicago.jpg",
     "look": "固定相似題材、改變時段與季節，研究光色。",
     "relation": "與雪景夕照版本比較，並注意館方技術研究所見的修改痕跡。",
     "question": "打開館方研究圖像，比較麥堆影子與天空的冷暖。",
     "style": "展外延伸名作",
     "theme": "延伸研究",
-    "imageSource": "芝加哥藝術博物館",
-    "external": true
+    "imageSource": "芝加哥藝術博物館原作／Wikimedia Commons 公開領域重製",
+    "external": true,
+    "backupPhoto": "https://upload.wikimedia.org/wikipedia/commons/6/68/Claude_Monet_-_Stacks_of_Wheat_(End_of_Summer)_-_1985.1103_-_Art_Institute_of_Chicago.jpg",
+    "backupLicense": "Public Domain Mark 1.0",
+    "backupSource": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Stacks_of_Wheat_(End_of_Summer)_-_1985.1103_-_Art_Institute_of_Chicago.jpg"
   },
   {
     "id": "monet-snow",
@@ -1014,14 +1017,17 @@ window.EXTENDED_ART = [
     "year": "1890–1891",
     "museum": "芝加哥藝術博物館",
     "url": "https://publications.artic.edu/node/135603",
-    "photo": "",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/4/40/Claude_Monet_-_Stacks_of_Wheat_(Sunset%2C_Snow_Effect)_-_1922.431_-_Art_Institute_of_Chicago.jpg",
     "look": "雪面與夕照形成相互依存的暖冷色彩。",
     "relation": "與夏末版本對照：相似幾何不意味相同視覺知覺。",
     "question": "找出雪的非白色筆觸。",
     "style": "展外延伸名作",
     "theme": "延伸研究",
-    "imageSource": "芝加哥藝術博物館",
-    "external": true
+    "imageSource": "芝加哥藝術博物館原作／Wikimedia Commons 公開領域重製",
+    "external": true,
+    "backupPhoto": "https://upload.wikimedia.org/wikipedia/commons/4/40/Claude_Monet_-_Stacks_of_Wheat_(Sunset%2C_Snow_Effect)_-_1922.431_-_Art_Institute_of_Chicago.jpg",
+    "backupLicense": "Public Domain Mark 1.0",
+    "backupSource": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Stacks_of_Wheat_(Sunset%2C_Snow_Effect)_-_1922.431_-_Art_Institute_of_Chicago.jpg"
   },
   {
     "id": "matisse-hat",
@@ -1093,19 +1099,19 @@ window.EXTENDED_ART = [
   },
   {
     "id": "matisse-pool",
-    "title": "游泳池",
+    "title": "游泳池（館方展示局部）",
     "en": "The Swimming Pool",
     "artist": "馬諦斯 Henri Matisse",
     "year": "1952",
     "museum": "紐約現代藝術博物館",
     "url": "https://www.moma.org/interactives/exhibitions/2014/matisse/the-swimming-pool.html",
-    "photo": "",
+    "photo": "https://www.moma.org/interactives/exhibitions/2014/matisse/img/swimming-pool/the-swimming-pool-03.jpg",
     "look": "以藍色剪紙和白色負空間形成連續的游泳動勢。",
     "relation": "由繪畫輪廓進入剪紙；與格林比較媒材和實際展示空間。",
     "question": "觀察藍色正形與白色負形能否互換主次。",
     "style": "展外延伸名作",
     "theme": "延伸研究",
-    "imageSource": "紐約現代藝術博物館",
+    "imageSource": "MoMA 館方局部展示圖（非完整九面板裝置）",
     "external": true
   }
 ];
