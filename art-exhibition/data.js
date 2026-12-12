@@ -4,32 +4,32 @@ window.ART = [
     "title": "農民休憩",
     "en": "Peasants Resting",
     "artist": "卡米耶・畢沙羅 Camille Pissarro",
-    "year": "1882",
+    "year": "1881",
     "style": "印象派",
     "theme": "光色與日常",
     "look": "林間兩位婦人與孩子融入斑駁光線；細碎色筆使人物與背景共享光色。",
     "relation": "與雷諾瓦比較：畢沙羅更關心農村勞動者和環境的連續性。與1867靜物比較厚塗與分離筆觸。",
     "question": "看裙子與葉片是否共享相似顏色。",
     "lab": "光色",
-    "dimensions": "",
-    "photo": "",
+    "dimensions": "81.3 × 65.4 cm；油彩、畫布",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/38442/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/54780/peasants-resting"
   },
   {
     "id": "2091",
-    "title": "戶外茶桌人物（待核題名）",
-    "en": "Outdoor tea scene (identification pending)",
-    "artist": "待核對",
-    "year": "年代待核",
+    "title": "花園裡（暫譯）",
+    "en": "In the Garden",
+    "artist": "弗雷德里克・弗雷里・弗斯曼 Frederick Frary Fursman",
+    "year": "1909",
     "style": "印象派",
     "theme": "光色與日常",
-    "look": "展場照片中的人物、白桌布與戶外環境形成明暗和色彩關係。未取得展牌，不先指定畫家。",
-    "relation": "與蔡斯的家庭戶外場景對照觀看姿態、構圖與白色的變化。",
-    "question": "下次補拍展牌以確認作者與名稱。",
+    "look": "背向觀者的女子、白衣與桌布反映冷暖光；帽飾、茶具與草地強調戶外日常。以館藏圖像與現場照比對辨識。",
+    "relation": "與蔡斯比較美國印象派的戶外日常，注意白色不等同單一色值。",
+    "question": "觀察衣褶、桌布上的藍灰與暖白，以及陰影。",
     "lab": "",
-    "dimensions": "",
-    "photo": "",
-    "url": ""
+    "dimensions": "81 × 65.4 cm；油彩、畫布",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48134/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55029/in-the-garden"
   },
   {
     "id": "2097",
@@ -44,8 +44,8 @@ window.ART = [
     "question": "觀察白桌布並非單一白色；看人物與庭園如何被光線聯結。",
     "lab": "光色",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32831/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54971/the-open-air-breakfast"
   },
   {
     "id": "2099",
@@ -60,8 +60,8 @@ window.ART = [
     "question": "追蹤地平線與前景筆觸的差異。",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/78009/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54972/near-the-beach-shinnecock"
   },
   {
     "id": "2101",
@@ -77,7 +77,7 @@ window.ART = [
     "lab": "",
     "dimensions": "",
     "photo": "",
-    "url": ""
+    "url": "https://www.si.edu/object/flower-market-paris-painting%3Asiris_ari_53665"
   },
   {
     "id": "2105",
@@ -92,8 +92,8 @@ window.ART = [
     "question": "觀察都市建築是否被光線柔化。",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48138/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55846/along-the-river-front-new-york"
   },
   {
     "id": "2107",
@@ -108,8 +108,8 @@ window.ART = [
     "question": "看海平線、建築及船的幾何比例。",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/47879/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55135/regatta-at-trouville"
   },
   {
     "id": "2108",
@@ -124,24 +124,24 @@ window.ART = [
     "question": "找出濕顏料交融而非清晰輪廓的位置。",
     "lab": "光色",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32839/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54782/road-at-wargemont"
   },
   {
     "id": "2110",
     "title": "萊頓附近的花田",
     "en": "Flower Field Near Leiden",
     "artist": "喬治・希區考克 George Hitchcock",
-    "year": "年代待核",
+    "year": "19世紀末至20世紀初",
     "style": "印象派",
     "theme": "光色與日常",
     "look": "花田色帶與地平線建立節奏，日常農業景觀具有裝飾性。",
     "relation": "與席涅克、蒙德里安比較：色帶仍指向自然，幾何抽象則不必。",
     "question": "觀察色帶面積與遠近感。",
     "lab": "",
-    "dimensions": "",
-    "photo": "",
-    "url": ""
+    "dimensions": "43.5 × 55.4 cm；油彩、畫布",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48166/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55787/flower-field-near-leiden"
   },
   {
     "id": "2112",
@@ -156,8 +156,8 @@ window.ART = [
     "question": "觀察人物是否像嵌入整體圖案的色塊。",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/38436/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54834/the-flying-horses"
   },
   {
     "id": "2115",
@@ -172,8 +172,8 @@ window.ART = [
     "question": "比較自然顏色與畫家選擇的顏色。",
     "lab": "冷暖",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32788/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55062/street-in-tahiti"
   },
   {
     "id": "2117",
@@ -188,8 +188,8 @@ window.ART = [
     "question": "比較海與天的細微明度差異。",
     "lab": "空間",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/59345/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55038"
   },
   {
     "id": "2119",
@@ -204,8 +204,8 @@ window.ART = [
     "question": "先近看，再退遠，注意藍橙與粉綠筆觸。",
     "lab": "分色",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/47869/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54774/entrance-to-the-grand-canal-venice"
   },
   {
     "id": "2124",
@@ -220,8 +220,8 @@ window.ART = [
     "question": "辨認具象殘餘，再觀察色彩的獨立節奏。",
     "lab": "冷暖",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32837/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54786/the-city-of-paris"
   },
   {
     "id": "2127",
@@ -236,8 +236,8 @@ window.ART = [
     "question": "注意頭部、頸部與肩線的比例。",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32826/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54794/paul-guillaume"
   },
   {
     "id": "2128",
@@ -252,8 +252,8 @@ window.ART = [
     "question": "沿著筆觸方向看地面如何起伏。",
     "lab": "筆觸",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32774/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54771/wheat-fields-with-reaper-auvers"
   },
   {
     "id": "2130",
@@ -268,8 +268,8 @@ window.ART = [
     "question": "先遠看水面，再近看筆觸，尋找消失的空間基準。",
     "lab": "空間",
     "dimensions": "200.7 × 213.4 cm；油彩、畫布",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32883/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54776/water-lilies"
   },
   {
     "id": "2132",
@@ -284,8 +284,8 @@ window.ART = [
     "question": "注意人物與背景圖案是否具有同等視覺重量。",
     "lab": "色面",
     "dimensions": "81.3 × 64.8 cm；油彩、畫布",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32459/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54789/dancer-resting"
   },
   {
     "id": "2135",
@@ -300,8 +300,8 @@ window.ART = [
     "question": "看筆觸如何順著或跨越物體結構。",
     "lab": "筆觸",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32847/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54768/avenue-at-chantilly"
   },
   {
     "id": "2138",
@@ -316,8 +316,8 @@ window.ART = [
     "question": "辨認帽子、臉部和肩部殘餘。",
     "lab": "視角",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32385/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/50945/woman-in-a-black-hat"
   },
   {
     "id": "2139",
@@ -333,7 +333,7 @@ window.ART = [
     "lab": "",
     "dimensions": "",
     "photo": "",
-    "url": ""
+    "url": "https://emuseum.toledomuseum.org/objects/54785/the-trapeze"
   },
   {
     "id": "2141",
@@ -348,8 +348,8 @@ window.ART = [
     "question": "觀察牆面與人物輪廓如何互相融合。",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32899/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/58425/the-clarac-gallery"
   },
   {
     "id": "2144",
@@ -364,8 +364,8 @@ window.ART = [
     "question": "問自己：胸像是否像另一個自我？",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32409/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54823/selfportrait"
   },
   {
     "id": "2147",
@@ -380,8 +380,8 @@ window.ART = [
     "question": "看垂直與斜線如何使畫面具有都市速度感。",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48040/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/58454/esquisse-pour-la-ville-sketch-for-the-city"
   },
   {
     "id": "2149",
@@ -396,8 +396,8 @@ window.ART = [
     "question": "觀察形體像建築又像符號的地方。",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48037/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55871/villas-for-marionettes-villen-fur-marionetten"
   },
   {
     "id": "2151",
@@ -412,8 +412,8 @@ window.ART = [
     "question": "注意陰影、地平線和物體尺度如何引發不確定感。",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48352/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54815/passage-of-a-smile"
   },
   {
     "id": "2152",
@@ -428,8 +428,8 @@ window.ART = [
     "question": "觀察遠近和尺度提示。",
     "lab": "",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48039/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55873/pierre-premiere"
   },
   {
     "id": "2154",
@@ -444,8 +444,8 @@ window.ART = [
     "question": "區分顏料滲染邊緣與傳統厚塗。",
     "lab": "滲染",
     "dimensions": "112.2 × 162.9 cm；油彩、畫布",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/69807/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55777/blue-jay"
   },
   {
     "id": "2156",
@@ -460,8 +460,8 @@ window.ART = [
     "question": "找被覆蓋又隱約出現的線條。",
     "lab": "迭代",
     "dimensions": "236.2 × 205.7 cm",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/80631/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/75805/ocean-park-32"
   },
   {
     "id": "2157",
@@ -476,8 +476,8 @@ window.ART = [
     "question": "靠近找各層色彩如何在深色中顯露。",
     "lab": "疊色",
     "dimensions": "264.8 × 241.3 cm；Magna壓克力樹脂、畫布",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32493/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/59399/dalet-tet"
   },
   {
     "id": "2161",
@@ -492,8 +492,8 @@ window.ART = [
     "question": "看紅、橙、紫、綠色面與背景的相對位置感。",
     "lab": "冷暖",
     "dimensions": "186.7 × 156.2 cm；油彩、畫布（展牌）",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/37379/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54799/night-spell"
   },
   {
     "id": "2162",
@@ -508,8 +508,8 @@ window.ART = [
     "question": "辨認圖像，再問相鄰圖像是否一定有敘事因果。",
     "lab": "拼貼",
     "dimensions": "175.9 × 124.5 cm；油彩、絹印墨",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48406/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54803/round-sum"
   },
   {
     "id": "2164",
@@ -524,8 +524,8 @@ window.ART = [
     "question": "注意黑線像分隔玻璃色塊般的效果。",
     "lab": "色面",
     "dimensions": "173 × 127 cm；油彩、畫布",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/74131/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/81572/harvester"
   },
   {
     "id": "2166",
@@ -540,8 +540,8 @@ window.ART = [
     "question": "看天空是否也具有形體和空間結構。",
     "lab": "空間",
     "dimensions": "50.8 × 88.6 cm；油彩、畫布",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/79680/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55773/baltic-a-recollection"
   },
   {
     "id": "2168",
@@ -556,8 +556,8 @@ window.ART = [
     "question": "看瓶與杯之間的負空間，再看黃色如何改變視覺重量。",
     "lab": "間距",
     "dimensions": "43.2 × 47 cm；油彩、畫布",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/47875/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54816/still-life-with-a-bottle"
   },
   {
     "id": "2170",
@@ -572,7 +572,7 @@ window.ART = [
     "question": "斜看表面，區別被描繪物體和顏料的實際質感。",
     "lab": "肌理",
     "dimensions": "81 × 99.7 cm；油彩、畫布（展牌）",
-    "photo": "",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32810/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/55333/still-life"
   },
   {
@@ -588,8 +588,8 @@ window.ART = [
     "question": "比較壺口、壺身、魚盤與桌面的觀看角度。",
     "lab": "視角",
     "dimensions": "60 × 73 cm；油彩、畫布",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/61284/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54795/still-life-with-fish"
   },
   {
     "id": "2174",
@@ -604,8 +604,8 @@ window.ART = [
     "question": "退遠看整體節奏，靠近觀察筆觸邊緣。",
     "lab": "低對比",
     "dimensions": "202.9 × 86.4 cm；油彩、畫布",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/33282/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54801/number-1-1951"
   },
   {
     "id": "sheeler",
@@ -620,7 +620,7 @@ window.ART = [
     "question": "找出建築殘餘與色彩自主的交界。",
     "lab": "色面",
     "dimensions": "38.3 × 58.4 cm；油彩、畫布",
-    "photo": "",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48371/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/54827/variations-in-red"
   },
   {
@@ -636,7 +636,7 @@ window.ART = [
     "question": "找形似山的符號與R、U的對角呼應。",
     "lab": "拼貼",
     "dimensions": "71.1 × 91.4 cm；油彩、畫布",
-    "photo": "",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/37407/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/55760/mountain-bird-maru"
   },
   {
@@ -652,7 +652,7 @@ window.ART = [
     "question": "追蹤冷暖對比，不將藝術類比當作聲光頻率的物理對應。",
     "lab": "冷暖",
     "dimensions": "91.6 × 71.3 cm；油彩、畫布",
-    "photo": "",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48419/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/55958/synchromy-bluegreen"
   },
   {
@@ -668,8 +668,8 @@ window.ART = [
     "question": "比較線條、淡色面與表面細節。",
     "lab": "肌理",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/79481/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/54813/ides-of-march"
   },
   {
     "id": "2191",
@@ -684,8 +684,8 @@ window.ART = [
     "question": "看重疊區域是否暗示透明與前後位置。",
     "lab": "疊色",
     "dimensions": "",
-    "photo": "",
-    "url": ""
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/74903/preview?download=",
+    "url": "https://emuseum.toledomuseum.org/objects/55872"
   },
   {
     "id": "2192",
@@ -700,7 +700,7 @@ window.ART = [
     "question": "比較兩層淺色在暖色旁的冷暖與明度。",
     "lab": "同時對比",
     "dimensions": "92.7 × 92.7 cm；油彩、美森耐板",
-    "photo": "",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/42720/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/54798/homage-to-the-square--white-setting"
   },
   {
@@ -716,7 +716,7 @@ window.ART = [
     "question": "比較習作與正式作品的色彩、位置和形狀改動。",
     "lab": "平衡",
     "dimensions": "76.2 × 101.6 cm；油彩、畫布",
-    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48436/full?download=",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/48436/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/59858/untitled"
   },
   {
@@ -732,7 +732,7 @@ window.ART = [
     "question": "比較大面積白灰與小面積強色；注意線條端點。",
     "lab": "平衡",
     "dimensions": "41.9 × 48.6 cm；油彩、畫布",
-    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32432/full?download=",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32432/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/54824/composition-with-red-blue-yellow-black-and-gray"
   },
   {
@@ -748,7 +748,7 @@ window.ART = [
     "question": "由正面移到側面，尋找紅色邊緣與實際陰影。",
     "lab": "浮雕",
     "dimensions": "121.9 × 81.3 cm；油彩、木板",
-    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32481/full?download=",
+    "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32481/preview?download=",
     "url": "https://emuseum.toledomuseum.org/objects/59860/composition"
   },
   {
@@ -759,9 +759,9 @@ window.ART = [
     "year": "1947",
     "style": "構成主義",
     "theme": "幾何與媒材",
-    "look": "現場補拍原作：粗糙的橫向帶狀背景、青綠與藍色斜四邊形、粉紅色平面、黃色折線、三組深色矩形及其白色網格形成多層空間。部分色塊可見布紋與交叉肌理，白線穿越深色及底層。",
-    "relation": "與莫霍利・納吉比較透明與幾何；與格林比較真實厚度；與霍夫曼比較視覺推拉。曾參與設計實驗室，重視材料本身。",
-    "question": "先找三個深色矩形及白線，再看黃色折線如何串連色面；側看粗糙和光滑區域。",
+    "look": "橫向帶狀的粗糙米灰褐色底層上，青綠、藍與珊瑚粉斜四邊形交錯，黃色折線串連前後空間。三組黑色矩形模組內有細白色網格與小方點，彷彿技術製圖；紅、橙細長方形與白線疊合。展牌說明畫家重視媒材；照片可見實際顏料肌理和視覺上的平面層疊，但不能由此量得厚度。",
+    "relation": "與莫霍利・納吉《Am2》比較透明幾何與構成；與格林《構圖》比較顏料肌理和真正的木浮雕；與霍夫曼比較色彩推拉。這是形式比較，不代表三者存在直接師承。",
+    "question": "尋找三個黑色網格模組、斜向色面、黃折線及水平粗糙背景；分辨真實表面起伏與色塊所造成的深度錯覺。",
     "lab": "肌理",
     "dimensions": "76.5 × 101.9 cm；油彩、畫布",
     "photo": "",
