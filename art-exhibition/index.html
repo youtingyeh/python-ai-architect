@@ -108,13 +108,13 @@
 #compare .comparison-thumbs[data-count="3"],#compare .comparison-thumbs[data-count="5"],#compare .comparison-thumbs[data-count="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 #compare .comparison-thumbs[data-count="3"] .image-shell,#compare .comparison-thumbs[data-count="5"] .image-shell,#compare .comparison-thumbs[data-count="6"] .image-shell{height:clamp(190px,20vw,300px)}
 #compare .comparison-thumbs[data-count="3"] figure>.placeholder,#compare .comparison-thumbs[data-count="5"] figure>.placeholder,#compare .comparison-thumbs[data-count="6"] figure>.placeholder{height:clamp(190px,20vw,300px)}
-#compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(p:nth-child(2)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.7rem}
-#compare .compare-study-layout:not([data-count="1"]) .compare-study-text p{margin:0}
-#compare .compare-study-layout:not([data-count="1"]) .compare-study-text p:last-child:nth-child(odd){grid-column:1/-1}
-/* Keep the divider centered in the existing desktop text-column gap. */
-#compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(p:nth-child(2))>p:nth-child(even){position:relative;align-self:stretch}
-#compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(p:nth-child(2))>p:nth-child(even)::before{content:"";position:absolute;left:-.85rem;top:0;bottom:0;width:1px;background:var(--line);pointer-events:none}
-#compare .article-sources{columns:2;column-gap:2rem;column-rule:1px solid var(--line)}
+/* Desktop comparison: paired paragraphs with a real border, followed by full-width closing text. */
+#compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(>p:nth-child(2)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem 0;align-items:stretch}
+#compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(>p:nth-child(2))>p{margin:0;max-width:none;min-width:0}
+#compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(>p:nth-child(2))>p:nth-child(odd){padding-right:1.15rem}
+#compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(>p:nth-child(2))>p:nth-child(even){border-left:2px solid #aaa69a;padding-left:1.15rem}
+#compare .compare-study-layout:not([data-count="1"]) .compare-study-text:has(>p:nth-child(2))>p:last-child:nth-child(odd){grid-column:1/-1;max-width:none;padding:1rem 0 0;border-top:1px solid #c6c2b6}
+#compare .article-sources{columns:2;column-gap:2rem;column-rule:1px solid #aaa69a}
 #compare .article-sources h4{column-span:all}
 #compare .article-sources a{break-inside:avoid}
 }
