@@ -136,3 +136,9 @@
 - 403 修正：卡耶博特《巴黎街道：雨天》改用館方原圖的 CC0 Wikimedia Commons 版本，來源 https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street,_Rainy_Day_-_1964.336_-_Art_Institute_of_Chicago.jpg ，已直接開啟 960px 圖像；commit f9ce93d396714a732d50097ef456ac80436073bf。
 - r3 介面：commit ae182ad29dd1c9843f29716489866e62c85e70ca，保留館方快取優先、館方 preview 後先嘗試已知備援／本機照片，再嘗試 full；比較圖延遲載入，減少對館方連續重複請求。inline JS 語法檢查通過；r3 完整瀏覽器回歸測試尚未取得結果。部署及 iOS 真機仍待核。
 - 本輪尚未完成 32 位藝術家的展外作品研究、所有既有圖像的權利與實際載入確認。後續先處理限流／授權備援，再依上列待辦繼續補文。
+
+## 快取機制與第二次 QA（2026-12-12）
+
+- 更正：image-cache.js 原本並非部署缺檔，而是 cache_images.py 在 GitHub Pages 建置時生成。新增來源目錄空映射供本機開發（c73320d），並在 r5 恢復載入（80c1a4d）；部署生成檔將覆蓋空映射，保留既有快取優先策略。
+- 第二次 Chromium QA https://github.com/youtingyeh/python-ai-architect/actions/runs/48969023756 ：四種寬度 390、430、768、1440 各 53 個藝術家與 18 篇文章均無溢出或缺少頁面；外部圖像 URL 有 64 筆 HTTP 429、1 筆 HTTP 403。整體未通過。此結果對應 commit 5c114e0，不代表 r5 已驗收。正式部署與 Safari 真機仍未確認。
+- 目前已提交 r5 快取修正；若後續有並行提交，以 main HEAD 為準，勿以本文版本號覆蓋更新。
