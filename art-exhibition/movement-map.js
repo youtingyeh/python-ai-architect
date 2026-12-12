@@ -1,4 +1,4 @@
-/* r14：年代定位使用代表性起點，不等於精確存續期；實線=歷史發展路徑，虛線=跨流派影響或交集。 */
+/* r15：每條關係線的第六欄為短標籤，前五欄與原史料相同。 */
 window.MOVEMENT_MAP={
   "nodes": [
     [
@@ -116,140 +116,160 @@ window.MOVEMENT_MAP={
       "impressionism",
       "solid",
       "現代題材與戶外風景的歷史前史；不是團體直接改名。",
-      "https://www.metmuseum.org/it/essays/impressionism-art-and-modernity"
+      "https://www.metmuseum.org/it/essays/impressionism-art-and-modernity",
+      "現代日常與外光"
     ],
     [
       "impressionism",
       "neo",
       "solid",
       "1886最後一次印象派聯展中秀拉、席涅克等人的分色實驗形成新分支。",
-      "https://archive.artic.edu/seurat/seurat_overview.html"
+      "https://archive.artic.edu/seurat/seurat_overview.html",
+      "光色分離"
     ],
     [
       "impressionism",
       "postimp",
       "solid",
       "後印象派是對多種不同後續道路的後設概括，非單一團體。",
-      "https://www.metmuseum.org/pt/essays/post-impressionism"
+      "https://www.metmuseum.org/pt/essays/post-impressionism",
+      "結構與主觀色彩"
     ],
     [
       "impressionism",
       "american",
       "dash",
       "巴黎留學、展覽與藝術教育促進跨大西洋傳播。",
-      "https://www.metmuseum.org/exhibitions/listings/2006/americans-in-paris"
+      "https://www.metmuseum.org/exhibitions/listings/2006/americans-in-paris",
+      "外光技法傳播"
     ],
     [
       "postimp",
       "nabis",
       "solid",
       "高更的綜合主義經塞呂西耶傳入那比派；非全體後印象派共同創立。",
-      "https://www.metmuseum.org/es/essays/the-nabis-and-decorative-painting"
+      "https://www.metmuseum.org/es/essays/the-nabis-and-decorative-painting",
+      "高更的裝飾平面"
     ],
     [
       "postimp",
       "cubism",
       "solid",
       "塞尚的建構性色彩及形體研究成為立體主義的重要前史。",
-      "https://www.metmuseum.org/essays/paul-cezanne-1839-1906"
+      "https://www.metmuseum.org/essays/paul-cezanne-1839-1906",
+      "塞尚的形體建構"
     ],
     [
       "postimp",
       "fauve",
       "dash",
       "梵谷、高更、塞尚各自的色彩與結構方法啟發野獸派。",
-      "https://www.metmuseum.org/pt/essays/post-impressionism"
+      "https://www.metmuseum.org/pt/essays/post-impressionism",
+      "色彩自主"
     ],
     [
       "postimp",
       "expression",
       "dash",
       "梵谷與高更的表現性色彩影響德國表現主義畫家。",
-      "https://www.metmuseum.org/pt/essays/post-impressionism"
+      "https://www.metmuseum.org/pt/essays/post-impressionism",
+      "表現性色彩"
     ],
     [
       "neo",
       "fauve",
       "dash",
       "席涅克與克羅斯的分色研究經馬諦斯1904年交流傳入野獸派。",
-      "https://www.metmuseum.org/pt/essays/post-impressionism"
+      "https://www.metmuseum.org/pt/essays/post-impressionism",
+      "分色技法啟發"
     ],
     [
       "neo",
       "colorabstract",
       "dash",
       "相鄰色的對比研究後續延伸至德勞內等藝術家，非單一直接師承。",
-      "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/presentation/neo-impressionism-seurat-paul-klee"
+      "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/presentation/neo-impressionism-seurat-paul-klee",
+      "相鄰色對比"
     ],
     [
       "fauve",
       "cubism",
       "dash",
       "布拉克由早期野獸派探索轉向塞尚式幾何及立體主義。",
-      "https://www.metmuseum.org/it/essays/cubism"
+      "https://www.metmuseum.org/it/essays/cubism",
+      "布拉克轉向分面"
     ],
     [
       "cubism",
       "colorabstract",
       "solid",
       "德勞內由分面探索走向色彩抽象；色彩交響主義是同時期相鄰但不同的美國路徑。",
-      "https://www.metmuseum.org/it/essays/cubism"
+      "https://www.metmuseum.org/it/essays/cubism",
+      "分面轉向色彩"
     ],
     [
       "cubism",
       "geometric",
       "dash",
       "蒙德里安由巴黎立體主義經驗發展新造型主義。",
-      "https://www.moma.org/collection/terms/de-stijl"
+      "https://www.moma.org/collection/terms/de-stijl",
+      "幾何形體簡化"
     ],
     [
       "cubism",
       "precision",
       "dash",
       "美國精確主義吸收立體主義形體簡化，不是其正式分支。",
-      "https://www.metmuseum.org/essays/precisionism"
+      "https://www.metmuseum.org/essays/precisionism",
+      "工業形體簡化"
     ],
     [
       "ashcan",
       "eight",
       "dash",
       "1908八人聯展與垃圾桶畫派有五位核心畫家交集；虛線在此表示展覽交集，非師承。",
-      "https://www.aaa.si.edu/collections/items/detail/exhibition-paintings-arthur-b-davies-william-j-glackens-robert-henri-ernest-lawson-george-luks-maurice-b-prendergast-everett-shinn-john-sloan-6211"
+      "https://www.aaa.si.edu/collections/items/detail/exhibition-paintings-arthur-b-davies-william-j-glackens-robert-henri-ernest-lawson-george-luks-maurice-b-prendergast-everett-shinn-john-sloan-6211",
+      "五位畫家交集"
     ],
     [
       "american",
       "eight",
       "dash",
       "普倫德加斯特與勞森代表聯展中非核心都市寫實的路徑。",
-      "https://www.aaa.si.edu/collections/items/detail/exhibition-paintings-arthur-b-davies-william-j-glackens-robert-henri-ernest-lawson-george-luks-maurice-b-prendergast-everett-shinn-john-sloan-6211"
+      "https://www.aaa.si.edu/collections/items/detail/exhibition-paintings-arthur-b-davies-william-j-glackens-robert-henri-ernest-lawson-george-luks-maurice-b-prendergast-everett-shinn-john-sloan-6211",
+      "聯展成員交集"
     ],
     [
       "geometric",
       "bauhaus",
       "dash",
       "風格派與包浩斯的設計、幾何觀念有交流，兩者是不同組織。",
-      "https://www.moma.org/collection/terms/bauhaus"
+      "https://www.moma.org/collection/terms/bauhaus",
+      "幾何設計交流"
     ],
     [
       "bauhaus",
       "abex",
       "dash",
       "移民教育網絡（亞伯斯、黑山學院等）與戰後藝術交會，並非抽象表現主義唯一來源。",
-      "https://www.moma.org/collection/works/75300"
+      "https://www.moma.org/collection/works/75300",
+      "移民教育網絡"
     ],
     [
       "surreal",
       "abex",
       "dash",
       "超現實主義的自動性與無意識探索是戰後抽象表現主義的來源之一。",
-      "https://www.moma.org/collection/terms/abstract-expressionism"
+      "https://www.moma.org/collection/terms/abstract-expressionism",
+      "自動性與無意識"
     ],
     [
       "abex",
       "field",
       "solid",
       "戰後抽象中重視大面積色彩的路徑，與手勢抽象並行；分類有交疊。",
-      "https://www.moma.org/collection/terms/color-field-painting"
+      "https://www.moma.org/collection/terms/color-field-painting",
+      "大面積色彩"
     ]
   ]
 };
