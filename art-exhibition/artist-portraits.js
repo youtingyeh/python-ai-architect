@@ -116,5 +116,29 @@ window.ARTIST_PORTRAITS={
       "note": "本展原作；與古典胸像並置使自我身分與藝術史傳統相互對照。下方作品研究已完整分析，不另重複。",
       "inExhibition": true
     }
+  ],
+  "詹姆斯・麥克尼爾・惠斯勒 James McNeill Whistler": [
+    {
+      "title": "金與棕：自畫像",
+      "author": "詹姆斯・麥克尼爾・惠斯勒",
+      "year": "約1896–98",
+      "museum": "美國國家藝廊",
+      "url": "https://www.nga.gov/artworks/45879-gold-and-brown-self-portrait",
+      "photo": "https://api.nga.gov/iiif/1cda4bcd-a63a-4a4c-bbac-28e2452ffd00/full/!800,800/0/default.jpg",
+      "note": "外套與背景共享低反差深棕色，臉和手成為有限亮區。與本展海景比較，色調的連續性同樣優先於清晰物件輪廓。",
+      "inExhibition": false
+    }
+  ],
+  "愛德華・維亞爾 Édouard Vuillard": [
+    {
+      "title": "二十一歲自畫像",
+      "author": "愛德華・維亞爾",
+      "year": "1889",
+      "museum": "美國國家藝廊",
+      "url": "https://www.nga.gov/artworks/93000-self-portrait-aged-21",
+      "photo": "https://api.nga.gov/iiif/f28d0f65-c4cd-4101-8a0e-6690bbbd3996/full/!800,800/0/default.jpg",
+      "note": "面孔以側光、陰影及可見筆觸建立體積。與1922年展廳畫相比，早期肖像重心集中於臉部，後期室內則把注意力分散至裝飾和物件。",
+      "inExhibition": false
+    }
   ]
 };
