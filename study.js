@@ -154,7 +154,7 @@ function termify(html,used){
       if(p.startsWith('</')){stack.pop();continue;}
       if(/^<(br|img|hr|input)\b/.test(p)||p.endsWith('/>'))continue;
       const parentSkip=stack.length?stack[stack.length-1]:false;
-      stack.push(parentSkip||/^<(pre|code|strong|a|sub|sup)\b/.test(p)||/class="(math|term|m|prose-code)/.test(p));
+      stack.push(parentSkip||/^<(pre|code|strong|a|sub|sup|svg|button|script|style|textarea)\b/.test(p)||/class="(math|term|m|prose-code)/.test(p));
       continue;
     }
     const skip=stack.length?stack[stack.length-1]:false;

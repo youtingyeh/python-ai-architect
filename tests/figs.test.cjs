@@ -29,6 +29,22 @@ test('opening a lesson renders its figures and no raw markers',()=>{
     assert.ok(!html.includes('[[fig:'),hash+' leaked marker');
   }
 });
+test('glossary underlines never break SVG figures (every figure renders all its labels inside the SVG)',()=>{
+  const {parseHTML}=require('linkedom');
+  const w=load(),pages=[];
+  for(const l of w.STUDY)for(const [,body] of l.sections)for(const m of body.matchAll(/\[\[fig:([a-z0-9-]+)\]\]/g))pages.push([l.id,m[1]]);
+  for(const [id,fig] of pages){
+    const {window}=parseHTML(fs.readFileSync('study.html','utf8'));
+    for(const x of ['stage','search'])Object.defineProperty(window.document.querySelector('#'+x),'value',{value:'',writable:true});
+    const ctx={window,document:window.document,location:{hash:'#'+id},localStorage:{getItem:()=>null,setItem(){}},Blob,URL,setTimeout,confirm:()=>true};
+    vm.createContext(ctx);
+    for(const n of ['study-data.js','glossary.js','figs.js','study.js'])vm.runInContext(fs.readFileSync(n,'utf8'),ctx);
+    const svg=ctx.window.FIGS[fig].svg,lesson=window.document.querySelector('#lesson');
+    assert.equal(lesson.querySelectorAll('figure svg .term, figure svg span').length,0,id+' '+fig+': HTML span inserted inside SVG');
+    const want=(svg.match(/<text\b/g)||[]).length,got=[...lesson.querySelectorAll('figure svg')].reduce((n,s)=>n+s.querySelectorAll('text').length,0);
+    assert.ok(got>=want,id+' '+fig+': expected '+want+' SVG labels, got '+got);
+  }
+});
 test('every [[demo:name]] exists in demos.js and renders on its lesson page',()=>{
   const {parseHTML}=require('linkedom');
   const w=load(),ctx0={window:{}};vm.createContext(ctx0);
