@@ -152,5 +152,17 @@ window.ARTIST_PORTRAITS={
       "note": "館藏照片收錄於Félix Potin人物收藏系列，畫家身著正式服裝及勳飾。與他筆下赤腳農婦的莊重構圖並讀，可以區分十九世紀藝術家自身的公共地位與他所塑造的勞動者形象；照片不證明畫家的創作意圖。",
       "inExhibition": false
     }
+  ],
+  "克勞德・莫內 Claude Monet": [
+    {
+      "title": "阿讓特伊花園中的莫內一家",
+      "author": "愛德華・馬內",
+      "year": "1874",
+      "museum": "大都會藝術博物館",
+      "url": "https://www.metmuseum.org/art/collection/search/436965",
+      "photo": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/436965/2172239/main-image",
+      "note": "左方正在照料花草的人是莫內。館方記載馬內畫這幅畫時，莫內也在畫馬內，雷諾瓦隨後加入作畫。這是三位畫家實際交流的證據。從這件庭園群像到本展晚期睡蓮，可見莫內如何將日常園藝環境變成長期光色研究對象。",
+      "inExhibition": false
+    }
   ]
 };
