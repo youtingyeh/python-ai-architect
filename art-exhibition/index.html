@@ -221,7 +221,7 @@
 #movementArticle .movement-reader-main{padding:0}
 #movementArticle .movement-research-study h4{font-size:1.2rem}
 }
-</style></head><body>
+</style><style id="lab-reading-r22">.embedded-lab .lab-readout{font-size:.86rem;line-height:1.55;color:var(--green);padding:.55rem .65rem;border-left:2px solid var(--green);margin:.5rem 0 .8rem;background:var(--white)}.embedded-lab input[type=range]{width:100%;touch-action:pan-y}.embedded-lab .inline-svg svg{display:block;width:100%;height:auto}@media(max-width:699px){.embedded-lab .lab-readout{font-size:.85rem}.embedded-lab input[type=range]{min-height:32px}}</style></head><body>
 <header><div class="eyebrow">Exhibition study guide · 2026.12.12</div><h1 class="exhibition-title">現代藝術百年：<wbr>莫內到馬諦斯<span>─托雷多美術館珍藏展 II</span></h1><p>本導覽介紹 53 位藝術家的創作歷程、57 件本展作品及跨流派比較。從畫家的形式語言出發，結合其他時期作品、館藏圖像與對應互動。</p><div class="stats"><div><b id="count">57</b><small>本展作品</small></div><div><b id="comparecount">22</b><small>多畫比較文章</small></div><div><b id="labcount">29</b><small>內嵌互動類型</small></div><div><b id="done">0</b><small>已複習</small></div></div><p><a href="https://www.fubonartmuseum.org/ExhibitionDetail?PKNO=X008CJZR" target="_blank" rel="noopener">官方展覽資訊</a> · 展期 2026.12.12–2027.04.13 · 非官方藝術史學習導覽</p></header>
 <nav><span class="site-wordmark" aria-hidden="true">現代藝術百年</span><a href="#gallery" data-index-return>畫家與作品</a><a href="#compare" data-compare-menu>作品比較</a><a href="#movements" data-movement>畫派流變</a><a href="#sources" data-source-view>來源</a></nav>
 <main><span id="start" class="start-anchor" aria-hidden="true"></span>
@@ -253,7 +253,7 @@ function photoImportMarkup(a){return a.external?'':'<label class="photo-inline-i
 function imageMarkup(a,cmp=false){const sources=museumSources(a);if(!sources.length)return '<div class="placeholder">館方圖像未直接取得。<br><a target="_blank" rel="noopener" href="'+esc(a.url||searchUrl(a))+'">前往館方作品資料</a>'+(a.external?'':'<span>可匯入原畫現場照片，僅保留於此裝置。</span>'+photoImportMarkup(a))+'</div>';const source=sources[0].startsWith('data:')?'私人展場照片（本機）':window.ART_IMAGE_CACHE?.[a.id]?"館藏原作公開領域備份（Wikimedia Commons）":a.photo?(a.imageSource||"托雷多藝術博物館"):"私人展場照片";return '<div class="image-shell"><img class="artimg" loading="'+(cmp?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" alt="'+esc(a.artist+'《'+a.title+'》')+'" src="'+esc(sources[0])+'" data-image="'+esc(a.id)+'" data-attempt="0"><small class="image-loading">正在載入作品圖像…</small></div><small data-credit="'+esc(a.id)+'">圖像來源：'+esc(source)+(a.backupSource?' · <a href="'+esc(a.backupSource)+'" target="_blank" rel="noopener noreferrer">公開領域來源</a>':'')+' · <a href="'+esc(a.photo||a.url||searchUrl(a))+'" target="_blank" rel="noopener noreferrer">'+(a.photo?'直接開啟原圖':'館藏資料')+'</a></small>'}
 function extraDetails(a){if(a.id==="bolotowsky")return '<details class="details"><summary>正式油畫與拼貼習作</summary><img loading="lazy" class="artimg" style="cursor:default" alt="博洛托夫斯基無題的拼貼習作" referrerpolicy="no-referrer" src="https://emuseum.toledomuseum.org/internal/media/dispatcher/71826/preview"><p>習作保留大形與黑色有機曲線；正式作品重新配置背景、黃色弧形與紫綠色塊。<a href="https://emuseum.toledomuseum.org/objects/59859/study-for-untitled" target="_blank" rel="noopener">館方習作</a></p></details>';if(a.id!=="2119")return "";const ids=["2120","2121"].filter(id=>photos[id]);return ids.length?'<details class="details"><summary>現場筆觸特寫（'+ids.length+' 張）</summary>'+ids.map(id=>'<img style="width:100%;object-fit:contain" loading="lazy" alt="席涅克筆觸特寫" src="'+esc(photos[id])+'">').join("")+'</details>':""}
 function recommended(a){const items=ARTICLES.filter(x=>x.ids.includes(a.id));return items.length?'<details class="details"><summary>相關多畫比較研究（'+items.length+'篇）</summary><div class="actions">'+items.map(x=>'<button data-article="'+esc(x.id)+'">'+esc(x.title)+'</button>').join("")+'</div></details>':""} 
-const STUDY=window.ART_STUDY||{}, STUDY_LABS={"2089":["斑駁光"],"2091":["光色"],"2097":["光色"],"2099":[],"2101":[],"2105":[],"2107":[],"2108":["濕畫"],"2110":[],"2112":[],"2115":["色面"],"2117":["海景色調"],"2119":["分色"],"2124":["冷暖"],"2127":[],"2128":["筆觸"],"2130":["水面反射"],"2132":["色面"],"2135":["筆觸"],"2138":["肖像分面"],"2139":[],"2141":[],"2144":[],"2147":[],"2149":[],"2151":["未知空間"],"2152":["未知空間"],"2154":["滲染"],"2156":["迭代"],"2157":["疊色"],"2161":["冷暖"],"2162":[],"2164":["色面"],"2166":["空間"],"2168":["間距"],"2170":["厚塗"],"2172":["視角"],"2174":["彩色矩形"],"2181":[],"2184":["肌理","光學","透明幾何"],"2191":["透明幾何"],"2192":["同時對比"],"2222":["斑駁光"],"2224":[],"2225":["施力構圖"],"2227":["光色"],"2231":["農婦構圖"],"sheeler":["色面"],"crawford":["拼貼"],"synchromy":["冷暖"],"bolotowsky":["有機平衡"],"mondrian":["平衡"],"greene":["浮雕"],"degas":[],"dubourg":[],"bonnard":["冷暖"],"henri":["斑駁光"]};
+const STUDY=window.ART_STUDY||{}, STUDY_LABS={"2089":["斑駁光"],"2091":["光色"],"2097":["光色"],"2099":[],"2101":[],"2105":[],"2107":[],"2108":["濕畫"],"2110":[],"2112":[],"2115":["色面"],"2117":["海景色調"],"2119":["分色"],"2124":["冷暖"],"2127":[],"2128":["筆觸"],"2130":["水面反射"],"2132":["色面"],"2135":["筆觸"],"2138":["肖像分面"],"2139":[],"2141":[],"2144":[],"2147":[],"2149":[],"2151":["未知空間"],"2152":["未知空間"],"2154":["滲染"],"2156":["迭代"],"2157":["疊色"],"2161":["冷暖"],"2162":[],"2164":["色面"],"2166":["空間"],"2168":["間距"],"2170":["厚塗"],"2172":["視角"],"2174":["彩色矩形","低對比"],"2181":[],"2184":["肌理","光學","透明幾何"],"2191":["透明幾何"],"2192":["同時對比"],"2222":["斑駁光"],"2224":[],"2225":["施力構圖"],"2227":["光色"],"2231":["農婦構圖"],"sheeler":["色面"],"crawford":["拼貼"],"synchromy":["冷暖"],"bolotowsky":["有機平衡"],"mondrian":["平衡"],"greene":["浮雕"],"degas":[],"dubourg":[],"bonnard":["冷暖"],"henri":["斑駁光"]};
 const EXERCISE_OVERRIDE={"2089":"觀察裙襬及草地是否共享冷暖色筆，操作斑駁光強度，再退遠比較輪廓。","2108":"辨認道路與草地交界的中間色，操作濕畫交界示意；與席涅克實際作品比較。","2117":"辨認最亮與最暗區域，操作海天反差後回看原作的低對比色帶。","2130":"先找睡蓮再靠近看邊界，操作水面反射示意，理解水平基準的弱化。","2138":"先找帽、眼鼻與臉部方向，再操作肖像分面模型，觀察辨識線索。","2151":"先遮住題名，描述未知形體，操作尺度與投影，再比較原畫。","2152":"比較兩幅唐吉作品的物體大小及陰影，操作尺度差異。","2170":"在允許角度觀察表面，操作側光模型，分辨畫中高光與實際顏料起伏。","2174":"找出長短不同的矩形筆觸，再降低模型色差，理解向後期黑畫發展的形式取捨。","2184":"先數三個黑色網格，再分別操作肌理、光學、透明幾何模型。","2191":"操作兩片幾何色面疊合，辨認原畫中的前後線索。","2225":"觀察兩名工人的身體軸線和工具方向。操作傾斜角度，理解構圖張力，不將圖示視為真實力學重建。","2231":"移動下方示意的地平線，比較人物的直立感；再回到原畫比較米勒的斜向人物、臉孔可辨性及勞動條件。","bolotowsky":"移動有機曲線，觀察其與幾何形體的平衡；與後段蒙德里安作品比較。"};
 function studyMarkup(a,cmp){const r=STUDY[a.id];if(!r)return '<p>'+esc(a.look)+'</p><div class="details"><h4>創作史補充</h4><p>'+esc(a.relation)+'</p></div>';const sections=[["構圖與觀看",r.visual],["色彩與技法",r.tech],["歷史與題意",r.history],["現場觀察與互動",EXERCISE_OVERRIDE[a.id]||((STUDY_LABS[a.id]||[]).length?r.exercise:r.exercise.split(/(?<=[。！？])/).filter(t=>!/示範|互動|實驗|模型/.test(t)).join("")||a.question||"比較原畫的形體、色彩與空間關係。")],["藝術史意義",r.takeaway]];const full=!cmp&&document.querySelector("#readingMode")?.value!=="brief";return (full?'<div class="details study-text">':'<details class="details study-text"><summary>完整作品研究</summary>')+sections.map(([title,body])=>'<div class="study-part"><h4>'+esc(title)+'</h4><p class="'+(title==='藝術史意義'?'study-takeaway':'')+'">'+esc(body)+'</p>'+(title==='現場觀察與互動'&&(STUDY_LABS[a.id]||[]).length?'<a class="study-lab-link" href="#lab-'+esc(a.id)+'" data-local-scroll="lab-'+esc(a.id)+'">回到原畫與互動示意 ↑</a>':"")+'</div>').join("")+'<p class="muted"><small>互動為概念示意，非原畫的定量重建；相關模型可能只呈現上述觀察的一部分。歷史背景參考展牌及館藏，畫面閱讀與比較為分析性詮釋。</small></p>'+(full?'</div>':'</details>')}
 const PERIODS=window.ARTIST_PERIODS||{};
@@ -343,36 +343,246 @@ $("#onlySaved").onclick=()=>{filterSaved=!filterSaved;$("#onlySaved").classList.
 const eras=[["1840–1880年代","寫實主義、印象派與色調主義","2225,2117,2170,degas,dubourg,2108,2224,2089,2227,2107,2222,2231,2135,2097"],["1890–1900年代","後印象派與色彩獨立","2128,2115,2099,2112,2119,2138"],["1910–1920年代","立體主義、奧費主義、風格派、包浩斯","2124,henri,2127,synchromy,2147,bonnard,2149,mondrian,2191,2130"],["1930–1940年代","抽象藝術家協會、超現實、精確主義、戰時及戰後轉型","bolotowsky,2151,greene,2132,2172,2166,crawford,2184,sheeler"],["1950–1970年代","色域、抽象表現主義、極簡前奏","2174,2168,2181,2192,2157,2154,2162,2161,2164,2156"]];
 $("#timeline").innerHTML=eras.map(e=>'<article><div class="tag">'+e[0]+'</div><h3>'+e[1]+'</h3><p>'+e[2].split(",").map(id=>by(id)?'<a href="#art-'+id+'" data-jump="'+id+'">'+esc(by(id).title)+'</a>':"").join(" · ")+'</p></article>').join("");
 const labDefs=[
-["農婦構圖","布勒東｜人物與地平線","移動地平線，觀察中央直立人物的紀念碑感。示意剪影非原作。","地平線高度",50,"2231"],
-["施力構圖","米勒｜身體傾斜與勞動","改變身體傾斜角度，觀察斜線與巨石之間的張力；不是力學測量。","身體傾斜",60,"2225"],
-["斑駁光","樹蔭｜光斑與人物環境","調整光斑強度，觀察人物輪廓及環境色的連續性。","光斑強度",65,"2089,2222,henri"],
-["濕畫","雷諾瓦｜相鄰濕顏料的交界","改變兩色交界的過渡寬度，示意濕畫的融合效果，非油彩化學模擬。","交界過渡",45,"2108"],
-["海景色調","惠斯勒｜海天明度差","降低海天色帶的明度差，觀察地平線逐漸難辨。","海天反差",30,"2117"],
-["水面反射","莫內｜水面與倒影","降低地平線及反射物輪廓，觀察水面如何成為連續色域。","倒影與水平基準",35,"2130"],
-["肖像分面","畢卡索｜肖像形體與平面","改變臉部平面分割程度，觀察辨識線索如何保留。","分面強度",55,"2138"],
-["未知空間","唐吉｜尺度與投影","改變未知形體大小及陰影，觀察沒有熟悉參照物的空間。","尺度差異",55,"2151,2152"],
-["厚塗","畢沙羅｜顏料起伏與照明","改變側向光，觀察凸起顏料的亮暗；與畫中的物體陰影不同。","側光強度",60,"2170"],
-["彩色矩形","萊因哈特｜從彩色矩形到低反差","縮小色相與明度差，觀察1951年矩形語彙如何逐步變難辨；非其黑畫原圖。","色彩差異",75,"2174"],
-["透明幾何","幾何面｜透明與疊合","改變交疊平面的不透明度，區分視覺透明與實際媒材。","不透明度",50,"2191,2184"],
-["有機平衡","博洛托夫斯基｜有機形與幾何形","移動曲線形體，觀察不對稱構圖的變化。","曲線位置",50,"bolotowsky"],
-["光色","印象派｜光照與白色","改變光源冷暖，白色表面也會改變外觀。","光源暖度",55,"2089,2108,2097"],
-["分色","席涅克｜分離筆觸","調整觀察距離的示意模糊程度：近看離散色塊，遠看整體。","視覺整合",15,"2119"],
-["筆觸","梵谷與塞尚｜方向性筆觸","改變筆觸方向，觀察同一組色彩如何形成不同運動感。","筆觸方向",45,"2128,2135"],
-["空間","莫內、惠斯勒與費寧格｜空間基準","改變海天分界與垂直色面顯著程度，感受空間如何變化。","水平線與空間色面",60,"2130,2117,2166"],
-["冷暖","霍夫曼與色彩交響｜推拉感","交換中央與背景的冷暖色彩，觀察色面可能前進或後退；非普遍定律。","暖冷配置",30,"2161,synchromy,2124,2115"],
-["視角","畢卡索與布拉克｜多視角","改變盤子與壺口的橢圓比例，以不同投影特徵重新構圖。","俯視程度",45,"2138,2172"],
-["色面","馬諦斯、希勒、哈蒂根｜色面自主","控制輪廓與色面強度，觀察物體是否仍需依賴寫實細節。","輪廓與色面強度",75,"2132,sheeler,2164"],
-["滲染","弗蘭肯特爾｜浸染","擴散與透明度示意；真實滲染取決於溶劑、纖維、顏料與時間。","擴散程度",40,"2154"],
-["疊色","路易斯與莫霍利・納吉｜透明疊合","調整疊層不透明度，觀察重疊如何形成深色與空間；螢幕不是顏料混合。","不透明度",45,"2157,2191"],
-["迭代","迪本科恩｜構圖修訂","調整覆蓋色面與底層線條，體會修訂痕跡如何保留。","覆蓋程度",45,"2156"],
-["拼貼","勞森伯格與克勞福德｜符號與重組","移動文字樣符號與圖像區塊；相鄰並不必然構成因果。","符號排列",45,"2162,crawford"],
-["間距","莫蘭迪｜靜物關係","改變瓶、罐、盒的間距，注意空白與視覺重心。","物件間距",45,"2168"],
-["低對比","萊因哈特｜黑色繪畫","降低亮度和色相差異，使幾何結構由明顯趨於難辨。","色差",30,"2174"],
-["同時對比","亞伯斯｜相同顏色不同知覺","兩個中央色塊數位值固定相同。改變背景差異，觀察中央色塊看起來是否不同。","背景差異",80,"2192"],
-["平衡","蒙德里安與博洛托夫斯基｜非對稱","變動右下色塊大小及線段端點；秩序不必等同鏡射對稱。","色塊面積",50,"mondrian,bolotowsky"],
-["浮雕","格林｜真實深度與側邊顏色","轉動視角，觀察側邊紅色與陰影顯露的程度。","觀看角度",45,"greene"],
-["肌理","佩雷拉與畢沙羅｜物質表面","改變背景粗糙線條和光滑黑色形體的相對顯著程度；示意不代表實際物理量測。","肌理強度",65,"2184,2170,2181"],
-["光學","佩雷拉｜鏡面反射與漫反射","左側平滑面與右側粗糙面反射方向不同；變動入射角為理想化示意。","入射角",45,"2184"]
+  [
+    "農婦構圖",
+    "布勒東｜人物與地平線",
+    "移動地平線，觀察中央直立人物的紀念碑感。示意剪影非原作。",
+    "地平線高度",
+    50,
+    "2231"
+  ],
+  [
+    "施力構圖",
+    "米勒｜身體傾斜與勞動",
+    "改變身體傾斜角度，觀察斜線與巨石之間的張力；不是力學測量。",
+    "身體傾斜",
+    60,
+    "2225"
+  ],
+  [
+    "斑駁光",
+    "樹蔭｜光斑與人物環境",
+    "提高直射日光與樹蔭的差異。看衣裙、帽子和草地同時出現暖色亮部，陰影偏冷；不是在人物上任意疊圓形光斑。",
+    "日照與樹蔭反差",
+    65,
+    "2089,2222,henri"
+  ],
+  [
+    "濕畫",
+    "雷諾瓦｜相鄰濕顏料的交界",
+    "改變兩色交界的過渡寬度，示意濕畫的融合效果，非油彩化學模擬。",
+    "交界過渡",
+    45,
+    "2108"
+  ],
+  [
+    "海景色調",
+    "惠斯勒｜海天明度差",
+    "降低海天色帶的明度差，觀察地平線逐漸難辨。",
+    "海天反差",
+    30,
+    "2117"
+  ],
+  [
+    "水面反射",
+    "莫內｜水面與倒影",
+    "右移可看見較清楚的岸邊與反射；左移使水平基準弱化、倒影變為破碎的水面色域。",
+    "岸邊與倒影辨識度",
+    35,
+    "2130"
+  ],
+  [
+    "肖像分面",
+    "畢卡索｜肖像形體與平面",
+    "從完整肖像改為相接的幾何面，外輪廓、眼睛、鼻子一起重組；不是把二維人臉擠成三維物體。",
+    "形體重組程度",
+    55,
+    "2138"
+  ],
+  [
+    "未知空間",
+    "唐吉｜尺度與投影",
+    "改變未知形體大小及陰影，觀察沒有熟悉參照物的空間。",
+    "尺度差異",
+    55,
+    "2151,2152"
+  ],
+  [
+    "厚塗",
+    "畢沙羅｜顏料起伏與照明",
+    "改變側向光，觀察凸起顏料的亮暗；與畫中的物體陰影不同。",
+    "側光強度",
+    60,
+    "2170"
+  ],
+  [
+    "彩色矩形",
+    "萊因哈特｜從彩色矩形到低反差",
+    "縮小色相與明度差，觀察1951年矩形語彙如何逐步變難辨；非其黑畫原圖。",
+    "色彩差異",
+    75,
+    "2174"
+  ],
+  [
+    "透明幾何",
+    "幾何面｜透明與疊合",
+    "改變交疊平面的不透明度，區分視覺透明與實際媒材。",
+    "不透明度",
+    50,
+    "2191,2184"
+  ],
+  [
+    "有機平衡",
+    "博洛托夫斯基｜有機形與幾何形",
+    "移動曲線形體，觀察不對稱構圖的變化。",
+    "曲線位置",
+    50,
+    "bolotowsky"
+  ],
+  [
+    "光色",
+    "印象派｜光照與白色",
+    "冷光與暖光照在同一白色材質上，衣服、桌布的亮部與陰影一起改變。",
+    "光源暖度",
+    55,
+    "2089,2108,2097"
+  ],
+  [
+    "分色",
+    "席涅克｜分離筆觸",
+    "調整觀察距離的示意模糊程度：近看離散色塊，遠看整體。",
+    "視覺整合",
+    15,
+    "2119"
+  ],
+  [
+    "筆觸",
+    "梵谷與塞尚｜方向性筆觸",
+    "改變筆觸方向，觀察同一組色彩如何形成不同運動感。",
+    "筆觸方向",
+    45,
+    "2128,2135"
+  ],
+  [
+    "空間",
+    "莫內、惠斯勒與費寧格｜空間基準",
+    "改變海天分界與垂直色面顯著程度，感受空間如何變化。",
+    "水平線與空間色面",
+    60,
+    "2130,2117,2166"
+  ],
+  [
+    "冷暖",
+    "霍夫曼與色彩交響｜推拉感",
+    "交換中央與背景的冷暖色彩，觀察色面可能前進或後退；非普遍定律。",
+    "暖冷配置",
+    30,
+    "2161,synchromy,2124,2115"
+  ],
+  [
+    "視角",
+    "畢卡索與布拉克｜多視角",
+    "保留壺身正面特徵，逐步引入壺口、盤子的俯視及分面線索；示意同一畫面並置不同投影。",
+    "視角重組程度",
+    45,
+    "2138,2172"
+  ],
+  [
+    "色面",
+    "馬諦斯、希勒、哈蒂根｜色面自主",
+    "色彩逐步脫離物體固有色，局部明暗退場，形體由色面及輪廓維持。",
+    "色彩自主與平面化",
+    75,
+    "2132,sheeler,2164"
+  ],
+  [
+    "滲染",
+    "弗蘭肯特爾｜浸染",
+    "色區從中心向纖維方向擴散，外緣變淡且不規則；示意並非真實流體或材料模擬。",
+    "滲染擴散程度",
+    40,
+    "2154"
+  ],
+  [
+    "疊色",
+    "路易斯與莫霍利・納吉｜透明疊合",
+    "調整疊層不透明度，觀察重疊如何形成深色與空間；螢幕不是顏料混合。",
+    "不透明度",
+    45,
+    "2157,2191"
+  ],
+  [
+    "迭代",
+    "迪本科恩｜構圖修訂",
+    "調整覆蓋色面與底層線條，體會修訂痕跡如何保留。",
+    "覆蓋程度",
+    45,
+    "2156"
+  ],
+  [
+    "拼貼",
+    "勞森伯格與克勞福德｜符號與重組",
+    "移動文字樣符號與圖像區塊；相鄰並不必然構成因果。",
+    "符號排列",
+    45,
+    "2162,crawford"
+  ],
+  [
+    "間距",
+    "莫蘭迪｜靜物關係",
+    "改變瓶、罐、盒的間距，注意空白與視覺重心。",
+    "物件間距",
+    45,
+    "2168"
+  ],
+  [
+    "低對比",
+    "萊因哈特｜黑色繪畫",
+    "降低亮度和色相差異，使幾何結構由明顯趨於難辨。",
+    "色差",
+    30,
+    "2174"
+  ],
+  [
+    "同時對比",
+    "亞伯斯｜相同顏色不同知覺",
+    "兩個中央色塊數位值固定相同。改變背景差異，觀察中央色塊看起來是否不同。",
+    "背景差異",
+    80,
+    "2192"
+  ],
+  [
+    "平衡",
+    "蒙德里安與博洛托夫斯基｜非對稱",
+    "變動右下色塊大小及線段端點；秩序不必等同鏡射對稱。",
+    "色塊面積",
+    50,
+    "mondrian,bolotowsky"
+  ],
+  [
+    "浮雕",
+    "格林｜真實深度與側邊顏色",
+    "改變觀看角度，觀察正面形體縮短、紅色側面與陰影的變化；簡化投影示意。",
+    "觀看角度",
+    45,
+    "greene"
+  ],
+  [
+    "肌理",
+    "佩雷拉與畢沙羅｜物質表面",
+    "改變背景粗糙線條和光滑黑色形體的相對顯著程度；示意不代表實際物理量測。",
+    "肌理強度",
+    65,
+    "2184,2170,2181"
+  ],
+  [
+    "光學",
+    "佩雷拉｜鏡面反射與漫反射",
+    "平滑面以法線為基準呈現入射角等於反射角；粗糙面由不同局部法線造成反射方向分散。",
+    "入射角",
+    45,
+    "2184"
+  ]
 ];
 function rect(x,y,w,h,c,o=1){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>'}
 function path(d,c,o=1){return '<path d="'+d+'" fill="'+c+'" opacity="'+o+'"/>'}
@@ -384,41 +594,43 @@ function labSVG(type,v,uid="lab"){let p=v/100,s="",i;const base="#e3dfd3", blue=
 switch(type){
 case "農婦構圖": {const y=65+100*p;s=rect(0,0,320,y,"#eac0a1")+rect(0,y,320,190-y,"#66795e")+ellipse(160,178,32,5,"#49564a")+path("M145 88 L175 88 L181 171 L139 171Z","#4e4140")+rect(149,163,8,18,"#b58b75")+rect(165,162,8,18,"#b58b75")+circle(160,68,11,"#b88f79")+path("M144 95 L123 63 L131 44 L137 49 L133 65 L151 82Z","#51484b")+path("M174 95 L193 63 L184 42 L178 48 L184 64 L170 80Z","#51484b")+ellipse(160,36,38,19,"#504b46");break}
 case "施力構圖": {const x=202-45*p;s=rect(0,0,320,190,"#c9b39c")+path("M0 105 L63 57 L111 98 L125 170 H0Z","#8a8476")+path("M100 120 L144 98 L181 159 L149 182 L88 176Z","#827c6e")+line(108,155,255,78,"#4b3e31",5)+line(219,175,x,100,"#3d685b",18)+line(x,100,x-28*p,64,"#96674d",24)+circle(x-29*p,53,12,"#a87c62")+line(x-12,90,230,85,"#a87c62",9);break}
-case "斑駁光":{s=rect(0,0,320,190,"#60785f");for(i=0;i<9;i++)s+=rect(i*39,0,10,190,"#465b4e");s+=path("M130 83 L155 77 L187 162 L104 162Z","#869388")+circle(143,72,13,"#c2a38b");for(i=0;i<32;i++)s+=ellipse((i*71)%320,(i*37)%190,8+(i%4)*5,4+(i%3)*3,"#e1ca79").replace("/>",' opacity="'+(.06+.72*p)+'"/>');break}
+case "斑駁光":{const mix=(a,b,t)=>rgb(...a.map((x,j)=>x+(b[j]-x)*t)),shade=1-p;const ground=mix([109,132,99],[68,95,83],p),dress=mix([169,117,91],[104,101,101],p),child=mix([218,176,139],[146,137,126],p);s=rect(0,0,320,190,ground)+path("M0 0H320V63Q250 80 192 45T0 71Z","#344e43")+path("M0 0H46L58 79L43 100L29 55L22 190H0Z","#52604c")+path("M276 0H294L277 86L290 190H270L260 89Z","#405b4b");for(i=0;i<95;i++){const x=(i*71)%320,y=74+(i*37)%108;s+=line(x,y,x+5+i%9,y-2,[mix([130,157,104],[102,126,107],p),"#587b67","#849466"][i%3],2.3,.7)}const adult="M109 76Q126 66 143 83L150 114Q169 126 189 149Q157 162 113 154Q91 154 92 141L105 111Z",kid="M207 110Q221 104 236 115L252 154Q240 169 205 163L192 151Z";s+=ellipse(151,154,65,9,"#56755e")+ellipse(225,163,40,6,"#56755e")+path(adult,dress)+path("M112 82Q102 99 109 118L95 140L104 144L124 120L128 90Z",mix([205,163,130],[142,130,121],p))+path("M141 91L154 117L179 132L173 139L147 126L132 105Z",mix([210,164,127],[151,131,119],p))+ellipse(129,64,13,17,mix([229,182,143],[158,144,133],p))+path("M108 64Q107 38 133 38Q153 42 152 58L141 60Q120 54 108 64Z","#a14f43")+path("M104 61Q130 51 158 63L154 69Q130 61 104 70Z","#cfad79")+path(kid,child)+ellipse(223,101,11,13,mix([221,176,137],[150,132,120],p))+ellipse(222,94,20,8,"#a87647")+path("M207 94Q208 78 222 80Q236 81 237 94Z","#d4a95d")+path("M207 91Q221 96 236 90L237 95Q221 101 207 96Z","#775a77");for(const [d,col] of [["M116 87L125 81L139 94L134 102Z","#e2bd8d"],["M105 117L119 110L126 121L114 130Z","#b2b08a"],["M148 132L172 141L163 149L141 143Z","#efcb92"],["M207 123L218 114L227 127L219 139Z","#f1d3a0"],["M226 148L239 139L245 153L231 159Z","#efc783"],["M64 108L99 101L92 116L55 122Z","#b3c77c"],["M156 165L184 155L200 167L171 174Z","#aebc78"],["M251 122L290 110L300 122L266 132Z","#b8c883"]])s+=path(d,col,p*.95);s+=rect(5,5,104,18,"#263b33",.85)+'<text x="11" y="17" fill="#fff" font-size="10">樹蔭與直射日光</text>';break}
 case "濕畫":{s=rect(0,0,320,190,"#c3b27c")+'<defs><linearGradient id="wet-'+uid+'"><stop offset="'+(50-42*p)+'%" stop-color="#6a8964"/><stop offset="'+(50+42*p)+'%" stop-color="#d5b789"/></linearGradient></defs><rect width="320" height="190" fill="url(#wet-'+uid+')"/>';for(i=0;i<16;i++)s+=line(12,i*12,110,i*12-8,"#496e58",3,.3);break}
 case "海景色調":s=rect(0,0,320,115,rgb(173+24*p,178+13*p,179+8*p))+rect(0,115,320,75,rgb(173-60*p,178-46*p,179-30*p))+line(0,115,320,115,"#5e777c",1,p);break;
-case "水面反射":{s=rect(0,0,320,190,"#678c9d");for(i=0;i<14;i++){s+=rect(i*25,0,14,190,["#6a7f7a","#b8a5b1","#4d6f82"][i%3],p*.5);s+=ellipse((i*69)%320,(i*41)%190,16,5,["#839d71","#bcb1c7","#9c9b73"][i%3])}s+=line(0,57,320,57,"#384f4c",4,p);break}
-case "肖像分面":s=rect(0,0,320,190,"#a49a83")+ellipse(160,106,53,66,"#c6a184")+path("M96 55 L127 21 H187 L215 56Z","#303237")+path("M107 83 L160 45 L150 116Z","#806955",p)+path("M160 45 L211 91 L150 116Z","#e0c29b",p)+path("M150 116 L211 91 L183 167Z","#9c8069",p)+line(132,91,147,88,"#373232",4)+line(174,88,189,93,"#373232",4)+line(160,94,151,121,"#695746",3);break;
+case "水面反射":{s=rect(0,0,320,190,"#7798a5")+rect(0,0,320,46,"#a8b6b1",p)+path("M0 47L22 25L45 45L71 16L92 43L113 29L138 47L170 12L193 47L216 24L244 45L270 14L298 42L320 28V55H0Z","#506f60",p);for(i=0;i<21;i++){const y=58+i*5.6,xx=15*Math.sin(i*1.7)*(1-p);s+=path("M"+xx+" "+y+" L"+(68+xx)+" "+(y+1)+" L"+(100-xx)+" "+(y+3)+" L"+(168+xx)+" "+y+" L"+(216-xx)+" "+(y+2)+" L320 "+(y+1)+" V"+(y+4)+" H0Z",["#557a76","#a8a9a4","#557487","#91a39a"][i%4],.25+.42*p)}for(i=0;i<12;i++){const x=(i*67+25)%310,y=77+(i*43)%105;s+=ellipse(x,y,12+i%4*3,4+i%3,"#7d9165");if(i%3===0)s+=circle(x,y-2,3,"#d8b8bf")}s+=line(0,55,320,55,"#384f4c",2,p);break}
+case "肖像分面":{const lerp=(a,b)=>a+(b-a)*p,pt=(a,b,c,d)=>lerp(a,c)+","+lerp(b,d),A=pt(160,40,148,40),B=pt(194,55,202,48),C=pt(213,88,229,85),D=pt(210,125,194,117),E=pt(187,163,191,169),F=pt(160,172,141,160),G=pt(132,162,119,168),H=pt(109,127,93,119),I=pt(107,88,107,75),J=pt(126,55,130,52),K=pt(160,110,151,105),poly=(points,col)=>'<polygon points="'+points.join(" ")+'" fill="'+col+'"/>';s=rect(0,0,320,190,"#a49a83")+poly([A,B,C,D,E,F,G,H,I,J],"#c6a184")+poly([A,J,I,H,K],rgb(198-70*p,161-56*p,132-35*p))+poly([A,B,C,K],rgb(198+26*p,161+33*p,132+23*p))+poly([C,D,E,K],rgb(198-42*p,161-28*p,132-24*p))+poly([K,E,F,G,H],rgb(198-20*p,161+5*p,132+10*p))+path("M96 55 L"+lerp(127,116)+" 21 L"+lerp(187,193)+" 21 L"+lerp(215,224)+" 56Z","#303237")+line(lerp(132,113),lerp(91,80),lerp(147,139),lerp(88,83),"#373232",4)+line(lerp(174,180),lerp(88,96),lerp(189,199),lerp(93,108),"#373232",4)+path("M"+lerp(160,166)+" 94 L"+lerp(151,144)+" 121 L"+lerp(160,168)+" "+lerp(121,128),"none").replace('fill="none"','fill="none" stroke="#695746" stroke-width="3"')+line(lerp(144,132),145,lerp(177,173),lerp(145,151),"#785749",3);break}
 case "未知空間":s=rect(0,0,320,190,"#c5bfb0")+rect(0,75,320,115,"#afa99b")+ellipse(105,151,38+22*p,6,"#746e66")+ellipse(225,121,23,5,"#746e66")+path("M70 150 Q65 118 93 106 Q113 90 125 120 L"+(130+35*p)+" 150Z","#817d70")+path("M207 120 Q195 75 228 91 L245 119Z","#ded2b7");break;
 case "厚塗":s=rect(0,0,320,190,"#b59977");for(i=0;i<12;i++){let y=8+i*15;s+=line(12,y,307,y+5,"#574638",6,p)+line(12,y-3,307,y+2,"#ecdfc3",4,p)+line(12,y-1,307,y+4,"#bca082",3)}break;
 case "彩色矩形":s=rect(0,0,320,190,rgb(25+128*p,25+118*p,25+45*p));for(i=0;i<24;i++)s+=rect((i*47)%303,(i*31)%145,12+(i%3)*8,25+(i%4)*9,i%2?rgb(25+185*p,25+100*p,25+133*p):rgb(25+80*p,25+150*p,25+201*p));break;
 case "透明幾何":s=rect(0,0,320,190,"#d6d2c5")+path("M20 20 L170 12 L255 145 L100 162Z","#3c85a0",p)+path("M120 28 L298 55 L213 178 L80 140Z","#c15d64",p)+line(45,170,275,24,"#383d40",2);break;
 case "有機平衡":s=rect(0,0,320,190,"#b14e50")+path("M30 25 H147 L181 111 L50 161Z","#e9e4d5")+path("M"+(100+100*p)+" 28 Q250 65 170 105 T"+(60+100*p)+" 177 L"+(90+100*p)+" 130 Q200 95 100 65Z","#292b29")+rect(240,130,36,26,"#d6bb5d")+circle(52,85,14,"#718c75");break;
 
-case "光色":s=rect(0,0,320,190,rgb(125+80*p,154+22*p,185-80*p))+rect(0,112,320,78,green)+ellipse(157,115,109,24,rgb(210+40*p,222,245-60*p))+rect(67,112,182,36,rgb(180+52*p,197,222-44*p))+circle(155,84,24,"#a27761")+ellipse(155,117,26,35,"#eee8da");break;
+case "光色":{const lit=rgb(180+70*p,198+24*p,235-75*p),shadow=rgb(119+49*p,143+23*p,178-31*p);s=rect(0,0,320,190,rgb(125+80*p,154+22*p,185-80*p))+rect(0,112,320,78,"#60836b")+ellipse(161,157,105,16,"#435d57")+path("M65 111Q155 83 255 111L242 151H79Z",lit)+path("M79 140L242 140L242 151H79Z",shadow)+path("M132 88Q156 80 177 89L189 135L122 135Z",lit)+path("M163 87L177 89L189 135H163Z",shadow)+circle(155,72,19,rgb(170+38*p,125+23*p,117-8*p))+ellipse(155,54,31,7,"#b79560")+'<text x="10" y="17" font-size="11" fill="#20312b">同一白色材質：桌布與衣服</text>';break}
 case "分色":s=rect(0,0,320,190,"#94b0ab");let dots="";for(i=0;i<340;i++){const x=(i*47)%320,y=(i*73)%190;dots+=rect(x,y,9,7,[blue,yellow,"#d68d9c",green,"#e6d4ae"][i%5])}s+='<defs><filter id="blur-'+uid+'"><feGaussianBlur stdDeviation="'+(p*4)+'"/></filter></defs><g filter="url(#blur-'+uid+')">'+dots+'</g>';break;
 case "筆觸":s=rect(0,0,320,190,"#d4b85d");for(i=0;i<85;i++){const x=i*43%320,y=i*29%190;const ang=(p*180+(i%7)*10)*Math.PI/180;s+=line(x,y,x+15*Math.cos(ang),y+15*Math.sin(ang),[blue,green,yellow,"#d9df8a","#94643f"][i%5],4)}break;
 case "空間":s=rect(0,0,320,190,"#bbc0b4")+rect(0,145,320,45,"#405652",p)+rect(0,0,60,145,"#617d81",p*.7)+rect(65,17,170,128,"#e2d7b7",p*.8)+rect(245,0,75,145,"#647a7d",p*.65)+path("M70 80 L50 149 H80Z","#f5e7d5")+path("M245 60 L219 149 H275Z",red)+line(0,145,320,145,"#405652",3,p);break;
-case "冷暖":s=rect(0,0,320,190,rgb(70+145*p,110-12*p,157-105*p))+path("M0 0 L155 95 L0 190Z",p<.5?green:"#d59762")+path("M320 0 L155 95 L320 190Z",p<.5?blue:"#c77a56")+path("M160 20 L235 95 L160 170 L85 95Z",rgb(237-175*p,162-55*p,61+126*p));break;
-case "視角":s=rect(0,0,320,190,"#b7c69a")+ellipse(218,100,82,24+45*p,"#d7d1c5")+ellipse(218,100,70,20+35*p,"#adb2a8")+path("M158 97 Q200 65 256 98 L290 78 L280 98 L289 119 L256 102 Q200 133 158 97Z","#27373a")+path("M78 47 L99 47 L97 82 Q123 124 98 149 H55 Q38 124 72 82Z","#283c46")+ellipse(85,47,18,4+15*p,"#b3b8bd");break;
-case "色面":s=rect(0,0,320,190,"#e0b56b")+path("M0 68 Q72 38 115 92 T220 67 L320 75 V190 H0Z",green)+path("M39 175 L65 80 L108 92 L137 167Z",red)+path("M128 60 L227 34 L279 109 L213 155 L147 131Z",blue)+line(34,173,65,80,"#202825",p*8)+line(65,80,108,92,"#202825",p*8)+line(108,92,137,167,"#202825",p*8);break;
-case "滲染":s=rect(0,0,320,190,"#e9dfc8")+'<defs><filter id="stain-'+uid+'"><feGaussianBlur stdDeviation="'+(p*7)+'"/></filter></defs><g filter="url(#stain-'+uid+')">'+path("M24 30 Q120 0 142 75 Q160 158 45 155Z",yellow,.7)+path("M123 44 Q246 8 291 115 Q239 175 142 132Z",blue,.8)+path("M32 104 Q72 62 118 116 Q101 184 19 162Z",red,.65)+'</g>';break;
+case "冷暖":s=rect(0,0,320,190,rgb(70+145*p,110-12*p,157-105*p))+path("M0 0 L155 95 L0 190Z",rgb(74+139*p,128+23*p,119-21*p))+path("M320 0 L155 95 L320 190Z",rgb(49+150*p,95+27*p,145-59*p))+path("M160 20 L235 95 L160 170 L85 95Z",rgb(237-175*p,162-55*p,61+126*p));break;
+case "視角":{const q=p*.85;s=rect(0,0,320,190,"#b7c69a")+ellipse(218,106,77,23+35*p,"#d7d1c5")+ellipse(218,106,65,18+29*p,"#adb2a8")+path("M158 106Q201 75 256 105L288 85L280 106L287 124L256 110Q201 134 158 106Z","#27373a")+path("M78 52L99 52L97 82Q123 124 98 149H55Q38 124 72 82Z","#283c46")+ellipse(87,52,16,4+15*p,"#b3b8bd")+path("M"+(72-18*q)+" "+(82+15*q)+" L"+(94+10*q)+" "+(61-10*q)+" L"+(119+12*q)+" 117 L"+(87+10*q)+" 152Z","#718c8f",p)+path("M"+(180-15*q)+" "+(86-10*q)+" L"+(254+10*q)+" 78 L"+(280+5*q)+" 123 L193 138Z","#e9dec0",p*.8)+'<text x="12" y="17" font-size="10" fill="#20312b">正面線索與俯視線索並置</text>';break}
+case "色面":{const c=(a,b)=>rgb(...a.map((x,j)=>x+(b[j]-x)*p));s=rect(0,0,320,190,c([183,173,143],[237,183,91]))+path("M0 68 Q72 38 115 92 T220 67 L320 75 V190 H0Z",c([113,139,98],[44,131,111]))+path("M39 175 L65 80 L108 92 L137 167Z",c([154,117,91],[198,60,72]))+path("M128 60 L227 34 L279 109 L213 155 L147 131Z",c([130,147,161],[48,86,162]))+path("M39 175L65 80L82 85L66 171Z","#e7b68e",1-p)+path("M128 60L227 34L243 56L151 83Z","#e4ded0",1-p)+line(39,175,65,80,"#202825",1+p*5)+line(65,80,108,92,"#202825",1+p*5)+line(108,92,137,167,"#202825",1+p*5);break}
+case "滲染":{s=rect(0,0,320,190,"#e9dfc8");for(i=0;i<55;i++)s+=line(i*6,0,i*6,190,"#bcae91",.45,.22);for(i=0;i<38;i++)s+=line(0,i*5,320,i*5,"#bcae91",.45,.22);const spots=[[78,78,42,33,"#cbab43"],[207,95,58,37,"#426a92"],[91,135,33,25,"#b75c4e"]];for(const [x,y,rx,ry,col] of spots){for(let k=5;k>=0;k--){const q=1+k*p*.13;let d="";for(let j=0;j<32;j++){const a=j*Math.PI/16,w=1+.06*Math.sin(j*4.7)+.035*Math.cos(j*2.1);d+=(j?"L":"M")+(x+rx*q*w*Math.cos(a))+" "+(y+ry*q*w*Math.sin(a))+" "}s+=path(d+"Z",col,k===0?.52:.075+.012*p)}}break}
 case "疊色":s=rect(0,0,320,190,"#ddd7c9")+path("M0 0 L320 0 L266 190 L45 190Z","#9a412f",p)+path("M38 0 L286 0 L241 190 L78 190Z","#354b82",p)+path("M74 0 L250 0 L207 190 L112 190Z","#427967",p)+path("M114 0 L213 0 L190 190 L132 190Z","#362f44",p);break;
 case "迭代":s=rect(0,0,320,190,"#c8c7b6")+path("M0 0 H320 V62 L0 145Z",blue,.65)+path("M65 0 L110 190 H0Z","#ded6a9")+path("M180 0 H320 V190 H180Z","#d9a66b",p)+line(32,8,160,190,"#5f625b",2,1-p)+line(40,12,190,182,"#5f625b",2,1-p)+line(174,0,174,190,"#ece4c7",3);break;
 case "拼貼":s=rect(0,0,320,190,yellow)+rect(20,14,95,80,blue)+path("M130 25 L295 30 L265 140 L145 100Z",green)+rect(42+p*105,113,82,53,"#b46645")+'<text x="'+(27+p*70)+'" y="65" font-size="36" fill="#152b30">山</text><text x="'+(260-p*70)+'" y="170" font-size="32" fill="#172831">RU</text>';break;
 case "間距":s=rect(0,0,320,190,"#d8d2c8")+rect(0,132,320,58,"#b2a494")+rect(20+p*35,138,60,15,yellow)+rect(20+p*35,153,60,25,"#827a70")+path("M143 25 H164 L161 74 Q191 90 187 121 L186 162 Q157 178 128 162 L127 120 Q124 95 146 75Z","#eee9de")+rect(188+p*70,125,53,45,"#e9e4d8")+ellipse(214+p*70,125,27,8,"#c8c3b8");break;
 case "低對比":s=rect(0,0,320,190,"#191919");for(i=0;i<9;i++){const c=i===4?rgb(25+14*p,25+8*p,25+19*p):i%3===1||Math.floor(i/3)===1?rgb(25+3*p,25+17*p,25+6*p):rgb(25+14*p,25+3*p,25+7*p);s+=rect(i%3*(320/3),Math.floor(i/3)*(190/3),320/3,190/3,c)}break;
 case "同時對比":s=rect(0,0,158,190,rgb(135+85*p,135+43*p,135-65*p))+rect(162,0,158,190,rgb(135-67*p,135-40*p,135+20*p))+rect(48,64,62,62,"#b7b7ae")+rect(210,64,62,62,"#b7b7ae");break;
-case "平衡":s=rect(0,0,320,190,"#ecebe5")+rect(0,0,75,66,red)+rect(245,146,75*p+8,44,yellow)+rect(290,70,30,76,blue)+line(75,5,75,185,"#202020",6)+line(5,68,75,68,"#202020",6)+line(75,15,290,15,"#202020",6)+line(290,15,290,146,"#202020",6)+line(75,146,315,146,"#202020",6);break;
-case "浮雕":let dx=48*p,dy=18*p;s=rect(0,0,320,190,"#e4e0dc")+rect(0,0,100,190,blue)+rect(91+dx*.5,44+dy*.5,157,95,"#777",.25)+path("M83 33 L"+(83+dx)+" "+(33+dy)+" L"+(83+dx)+" "+(126+dy)+" L83 126Z",red)+path("M83 126 L222 126 L"+(222+dx)+" "+(126+dy)+" L"+(83+dx)+" "+(126+dy)+"Z","#912e2f")+rect(83+dx,33+dy,139,93,"#9393a3");break;
+case "平衡":s=rect(0,0,320,190,"#ecebe5")+rect(0,0,75,66,red)+rect(245,146,67*p+8,44,yellow)+rect(290,70,30,76,blue)+line(75,5,75,185,"#202020",6)+line(5,68,75,68,"#202020",6)+line(75,15,290,15,"#202020",6)+line(290,15,290,146,"#202020",6)+line(75,146,315,146,"#202020",6);break;
+case "浮雕":{const dx=42*p,dy=9*p,shadowX=10+dx*.45;s=rect(0,0,320,190,"#e4e0dc")+rect(0,0,95,190,blue)+path("M"+(90+shadowX)+" 51L"+(230+shadowX)+" 51L"+(230+shadowX)+" 143L"+(90+shadowX)+" 143Z","#777",.25)+path("M82 34L"+(82+dx)+" "+(34-dy)+"L"+(82+dx)+" "+(128-dy)+"L82 128Z",red)+path("M82 128L222 128L"+(222+dx)+" "+(128-dy)+"L"+(82+dx)+" "+(128-dy)+"Z","#912e2f")+path("M"+(82+dx)+" "+(34-dy)+"L"+(222+dx*.5)+" "+(34+dy)+"L"+(222+dx*.5)+" "+(128+dy)+"L"+(82+dx)+" "+(128-dy)+"Z","#9393a3");break}
 case "肌理":s=rect(0,0,320,190,"#dfcbb0");for(i=0;i<36;i++){const yy=4+i*5;s+=line(0,yy,320,yy+(i%4-2)*3,["#53453a","#a67b72","#e2dfca"][i%3],1.2,p)}s+=path("M39 15 H117 L83 83 H12Z","#31a39b")+path("M112 38 H153 L182 103 H129Z",blue,.8)+path("M13 85 L90 75 L153 153 L81 156Z","#e6a5a5",.8)+rect(133,77,55,48,"#20252a")+rect(145,85,52,47,"#f0e7cf",.15)+path("M179 38 L187 38 L210 161 L246 161 L246 169 L204 169Z",yellow)+path("M218 94 H267 L311 168 H259Z",blue)+rect(270,149,9,35,red);break;
-case "光學":s=rect(0,0,320,190,"#e8e2d4")+rect(8,132,144,19,"#67777c")+path("M167 134 L180 126 L193 140 L206 122 L219 138 L232 124 L246 140 L260 120 L274 139 L288 126 L312 135 V151 H167Z","#67777c");for(i=0;i<3;i++){const x=40+i*32,dx=12+42*p;s+=line(x-dx,43,x,132,"#b67d2d",2)+line(x,132,x+dx,43,"#b67d2d",2);const x2=190+i*39;s+=line(x2-dx,45,x2,129,"#b67d2d",2)+line(x2,129,x2+[-28,7,36][i],48,"#b67d2d",2)}break;
-}return '<svg viewBox="0 0 320 190" role="img" aria-label="互動示意">'+s+'</svg>'}
+case "光學":{s=rect(0,0,320,190,"#e8e2d4")+rect(8,132,144,12,"#67777c")+path("M167 134L180 128L193 138L206 124L219 137L232 126L246 139L260 123L274 138L288 127L312 135V144H167Z","#67777c");const theta=(10+45*p)*Math.PI/180,dx=65*Math.sin(theta),dy=65*Math.cos(theta);s+=line(80,132,80,48,"#65716a",1,.8)+line(80-dx,132-dy,80,132,"#a96f24",2.5)+line(80,132,80+dx,132-dy,"#a96f24",2.5);for(i=0;i<3;i++){const x=195+i*40,y=132,ang=theta+[-.45,.1,.45][i];s+=line(x-dx*.65,y-dy*.65,x,y,"#a96f24",1.7)+line(x,y,x+48*Math.sin(ang),y-48*Math.cos(ang),"#a96f24",1.7)}s+='<g font-size="10" fill="#20312b"><text x="13" y="16">平滑面｜鏡面反射</text><text x="172" y="16">粗糙面｜方向分散</text><text x="85" y="49">法線</text><text x="12" y="164">入射角 '+Math.round(10+45*p)+'°</text><text x="12" y="178">入射角＝反射角</text><text x="170" y="164">局部法線不同</text><text x="170" y="178">理想化定性示意</text></g>';break}
+}return '<svg viewBox="0 0 320 190" role="img" aria-label="互動概念示意：'+type+'">'+s+'</svg>'}
+const LAB_READOUT={"斑駁光":["均勻陰影：人物與草地的色差較小","直射日光與樹蔭並存：比較衣裙、帽子和草地的暖亮色與冷陰影"],"肖像分面":["完整的具象輪廓","幾何平面重組：不再保留原始圓形底圖"],"水面反射":["水面色域占主導，岸邊難以辨識","岸邊及倒影較清楚"],"光色":["偏冷光照：白衣與桌布偏藍","偏暖光照：白衣與桌布偏黃"],"色面":["較接近固有色及局部明暗","自主色彩與清晰輪廓"],"滲染":["顏料集中在較小區域","色邊向外擴散並變淡"],"光學":["入射方向較接近法線","入射方向更傾斜"],"浮雕":["正面視角：側面較窄","斜視角：側面與陰影更明顯"],"視角":["保留較完整的正面形體","不同投影線索開始並置"]};
+function labReadout(type,v){const pair=LAB_READOUT[type];return pair?(v<50?pair[0]:pair[1]):(v<50?'較低參數狀態':'較高參數狀態')}
 let labSerial=0;const timers=new Map();
-function inlineLabs(a){return '<div class="embedded-labs">'+(STUDY_LABS[a.id]||[]).map(k=>{const d=labDefs.find(x=>x[0]===k);if(!d)return "";const uid="inline"+(++labSerial);return '<section class="lab embedded-lab" data-inline-lab="'+esc(k)+'" data-uid="'+uid+'"><div class="tag">在本作品中操作 · 概念示意</div><h4>'+esc(d[1].split("｜").pop())+'</h4><p>'+esc(d[2])+'</p><div class="inline-svg">'+labSVG(k,d[4],uid)+'</div><label>'+esc(d[3])+' <input type="range" min="0" max="100" value="'+d[4]+'" data-inline-range aria-label="'+esc(d[3])+'"></label><output>'+d[4]+' / 100</output><div class="actions"><button data-inline-reset>重設</button><button data-inline-play>播放變化</button></div></section>'}).join("")+'</div>'}
+function inlineLabs(a){return '<div class="embedded-labs">'+(STUDY_LABS[a.id]||[]).map(k=>{const d=labDefs.find(x=>x[0]===k);if(!d)return "";const uid="inline"+(++labSerial);return '<section class="lab embedded-lab" data-inline-lab="'+esc(k)+'" data-uid="'+uid+'"><div class="tag">在本作品中操作 · 概念示意</div><h4>'+esc(d[1].split("｜").pop())+'</h4><p>'+esc(d[2])+'</p><div class="inline-svg">'+labSVG(k,d[4],uid)+'</div><p class="lab-readout" aria-live="polite">'+esc(labReadout(k,d[4]))+'</p><label>'+esc(d[3])+' <input type="range" min="0" max="100" value="'+d[4]+'" data-inline-range aria-label="'+esc(d[3])+'"></label><output>'+d[4]+' / 100</output><div class="actions"><button data-inline-reset>重設</button><button data-inline-play>播放變化</button></div></section>'}).join("")+'</div>'}
 function stopInline(el){if(timers.has(el)){clearInterval(timers.get(el));timers.delete(el)}const b=el.querySelector("[data-inline-play]");if(b)b.textContent="播放變化"}
 function clearDetachedLabs(){for(const el of timers.keys())if(!el.isConnected)stopInline(el)}
-function changeInline(el,v){el.querySelector(".inline-svg").innerHTML=labSVG(el.dataset.inlineLab,v,el.dataset.uid);el.querySelector("output").textContent=v+" / 100";el.querySelector("input").value=v}
+function changeInline(el,v){el.querySelector(".inline-svg").innerHTML=labSVG(el.dataset.inlineLab,v,el.dataset.uid);el.querySelector("output").textContent=v+" / 100";const status=el.querySelector(".lab-readout");if(status)status.textContent=labReadout(el.dataset.inlineLab,v);el.querySelector("input").value=v}
 document.addEventListener("input",e=>{if(!e.target.matches("[data-inline-range]"))return;const el=e.target.closest("[data-inline-lab]");stopInline(el);changeInline(el,+e.target.value)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-inline-reset],[data-inline-play]");if(!b)return;const el=b.closest("[data-inline-lab]"),d=labDefs.find(x=>x[0]===el.dataset.inlineLab);if(b.hasAttribute("data-inline-reset")){stopInline(el);changeInline(el,d[4]);return}if(timers.has(el)){stopInline(el);return}let v=+el.querySelector("input").value,dir=v>=100?-1:1;b.textContent="停止";timers.set(el,setInterval(()=>{if(!el.isConnected){stopInline(el);return}v+=dir*2;if(v>=100){v=100;dir=-1}if(v<=0){v=0;dir=1}changeInline(el,v)},75))});
 $("#labcount").textContent=new Set(Object.values(STUDY_LABS).flat()).size;
