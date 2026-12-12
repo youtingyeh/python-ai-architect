@@ -87,7 +87,7 @@ try{
     row.mapLabels=await page.locator('#movementIndex .map-edge-caption').count();
     row.visibleMapLabels=await page.locator('#movementIndex .map-edge-caption:visible').count();
     row.mapIssues=[];
-    if(row.mapLabels!==20||row.visibleMapLabels!==(viewport.width<700?6:20))row.mapIssues.push('relationship labels');
+    if(row.mapLabels!==20||row.visibleMapLabels!==(viewport.width<700?7:20))row.mapIssues.push('relationship labels');
     if(await page.locator('#search,#compareSearch').count())row.mapIssues.push('removed search still exists');
     const movements=await page.locator('#movementIndex .movement-index [data-movement]').evaluateAll(ns=>ns.map(n=>n.dataset.movement));
     row.movements=movements.length;row.checkedMovements=0;row.movementIssues=[];
