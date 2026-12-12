@@ -73,12 +73,13 @@ window.CAREER_WORKS={
       "year": "1892",
       "museum": "大都會藝術博物館",
       "url": "https://www.metmuseum.org/art/collection/search/459110",
-      "photo": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/459110/1888227/main-image",
+      "photo": "https://images.metmuseum.org/CRDImages/rl/original/DP-17279-001.jpg",
       "medium": "油彩、畫布",
       "external": true,
       "style": "創作歷程參照",
       "theme": "延伸研究",
-      "imageSource": "大都會藝術博物館",
+      "imageSource": "大都會藝術博物館 · Public Domain",
+      "backupPhoto": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/459110/1888226/main-image",
       "relation": "薄塗使側身的肌膚和髮梢柔和過渡到背景；對照1880年代浴者更清楚的身體邊線。"
     },
     {
