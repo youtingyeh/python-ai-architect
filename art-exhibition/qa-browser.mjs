@@ -53,9 +53,10 @@ try{
       for(let i=0;i<await labs.count();i++){
         const lab=labs.nth(i),kind=await lab.getAttribute('data-inline-lab');
         const result=await lab.evaluate(el=>{
-          const range=el.querySelector('[data-inline-range]'),detail=el.querySelector('[data-lab-detail]'),original=el.closest('.work-visual-pair')?.querySelector('.work-original img.artimg');
+          const range=el.querySelector('[data-inline-range]'),original=el.closest('.work-visual-pair')?.querySelector('.work-original');
           const issues=[],states=[];
-          if(!detail||!el.querySelector('.lab-work-guide')||!el.querySelector('.lab-interpretation'))issues.push('missing work linkage');
+          if(!original||!el.querySelector('.lab-work-guide')||!el.querySelector('.lab-interpretation'))issues.push('missing work linkage');
+          if(el.querySelector('[data-lab-detail],[data-detail-zoom],[data-detail-focus]'))issues.push('removed zoom panel still exists');
           if(!range)return ['missing range'];
           const initial=range.value;
           for(const v of [0,25,50,75,100]){
@@ -67,9 +68,6 @@ try{
           if(new Set(states).size<2)issues.push('static model');
           el.querySelector('[data-inline-reset]')?.click();
           if(range.value!==initial)issues.push('reset failed');
-          const preview=detail?.querySelector('img');
-          if(original?.naturalWidth&&original.complete&&preview&&!preview.hidden&&preview.dataset.originalSrc!==(original.currentSrc||original.src))issues.push('different artwork source');
-          if(detail){const zoom=detail.querySelector('[data-detail-zoom]');zoom.value='3';zoom.dispatchEvent(new Event('input',{bubbles:true}));if(preview.style.transform!=='scale(3)')issues.push('zoom failed');detail.querySelector('[data-detail-reset]').click();if(zoom.value!=='1')issues.push('detail reset failed')}
           return issues;
         });
         if(result.length)row.labIssues.push({name,kind,issues:result});
