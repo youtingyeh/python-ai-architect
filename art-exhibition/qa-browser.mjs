@@ -118,20 +118,29 @@ try{
     }
 
     await page.locator('nav [data-network-nav]').click();
-    await page.waitForSelector('#relationships:not([hidden]) .network-svg');
+    await page.waitForSelector('#relationships:not([hidden]) .network-diagram');
     await inspect('人物關係圖','#relationships');
     row.networkIssues=[];
     await page.locator('[data-network-group="all"]').click();
-    row.networkNodes=await page.locator('#relationships .network-node').count();
-    row.networkEdges=await page.locator('#relationships .network-relation').count();
+    row.networkNodes=await page.locator('#relationships .network-node').evaluateAll(nodes=>new Set(nodes.map(n=>n.dataset.networkPerson)).size);
+    row.networkEdges=await page.locator('#relationships .network-branch').count();
     if(row.networkNodes!==109||row.networkEdges!==117)row.networkIssues.push('network counts');
-    await page.locator('[data-network-labels]').click();
-    if(!await page.locator('#relationships .network-edge-label').count())row.networkIssues.push('edge labels');
+    const diagramCheck=await page.locator('#relationships .network-diagram-grid').evaluate(el=>{
+      const issues=[],rect=n=>n.getBoundingClientRect(),overlaps=(a,b)=>a.left<b.right-.5&&a.right>b.left+.5&&a.top<b.bottom-.5&&a.bottom>b.top+.5;
+      for(const row of el.querySelectorAll('.network-branch')){
+        const label=row.querySelector('.network-edge-label'),target=row.querySelector('.network-neighbor'),hub=row.closest('.network-diagram').querySelector('.network-hub-node');
+        if(!label.textContent.trim()||overlaps(rect(label),rect(target))||overlaps(rect(label),rect(hub)))issues.push('label overlaps node');
+        for(const n of [label,target,hub])if(n.scrollWidth>n.clientWidth+2||n.scrollHeight>n.clientHeight+2)issues.push('clipped text');
+      }
+      for(const n of [el,el.closest('.network-main'),document.querySelector('#relationships .network-people')])if(['auto','scroll'].includes(getComputedStyle(n).overflowY)||n.scrollWidth>n.clientWidth+2)issues.push('nested scroll or overflow');
+      return issues;
+    });
+    row.networkIssues.push(...diagramCheck);
     await page.locator('[data-network-kind="education"]').click();
-    if(await page.locator('#relationships .network-relation').count()!==31)row.networkIssues.push('education filter');
+    if(await page.locator('#relationships .network-branch').count()!==31)row.networkIssues.push('education filter');
     await page.locator('[data-network-kind="all"]').click();
     await page.locator('.network-people [data-network-person="2089"]').click();
-    if(await page.locator('#relationships .network-node').count()>=109||!await page.locator('#relationships .network-main h3').textContent().then(x=>x.includes('畢沙羅')))row.networkIssues.push('focus');
+    if(await page.locator('#relationships .network-diagram').count()!==1||!(await page.locator('#relationships .network-main h3').textContent()).includes('畢沙羅'))row.networkIssues.push('focus');
     if(await page.locator('#relationships .network-topics [data-article]').count()!==11)row.networkIssues.push('topics');
     await page.locator('nav [data-index-return]').click();
     await page.waitForSelector('#gallery:not([hidden]) [data-artist]');
