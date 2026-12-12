@@ -66,3 +66,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify public exhibition URL
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          base="${PAGE_URL%/}/art-exhibition"
+          for attempt in $(seq 1 8); do
+            if curl -fsSL --max-time 15 "$base/index.html?v=$GITHUB_SHA" -o /tmp/exhibition.html && \
+               curl -fsSL --max-time 15 "$base/data.js?v=$GITHUB_SHA" -o /tmp/exhibition-data.js && \
+               grep -q 'id="cards"' /tmp/exhibition.html && \
+               grep -q 'window.ART' /tmp/exhibition-data.js; then
+              echo "Public exhibition verified: $base/index.html"
+              exit 0
+            fi
+            echo "Public exhibition check failed (attempt $attempt)"
+            if [ "$attempt" -lt 8 ]; then sleep 8; fi
+          done
+          exit 1
