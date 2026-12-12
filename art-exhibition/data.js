@@ -1626,3 +1626,57 @@ window.EXTENDED_ART=window.EXTENDED_ART.concat([
     "external": true
   }
 ]);
+
+window.EXTENDED_ART=window.EXTENDED_ART.concat([
+  {
+    "id": "cassatt-coiffure",
+    "artist": "瑪麗・卡莎特 Mary Cassatt",
+    "title": "梳髮",
+    "en": "The Coiffure",
+    "year": "1890–1891",
+    "museum": "美國國家藝廊",
+    "url": "https://www.nga.gov/artworks/46732-coiffure",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mary_Cassatt%2C_The_Coiffure%2C_1890-1891%2C_NGA_46732.jpg?width=1000",
+    "backupSource": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt%2C_The_Coiffure%2C_1890-1891%2C_NGA_46732.jpg",
+    "imageSource": "Wikimedia Commons（館藏作品圖像）",
+    "look": "女性抬手整理頭髮，鏡子與衣料圖案形成平面秩序。",
+    "relation": "乾刻與水色凹版印刷轉化日本木刻的線、色面與日常人物題材。",
+    "style": "展外研究參照",
+    "theme": "形式與技法",
+    "external": true
+  },
+  {
+    "id": "utamaro-mirror",
+    "artist": "喜多川歌麿 Kitagawa Utamaro",
+    "title": "高島阿久以雙鏡整理髮型",
+    "en": "Takashima Ohisa Using Two Mirrors to Observe Her Coiffure",
+    "year": "約1795",
+    "museum": "大都會藝術博物館",
+    "url": "https://www.metmuseum.org/art/collection/search/36624",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/MET_DP135639.jpg?width=1000",
+    "backupSource": "https://commons.wikimedia.org/wiki/File:MET_DP135639.jpg",
+    "imageSource": "Wikimedia Commons（館藏作品圖像）",
+    "look": "髮式與鏡面反射被畫框裁切，人物輪廓和局部動作形成構圖焦點。",
+    "relation": "與卡莎特的梳髮題材對讀；不宣稱此印本為唯一直接原型。",
+    "style": "展外研究參照",
+    "theme": "形式與技法",
+    "external": true
+  },
+  {
+    "id": "degas-photo-lerolle",
+    "artist": "愛德加・竇加 Edgar Degas",
+    "title": "與克里斯蒂娜及伊馮娜・勒羅勒的自畫像",
+    "en": "Self-Portrait with Christine and Yvonne Lerolle",
+    "year": "約1895–1896",
+    "museum": "大都會藝術博物館",
+    "url": "https://www.metmuseum.org/art/collection/search/285444",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/-Self-Portrait_with_Christine_and_Yvonne_Lerolle-_MET_DP117520.jpg?width=1000",
+    "backupSource": "https://commons.wikimedia.org/wiki/File:-Self-Portrait_with_Christine_and_Yvonne_Lerolle-_MET_DP117520.jpg",
+    "imageSource": "Wikimedia Commons（館藏作品圖像）",
+    "look": "深色室內的人物被局部光照組織，白衣女子與暗部人物形成明度及心理距離。",
+    "relation": "銀鹽相紙攝影；竇加1895年才實際開始攝影，早期油畫的非中心構圖不宜一律歸因於自己的照片。",
+    "style": "展外研究參照",
+    "theme": "形式與技法",
+    "external": true
+  }
+]);
