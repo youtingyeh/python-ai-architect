@@ -1,4 +1,4 @@
-/* r18：個別畫家影片及證據狀態。 */
+/* r19：繁體中文顯示題名；僅有可讀正文片段者列入正文摘要，其餘收合為來源。 */
 window.VIDEO_RESEARCH={
   "channels": [
     [
@@ -23,7 +23,7 @@ window.VIDEO_RESEARCH={
       "channel": 0,
       "title": "Van Gogh Picasso & Matisse: Their Secret Weapon",
       "url": "https://www.youtube.com/watch?v=j2XPTmykwLA",
-      "status": "已核對影片章節，未取得完整逐字稿",
+      "status": "僅章節資料",
       "artists": [
         "2128",
         "2138",
@@ -40,10 +40,10 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 2,
-      "title": "藝術大師｜莫奈：即便是留住了萬千光影，也依舊無法留下你（上）",
+      "title": "藝術大師｜莫內：即使留住了萬千光影，也依舊無法留下你（上）",
       "url": "https://www.youtube.com/watch?v=ZEsOCGLBWwA",
       "transcript": "https://lilys.ai/zh/notes/nano-banana/art-master-monet-capturing-light-losing-you-part-1",
-      "status": "已讀第三方轉錄；部分口語辨識有誤",
+      "status": "第三方逐字稿可讀片段；未核對完整原音",
       "artists": [
         "2130",
         "2224"
@@ -52,8 +52,8 @@ window.VIDEO_RESEARCH={
         "impressionism"
       ],
       "time": "03:45–09:24、10:01–10:38、11:29–19:18",
-      "summary": "講者反對把印象派的興起單純歸因於攝影，並以交通、管裝顏料、藝術自主及莫內早期沙龍作品為例。",
-      "analysis": "這個問題適合與大都會的印象派研究並讀。鐵路、巴黎都市改造、現代休閒與獨立展覽確實提供背景；講者將自由民主思想視為決定因素，則屬歷史詮釋，不是可由單一作品證明的因果。攝影對繪畫取景亦有影響，不能因早期多為黑白照片就排除。莫內曾努力進入沙龍，也表明獨立展覽不是突然拒絕所有傳統。",
+      "summary": "可讀轉錄片段中，講者從交通、顏料及展覽制度討論印象派的形成，也比較莫內與雷諾瓦在蛙塘同地寫生的差異：雷諾瓦對人物衣著與植物細節的描繪較多。",
+      "analysis": "與本展雷諾瓦《瓦爾熱蒙之路》及莫內《睡蓮》並讀，可區分道路透視與水面反射兩種空間方法。藝術史背景不能被簡化為攝影或單一政治思想的結果；同地寫生也不代表兩人具有相同的觀看重心。",
       "sources": [
         [
           "大都會：印象派與現代性",
@@ -63,7 +63,7 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 3,
-      "title": "好艺术家模仿，伟大艺术家靠偷——毕加索",
+      "title": "好藝術家模仿，偉大藝術家靠偷——畢卡索",
       "url": "https://www.youtube.com/watch?v=MxdkmZWxMXo",
       "status": "已核對發布頁；未取得影片正文",
       "artists": [
@@ -83,7 +83,7 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 3,
-      "title": "一个视频让你了解莫奈（或者睡得不赖）",
+      "title": "一個影片讓你了解莫內（或者睡得不錯）",
       "url": "https://www.bilibili.com/video/BV14A411F7Jv/",
       "status": "作者本人其他平台發布頁；YouTube 同片未核實、正文待讀",
       "artists": [
@@ -118,7 +118,7 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 1,
-      "title": "梵高的绘画到底好在哪",
+      "title": "梵谷的繪畫到底好在哪裡",
       "url": "https://www.youtube.com/watch?v=djqyJzEOBkg",
       "artists": [
         "2128"
@@ -126,7 +126,7 @@ window.VIDEO_RESEARCH={
       "movements": [
         "postimp"
       ],
-      "status": "已核對原頻道發布頁及第三方摘要，未讀完整字幕",
+      "status": "僅第三方摘要，未核對正文",
       "summary": "第三方摘要將其論述概括為由學院寫實轉向主觀表達；不能據此確認完整論證。",
       "analysis": "比較1885年農婦與1887年自畫像的同一畫布兩面，辨認技術訓練與表現性風格如何並存；不把梵谷簡化為反技術或情緒宣洩。",
       "sources": [
@@ -138,7 +138,7 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 1,
-      "title": "梵高的素描到底好在哪",
+      "title": "梵谷的素描到底好在哪裡",
       "url": "https://www.youtube.com/watch?v=JGw-GnBI8n4",
       "artists": [
         "2128"
@@ -152,7 +152,7 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 1,
-      "title": "毕加索的画好在哪里？",
+      "title": "畢卡索的畫好在哪裡？",
       "url": "https://www.youtube.com/watch?v=Kdg9FRHxucA",
       "artists": [
         "2138"
@@ -181,7 +181,7 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 1,
-      "title": "万字解析莫奈",
+      "title": "萬字解析莫內",
       "url": "https://www.bilibili.com/video/BV1yK421y71X/",
       "artists": [
         "2130"
@@ -195,13 +195,12 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 1,
-      "title": "万字解析-莫兰迪到底在画啥",
+      "title": "萬字解析：莫蘭迪到底在畫什麼",
       "url": "https://www.bilibili.com/video/BV1G31iY3EWA/",
       "artists": [
         "2168"
       ],
       "movements": [
-        "postimp",
         "surreal"
       ],
       "status": "作者本人其他平台發布頁，YouTube 同片未核實，正文待讀",
@@ -224,7 +223,7 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 2,
-      "title": "藝術大師｜梵高：於苦難的生活中，找到最絢麗的景色（上）",
+      "title": "藝術大師｜梵谷：於苦難的生活中，找到最絢麗的景色（上）",
       "url": "https://daydaynews.cc/video/2669823.html",
       "artists": [
         "2128"
@@ -238,7 +237,7 @@ window.VIDEO_RESEARCH={
     },
     {
       "channel": 3,
-      "title": "AAAAA梵高博物館攻略",
+      "title": "梵谷美術館參觀攻略",
       "url": "https://jingxuan.douyin.com/m/video/7561725033933065515",
       "artists": [
         "2128"
