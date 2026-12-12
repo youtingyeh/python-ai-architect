@@ -59,6 +59,21 @@ try{
         }else if(g.pairs.some(p=>p.border>0||Math.abs(p.offset)>2))row.columnIssues.push({id,group:g});
       }
     }
+    await page.locator('nav [data-movement]').click();
+    const movements=await page.locator('#movementIndex .movement-index [data-movement]').evaluateAll(ns=>ns.map(n=>n.dataset.movement));
+    row.movements=movements.length;row.checkedMovements=0;row.movementIssues=[];
+    for(const id of movements){
+      await page.locator('nav [data-movement]').click();
+      await page.locator('#movementIndex .movement-index [data-movement]').evaluateAll((nodes,id)=>{const a=nodes.find(n=>n.dataset.movement===id);if(!a)throw Error('Missing movement '+id);a.click()},id);
+      await page.waitForSelector('#movementArticle:not([hidden]) .movement-hero');
+      await inspect('movement:'+id,'#movementArticle');row.checkedMovements++;
+      const d=await page.locator('#movementArticle').evaluate(el=>{
+        const q=s=>el.querySelector(s),visible=s=>!!q(s)?.getClientRects().length,cols=s=>getComputedStyle(q(s)).gridTemplateColumns.split(/\s+/).length;
+        return {desktopToc:visible('.movement-toc'),mobileToc:visible('.movement-mobile-toc'),layoutCols:cols('.movement-reader-layout'),heroCols:cols('.movement-hero'),chapterCols:cols('.movement-chapter'),galleryCols:cols('.movement-works'),chapters:el.querySelectorAll('.movement-chapter').length,research:!!q('#mv-research'),sourcesClosed:[...el.querySelectorAll('.video-source-fold')].every(x=>!x.open),heading:!!q('.movement-hero h3')?.textContent.trim()};
+      });
+      const desktop=viewport.width>=1100,tablet=viewport.width>=700&&!desktop;
+      if(d.desktopToc!==desktop||d.mobileToc===desktop||d.layoutCols!==(desktop?2:1)||d.heroCols!==(desktop||tablet?2:1)||d.chapterCols!==(desktop?2:1)||d.galleryCols!==(desktop?3:tablet?2:1)||d.chapters<3||!d.research||!d.sourcesClosed||!d.heading)row.movementIssues.push({id,...d});
+    }
     report.layout.push(row);
     await page.close();
   }
@@ -74,4 +89,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||!x.checkedColumnGroups)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||!x.checkedColumnGroups||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length)||report.imageFailures.length)process.exitCode=1;
