@@ -1,0 +1,116 @@
+/* r16 — museum editorial reader. Loaded after the legacy stylesheet. */
+:root{--paper:#f3f1eb;--white:#fffefa;--ink:#252c28;--green:#294b40;--muted:#656d65;--line:#dedbd2;--accent:#8b593e;--display:Georgia,"Noto Serif TC","Songti TC","PMingLiU",serif;--nav-height:60px}
+body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--paper);line-height:1.75}
+header{background:#263830;border:0;padding:clamp(32px,4vw,64px) max(5vw,calc((100vw - 1420px)/2));}
+header h1{font-family:var(--display);letter-spacing:.055em;font-weight:500}
+header .eyebrow{color:#d9c6ae}
+header p{max-width:760px}
+nav{align-items:center;gap:clamp(.25rem,1.2vw,1.1rem);min-height:var(--nav-height);padding:.55rem max(3vw,calc((100vw - 1420px)/2));background:#fffefa;box-shadow:0 1px 0 #dfdcd3;overflow-x:auto}
+nav .site-wordmark{font-family:var(--display);font-size:1.15rem;letter-spacing:.06em;white-space:nowrap;color:var(--ink);padding-right:1rem;margin-right:.3rem;border-right:1px solid var(--line)}
+nav>a{font-weight:550;padding:.45rem .65rem;border-radius:3px;color:#4d554e}
+nav>a[aria-current="page"]{background:transparent;color:var(--green);box-shadow:inset 0 -2px var(--green);border-radius:0}
+main{max-width:1500px;padding:clamp(1.3rem,3vw,2.8rem) clamp(1rem,3vw,3rem) 4rem}
+h2,.artist-header h3,.comparison-article>h3{font-family:var(--display);font-weight:550;letter-spacing:.025em}
+#gallery.is-reading>.toolbar,#gallery.is-reading>#resultCount,#gallery.is-reading>h2,#gallery.is-reading>p.muted{display:none}
+#gallery.is-reading #cards{width:100%;max-width:none;display:block}
+.artist-chapter{border:0;background:transparent;border-radius:0;padding:0;margin:0;overflow:visible}
+.artist-header{padding:0 0 1.4rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.artist-header h3{font-size:clamp(1.6rem,2.4vw,2.7rem);line-height:1.26;margin:.45rem 0 .65rem}
+.artist-header h3 .artist-name-en{display:block;font-family:Georgia,serif;font-size:.62em;font-weight:400;letter-spacing:0;color:#606961;margin-top:.3rem}
+.artist-header .muted{font-size:.95rem;letter-spacing:.035em;color:var(--muted)}
+.artist-header .artist-jump-links{margin-top:.8rem}
+.back-index{font-size:.83rem;min-height:0;color:var(--muted);padding:.25rem 0;text-decoration:none}
+.artist-reading-layout,.artist-reading-content{min-width:0}
+.artist-reading-aside{display:none}
+.work-section-heading{font-size:.78rem!important;letter-spacing:.15em;color:var(--muted)!important;text-transform:uppercase;margin:0 0 .1rem}
+#cards .artwork-reader{display:grid;grid-template-columns:minmax(0,1fr);border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:1.2rem 0 1.7rem;gap:1.2rem;overflow:visible}
+#cards .artwork-reader .work-heading{grid-column:1/-1}
+.work-heading .tag{font-size:.78rem;letter-spacing:.045em;font-weight:500;color:var(--accent)}
+.work-heading h3{font-family:var(--display);font-size:clamp(1.5rem,2.1vw,2.15rem);font-weight:550;line-height:1.4;margin:.45rem 0 .3rem!important}
+.work-heading p{font-size:.91rem;color:var(--muted);margin:0!important}
+.exhibition-period-label{background:transparent;border:0;border-left:2px solid #a99980;padding:.2rem .75rem;margin-top:.8rem;font-size:.9rem}
+.exhibition-period-label strong{font-weight:500;color:var(--muted)}
+.period-classification{font-size:.76rem}
+#cards .artwork-reader .work-visual .image-shell{background:#e9e5dc;padding:clamp(.65rem,1.3vw,1.2rem);display:grid;justify-items:center;align-items:center;border:1px solid #ded9cf;border-radius:2px}
+#cards .artwork-reader .work-visual .image-shell .artimg{display:block;width:auto;max-width:100%;height:auto;min-height:0!important;max-height:65vh;aspect-ratio:auto;object-fit:contain;background:transparent;border-radius:0;box-shadow:0 3px 12px #342c2520}
+.work-visual>small{font-size:.77rem;line-height:1.5;margin-top:.65rem;color:var(--muted)}
+.work-analysis{background:transparent;min-width:0}
+.work-analysis .study-text{font-size:1.035rem;line-height:1.95;border:0;margin:0;padding:0;max-width:65ch!important}
+.study-text h4{font-size:1.04rem;line-height:1.5;font-weight:650;margin:1.65rem 0 .5rem;color:var(--green);letter-spacing:.03em}
+.study-text h4:first-child{margin-top:0}
+.study-text p{margin:.35rem 0 1rem}
+.study-takeaway{border-top:0;border-left:2px solid #a99980;padding:.1rem 0 .1rem .9rem}
+.work-analysis .actions{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line);gap:.6rem}
+.work-analysis .actions a{font-size:.88rem}
+.lab-disclosure{border:1px solid var(--line);background:#eeece5;padding:.6rem .85rem;border-radius:5px;margin:.8rem 0 1.25rem}
+.lab-disclosure>summary{font-size:.9rem;line-height:1.5;padding:.25rem 0;font-weight:600}
+.lab-disclosure[open]{background:var(--white)}
+.lab-disclosure .embedded-labs{margin:.8rem 0 0}
+.lab-disclosure .embedded-lab{border:0;border-radius:0;padding:.6rem 0;background:transparent}
+.lab-disclosure .embedded-lab svg{max-height:240px;width:100%}
+.lab-disclosure .embedded-lab+.embedded-lab{border-top:1px solid var(--line)}
+.artist-extra{padding:1.6rem 0;margin-top:1rem;border-top:1px solid var(--line)}
+.artist-extra>h4{font-family:var(--display);font-size:1.5rem;font-weight:550;color:var(--ink);margin:0 0 .9rem}
+.artist-stage h5{font-family:var(--display);font-size:1.26rem;font-weight:550;color:var(--ink)}
+.stage-has-exhibit{border-left:2px solid #a99980}
+.stage-index{gap:.55rem 1rem}
+.relation-root{background:#eaece4;border-radius:2px;border:0;border-left:2px solid var(--green)}
+.relation-tree ul>li{border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;padding:.6rem .65rem}
+.relation-tree p{line-height:1.85}
+.career-external figure{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.85rem 0}
+.career-external .artimg,.movement-works .artimg,.comparison-thumbs .artimg{background:#e9e5dc;border-radius:2px}
+.career-external .career-note{line-height:1.85}
+.comparison-article{border:0;background:transparent;padding:0;border-radius:0}
+.comparison-article>h3{font-size:clamp(1.6rem,2.7vw,2.4rem);line-height:1.4}
+.compare-study-section{padding:1.1rem 0;border-top:1px solid var(--line)}
+.compare-study-section>h4{font-family:var(--display);font-size:1.35rem;color:var(--ink);font-weight:550;border:0;padding:0;margin:.2rem 0 1rem}
+.compare-study-text{font-size:1.03rem;line-height:1.9}
+.compare-study-text p{max-width:65ch}
+.comparison-reference{border-top:1px solid var(--line);padding:.55rem 0}
+.movement-index>a,.artist-link{border-radius:3px;box-shadow:none;background:var(--white)}
+.artist-link:hover,.movement-index>a:hover{background:#e4e9df;color:var(--green)}
+.movement-map-scroll{border-radius:3px;background:#fffefa}
+.artist-reader-nav{margin-top:1.75rem}
+.artist-reader-nav button{border-radius:3px}
+@media(min-width:1000px){
+  #gallery.is-reading .artist-reading-layout{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr);gap:clamp(1.5rem,3vw,3.4rem);align-items:start}
+  .artist-reading-aside{display:block;position:sticky;top:calc(var(--nav-height) + 24px);align-self:start;padding:0 .8rem 0 0;border-right:1px solid var(--line);max-height:calc(100vh - 110px);overflow:auto}
+  .artist-reading-aside .aside-label{font-size:.72rem;letter-spacing:.15em;color:var(--muted);margin:0 0 .75rem}
+  .artist-reading-aside a{display:block;padding:.55rem .3rem .55rem 0;font-size:.9rem;line-height:1.5;text-decoration:none;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  .artist-reading-aside a:hover{color:var(--accent)}
+  .artist-reading-aside .aside-nav{margin-top:1.2rem;display:grid;gap:.4rem}
+  .artist-reading-aside .aside-nav button{font-size:.83rem;text-align:left;white-space:normal;line-height:1.4;padding:.5rem;border-radius:3px}
+  .artist-reading-aside .aside-nav button:disabled{opacity:.45;cursor:default}
+  .artist-header .artist-jump-links{display:none}
+  #cards.full-reading .artwork-reader,#cards .artwork-reader{grid-template-columns:minmax(0, .94fr) minmax(0, 1.06fr);gap:1.2rem clamp(1.5rem,3vw,3rem);padding:1.25rem 0 2.25rem;align-items:start;overflow:visible}
+  #cards.full-reading .artwork-reader .work-visual,#cards .artwork-reader .work-visual{position:sticky;top:calc(var(--nav-height) + 20px);align-self:start;min-width:0}
+  #cards.full-reading .artwork-reader .work-visual .image-shell .artimg{max-height:calc(100vh - 175px)!important;max-width:100%;width:auto;min-height:0!important}
+  .artist-reading-content .artist-extra{padding-top:2rem}
+  .career-external figure{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:1.5rem}
+  .relation-tree>li>ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.6rem 1rem;border-left:0;padding-left:.6rem}
+  .relation-tree>li>ul>li:before{display:none}
+  .relation-tree>li:first-child>ul{grid-template-columns:minmax(0,1fr)}
+  .compare-study-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem)}
+  .compare-study-layout .comparison-thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .compare-study-layout .comparison-thumbs:has(.comparison-figure:only-child){grid-template-columns:minmax(0,1fr)}
+  .compare-study-layout .comparison-thumbs .artimg{max-height:360px;min-height:0}
+  .comparison-body h4{border:0}
+  .compare-study-layout:has(.compare-study-visual:empty){grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:1000px) and (max-width:1199px){#gallery.is-reading .artist-reading-layout{grid-template-columns:145px minmax(0,1fr);gap:1.35rem}#cards.full-reading .artwork-reader,#cards .artwork-reader{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1rem}.work-analysis .study-text{font-size:1rem;line-height:1.85}}
+@media(max-width:999px){
+  :root{--nav-height:56px}
+  nav .site-wordmark{display:none}
+  main{max-width:760px;padding:1.1rem .9rem 3rem}
+  .artist-header{margin-bottom:1rem;padding-bottom:1rem}
+  .artist-header h3{font-size:1.6rem}
+  #cards .artwork-reader,#cards.full-reading .artwork-reader{display:grid;grid-template-columns:minmax(0,1fr);padding:1rem 0 1.4rem;gap:1rem;overflow:visible}
+  #cards .artwork-reader .work-visual{position:static}
+  #cards .artwork-reader .work-visual .image-shell .artimg{max-height:65vh}
+  .work-analysis .study-text{font-size:1rem;line-height:1.88}
+  .artist-extra>h4{font-size:1.3rem}
+  .compare-study-section>h4{font-size:1.2rem}
+  .compare-study-layout{display:block}
+  .compare-study-visual{margin-bottom:1rem}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
