@@ -73,20 +73,22 @@ try{
       await page.locator('#compareIndex [data-article]').evaluateAll((nodes,id)=>{const a=nodes.find(n=>n.dataset.article===id);if(!a)throw Error('Missing comparison card '+id);a.click()},id);
       await page.waitForSelector('#compareArticle:not([hidden])');
       await inspect(id,'#compareArticle');row.checkedArticles++;
-      const groups=await page.locator('#compareArticle .compare-study-layout:not([data-count="1"]) .compare-study-text:has(>p:nth-child(2))').evaluateAll(nodes=>nodes.map(el=>{
-        const ps=[...el.querySelectorAll(':scope > p')],style=getComputedStyle(el),rect=el.getBoundingClientRect();
-        const pairs=ps.filter((p,i)=>i%2===1).map(p=>({border:parseFloat(getComputedStyle(p).borderLeftWidth)||0,offset:p.getBoundingClientRect().left-rect.left}));
-        const last=ps.at(-1);
-        return {display:style.display,width:rect.width,pairs,odd:ps.length%2===1,lastWidth:last.getBoundingClientRect().width};
+      const sections=await page.locator('#compareArticle .compare-study-section').evaluateAll(nodes=>nodes.map(el=>{
+        const grid=el.querySelector('.compare-work-grid'),summary=el.querySelector('.compare-section-summary'),brief=el.querySelector('.compare-section-brief'),cards=[...el.querySelectorAll('[data-compare-work]')];
+        const rect=e=>e.getBoundingClientRect(),cols=grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0;
+        return {count:cards.length,cols,question:el.querySelector('h4')?.textContent.trim().endsWith('？'),brief:!!brief?.textContent.trim(),summary:!!summary?.textContent.trim(),summaryBelow:!!summary&&!!grid&&rect(summary).top>=rect(grid).bottom-1,cards:cards.map(card=>{const f=card.querySelector('figure'),t=card.querySelector('.compare-work-analysis');return {id:card.dataset.compareWork,analysis:!!t?.querySelector('p')?.textContent.trim(),below:!!f&&!!t&&rect(t).top>=rect(f).bottom-1,border:parseFloat(getComputedStyle(card).borderLeftWidth)||0}})};
       }));
-      row.checkedColumnGroups+=groups.length;
-      for(const g of groups){
-        if(viewport.width>=1000){
-          if(g.display!=='grid'||g.pairs.some(p=>p.border<2||Math.abs(p.offset-g.width/2)>2)||(g.odd&&Math.abs(g.lastWidth-g.width)>2))row.columnIssues.push({id,group:g});
-        }else if(g.pairs.some(p=>p.border>0||Math.abs(p.offset)>2))row.columnIssues.push({id,group:g});
+      row.checkedColumnGroups+=sections.length;row.checkedCompareWorks=(row.checkedCompareWorks||0)+sections.reduce((n,g)=>n+g.count,0);
+      for(const g of sections){const expected=viewport.width<700||g.count===1?1:viewport.width>=1100&&[3,6].includes(g.count)?3:2;
+        if(g.cols!==expected||!g.question||!g.brief||!g.summary||!g.summaryBelow||g.cards.some((c,i)=>!c.analysis||!c.below||(expected===1?c.border!==0:i%expected!==0&&c.border<1)))row.columnIssues.push({id,group:g});
       }
     }
     await page.locator('nav [data-movement]').click();
+    row.mapLabels=await page.locator('#movementIndex .map-edge-caption').count();
+    row.visibleMapLabels=await page.locator('#movementIndex .map-edge-caption:visible').count();
+    row.mapIssues=[];
+    if(row.mapLabels!==20||row.visibleMapLabels!==(viewport.width<700?6:20))row.mapIssues.push('relationship labels');
+    if(await page.locator('#search,#compareSearch').count())row.mapIssues.push('removed search still exists');
     const movements=await page.locator('#movementIndex .movement-index [data-movement]').evaluateAll(ns=>ns.map(n=>n.dataset.movement));
     row.movements=movements.length;row.checkedMovements=0;row.movementIssues=[];
     for(const id of movements){
@@ -116,4 +118,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||!x.checkedColumnGroups||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==85||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43)||report.imageFailures.length)process.exitCode=1;
