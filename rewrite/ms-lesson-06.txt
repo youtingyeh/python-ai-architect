@@ -2,7 +2,7 @@
 在教學範例中，呼叫 AI 產生文字只需要一行程式：
 
 ```
-response = client.chat.completions.create(model="gpt-4o-mini", messages=[...])
+response = client.responses.create(model="你鎖定的模型版本", input=[...])   # OpenAI 目前建議新專案用 Responses API
 ```
 
 跑一次、印出結果，看起來很順利。但如果你把這一行直接放進給上千人使用的產品裡，很快就會遇到各種狀況：

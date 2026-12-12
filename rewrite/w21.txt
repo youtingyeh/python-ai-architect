@@ -199,7 +199,7 @@ class Settings(BaseSettings):
     app_env: str = "development"          # development / staging / production
     database_url: str                      # 沒有預設值：沒設定就啟動失敗
     openai_api_key: SecretStr              # 秘密：印出時會顯示 **********
-    llm_model: str = "gpt-4o-mini"
+    llm_model: str = "small-model-2026-06-01"   # 示意名稱，請換成供應商的固定快照
     llm_timeout_seconds: float = Field(30, gt=0, le=120)
     max_upload_mb: int = 10
 

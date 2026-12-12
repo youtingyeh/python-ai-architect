@@ -143,7 +143,7 @@ GitHub 現在也有「**推送保護**」（Push Protection）功能：在你推
 ```
 @app.post("/api/generate")
 def generate(request):
-    return client.chat.completions.create(**request.json())
+    return client.responses.create(**request.json())   # 把前端參數原封不動轉給模型服務
 ```
 
 攻擊者雖然拿不到你的金鑰，但他可以**直接呼叫你的後端**，而且自己指定要用最貴的模型、要求最長的回答。你的後端就變成了一個「**開放代理**」（Open Proxy），任何人都能免費用你的錢呼叫 AI。
@@ -156,7 +156,7 @@ def generate(request):
 確認請求來自你網站上已登入的使用者，而不是陌生人寫的程式。常用方式是登入後發給使用者一個「通行證」（例如 JWT Token 或 Session Cookie），每次請求都要帶上。
 
 **② 參數鎖定（Parameter Locking）。**
-**不要讓前端決定要用哪個模型、回答能多長。**後端應該寫死：「只能用 gpt-4o-mini」、「回答最多 500 個 Token」、「輸入不能超過 2,000 字」。前端傳什麼都不重要，後端自己決定。
+**不要讓前端決定要用哪個模型、回答能多長。**後端應該寫死：「只能用核准的那一個輕量模型版本」、「回答最多 500 個 Token」、「輸入不能超過 2,000 字」。前端傳什麼都不重要，後端自己決定。
 
 **③ 速率限制（Rate Limiting）。**
 限制每個使用者（或每個 IP 位址）在一段時間內的請求次數，例如每分鐘最多 10 次。超過就拒絕。常見的演算法叫「**令牌桶**」（Token Bucket）：每個使用者有一個桶子，以固定速度補充令牌，每次請求消耗一個，桶子空了就要等。

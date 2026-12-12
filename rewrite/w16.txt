@@ -187,7 +187,7 @@ Set-Cookie: session_id=...; HttpOnly; Secure; SameSite=Lax; Path=/
 **正確的合作方式：讓 AI 使用成熟的函式庫**
 ```
 請用 FastAPI 實作登入功能，要求：
-- 密碼雜湊使用 argon2（透過 passlib 或 argon2-cffi），不要自己寫雜湊
+- 密碼雜湊使用 Argon2id（透過 pwdlib 或 argon2-cffi；舊的 passlib 自 2020 年後缺乏維護、在新版 Python 上會出問題），不要自己寫雜湊
 - Session 放在 HttpOnly、Secure、SameSite=Lax 的 Cookie
 - 登入失敗時，不要透露是帳號不存在還是密碼錯誤
 - 連續失敗 5 次要暫時鎖定
