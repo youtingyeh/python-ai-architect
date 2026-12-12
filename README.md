@@ -1,13 +1,13 @@
 # 自學講堂｜AI、程式設計、量子電腦與 Lean
 
-[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 165 課、495 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，課號依 2026-12-10 加入 Google 證照九課後的順序編號；網址、書籤與成績以課程代號為準，照舊沿用。
+[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 171 課、513 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，課號依 2026-12-10 加入 Google 證照九課後的順序編號；網址、書籤與成績以課程代號為準，照舊沿用。
 
 | 板塊 | 課數 | 課號 |
 | --- | ---: | --- |
-| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 76 | 1–76 |
-| [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 38 | 77–114 |
-| [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 26 | 115–140 |
-| [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 141–165 |
+| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 81 | 1–81 |
+| [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 38 | 82–119 |
+| [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 27 | 120–146 |
+| [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 147–171 |
 
 ## Lean 4：十四章數學證明與應用
 
@@ -21,15 +21,15 @@
 
 ## 課程設計原則
 
-1. **AI 學習主線優先（第 1～76 課）**：
+1. **AI 學習主線優先（第 1～81 課）**：第 77～81 課為「前沿研究與 AI 科學方法」：AI 突破前沿科學的案例、可驗證搜尋、研究流程與誠信、2026 年前沿研究地圖、物理 AI 與世界模型。
    先集中學習 AI 專案判斷、機器學習與深度學習訓練基礎、語言模型與 GPT 底層原理、生成式 AI 應用開發（Prompt、RAG、Function Calling、AI UX、Prompt Injection 防護、LLMOps、開源模型、LoRA 微調、SLM、AI Agent），以及 2025～2026 進階主題（Context Engineering、Agent Harness、KV Cache 與 Flash Attention、後訓練對齊與推理模型、多模態 VLM 與語音模型、MCP 協議、Self-Improving 與現代訓練工程）。
-2. **Python、網站開發與系統架構暫置於後（第 77～114 課）**：
-   原有的 Python 工程基礎（`w1`～`w6`）、網站與資料庫工程（`w7`～`w22`）、系統架構與可靠性（`w23`～`w33`）完整保留於第 77～109 課作為後續工程延伸（第 110～111 課為 Claude Code 進階，第 112～114 課為 Google 證照的網路防禦與專案管理），可在首頁或清單選擇「程式設計」。
+2. **Python、網站開發與系統架構暫置於後（第 82～119 課）**：
+   原有的 Python 工程基礎（`w1`～`w6`）、網站與資料庫工程（`w7`～`w22`）、系統架構與可靠性（`w23`～`w33`）完整保留於第 82～114 課作為後續工程延伸（第 115～116 課為 Claude Code 進階，第 117～119 課為 Google 證照的網路防禦與專案管理），可在首頁或清單選擇「程式設計」。
    每一課都附「**和 AI 一起做**」段落：這個主題適合交給 AI 的事、範例提示、怎麼檢查 AI 的產出、哪些判斷不能交給 AI。
-3. **AI 資安（第 55～58 課，`w37`～`w40`）與量子入門（第 115～116 課，`w41`～`w42`）**：
+3. **AI 資安（第 55～58 課，`w37`～`w40`）與量子入門（第 120～121 課，`w41`～`w42`）**：
    OWASP LLM 十大風險、提示注入與 Agent 權限防護（致命三件套）、MITRE ATLAS 與 AI 紅隊、用 AI 做資安防守（SOC）、量子計算白話入門與後量子密碼（NIST IR 8547 時程）、量子與 AI（AlphaQubit、LLM 設計量子演算法、量子機器學習現況與學習資源）。
-4. **量子計算專題（第 117～140 課，`q1`～`q24`）**：
-   從數學語言、量子位元、糾纏、測量，到 Deutsch–Jozsa、Grover、QFT／相位估計、Shor 與資源估計、雜訊與錯誤緩解、量子錯誤更正（Willow）、硬體路線、VQE／QAOA、量子機器學習（編碼、資料再上傳、量子核、貧瘠高原、去量子化）、量子優勢現況（2025–2026）、量子密碼（BB84、E91、QKD 與 PQC），以及各大量子電腦陣營的進展比較；第 134～140 課每課深入一種硬體路線（超導、離子阱、中性原子、光子、半導體自旋、拓撲與玻色子、量子退火），先導讀奠基的經典論文，再整理 2025～2026 年同行評審與公司公告的最新突破。每課都有純 Python 範例、常見疑問、延伸練習與「和 AI 一起做」。
+4. **量子計算專題（第 122～146 課，`q1`～`q24` 與 `q-ai1`）**：第 146 課談量子與 AI 的雙向加速。
+   從數學語言、量子位元、糾纏、測量，到 Deutsch–Jozsa、Grover、QFT／相位估計、Shor 與資源估計、雜訊與錯誤緩解、量子錯誤更正（Willow）、硬體路線、VQE／QAOA、量子機器學習（編碼、資料再上傳、量子核、貧瘠高原、去量子化）、量子優勢現況（2025–2026）、量子密碼（BB84、E91、QKD 與 PQC），以及各大量子電腦陣營的進展比較；第 139～145 課每課深入一種硬體路線（超導、離子阱、中性原子、光子、半導體自旋、拓撲與玻色子、量子退火），先導讀奠基的經典論文，再整理 2025～2026 年同行評審與公司公告的最新突破。每課都有純 Python 範例、常見疑問、延伸練習與「和 AI 一起做」。
 5. **每章 30 分鐘深度閱讀內容（拒絕只有幾行字就直接測驗）**：
    正文通常約 6,000～9,300 字元（含小標題及標記），各章依實際內容估算時間；每次可閱讀約30分鐘，書籤記錄段落。站內講義，包含：
    - **多個教學小節**：問題背景與痛點、底層原理與數學／機制直覺、架構流程與取捨對照、帶數字真實案例推演、常見工程誤區與除錯指南、30 分鐘重點檢核清單。

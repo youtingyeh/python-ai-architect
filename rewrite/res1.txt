@@ -84,7 +84,7 @@
 @section 資料工程
 本站第 34 課講了原則。要往下學大規模工具：
 - **Data Engineering Zoomcamp（DataTalksClub）：**免費的 9 週課程，教從頭建立資料管線。內容涵蓋容器化與基礎設施即程式碼、工作流程編排、資料擷取、資料倉儲、分析工程、批次處理與串流；工具包含 Docker、Terraform、Google Cloud、PostgreSQL、dbt、Apache Spark、Kafka 等，最後有期末專案。先備知識是基本的程式能力和 SQL。依頁面，2027 年 1 月有直播梯次，也可以自學；
-- 本站第 85 到 87 課（SQL 與資料庫）是它的先備。
+- 本站第 90 到 92 課（SQL 與資料庫）是它的先備。
 
 **注意：**課程使用 Google Cloud，可能需要建立雲端帳號，並注意費用與免費額度（細節請看課程說明）。
 
