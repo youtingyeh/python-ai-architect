@@ -140,5 +140,17 @@ window.ARTIST_PORTRAITS={
       "note": "面孔以側光、陰影及可見筆觸建立體積。與1922年展廳畫相比，早期肖像重心集中於臉部，後期室內則把注意力分散至裝飾和物件。",
       "inExhibition": false
     }
+  ],
+  "朱爾・布勒東 Jules Breton": [
+    {
+      "title": "布勒東肖像照片",
+      "author": "Reutlinger 攝影工作室",
+      "year": "約1900",
+      "museum": "奧賽美術館",
+      "url": "https://www.musee-orsay.fr/en/artworks/jules-breton-54002",
+      "photo": "https://cdn.mediatheque.epmoo.fr/link/3c9igq/mmg1b33tmmimgbk.jpg",
+      "note": "館藏照片收錄於Félix Potin人物收藏系列，畫家身著正式服裝及勳飾。與他筆下赤腳農婦的莊重構圖並讀，可以區分十九世紀藝術家自身的公共地位與他所塑造的勞動者形象；照片不證明畫家的創作意圖。",
+      "inExhibition": false
+    }
   ]
 };
