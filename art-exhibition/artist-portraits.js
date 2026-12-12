@@ -366,21 +366,19 @@ window.ARTIST_PORTRAITS={
   ],
   "葛蕾絲・哈蒂根 Grace Hartigan": [
     {
-      "title": "葛蕾絲・哈蒂根肖像",
-      "author": "Timothy Greenfield-Sanders",
-      "year": "1981",
-      "museum": "休士頓美術館",
-      "url": "https://emuseum.mfah.org/objects/78334/grace-hartigan",
-      "photo": "https://emuseum.mfah.org/internal/media/dispatcher/66128/preview",
+      "title": "葛蕾絲・哈蒂根肖像照片",
+      "museum": "The Artist Book Foundation",
+      "url": "https://www.artistbkfoundation.org/artists-grace-hartigan",
+      "photo": "https://images.squarespace-cdn.com/content/v1/5471f345e4b0d1b65d6dfaec/0d88246d-93a3-4613-b627-52c832dd4736/Grace%2BHartigan.jpg",
       "inExhibition": false
     }
   ],
   "萊昂內爾・費寧格 Lyonel Feininger": [
     {
-      "title": "自畫像",
-      "museum": "休士頓美術館",
-      "url": "https://emuseum.mfah.org/objects/18464/selfportrait",
-      "photo": "https://emuseum.mfah.org/internal/media/dispatcher/308710/preview",
+      "title": "萊昂內爾・費寧格肖像照片",
+      "museum": "勒阿弗爾安德烈・馬爾羅現代藝術博物館",
+      "url": "https://www.muma-lehavre.fr/en/exhibitions/lyonel-feininger-larpenteur-du-monde/biography",
+      "photo": "https://www.muma-lehavre.fr/sites/default/files/thumbnails/image/bd_portrait_feininger_07.jpg",
       "inExhibition": false
     }
   ],
@@ -447,10 +445,10 @@ window.ARTIST_PORTRAITS={
   ],
   "班・尼可森 Ben Nicholson": [
     {
-      "title": "班・尼可森肖像",
-      "museum": "英國國家肖像館",
-      "url": "https://www.npg.org.uk/collections/search/portrait/mw07729/Ben-Nicholson",
-      "photo": "https://collectionimages.npg.org.uk/large/mw07729/Ben-Nicholson.jpg",
+      "title": "班・尼可森肖像照片",
+      "museum": "Frestonian Gallery",
+      "url": "https://www.frestoniangallery.com/artists/69-ben-nicholson/biography/",
+      "photo": "https://static-assets.artlogic.net/w_1200%2Cc_limit%2Cf_auto%2Cfl_lossy%2Cq_auto/ws-rollocampbell/usr/images/artists/artist_image/items/b4/b439f9fb2e734f8abbde21b63fa59696/epub000263.jpg",
       "inExhibition": false
     }
   ],
