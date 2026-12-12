@@ -142,3 +142,51 @@
 - 更正：image-cache.js 原本並非部署缺檔，而是 cache_images.py 在 GitHub Pages 建置時生成。新增來源目錄空映射供本機開發（c73320d），並在 r5 恢復載入（80c1a4d）；部署生成檔將覆蓋空映射，保留既有快取優先策略。
 - 第二次 Chromium QA https://github.com/youtingyeh/python-ai-architect/actions/runs/48969023756 ：四種寬度 390、430、768、1440 各 53 個藝術家與 18 篇文章均無溢出或缺少頁面；外部圖像 URL 有 64 筆 HTTP 429、1 筆 HTTP 403。整體未通過。此結果對應 commit 5c114e0，不代表 r5 已驗收。正式部署與 Safari 真機仍未確認。
 - 目前已提交 r5 快取修正；若後續有並行提交，以 main HEAD 為準，勿以本文版本號覆蓋更新。
+
+
+---
+
+# 畫家與作品｜工作紀錄
+## 2026-12-12：比較研究與藝術史脈絡整合
+- 現行網站：https://youtingyeh.github.io/python-ai-architect/art-exhibition/
+- 程式庫：youtingyeh/python-ai-architect；僅修改 art-exhibition/，不動原有 AI 教材。
+- 本輪讀回網站版本標記：2026.12.12-r5（GitHub 原始碼已讀回；實際 Pages 部署尚未驗收）。
+- 比較文章首次修改 commit：018db0f232385429a1539ef0b087b2fbdf70404c；圖文架構 commit：039ec5e88030315e219f494984998cba1be7ef9c；Ceres 與收藏史 commit：15b86e13cf73bb559383cfc8bfa6fa2f3dc9a626；新增兩張已開啟核對圖片 commit：bd74f4b57d69b51dc4cae97814ed2e618dbf3a9a。
+
+### 已完成
+- 保留既有藝術家索引、57 件展品研究、延伸館藏及原有互動功能；以最新 GitHub 內容為修改基底。
+- 移除獨立故事脈絡導覽，將畫派影響、跨大西洋交流、藝術家與教育、收藏制度等脈絡納入比較論述。歷史時間軸保留在比較頁底部的輔助索引。
+- 18 篇比較文章均有新增論述；米勒／布勒東主題重組成三段完整圖文，加入兩位畫家同題拾穗畫作與原始館藏資料；明確區分實際農民模特兒與古典化再現。
+- 新增奧賽館藏米勒《拾穗》（1857，RF 592）與布勒東《召回拾穗者》（暫譯，1859，MI 289）；採用已開啟核對的 Wikimedia Commons 原畫重製縮圖及備用連結。
+- 1888 年評論以羅馬穀物女神 Ceres 比喻布勒東的農婦；館藏記載她是真實農業勞動者。納入 1888 巴黎沙龍、1912 托雷多開館展及 1922 Secor 捐贈史實。
+- 手機版比較圖改為兩欄、文章直接呈現，研究來源提供可點連結。
+- 靜態資料核對：18 篇比較文章、91 個不同參照 ID 均能對應作品資料；4 個導覽錨點存在；獨立故事區與其 DOM 依賴已移除；兩個新圖檔已由外部工具開啟目視確認。
+
+### 原始資料及研究來源
+- 先前對話「富邦美術館展覽導覽」；可取得的前次對話摘要及現行程式碼為本輪接續基準。未能完整重讀原始對話、私人現場照片及全部講座資料，不宣稱已完成原始素材全數覆核。
+- 富邦美術館：https://www.fubonartmuseum.org/ExhibitionDetail?PKNO=X008CJZR
+- 托雷多：米勒 https://emuseum.toledomuseum.org/objects/55068/the-quarriers
+- 托雷多：布勒東 https://emuseum.toledomuseum.org/objects/55124/the-shepherds-star
+- 奧賽：米勒 https://www.musee-orsay.fr/en/artworks/des-glaneuses-342
+- 奧賽：布勒東 https://www.musee-orsay.fr/en/artworks/le-rappel-des-glaneuses-888
+- 模特兒研究：Susan Waller, Rustic Poseurs (2008), https://doi.org/10.1111/j.1467-8365.2008.00605.x
+- 圖源：https://commons.wikimedia.org/wiki/File:Jean-François_Millet_-_Gleaners_-_Google_Art_Project_2.jpg
+- 圖源：https://commons.wikimedia.org/wiki/File:Jules_Breton-Le_Rappel_des_glaneuses.jpg
+- 那比派：https://www.metmuseum.org/essays/the-nabis-and-decorative-painting
+- 馬諦斯：https://www.moma.org/collection/works/78389/
+- 野獸派：https://www.moma.org/collection/terms/fauvism/the-wild-beasts-of-the-early-20th-century-art-world
+- 蔡斯：https://www.metmuseum.org/essays/william-merritt-chase-1849-1916
+- 亨利：https://americanart.si.edu/artist/robert-henri-2171
+
+### 尚未完成
+- 其餘 17 篇已擴寫，但仍需依米勒／布勒東標準逐篇深化：優先補充同題對照、藝術家自身不同年代作品、逐段配圖與原始文獻；避免追加式段落重複。
+- 驗證所有 57 件作品及展外參照的年代、收藏、圖源、授權標記，逐張測試圖片載入與備用圖；舊資料有不確定項目則保留待核，不冒稱已確認。
+- 逐一檢查所有藝術家文章、18 篇比較文章、互動示意、收藏、複習及照片匯入功能。以 375/390/430px 等手機寬度實際驗收導航、長文、圖像、放大及橫向溢出。
+- 本輪容器 DNS 無法連線至 Pages，公開網頁工具也無法存取該網站，沒有實際瀏覽器渲染或 iPhone 驗收結果；不得將靜態檢查當成實機測試。
+- 原始對話曾提到的展牌/錄音待核事項需以原始素材再確認。
+
+### 接手方式
+1. 從 GitHub default branch 重新取得最新 commit、讀取本檔，勿覆蓋其他同時修改。
+2. index.html 是頁面結構、文章渲染及互動；comparison-articles.js 為18篇比較；research-expansion.js 為新增館藏、畫家及比較研究；data.js 為展品資料；career-works.js 為創作歷程延伸作品；artist-bio.js、artist-portraits.js 為生平及肖像；study-1/2/3.js 與 analysis-rewrite-1/2.js 為原有深度分析。先讀後改。
+3. 新增比較作品須有穩定 ID、作者、原文名、中文暫譯標記、年代、館藏、來源 URL、可用原畫圖片 URL；有疑義不得以近似畫作替代。比較文章可使用 sections 陣列，每段含小標、對照 ID、正文陣列；sources 為名稱與 URL 配對。
+4. 每次更新後重讀遠端檔案，檢查所有 ID、導覽及 JS，再驗收真實部署與手機版；更新本紀錄並標註未做的驗收。
