@@ -1617,7 +1617,7 @@ window.EXTENDED_ART=window.EXTENDED_ART.concat([
     "year": "約1801",
     "museum": "大都會藝術博物館",
     "url": "https://www.metmuseum.org/art/collection/search/45477",
-    "photo": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/45477/135594/main-image",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E8%A1%8C%E6%B0%B4-Bathtime_(Gy%C5%8Dzui)_MET_DP135590.jpg?width=1000",
     "imageSource": "大都會藝術博物館（Public Domain）",
     "look": "人物彎腰洗浴孩童，水桶、衣襬與腿部被畫框截斷，日常動作成為構圖。",
     "relation": "大都會館方確認此類歌麿版畫啟發卡莎特的版畫系列。",
@@ -1696,6 +1696,27 @@ window.EXTENDED_ART=window.EXTENDED_ART.concat([
     "look": "坐姿女子穿著和服，竹椅、屏風、散落的版畫與深色背景構成室內空間。",
     "relation": "提森館方明確將此作與惠斯勒的日本趣味繪畫相連；館方導覽定年約1887，部分舊圖像資料定年約1895。",
     "style": "美國印象派與日本主義",
+    "theme": "形式與技法",
+    "external": true
+  }
+]);
+
+/* r22：補入英泉原版母題。 */
+window.EXTENDED_ART=window.EXTENDED_ART.concat([
+  {
+    "id": "eisen-cloud-dragon",
+    "artist": "溪齋英泉 Keisai Eisen",
+    "title": "雲龍打掛的花魁",
+    "en": "Courtesan Wearing a Garment with a Design of Clouds and Dragons",
+    "year": "約1820年代末至1830年代初（館方定年）",
+    "museum": "千葉市美術館",
+    "url": "https://www.ccma-net.jp/collection/works/4246/",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Unryuuchikakeno-oiran.jpg?width=1000",
+    "backupSource": "https://commons.wikimedia.org/wiki/File:Unryuuchikakeno-oiran.jpg",
+    "imageSource": "Wikimedia Commons（千葉市美術館英泉展圖錄轉載；印本及權利詳來源）",
+    "look": "狹長畫幅與直立花魁的回首姿勢相配，雲龍圖案的衣袍及髮飾形成密集線條與裝飾節奏。",
+    "relation": "同一雲龍打掛母題經1886年《巴黎畫報》鏡像轉製，再由梵谷1887年改作油畫；未證實此館藏印本是梵谷實際見過的那一張。",
+    "style": "浮世繪",
     "theme": "形式與技法",
     "external": true
   }
