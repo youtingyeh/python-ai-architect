@@ -1,4 +1,4 @@
-/* 2026-12-12 r4：已開啟核對奧賽館對照作品圖片，保留先前研究。 */
+/* r8：佩雷拉不同時期館藏研究，既有資料保留。 */
 window.RESEARCH_EXPANSION = {
   "works": [
     {
@@ -297,6 +297,51 @@ window.RESEARCH_EXPANSION = {
       "theme": "延伸研究",
       "verified": "2026-12-12",
       "backupPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Jules%20Breton-Le%20Rappel%20des%20glaneuses.jpg?width=1000"
+    },
+    {
+      "id": "pereira-boats",
+      "artist": "艾琳・萊斯・佩雷拉 Irene Rice Pereira",
+      "title": "無題（鱈魚角的船）",
+      "en": "Untitled (Boats at Cape Cod)",
+      "year": "1932",
+      "museum": "史密森尼美國藝術博物館",
+      "url": "https://americanart.si.edu/artwork/untitled-boats-cape-cod-19555",
+      "photo": "https://ids.si.edu/ids/deliveryService?id=SAAM-1988.80_1&max=960",
+      "relation": "船桅的黑白斜線與深藍海面已把港口物件轉為幾何構圖。船仍可辨認，卻不像印象派以瞬間光色為核心。",
+      "external": true,
+      "style": "創作歷程參照",
+      "theme": "延伸研究",
+      "imageSource": "史密森尼美國藝術博物館（館方圖像；原作權利依館方標示）"
+    },
+    {
+      "id": "pereira-transfluent",
+      "artist": "艾琳・萊斯・佩雷拉 Irene Rice Pereira",
+      "title": "流動交錯的線（暫譯）",
+      "en": "Transfluent Lines",
+      "year": "1946",
+      "museum": "美國國家藝廊",
+      "url": "https://www.nga.gov/artworks/54134-transfluent-lines",
+      "photo": "https://api.nga.gov/iiif/97dd1001-8224-4506-872c-df85d53d7c47/full/!800,800/0/default.jpg",
+      "relation": "波紋玻璃與纖維板形成實際層距；折線和彩面在不同層上交錯。與1947年油畫的視覺疊層相比，此作讓光的穿透及材料本身參與構圖。",
+      "external": true,
+      "style": "創作歷程參照",
+      "theme": "延伸研究",
+      "imageSource": "美國國家藝廊（館方圖像；原作權利依館方標示）"
+    },
+    {
+      "id": "pereira-lapis",
+      "artist": "艾琳・萊斯・佩雷拉 Irene Rice Pereira",
+      "title": "《青金石》習作之一：夢中圖像（暫譯）",
+      "en": "Study for 'The Lapis', I. Image from Dream",
+      "year": "1954",
+      "museum": "美國國家藝廊",
+      "url": "https://www.nga.gov/artworks/182223-study-lapis-i-image-dream",
+      "photo": "https://api.nga.gov/iiif/a8b242ce-85de-4ed7-ab77-08c4276fab17/full/!800,800/0/default.jpg",
+      "relation": "水彩圓環及手寫註解將島嶼、湖泊、地球與天空轉成象徵結構，顯示她由材料及空間實驗延伸至夢境、哲學與文字。",
+      "external": true,
+      "style": "創作歷程參照",
+      "theme": "延伸研究",
+      "imageSource": "美國國家藝廊（館方圖像；原作權利依館方標示）"
     }
   ],
   "artists": {
