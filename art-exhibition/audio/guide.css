@@ -57,8 +57,19 @@
 #audio #tourCue{color:var(--accent)}
 #tourTracks{border-block:1px solid var(--line)}
 #audio #tourTracks button,#audio #tourChapters button,#audio #tourScript button{display:flex;align-items:center;text-align:left;gap:1.25rem;width:100%;padding:.75rem 1rem}
-#audio #tourTracks button{justify-content:space-between;padding:1.15rem 1.3rem}
-#tourTracks small{display:block;font-size:.82rem;margin-bottom:.3rem;color:var(--muted)}
+#audio #tourTracks button{padding:1rem;gap:.96rem}
+#tourTracks button+button{border-top:1px solid var(--line)}
+#tourTracks button>b{font:500 1.52rem/1.25 Georgia,serif;color:var(--accent);letter-spacing:.04em}
+#tourTracks time{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+#tourNumbers{display:none}
+#audio #tourSubject{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.52em;letter-spacing:.02em;font-size:clamp(1.55rem,2.3vw,2.25rem)}
+#tourSubject span{color:var(--gold);font:500 1.2em/1.2 Georgia,serif;letter-spacing:.02em}
+.tour-voice{display:flex;gap:.65rem;align-items:baseline;margin:.4rem 0}
+.tour-voice b,#tourScript b{font-weight:600;color:var(--pine);letter-spacing:.05em}
+.tour-voice span{font-size:.78rem;color:var(--muted)}
+#tourScript b{display:block;font-size:.92rem}
+
+#tourTracks small{display:block;font-size:.82rem;margin-top:.15rem;color:var(--muted)}
 #tourTracks strong{font:600 1.25rem/1.5 var(--display);letter-spacing:.035em}
 #audio #tourTracks [aria-current=true]{box-shadow:inset 3px 0 var(--accent);background:#ece6d9}
 #audio [aria-current=true] :is(strong,small,time),#audio #tourChapters [aria-current=true],#audio #tourScript [aria-current=true]{color:var(--accent)}
@@ -83,9 +94,14 @@
   #audio{max-width:620px}
   #audio .tour-heading{margin-bottom:1rem}
   .tour-list{padding-top:1rem;border-top:1px solid var(--line)}
-  #audio #tourTracks{display:grid;grid-template-columns:1fr 1fr}
-  #audio #tourTracks button{display:block;padding:.75rem .65rem}
-  #tourTracks time{display:block;margin-top:.25rem}
+  #tourNumbers{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-bottom:1rem}
+  #audio #tourNumbers button{padding:.5rem 0;font-size:.79rem;color:var(--muted);line-height:1.4}
+  #tourNumbers strong{display:block;font:500 1.32rem/1.25 Georgia,serif;letter-spacing:.05em}
+  #audio #tourNumbers button[aria-current=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent);background:#ece6d9}
+  #audio #tourTracks button{padding:.6rem .75rem}
+  #audio .tour-heading{margin-bottom:.65rem}
+  #audio #tourSubject{font-size:clamp(1.25rem,5.6vw,1.8rem);column-gap:.42em}
+
   #tourTracks small{font-size:.78rem}
   #tourTracks strong{font-size:1.02rem;letter-spacing:0}
   #audio #tourScript button{padding:.6rem 0;gap:.7rem}
@@ -93,7 +109,7 @@
 @media(max-width:540px){
   #audio .tour-heading{gap:.3rem}
   #audio .tour-heading>span{font-size:.83rem}
-  .tour-deck{padding:1.25rem 1.16rem .66rem}
+  .tour-deck{padding:1.12rem 1rem .66rem}
   .tour-meta{font-size:.76rem}
   #audio #tourSubject{margin-top:.5em}
   #tourPiece{font-size:.88rem}
