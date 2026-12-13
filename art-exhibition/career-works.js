@@ -285,14 +285,15 @@ window.CAREER_WORKS={
       "artist": "約瑟夫・亞伯斯 Josef Albers",
       "title": "向方形致敬習作：光升起",
       "en": "Study for Homage to the Square: Light Rising",
-      "year": "1950",
+      "year": "1950，1959年修改",
       "museum": "美國國家藝廊",
       "url": "https://www.nga.gov/artworks/74822-study-homage-square-light-rising",
       "photo": "https://api.nga.gov/iiif/53f8c727-06a1-4fd5-93a2-90d2c3491777/full/!800,800/0/default.jpg",
       "external": true,
       "imageSource": "美國國家藝廊",
       "style": "創作歷程參照",
-      "theme": "延伸研究"
+      "theme": "延伸研究",
+      "relation": " NGA 背面題記記載1959年移除清漆、刮除中央色層後重塗鋇黃。"
     },
     {
       "id": "bolo-study",
