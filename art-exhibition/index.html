@@ -377,7 +377,15 @@ figure figcaption>.work-status{display:table;margin:.4rem 0 .45rem}
 #relationships .network-spatial-svg .network-node{outline:none}
 #relationships .network-spatial-svg .network-node:focus rect{stroke-width:3}
 @media(max-width:699px){#relationships .network-spatial-atlas{max-height:62vh}.network-view-tools button{min-height:44px}}
-</style><link rel="stylesheet" href="edition.css?v=r41"><link rel="stylesheet" href="labs.css?v=r42"></head><body>
+</style><link rel="stylesheet" href="edition.css?v=r41"><link rel="stylesheet" href="labs.css?v=r42"><style id="network-desktop-r47">
+@media(min-width:900px){
+#relationships #networkBody,#relationships .network-layout,#relationships .network-main,#relationships .network-atlas{width:100%;max-width:none;min-width:0;box-sizing:border-box}
+#relationships .network-spatial-atlas:not(.pan){overflow:visible;max-height:none;border:0}
+#relationships .network-spatial-atlas:not(.pan) .network-spatial-svg{display:block;width:100%;height:auto;margin:0}
+#relationships .network-spatial-atlas.pan{max-height:78vh;overflow:auto}
+#relationships .network-spatial-atlas.pan .network-spatial-svg{margin:0}
+}
+</style></head><body>
 <div class="mast">
   <a href="#" class="brand" aria-label="畫家與作品，回首頁">
     <svg viewBox="0 0 42 40" aria-hidden="true"><path fill="#43445f" d="M21 39C3 38 0 24 2 17c13 0 19 9 19 22Z"/><path fill="#bb613f" d="M22 39c1-16 9-22 19-22 1 10-5 20-19 22Z"/><path fill="#84895f" d="M21 31C10 19 15 7 21 1c7 8 10 18 0 30Z"/></svg>
@@ -427,7 +435,7 @@ figure figcaption>.work-status{display:table;margin:.4rem 0 .45rem}
 
 
 <section id="movements" hidden><div class="folio">Art Movements</div><h2>畫派流變</h2><p>從藝術史的脈絡理解本展。畫派、學校、展覽聯盟與後世分類分開說明，展外重要人物明確標註。</p><div id="movementIndex"></div><article id="movementArticle" class="comparison-article" hidden></article></section><section id="relationships" hidden><div class="folio">Artist Network</div><h2>人物關係圖</h2><p class="muted">從師生、合作、親友、模特兒、藝術影響、收藏與教育網絡理解藝術史。以本展畫家為中心，延伸至展外畫家與關係人。</p><div id="networkBody"></div></section><section id="sources" hidden><div class="folio">References</div><h2>資料來源與版本說明</h2><div class="panel" id="site-disclaimer" aria-labelledby="disclaimer-title"><h3 id="disclaimer-title">網站使用聲明與著作權說明</h3><p><strong>本站為個人發起的非營利藝術史學習與觀展參考網站。</strong>整理作品背景、藝術家生平、畫派演變與作品比較，旨在供有興趣的讀者於觀展前後自主學習。本站免費開放閱讀，不收取導覽費用，亦不以此營利。</p><p><strong>非官方性質：</strong>本站並非富邦美術館、托雷多藝術博物館或其他館藏機構的官方網站，未代表上述機構發言，亦不表示獲其認可或合作授權。展覽資訊、參觀規範及正式作品資料，以館方公告為準；本站不取代官方導覽，參觀時請遵守館方規定。</p><p><strong>研究與內容：</strong>文字整理、作品比較及互動示意為學習性分析，部分內容使用人工智慧輔助整理，可能存在錯誤或不同詮釋。示意圖並非原作的精確復刻或科學量測結果。</p><p><strong>圖像與著作權：</strong>原作、館藏圖像及其他引用資料的權利歸各權利人所有。本站標示資料來源，優先選用可合法利用的公開領域或適當授權圖像；其他引用仍須符合相關法律。攝影者同意展示展場照片，不等同原作權利人授權。非營利、標明出處或本聲明均不當然構成合理使用。本站不對第三方作品授予再利用權利，讀者如欲轉載或另行使用，應自行確認相關權利。</p><p><strong>勘誤與權利疑義：</strong>如對內容正確性、資料來源或圖像權利有疑義，歡迎透過原分享管道聯繫編者，提供涉及的頁面、作品及具體問題。編者將檢視並視情況更正、補充來源、暫停展示或移除相關內容。請勿於公開留言中提供個人敏感資料。</p><p class="muted"><small>參考：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0070017" target="_blank" rel="noopener noreferrer">著作權法（第52、64、65條）</a> · <a href="https://www.tipo.gov.tw/tw/copyright/692-57499.html" target="_blank" rel="noopener noreferrer">智慧財產局合理使用說明</a> · <a href="https://www.fubonartmuseum.org/Visit?tab=regulations" target="_blank" rel="noopener noreferrer">富邦美術館參觀須知</a></small></p></div><div class="panel"><p><strong>官方展覽：</strong><a href="https://www.fubonartmuseum.org/ExhibitionDetail?PKNO=X008CJZR" target="_blank" rel="noopener noreferrer">富邦美術館展覽資訊</a>。</p><p><strong>館藏與研究：</strong><a href="https://emuseum.toledomuseum.org/" target="_blank" rel="noopener noreferrer">托雷多藝術博物館</a>、<a href="https://www.metmuseum.org/" target="_blank" rel="noopener noreferrer">大都會藝術博物館</a>、<a href="https://www.nga.gov/" target="_blank" rel="noopener noreferrer">美國國家藝廊</a>、<a href="https://www.moma.org/" target="_blank" rel="noopener noreferrer">MoMA</a>、<a href="https://www.albersfoundation.org/" target="_blank" rel="noopener noreferrer">亞伯斯基金會</a>。各作品與比較文章另列對應館藏及研究來源。</p><p><strong>圖像：</strong>優先使用經確認可合法利用的公開領域、適當授權或依法引用的圖像；公開可見不等同開放授權。如無可用圖像，提供館藏資料連結，不以其他作品替代。圖像權利屬各權利人。</p><p><strong>研究方法：</strong>作品細讀與跨畫派比較為本站分析，形式相似不代表師承，互動示意不等同原作的定量重建。</p><p>本站為非官方藝術史學習導覽，包含本展53位藝術家、57件作品及展外延伸研究。</p></div></section>
-<footer class="foot"><small>個人非營利藝術史學習與觀展參考 · 非館方官方製作 · <a href="#sources" data-source-view>網站使用聲明與著作權說明</a> · 版本 2026.12.13-r46</small></footer></main>
+<footer class="foot"><small>個人非營利藝術史學習與觀展參考 · 非館方官方製作 · <a href="#sources" data-source-view>網站使用聲明與著作權說明</a> · 版本 2026.12.13-r47</small></footer></main>
 <dialog id="lightbox"><button id="closeLight">關閉</button><img id="large" alt="" referrerpolicy="no-referrer"><p id="largeCaption"></p></dialog>
 <script src="data.js?v=rights46"></script><script src="career-works.js?v=5"></script><script src="artist-bio.js?v=r11"></script><script src="artist-periods.js?v=r22"></script><script src="artist-relationships.js?v=r14"></script><script src="artist-portraits.js?v=4"></script><script src="study-1.js?v=deep1"></script><script src="study-2.js?v=deep1"></script><script src="study-3.js?v=deep1"></script><script src="analysis-rewrite-1.js?v=1"></script><script src="analysis-rewrite-2.js?v=1"></script><script src="comparison-articles.js?v=r30"></script><script src="research-expansion.js?v=r17"></script><script src="movements.js?v=r21"></script><script src="movement-map.js?v=r15"></script><script src="video-research.js?v=r19"></script><script src="image-cache.js"></script><script>
 "use strict";
@@ -724,9 +732,33 @@ function networkSpatialGraph(order,edges,nodes,W,focus=""){
    layouts.push({p,w:xmax-xmin+2*margin,h:ymax-ymin+2*margin,xmin,ymin});
  }
  const canvasW=Math.ceil(Math.max(W,...layouts.map(b=>b.w))),gap=20;
- let x=0,y=0,rowH=0;
- for(const l of layouts){if(x&&x+l.w>canvasW){x=0;y+=rowH+gap;rowH=0}blocks.push({x,y,w:l.w,h:l.h});for(const p of l.p)positions.set(p.id,{...p,x:p.x-l.xmin+x+margin,y:p.y-l.ymin+y+margin});x+=l.w+gap;rowH=Math.max(rowH,l.h)}
- y+=rowH+(layouts.length?gap:0);
+ // Pack independent components into free spaces instead of reserving a whole row.
+ let y=0;
+ if(W>=900){
+   const ordered=[...layouts].sort((a,b)=>b.w*b.h-a.w*a.h);
+   for(const l of ordered){
+     const xs=[0,...blocks.map(b=>b.x+b.w+gap)],ys=[0,...blocks.map(b=>b.y+b.h+gap)];
+     let best=null;
+     for(const yy of ys)for(const xx of xs){
+       if(xx+l.w>canvasW+.001)continue;
+       if(blocks.some(b=>xx<b.x+b.w+gap-.001&&xx+l.w+gap>b.x+.001&&yy<b.y+b.h+gap-.001&&yy+l.h+gap>b.y+.001))continue;
+       const h=Math.max(y,yy+l.h);
+       if(!best||h<best.h-.001||(Math.abs(h-best.h)<.001&&(yy<best.y-.001||(Math.abs(yy-best.y)<.001&&xx<best.x))))best={x:xx,y:yy,h};
+     }
+     const spot=best||{x:0,y:y+(blocks.length?gap:0)};
+     const x=spot.x,yy=spot.y;
+     blocks.push({x,y:yy,w:l.w,h:l.h});
+     for(const p of l.p)positions.set(p.id,{...p,x:p.x-l.xmin+x+margin,y:p.y-l.ymin+yy+margin});
+     y=Math.max(y,yy+l.h);
+   }
+   // A focused network or single connected component should not hug the left edge.
+   if(blocks.length===1){const b=blocks[0],offset=Math.max(0,(canvasW-b.w)/2);b.x+=offset;for(const p of positions.values())p.x+=offset;}
+   if(layouts.length)y+=gap;
+ }else{
+   let x=0,rowH=0;
+   for(const l of layouts){if(x&&x+l.w>canvasW){x=0;y+=rowH+gap;rowH=0}blocks.push({x,y,w:l.w,h:l.h});for(const p of l.p)positions.set(p.id,{...p,x:p.x-l.xmin+x+margin,y:p.y-l.ymin+y+margin});x+=l.w+gap;rowH=Math.max(rowH,l.h)}
+   y+=rowH+(layouts.length?gap:0);
+ }
  if(solitary.length){const cols=Math.max(1,Math.floor((canvasW-2*margin)/240)),step=(canvasW-2*margin)/cols,h=Math.ceil(solitary.length/cols)*88+60;blocks.push({x:0,y,w:canvasW,h,isolated:true});solitary.forEach((id,i)=>positions.set(id,{id,x:margin+step*(i%cols+.5),y:y+57+Math.floor(i/cols)*88,w:widthFor(id),h:nh}));y+=h}
  const height=Math.max(160,y),colors={education:"#345a48",influence:"#a47153"};
  const marker='<defs>'+Object.keys(colors).map(k=>'<marker id="sp-arrow-'+k+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="'+colors[k]+'"/></marker>').join("")+'</defs>';
