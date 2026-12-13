@@ -776,7 +776,7 @@ window.ART = [
     "lab": "肌理",
     "dimensions": "76.5 × 101.9 cm；油彩、畫布",
     "photo": "public-artwork/projecting-planes.jpg",
-    "imageSource": "展場實拍（經授權公開之展示用圖）",
+    "imageSource": "展場實拍（攝影者同意展示，非原作權利授權聲明）",
     "url": "https://emuseum.toledomuseum.org/objects/55820/projecting-planes",
     "number": "160"
   },
