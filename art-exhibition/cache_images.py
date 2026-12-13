@@ -26,16 +26,24 @@ def cache(a):
     if not url:
         return None
     p=assets/(a["id"]+".jpg")
-    try:
-        subprocess.run(["curl","-fLsS","--max-time","25","--retry","1","--user-agent","FubonArtStudy/1.0 (educational image reference; github.com/youtingyeh/python-ai-architect)","-o",str(p),url],check=True)
-        if p.stat().st_size<1000 or p.open("rb").read(3)!=b"\xff\xd8\xff":
-            raise ValueError("not a valid JPEG")
-        print("Cached public-domain image",a["id"],p.stat().st_size,flush=True)
-        return a["id"],"images/"+p.name
-    except Exception as e:
-        p.unlink(missing_ok=True)
-        print("Cache unavailable",a["id"],str(e),flush=True)
-        return None
+    # A museum or Commons may respond with a long Retry-After. A failed
+    # refresh should neither block deployment nor evict a public-domain copy.
+    previous="https://youtingyeh.github.io/python-ai-architect/art-exhibition/images/"+p.name
+    for source in (url,previous):
+        try:
+            subprocess.run([
+                "curl","-fLsS","--connect-timeout","6","--max-time","20",
+                "--user-agent","FubonArtStudy/1.0 (educational image reference; github.com/youtingyeh/python-ai-architect)",
+                "-o",str(p),source
+            ],check=True,timeout=25)
+            if p.stat().st_size<1000 or p.open("rb").read(3)!=b"\xff\xd8\xff":
+                raise ValueError("not a valid JPEG")
+            print("Cached public-domain image",a["id"],p.stat().st_size,flush=True)
+            return a["id"],"images/"+p.name
+        except (OSError,ValueError,subprocess.SubprocessError) as e:
+            p.unlink(missing_ok=True)
+            print("Cache unavailable",a["id"],str(e),flush=True)
+    return None
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
     results=list(pool.map(cache,works))
 mapping=dict(x for x in results if x)
