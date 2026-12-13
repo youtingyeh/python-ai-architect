@@ -119,10 +119,32 @@ try{
       }
     }
     await page.locator('nav [data-movement]').click();
+    const compact=viewport.width<1100;
+    const map=page.locator(compact?'.movement-rail':'.movement-map-scroll');
     row.mapLabels=await page.locator('#movementIndex .map-edge-caption').count();
-    row.visibleMapLabels=await page.locator('#movementIndex .map-edge-caption:visible').count();
+    row.visibleMapLabels=await page.locator('#movementIndex .map-edge-caption:visible,#movementIndex .lineage-note summary:visible').count();
     row.mapIssues=[];
-    if(row.mapLabels!==20||row.visibleMapLabels!==(viewport.width<700?7:20))row.mapIssues.push('relationship labels');
+    if(row.mapLabels!==20||row.visibleMapLabels!==20)row.mapIssues.push('relationship labels');
+    // Check the inner chart too. A scrolling container can mask clipping at document level.
+    const mapFits=await map.evaluate(el=>{
+      const box=el.getBoundingClientRect(),links=[...el.querySelectorAll('a[data-movement]')];
+      return box.width>0&&box.left>=0&&box.right<=innerWidth+1&&el.scrollWidth<=el.clientWidth+1&&
+        new Set(links.map(a=>a.dataset.movement)).size===18&&
+        [...links,...el.querySelectorAll('summary')].every(n=>{
+          const r=n.getBoundingClientRect();
+          return r.width>0&&r.left>=box.left-1&&r.right<=box.right+1;
+        });
+    });
+    if(!mapFits)row.mapIssues.push('clipped movement chart');
+    if(compact){
+      const item=map.locator('.lineage-note').first();
+      await item.locator('summary').click();
+      if(!await item.locator('p a').isVisible()||await map.evaluate(el=>el.scrollWidth>el.clientWidth+1))row.mapIssues.push('relationship sources');
+      await map.locator('[data-movement="impressionism"]').click();
+      await page.waitForSelector('#movementArticle:not([hidden]) .movement-hero');
+      await page.locator('.movement-page-top [data-movement]').click();
+      await map.waitFor({state:'visible'});
+    }
     if(await page.locator('#search,#compareSearch').count())row.mapIssues.push('removed search still exists');if(await page.locator('#done,[data-review]').count())row.mapIssues.push('removed review still exists');
     const movements=await page.locator('#movementIndex .movement-index [data-movement]').evaluateAll(ns=>ns.map(n=>n.dataset.movement));
     row.movements=movements.length;row.checkedMovements=0;row.movementIssues=[];
