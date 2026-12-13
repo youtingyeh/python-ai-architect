@@ -1,4 +1,4 @@
-/* r16：補入塞尚早期與1870年代轉型期館藏原圖。 */
+/* r17：尚蒂伊三版本補充 */
 window.RESEARCH_EXPANSION = {
   "works": [
     {
@@ -1423,6 +1423,41 @@ window.RESEARCH_EXPANSION = {
       "theme": "延伸研究",
       "imageSource": "大都會藝術博物館（Public Domain）",
       "backupLicense": "Public Domain"
+    },
+    {
+      "id": "cezanne-chantilly-london",
+      "artist": "保羅・塞尚 Paul Cézanne",
+      "title": "尚蒂伊的林蔭大道（倫敦版本）",
+      "en": "Avenue at Chantilly",
+      "year": "1888",
+      "museum": "英國國家美術館（NG6525；FWN245）",
+      "url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-avenue-at-chantilly",
+      "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Avenue_at_Chantilly_by_Paul_Cezanne.jpg?width=1000",
+      "backupSource": "https://commons.wikimedia.org/wiki/File:Avenue_at_Chantilly_by_Paul_Cezanne.jpg",
+      "imageSource": "Wikimedia Commons（Public Domain Mark）",
+      "medium": "油彩、畫布",
+      "look": "以交替明暗色帶延長道路；赭紅與冷綠、灰藍的鄰接建立深度，遠處城堡幾乎淡出。",
+      "relation": "與托雷多版本比較：遠端建築弱化，前後光色區塊接管透視的引導功能。",
+      "external": true,
+      "style": "後印象派",
+      "theme": "創作歷程參照"
+    },
+    {
+      "id": "cezanne-chantilly-third",
+      "artist": "保羅・塞尚 Paul Cézanne",
+      "title": "尚蒂伊的林蔭大道（FWN246）",
+      "en": "L’Allée à Chantilly",
+      "year": "1888",
+      "museum": "2001年拍賣後藏地未確認",
+      "url": "https://www.cezannecatalogue.com/catalogue/entry.php?id=596",
+      "photo": "https://cdn.panopticoncr.com/ceza001/catalogue_images/main_lg/21996-614-1.jpg",
+      "imageSource": "塞尚作品全集（FWN246，圖像使用權依原站）",
+      "medium": "油彩、畫布",
+      "look": "樹葉成片分離的斜筆，近景樹幹與路面由互相連接的色筆構成，遠端建築不再清晰可辨。",
+      "relation": "塞尚學會引述 Pavel Machotka 的研究，認為此版本讓色筆更直接負擔整體空間組織；版本編號在不同目錄曾互換，使用 FWN 號避免混淆。",
+      "external": true,
+      "style": "後印象派",
+      "theme": "創作歷程參照"
     }
   ],
   "artists": {
