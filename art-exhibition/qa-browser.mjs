@@ -73,25 +73,87 @@ try{
       row.labIssues??=[];
       for(let i=0;i<await labs.count();i++){
         const lab=labs.nth(i),kind=await lab.getAttribute('data-inline-lab');
-        const result=await lab.evaluate(el=>{
+        const result=await lab.evaluate(async el=>{
           const range=el.querySelector('[data-inline-range]'),original=el.closest('.work-visual-pair')?.querySelector('.work-original');
           const issues=[],states=[],densities=[];
           if(!original||!el.querySelector('.lab-model-explanation'))issues.push('missing work linkage');
           if(el.querySelector('.lab-work-guide,.lab-interpretation,[data-lab-original]'))issues.push('removed guide still exists');
           if(el.querySelector('[data-lab-detail],[data-detail-zoom],[data-detail-focus]'))issues.push('removed zoom panel still exists');
           if(!range)return ['missing range'];
-          const initial=range.value;
+          const initial=range.value,play=el.querySelector('[data-inline-play]');
+          const bounds=[...el.querySelectorAll('[data-bound]')];
+          if(bounds.length!==2||!play)return ['missing playback or endpoints'];
+          if(el.scrollWidth>el.clientWidth+1||!el.querySelector('.inline-svg').getClientRects().length)issues.push('hidden or clipped model');
+          const notes=new Set();
+          const canvas=document.createElement('canvas');
+          canvas.width=320; canvas.height=190;
+          const ctx=canvas.getContext('2d',{willReadFrequently:true});
+          let previous;
           for(const v of [0,25,50,75,100]){
             range.value=String(v);range.dispatchEvent(new Event('input',{bubbles:true}));
             const svg=el.querySelector('.inline-svg svg');
             if(!svg||/NaN|undefined|Infinity/.test(svg.outerHTML))issues.push('invalid SVG '+v);
-            states.push(svg?.outerHTML||'');
+            notes.add(el.querySelector('.lab-readout').textContent);
+            // Exclude labels so changing a description alone cannot pass.
+            const scene=svg.cloneNode(true);
+            scene.querySelectorAll('text,title,desc').forEach(n=>n.remove());
+            states.push(scene.innerHTML);
+            scene.setAttribute('width',320);scene.setAttribute('height',190);
+            scene.querySelector('[data-bridge]')?.remove();
+            const img=new Image();
+            img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(scene));
+            await img.decode();
+            ctx.clearRect(0,0,320,190);ctx.drawImage(img,0,0);
+            const pixels=ctx.getImageData(0,0,320,190).data;
+            if(previous){
+              let changed=0;
+              for(let j=0;j<pixels.length;j+=4){
+                if(Math.max(...[0,1,2].map(c=>Math.abs(previous[j+c]-pixels[j+c])))>3)changed++;
+                if(changed>=20)break;
+              }
+              if(changed<20)issues.push('static pixels '+v);
+            }
+            previous=pixels;
+            if(el.dataset.inlineLab==='光學'){
+              const rays=[...svg.querySelectorAll('[data-ray]')];
+              const angle=l=>Math.atan2(l.x2.baseVal.value-l.x1.baseVal.value,l.y1.baseVal.value-l.y2.baseVal.value);
+              if(rays.length!==6)issues.push('missing rays');
+              for(const group of rays){
+                const [normal,incoming,reflected]=group.querySelectorAll('line');
+                if(Math.abs(angle(incoming)+angle(reflected)-2*angle(normal))>1e-5)issues.push('reflection '+v);
+              }
+            }
+            const ids=new Set([...svg.querySelectorAll('[id]')].map(n=>n.id));
+            for(const m of svg.innerHTML.matchAll(/(?:url\(#|href="#)([\w-]+)/g))if(!ids.has(m[1]))issues.push('missing SVG resource '+m[1]);
+            if(el.dataset.inlineLab==='同時對比'&&svg.querySelectorAll('[data-gray-pair] rect[fill="#b7b7ae"]').length!==2)issues.push('reference grey changed');
             if(el.dataset.inlineLab==='分色'){const p=svg?.querySelector('[data-division-panel="adjustable"]'),near=svg?.querySelector('[data-division-panel="near"]'),d=1+3*v/100;if(!p||!near||svg.querySelector('filter')||Math.abs(Number(p.dataset.relativeDensity)-d*d)>.006||Math.abs(Number(p.dataset.angularPitch)-12/d)>1e-8||Number(near.dataset.relativeDensity)!==1)issues.push('division density '+v);densities.push(Number(p?.dataset.relativeDensity));}
           }
-          if(new Set(states).size<2)issues.push('static model');
+          if(new Set(states).size!==5||notes.size<3)issues.push('static model or feedback');
+          for(const button of bounds){
+            button.click();
+            if(button.dataset.bound!==range.value)issues.push('endpoint failed');
+          }
+          const join=el.querySelector('[data-join]');
+          if(join){
+            join.click();
+            if(!el.querySelector('[data-bridge]').getClientRects().length)issues.push('missing grey bridge');
+          }
+          range.value='50';range.dispatchEvent(new Event('input',{bubbles:true}));
+          // As with a pointer press, bring the demo into view before starting playback.
+          el.scrollIntoView({block:'center',behavior:'instant'});
+          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+          const before=el.querySelector('svg').innerHTML;
+          play.click();
+          const until=performance.now()+1500;
+          while(range.value==='50'&&performance.now()<until&&play.getAttribute('aria-pressed')==='true')await new Promise(resolve=>setTimeout(resolve,32));
+          if(range.value==='50'||before===el.querySelector('svg').innerHTML||play.getAttribute('aria-pressed')!=='true')issues.push('no playback');
+          play.click();
+          const paused=range.value;
+          await new Promise(resolve=>setTimeout(resolve,70));
+          if(range.value!==paused||play.getAttribute('aria-pressed')!=='false')issues.push('pause failed');
           if(densities.length&&densities.some((d,i)=>i&&!(d>densities[i-1])))issues.push('density did not increase');
           el.querySelector('[data-inline-reset]')?.click();
-          if(range.value!==initial)issues.push('reset failed');
+          if(range.value!==initial||el.classList.contains('joined'))issues.push('reset failed');
           return issues;
         });
         if(result.length)row.labIssues.push({name,kind,issues:result});
