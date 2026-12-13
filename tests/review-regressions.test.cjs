@@ -35,3 +35,18 @@ for id in ['w27','ext-harness','ms-lesson-08','w34','ms-lesson-13','ms-lesson-15
   assert not ns['audit_open_weight_model'](m)['approved']
 print('review counterexamples passed')
 `;const r=spawnSync('python',['-c',py],{encoding:'utf8',timeout:15000});assert.equal(r.status,0,r.stdout+r.stderr);});
+test('physics wording corrections preserve reviewed scores and reject unrelated quiz versions',()=>{
+  const key='python-ai-reading-v1';
+  const record=quizVersion=>({quizVersion,graded:true,bookmark:3,answers:[0,1,2]});
+  const lessons={phys4:record('0eb191fd792b79bf'),phys5:record('unrelated'),phys6:record('2124aa6c5abfbd5e')};
+  const b=boot({[key]:JSON.stringify({version:1,last:'phys4',lessons})});
+  const saved=JSON.parse(b.saved[key]).lessons;
+  for(const id of ['phys4','phys6']){
+    assert.equal(saved[id].graded,true);
+    assert.deepEqual(saved[id].answers,[0,1,2]);
+    assert.equal(saved[id].bookmark,3);
+    assert.equal(saved[id].quizVersion,b.window.STUDY.find(l=>l.id===id).quizVersion);
+  }
+  assert.equal(saved.phys5.graded,false);
+  assert.deepEqual(saved.phys5.answers,[null,null,null]);
+});

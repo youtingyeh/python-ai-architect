@@ -589,3 +589,15 @@ html:has(dialog[open]){overflow:hidden}
 .academy .demo-row input[type=range]{height:32px}
 .academy .lesson-toc .lab-link{display:inline-flex;align-items:center;gap:5px;font-size:14px;margin:0 0 12px;color:var(--blue);text-decoration:none;font-weight:600}
 .academy .lesson-toc .lab-link:hover{text-decoration:underline}
+
+/* Physics labs remain inline, including their readouts, on narrow screens. */
+.academy .physics-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;align-items:center;margin:12px 0;line-height:1.6}
+.lab-graph{background:white;border:1px solid var(--line);border-radius:10px;min-width:0}
+.academy .lab-graph svg{width:100%;max-width:410px;font-family:Arial,"PingFang TC",sans-serif}
+.lab-controls{min-width:0;font-size:14px;font-variant-numeric:tabular-nums}
+.lab-controls .demo-row{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center}
+.academy .lab-controls .demo-row input[type=range]{min-width:0;width:100%;margin:0;height:40px}
+.lab-presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.academy .lab-presets button{border-color:#c2d1f2;font-size:13px;color:#1746ac;padding:6px 10px;margin:0;min-height:40px}
+.lab-results>div{display:flex;justify-content:space-between;gap:8px}
+#lesson .lab-results p{margin:6px 0 0;color:#374d70;font-size:14px}

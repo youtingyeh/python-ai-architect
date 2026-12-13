@@ -23,7 +23,9 @@
 
 站內量子小實驗：[比較 Z、X、Y 三種量測基底](https://youtingyeh.github.io/python-ai-architect/study.html#lab-lean13)、[比較 CNOT 與獨立副本](https://youtingyeh.github.io/python-ai-architect/study.html#lab-lean14)。滑桿會更新理論機率，不計入測驗成績。
 
-修改 `rewrite/lean1.txt` 至 `rewrite/lean14.txt` 及 `scripts/study-data.orig.js` 後，以 `python scripts/build_rewrite.py` 重建。另可用 `python scripts/check_lean.py /path/to/lean` 檢查所有 Lean 程式區塊、章末示範與參考解法（Lean 4.36.0）。此指令不重建外部數學專案。
+第 164–166 課有三個可操作的物理實驗。可在[彈簧相圖](https://youtingyeh.github.io/python-ai-architect/study.html#lab-phys4)固定模擬時間比較步長，在[時空圖](https://youtingyeh.github.io/python-ai-architect/study.html#lab-phys5)改變觀察者速度，或在[真空平面波](https://youtingyeh.github.io/python-ai-architect/study.html#lab-phys6)分開檢查兩條旋度方程。每課都附 Python 算例與一段 Lean 有理數證明。
+
+修改 `rewrite/` 的正文及 `scripts/study-data.orig.js` 後，以 `python scripts/build_rewrite.py` 及 `python scripts/build_figs.py` 重建，再執行 `npm test`。用 `python scripts/check_lean.py /path/to/lean` 檢查標為 lean 的程式區塊與 Lean 1–14 的章末示範和參考解法（Lean 4.36.0）。此指令略過 Mathlib 示意稿與外部數學專案。
 
 ## 課程設計原則
 

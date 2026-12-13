@@ -3,6 +3,9 @@
 > 這份檔案放在 GitHub 儲存庫根目錄，是**最權威的接手說明**。每個 AI 完成階段性工作後，都要更新這份檔案並推送；雲端硬碟 `Antigravity/python-ai-architect` 資料夾是備份。
 
 ## 進行中的工作（最新狀態寫在這裡）
+- **2026-12-13 第 164–166 課物理教材與實驗**。沿用 phys4、phys5、phys6 的原小節順序，在後方增補變分與辛積分、相對論與接收站時間戳、真空電磁波與取樣反例。三課依 study.js 的字元估算分別約 31、31、32 分鐘，包含程式碼。互動見 demos.js 的 orbit、spacetime、maxwell。第 164、166 課修訂部分題幹與解析，答案位置不變。study.js 僅對 quizCompatibility 列出的新舊版號配對沿用舊答案及成績。其餘 168 課資料與 df7b933 相同。
+- 維護時修改 rewrite/phys4.txt 至 phys6.txt 和 scripts/study-data.orig.js，依序執行 python scripts/build_rewrite.py、python scripts/build_figs.py、npm test 與 python scripts/check_lean.py /path/to/lean。新增的 Lean 4.36.0 驗證限於有理數代數推論。物理章的 Python 程式改由 tests/physics.test.cjs 執行，第 165 課另有一段 Mathlib 示意未編譯。三個實驗以 Chromium 模擬 320、390、768、1024、1366 px。
+- 全站仍有 133 課在目前介面顯示的估計閱讀時間低於 30 分鐘。若按未四捨五入的 9,000 字元門檻則為 141 課。可從篇幅最短的 phys8、phys3、phys7、phys9 開始，保留既有小節索引。估時不能取代實讀測試。
 - **2026-12-13 介面與教材更新**。正式入口仍是 study.html。960px 以下使用底部導覽與原生 dialog 目錄，較寬的畫面使用雙欄及可收合側欄。相同 DOM 在兩者間移動。按課號可跨領域搜尋，右上「學習進度」可回到已存小節及匯出、還原。沿用 python-ai-reading-v1，以 marked 區分新存的第一節書籤和預設位置。舊版 bookmark > 0 自動視為有標記，0 無法還原使用者當時的意圖。來源統計依 refs 產生。
 - 保留 171 課、513 題、章節原順序與 quizVersion。第 49、50 課接在原有小節後，補上服務目標和佇列容量實驗及參考資料。互動見 demos.js，網址為 study.html#lab-obs1、study.html#lab-cloud1。第 1 課、27 課兩個單選練習及第 116 課提示快取算例沿用既有版本。兩個新增實驗只示範明列的假設。
 - 驗證包括重建、36 項 Node 測試、Chromium 在 320、390、1366px 逐課檢查閱讀和測驗的水平溢出，以及 320、390、768、1024、1366px 的目錄、書籤、作答、匯入匯出及實驗操作。尚未以實體 iOS 或 Android 裝置測試。

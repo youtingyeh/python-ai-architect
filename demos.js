@@ -192,6 +192,135 @@ D.backlog=function(el){
   draw();
 };
 
+// Shared axes use the same spatial scale in x and y for phase space and spacetime.
+function physicsPanel(el,title,note,alt){
+  const body=shell(el,title,note);
+  body.classList.add('physics-panel');
+  const chart=sv('svg',{viewBox:'0 0 320 258',role:'img','aria-label':alt});
+  const graph=h('div',{class:'lab-graph'},chart);
+  const controls=h('div',{class:'lab-controls'});
+  const out=h('div',{class:'lab-results',role:'status','aria-live':'polite'});
+  body.append(graph,controls);
+  const blue='#255ae1',teal='#008774',orange='#c04a17',gray='#586984';
+  function shape(tag,attrs){const e=sv(tag,attrs);chart.append(e);return e;}
+  function line(x,y,x2,y2,color='#d9e2ef',dash=''){
+    shape('line',{x1:x,y1:y,x2,y2,stroke:color,'stroke-dasharray':dash});
+  }
+  function label(x,y,text,color=gray,anchor='middle'){
+    shape('text',{x,y,'text-anchor':anchor,'font-size':11,fill:color}).textContent=text;
+  }
+  function path(points,color,dash=''){
+    shape('polyline',{points:points.map(p=>p.map(x=>x.toFixed(2)).join(',')).join(' '),stroke:color,fill:'none','stroke-width':2,'stroke-dasharray':dash,'stroke-linejoin':'round'});
+  }
+  function dot(x,y,color){shape('circle',{cx:x,cy:y,r:4,fill:color,stroke:'white','stroke-width':1.2});}
+  function axes(extent,xlabel,ylabel){
+    chart.textContent='';
+    const unit=104/extent;
+    for(let i=-4;i<=4;i++){
+      line(56+26*(i+4),18,56+26*(i+4),226);
+      line(56,18+26*(i+4),264,18+26*(i+4));
+    }
+    line(48,122,272,122,gray);line(160,10,160,234,gray);
+    label(277,117,xlabel,gray,'start');label(169,12,ylabel,gray,'start');
+    label(56,136,'−'+extent);label(264,136,extent);label(150,27,extent,gray,'end');
+    return (x,y)=>[160+x*unit,122-y*unit];
+  }
+  const result=(rows,summary)=>{
+    out.textContent='';
+    for(const [key,value,color] of rows){
+      const val=h('b',{},value);val.style.color=color;
+      out.append(h('div',{},[h('span',{},key),val]));
+    }
+    out.append(h('p',{},summary));
+  };
+  function presets(items){
+    const row=h('div',{class:'lab-presets'});
+    items.forEach(([name,fn])=>{const btn=h('button',{type:'button'},name);btn.onclick=fn;row.append(btn);});
+    controls.append(row);
+  }
+  const control=(...args)=>{const s=slider(...args);controls.append(s.row);return s.inp;};
+  const adjust=(input,n)=>{input.value=String(n);input.dispatchEvent(new window.Event('input'));};
+  return {chart,controls,out,blue,teal,orange,gray,line,label,path,dot,axes,result,presets,control,adjust};
+}
+
+D.orbit=function(el){
+  const ui=physicsPanel(el,'同一個彈簧，兩種數值軌跡','設 m = k = 1，從位置 1、動量 0 出發。虛線圓是精確軌道。座標範圍會隨軌道調整，兩軸等比例。','諧振子相圖。橘色為顯式歐拉，藍色為 leapfrog，圓點標記最後一步。');
+  const {blue,orange,gray,axes,path,dot,label,result}=ui;
+  let step=.1,n=40;
+  function draw(){
+    let x=1,p=0,y=1,q=0;
+    const e=[[x,p]],l=[[y,q]];
+    for(let i=0;i<n;i++){
+      [x,p]=[x+step*p,p-step*x];
+      q-=step*y/2;y+=step*q;q-=step*y/2;
+      e.push([x,p]);l.push([y,q]);
+    }
+    const radius=Math.hypot(x,p),pt=axes(Math.ceil(radius*2)/2,'x','p');
+    path(Array.from({length:161},(_,i)=>pt(Math.cos(i*Math.PI/80),Math.sin(i*Math.PI/80))),gray,'3 4');
+    for(const [arr,c] of [[e,orange],[l,blue]]){path(arr.map(v=>pt(...v)),c);dot(...pt(...arr.at(-1)),c);}
+    label(94,250,'● 顯式歐拉',orange);label(221,250,'● leapfrog',blue);
+    result([['歐拉 E / E₀',(x*x+p*p).toFixed(5),orange],['leapfrog E / E₀',(y*y+q*q).toFixed(5),blue]],
+      '經過 '+(step*n).toFixed(2)+' 單位時間。歐拉的面積倍率為 '+Math.pow(1+step*step,n).toFixed(4)+'，leapfrog 理論值為 1。');
+  }
+  const a=ui.control('步長 h',.02,.3,.01,step,v=>v.toFixed(2),v=>{step=v;draw();});
+  const b=ui.control('步數',0,100,1,n,String,v=>{n=v;draw();});
+  ui.presets([['0.2 × 20',()=>{ui.adjust(a,.2);ui.adjust(b,20);}],['0.1 × 40',()=>{ui.adjust(a,.1);ui.adjust(b,40);}],['0.05 × 80',()=>{ui.adjust(a,.05);ui.adjust(b,80);}]]);
+  ui.controls.append(ui.out);draw();
+};
+
+D.spacetime=function(el){
+  const ui=physicsPanel(el,'換一個慣性系，先後順序會改變嗎？','以光秒量距、秒計時，令 c = 1。座標按 (t,x) 列出。A 固定在原點，兩條斜線是光線。藍點是 B 在原系的座標，橘點是同一事件換到新系後的座標。','原座標與變換後的座標疊圖。虛線為固定區間的軌跡。');
+  const {blue,orange,gray,axes,path,dot,label,result}=ui;
+  let v=.6,t=3,x=5;
+  const num=n=>(Math.abs(n)<1e-9?0:n).toFixed(2);
+  function draw(){
+    const g=1/Math.sqrt(1-v*v),T=g*(t-v*x),X=g*(x-v*t),s=t*t-x*x;
+    const pt=axes(Math.ceil(Math.max(6,Math.abs(X),Math.abs(T))/2)*2,'x','t');
+    ui.line(56,18,264,226,gray);ui.line(56,226,264,18,gray);
+    if(s!==0)path(Array.from({length:181},(_,i)=>{
+      const u=i/100-.9,k=1/Math.sqrt(1-u*u);
+      return pt(k*(x-u*t),k*(t-u*x));
+    }).filter(([a,b])=>a<=264.1&&a>=55.9&&b<=226.1&&b>=17.9),blue,'3 3');
+    dot(...pt(0,0),gray);label(148,138,'A');
+    dot(...pt(x,t),blue);dot(...pt(X,T),orange);
+    label(85,248,'B ('+t+', '+x+')',blue);label(223,248,'B′ ('+num(T)+', '+num(X)+')',orange);
+    result([['Δt′',num(T)+' 秒',orange],['Δx′',num(X)+' 光秒',orange],['區間 Δs²',num(T*T-X*X),blue]],
+      (s===0?'類光':s>0?'類時':'類空')+'事件。在新系中，'+(Math.abs(T)<1e-9?'A 和 B 同時發生。':T>0?'A 先發生。':'B 先發生。'));
+  }
+  const a=ui.control('速度 v / c',-.9,.9,.05,v,num,u=>{v=u;draw();});
+  ui.presets([['類空 (3,5)',()=>{t=3;x=5;draw();}],['類光 (4,4)',()=>{t=4;x=4;draw();}],['類時 (5,3)',()=>{t=5;x=3;draw();}],['回到 0.60 c',()=>ui.adjust(a,.6)]]);
+  ui.controls.append(ui.out);draw();
+};
+
+D.maxwell=function(el){
+  const ui=physicsPanel(el,'一個取樣點能判定平面波是解嗎？','相位 θ = kx − ωt。橫軸為一個週期，縱軸為無因次殘差。兩線都貼住零軸時，兩條旋度方程才在所有相位成立。','法拉第殘差為藍色實線，安培–馬克士威殘差為橘色虛線。圖下報告整週期的最大絕對值。');
+  const {blue,orange,gray,line,label,path,result}=ui;
+  let q=2,r=1;
+  function draw(){
+    const f=1-q*r,a=r-q,m=Math.max(1,Math.ceil(Math.max(Math.abs(f),Math.abs(a))));
+    ui.chart.textContent='';
+    for(let i=0;i<5;i++){
+      line(30+i*66,24,30+i*66,200);
+      label(30+i*66,219,['0','π/2','π','3π/2','2π'][i]);
+    }
+    for(let i=-1;i<=1;i++){
+      line(30,112-88*i,294,112-88*i,i===0?gray:'#d9e2ef');
+      label(24,116-88*i,i*m,gray,'end');
+    }
+    for(const [scale,color,dash] of [[f,blue,''],[a,orange,'5 4']]){
+      path(Array.from({length:161},(_,i)=>[30+264*i/160,112-88*scale*Math.sin(i*Math.PI/80)/m]),color,dash);
+    }
+    label(79,244,'━ 法拉第',blue);label(220,244,'┄ 安培–馬克士威',orange);
+    const pass=Math.max(Math.abs(f),Math.abs(a))<1e-9;
+    result([['法拉第峰值 |1 − qr|',Math.abs(f).toFixed(3),blue],['安培式峰值 |r − q|',Math.abs(a).toFixed(3),orange]],
+      pass?'全週期通過。兩條殘差皆為零。':'在 θ = 0 都通過，換到 π/2 就會看到偏差。'+(Math.abs(f-a)<1e-9?'兩條曲線重合。':''));
+  }
+  const u=ui.control('頻率比 q',.5,2,.05,q,v=>v.toFixed(2),v=>{q=v;draw();});
+  const b=ui.control('振幅比 r',0,2,.05,r,v=>v.toFixed(2),v=>{r=v;draw();});
+  ui.presets([['真空解',1,1],['頻率加倍',2,1],['只滿足法拉第',2,.5],['只滿足安培式',2,2]].map(([name,x,y])=>[name,()=>{ui.adjust(u,x);ui.adjust(b,y);}]));
+  ui.controls.append(ui.out);draw();
+};
+
 window.DEMOS=D;
 window.initDemos=function(root){
   root.querySelectorAll('[data-demo]').forEach(el=>{const f=D[el.getAttribute('data-demo')];if(f){try{f(el);}catch(e){el.textContent='';}}});

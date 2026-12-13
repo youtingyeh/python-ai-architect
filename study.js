@@ -120,7 +120,18 @@ function clean(raw){
   const out={last:lessons.some(l=>l.id===raw.last)?raw.last:lessons[0].id,lessons:{}};
   for(const l of lessons){
     const r=raw.lessons[l.id];
-    if(r)out.lessons[l.id]={quizVersion:l.quizVersion,marked:(r.marked===true||r.bookmark>0)&&Number.isInteger(r.bookmark)&&r.bookmark>=0&&r.bookmark<l.sections.length,bookmark:Number.isInteger(r.bookmark)&&r.bookmark>=0&&r.bookmark<l.sections.length?r.bookmark:0,answers:l.quiz.map((q,i)=>r.quizVersion===l.quizVersion&&Number.isInteger(r.answers?.[i])&&r.answers[i]>=0&&r.answers[i]<q.options.length?r.answers[i]:null),graded:r.quizVersion===l.quizVersion&&r.graded===true};
+    if(!r)continue;
+    const migration=l.quizCompatibility;
+    // Only honor reviewed wording corrections for this exact pair of versions.
+    const compatible=r.quizVersion===l.quizVersion||
+      (migration?.to===l.quizVersion&&migration.from===r.quizVersion);
+    const validMark=Number.isInteger(r.bookmark)&&r.bookmark>=0&&r.bookmark<l.sections.length;
+    out.lessons[l.id]={
+      quizVersion:l.quizVersion,marked:validMark&&(r.marked===true||r.bookmark>0),
+      bookmark:validMark?r.bookmark:0,
+      answers:l.quiz.map((q,i)=>compatible&&Number.isInteger(r.answers?.[i])&&r.answers[i]>=0&&r.answers[i]<q.options.length?r.answers[i]:null),
+      graded:compatible&&r.graded===true
+    };
   }
   return out;
 }

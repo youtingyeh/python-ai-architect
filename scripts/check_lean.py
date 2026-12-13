@@ -16,15 +16,21 @@ for lesson in lessons:
         continue
     blocks = [part for _, p in lesson['sections']
               for part in re.findall(r'^```lean\n(.*?)^```', p, re.M | re.S)]
-    snippets = blocks + [lesson['example'], lesson['solution']]
+    # Physics lessons have Python examples. Only the fenced lean blocks there
+    # are core Lean source. Unlabelled Mathlib sketches are excluded.
+    proofs = lesson.get('proofSteps')
+    if not proofs and not blocks and lesson['id'] not in ('phys4', 'phys5', 'phys6'):
+        continue
+    examples = [lesson['example'], lesson['solution']] if proofs else []
+    snippets = blocks + examples
     if not blocks or any(re.search(r'\b(sorry|admit|axiom)\b', s) for s in snippets):
         raise ValueError(f"{lesson['id']}: missing code or incomplete proof")
-    for cmd, _ in lesson['proofSteps'][1:]:
+    for cmd, _ in (proofs or [])[1:]:
         if cmd not in lesson['example']:
             raise ValueError(f"Unknown step: {cmd}")
     ns = 'Lesson_' + lesson['id']
     source.extend(['namespace ' + ns, *snippets, 'end ' + ns])
-    print(f"{ns}: {len(blocks)} reading + 2 worked examples")
+    print(f"{ns}: {len(blocks)} reading + {len(examples)} worked examples")
 if not source:
     raise ValueError('No Lean lessons')
 subprocess.run([lean, '--stdin'], input='\n\n'.join(source), text=True, check=True)
