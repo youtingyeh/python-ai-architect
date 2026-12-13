@@ -46,6 +46,11 @@ jobs:
           for file in index.html data.js career-works.js artist-bio.js artist-periods.js artist-relationships.js artist-portraits.js study-1.js study-2.js study-3.js analysis-rewrite-1.js analysis-rewrite-2.js comparison-articles.js research-expansion.js movements.js movement-map.js video-research.js image-cache.js edition.js edition.css labs.js labs.css reader-design.css; do
             cp "art-exhibition/$file" "_site/art-exhibition/$file"
           done
+          mkdir -p _site/art-exhibition/audio
+          for file in guide.css guide.js program.js duo.mp3 solo.mp3; do
+            test -s "art-exhibition/audio/$file"
+            cp "art-exhibition/audio/$file" "_site/art-exhibition/audio/$file"
+          done
           mkdir -p _site/art-exhibition/public-artwork
           cp art-exhibition/public-artwork/projecting-planes.jpg _site/art-exhibition/public-artwork/projecting-planes.jpg
           test ! -d _site/art-exhibition/field
@@ -85,6 +90,10 @@ jobs:
           for attempt in $(seq 1 8); do
             if curl -fsSL --max-time 15 "$base/index.html?v=$GITHUB_SHA" -o /tmp/exhibition.html && \
                curl -fsSL --max-time 15 "$base/data.js?v=$GITHUB_SHA" -o /tmp/exhibition-data.js && \
+               curl -fsSL --max-time 15 "$base/audio/guide.js?v=$GITHUB_SHA" -o /tmp/guide.js && \
+               curl -fsSL --max-time 15 "$base/audio/duo.mp3?v=$GITHUB_SHA" -o /tmp/duo.mp3 && \
+               curl -fsSL --max-time 15 "$base/audio/solo.mp3?v=$GITHUB_SHA" -o /tmp/solo.mp3 && \
+               test -s /tmp/duo.mp3 && test -s /tmp/solo.mp3 && \
                grep -q 'id="cards"' /tmp/exhibition.html && \
                grep -q 'window.ART' /tmp/exhibition-data.js && \
                curl -fsSL --max-time 15 "$base/image-cache.js?v=$GITHUB_SHA" -o /tmp/exhibition-image-cache.js; then
