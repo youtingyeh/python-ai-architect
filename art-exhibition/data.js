@@ -794,6 +794,10 @@ window.ART = [
     "lab": "筆觸",
     "dimensions": "73.7 × 59.7 cm；油彩、畫布",
     "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/49202/preview",
+    "backupPhoto": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Jean-fran%C3%A7ois_millet%2C_i_cavatori%2C_1846-47.jpg/960px-Jean-fran%C3%A7ois_millet%2C_i_cavatori%2C_1846-47.jpg",
+    "backupSource": "https://commons.wikimedia.org/wiki/File:Jean-fran%C3%A7ois_millet%2C_i_cavatori%2C_1846-47.jpg",
+    "backupLicense": "CC BY 3.0",
+    "backupCredit": "Sailko",
     "url": "https://emuseum.toledomuseum.org/objects/55068/the-quarriers",
     "number": "103"
   },
@@ -828,6 +832,9 @@ window.ART = [
     "lab": "迭代",
     "dimensions": "129.5 × 95.9 cm；油彩、畫布",
     "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32751/preview",
+    "backupPhoto": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/%C3%89douard_Manet_-_Antonin_Proust_-_Google_Art_Project.jpg/960px-%C3%89douard_Manet_-_Antonin_Proust_-_Google_Art_Project.jpg",
+    "backupSource": "https://commons.wikimedia.org/wiki/File:%C3%89douard_Manet_-_Antonin_Proust_-_Google_Art_Project.jpg",
+    "backupLicense": "Public Domain Mark 1.0",
     "url": "https://emuseum.toledomuseum.org/objects/55067/antonin-proust",
     "number": ""
   },
@@ -879,6 +886,9 @@ window.ART = [
     "lab": "光色",
     "dimensions": "102.9 × 78.7 cm；油彩、畫布",
     "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32746/preview",
+    "backupPhoto": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Jules_Breton_-_Shepherd%E2%80%99s_Star_-_Google_Art_Project.jpg/960px-Jules_Breton_-_Shepherd%E2%80%99s_Star_-_Google_Art_Project.jpg",
+    "backupSource": "https://commons.wikimedia.org/wiki/File:Jules_Breton_-_Shepherd%E2%80%99s_Star_-_Google_Art_Project.jpg",
+    "backupLicense": "Public Domain Mark 1.0",
     "url": "https://emuseum.toledomuseum.org/objects/55124/the-shepherds-star",
     "number": "102"
   },
