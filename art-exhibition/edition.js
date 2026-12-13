@@ -40,7 +40,7 @@ let plate=0;
 function showPlate(step) {
   plate=(plate+step+plates.length)%plates.length;
   const a=by(plates[plate]), cell=$('.canvas'), link=$('#plateLink');
-  const sources=[...new Set([window.ART_IMAGE_CACHE?.[a.id],a.backupPhoto,a.photo,fieldPhoto(a)].filter(Boolean))];
+  const sources=[...new Set([window.ART_IMAGE_CACHE?.[a.id],a.backupPhoto,a.photo].filter(Boolean))];
   const picture=new Image();
   picture.alt='';
   picture.referrerPolicy='no-referrer';

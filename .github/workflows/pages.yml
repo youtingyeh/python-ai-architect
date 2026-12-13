@@ -42,7 +42,12 @@ jobs:
         run: |
           mkdir -p _site
           cp study.html study.js study-data.js glossary.js figs.js demos.js route.html route.js route.css route-data.js genai.html genai.js index.html styles.css app.js course.js lessons.js progress.js python-worker.js _site/
-          cp -R art-exhibition _site/art-exhibition
+          mkdir -p _site/art-exhibition
+          for file in index.html data.js career-works.js artist-bio.js artist-periods.js artist-relationships.js artist-portraits.js study-1.js study-2.js study-3.js analysis-rewrite-1.js analysis-rewrite-2.js comparison-articles.js research-expansion.js movements.js movement-map.js video-research.js image-cache.js edition.js edition.css labs.js labs.css reader-design.css; do
+            cp "art-exhibition/$file" "_site/art-exhibition/$file"
+          done
+          test ! -d _site/art-exhibition/field
+          test ! -e _site/art-exhibition/WORKLOG.md
           test -s _site/art-exhibition/index.html
           test -s _site/art-exhibition/data.js
       - name: Cache licensed exhibition images

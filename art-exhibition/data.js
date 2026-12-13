@@ -811,8 +811,7 @@ window.ART = [
     "dimensions": "81.3 × 64.1 cm（館方）；展牌約81.3 × 64.8 cm；油彩、畫布",
     "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/32990/preview",
     "url": "https://emuseum.toledomuseum.org/objects/55168/victoria-dubourg",
-    "number": "109",
-    "photoKey": "2220"
+    "number": "109"
   },
   {
     "id": "2224",
@@ -911,7 +910,6 @@ window.ART = [
     "number": "126",
     "photo": "https://emuseum.toledomuseum.org/internal/media/dispatcher/82649/full",
     "url": "https://emuseum.toledomuseum.org/objects/54796/the-abduction-of-europa",
-    "photoKey": "2233",
     "lab": "冷暖",
     "look": "藍色海面佔據大部分畫幅，橙黃岩岸及粉紫遠山形成冷暖對照；左下白牛與歐羅巴、右下牧神的輪廓融入環境。海水以短筆觸和色彩層疊組織，人物不再是唯一焦點。",
     "relation": "博納爾早年參與那比派，吸收高更的平面色彩與裝飾構成。館方說明本作取神話中歐羅巴登上宙斯化身白牛的時刻，而非遭劫走的激烈場面。與馬諦斯《休憩中的舞者》、維亞爾《克拉拉克展廳》比較人物和背景的關係；與席涅克比較海景色彩的組織。",
