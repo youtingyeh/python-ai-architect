@@ -1,4 +1,4 @@
-/* r15：新增創作分期代表作，保留既有研究。 */
+/* r16：補入塞尚早期與1870年代轉型期館藏原圖。 */
 window.RESEARCH_EXPANSION = {
   "works": [
     {
@@ -1389,6 +1389,40 @@ window.RESEARCH_EXPANSION = {
       "theme": "延伸研究",
       "imageSource": "蘇菲亞王后國家藝術中心博物館（館藏資料已核，直連圖待查）",
       "verified": "2026-12-12"
+    },
+    {
+      "id": "cezanne-uncle-aubert",
+      "artist": "保羅・塞尚 Paul Cézanne",
+      "title": "舅父多米尼克・奧貝爾肖像",
+      "en": "Antoine Dominique Sauveur Aubert, the Artist's Uncle",
+      "year": "1866",
+      "museum": "大都會藝術博物館",
+      "url": "https://www.metmuseum.org/art/collection/search/435870",
+      "photo": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/435870/795986/main-image",
+      "medium": "油彩、畫布",
+      "relation": "深黑背心、灰褐背景和白衣的厚重明暗對比突出身體體積。館方確認塞尚使用調色刀堆疊顏料。與1888年本展林蔭大道的相鄰色面相比，此時的塑形更依賴物質厚度和大明暗差。",
+      "external": true,
+      "style": "創作歷程參照",
+      "theme": "延伸研究",
+      "imageSource": "大都會藝術博物館（Public Domain）",
+      "backupLicense": "Public Domain"
+    },
+    {
+      "id": "cezanne-dish-apples",
+      "artist": "保羅・塞尚 Paul Cézanne",
+      "title": "一盤蘋果",
+      "en": "Dish of Apples",
+      "year": "約1876–1877",
+      "museum": "大都會藝術博物館",
+      "url": "https://www.metmuseum.org/art/collection/search/437989",
+      "photo": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437989/796172/main-image",
+      "medium": "油彩、畫布",
+      "relation": "紅黃綠果實與藍灰桌布彼此襯托，明暗不再只靠深色背景與單一高光；桌布褶皺、屏風紋樣和器物輪廓使相鄰色彩具有建構形體的功能。這是1870年代轉變的室內靜物證據，不能當成與畢沙羅共同戶外作畫的直接紀錄。",
+      "external": true,
+      "style": "創作歷程參照",
+      "theme": "延伸研究",
+      "imageSource": "大都會藝術博物館（Public Domain）",
+      "backupLicense": "Public Domain"
     }
   ],
   "artists": {
