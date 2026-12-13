@@ -93,7 +93,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=50';
+    media.src='audio/'+track.id+'.mp3?v=51';
     media.load();
     changeRate();
     ui('Kind').textContent=k===0?'畫家對談':'畫家獨白';
@@ -110,7 +110,7 @@ const openTour = (() => {
     }).join('');
     const refs=works.map(id=>['托雷多美術館 · '+record(id),by(id).url]).concat(further[k]);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=50" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=51" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
