@@ -46,6 +46,8 @@ jobs:
           for file in index.html data.js career-works.js artist-bio.js artist-periods.js artist-relationships.js artist-portraits.js study-1.js study-2.js study-3.js analysis-rewrite-1.js analysis-rewrite-2.js comparison-articles.js research-expansion.js movements.js movement-map.js video-research.js image-cache.js edition.js edition.css labs.js labs.css reader-design.css; do
             cp "art-exhibition/$file" "_site/art-exhibition/$file"
           done
+          mkdir -p _site/art-exhibition/public-artwork
+          cp art-exhibition/public-artwork/projecting-planes.jpg _site/art-exhibition/public-artwork/projecting-planes.jpg
           test ! -d _site/art-exhibition/field
           test ! -e _site/art-exhibition/WORKLOG.md
           test -s _site/art-exhibition/index.html

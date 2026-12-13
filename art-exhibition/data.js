@@ -775,7 +775,8 @@ window.ART = [
     "question": "尋找三個黑色網格模組、斜向色面、黃折線及水平粗糙背景；分辨真實表面起伏與色塊所造成的深度錯覺。",
     "lab": "肌理",
     "dimensions": "76.5 × 101.9 cm；油彩、畫布",
-    "photo": "",
+    "photo": "public-artwork/projecting-planes.jpg",
+    "imageSource": "展場實拍（經授權公開之展示用圖）",
     "url": "https://emuseum.toledomuseum.org/objects/55820/projecting-planes",
     "number": "160"
   },
