@@ -346,3 +346,9 @@
 回歸檢查涵蓋 390、430、768、1440px 的原作連結、五個滑桿位置、移除文字後的圖像像素、SVG 內部引用、兩端按鈕、播放、暫停與重設。另以 Chromium 模擬觸控，未使用實體 iPhone。外站圖片 HTTP 檢查與互動檢查分開判讀。
 
 光學模型依 [OpenStax 反射定律](https://openstax.org/books/university-physics-volume-3/pages/1-2-the-law-of-reflection)逐接點檢查角度。構圖與媒材另對讀館藏 [The Quarriers](https://emuseum.toledomuseum.org/objects/55068/the-quarriers) 與 [Composition](https://emuseum.toledomuseum.org/objects/59860/composition)。示意圖無法反推原作顏料厚度、光譜或實際作畫次序。
+
+## 2026-12-13 r43　展場照片備援
+
+- 依本次授權，只公開沒有館圖或曾載入失敗、且有可核對現場照的本展作品。49 件作品以作品代號各存一張照片。《突出的平面》2184 沒有館方圖像網址，直接顯示展場實拍。其餘 48 件維持館方及既有公開圖源優先。這批照片取自先前提供的 47 張作品照和兩張獨立作品照，已排除拍攝 EXIF、展牌、特寫及未核對素材。瀏覽器日後自行匯入的照片仍留在本機。
+- 雷諾瓦等作品沿用原編號，德加的人像、波納爾的海岸與亨利的森林另核對照片。未加入《巴黎花市》（原圖通過上次檢查）及缺少對應現場照的 sheeler、crawford、synchromy、bolotowsky、mondrian、greene、dubourg。圖源故障時仍保留館藏連結與本機匯入。
+- 作品、比較與畫派頁共用圖源順序。切換時同步更新圖說，放大使用畫面實際載入的檔案。測試關閉外站與部署快取，於 390、430、768、1440px 對照 49 件作品的原圖及比較縮圖、解碼與來源文字。外站網址健康檢查仍獨立保留。

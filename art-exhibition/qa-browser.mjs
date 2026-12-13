@@ -10,7 +10,7 @@ const server=createServer(async(req,res)=>{
     const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname.replace(/\/$/,'/index.html'));
     if(!path.startsWith(root+'/'))throw Error('invalid path');
     const b=await readFile(path);
-    res.setHeader('Content-Type',extname(path)==='.js'?'text/javascript; charset=utf-8':extname(path)==='.html'?'text/html; charset=utf-8':extname(path)==='.css'?'text/css; charset=utf-8':'application/octet-stream');
+    res.setHeader('Content-Type',extname(path)==='.jpg'?'image/jpeg':extname(path)==='.js'?'text/javascript; charset=utf-8':extname(path)==='.html'?'text/html; charset=utf-8':extname(path)==='.css'?'text/css; charset=utf-8':'application/octet-stream');
     res.end(b);
   }catch{res.statusCode=404;res.end('not found')}
 });
@@ -261,7 +261,41 @@ try{
 
     await page.locator('nav [data-index-return]').click();
     await page.waitForSelector('#gallery:not([hidden]) [data-artist]');
-        report.layout.push(row);
+    // The museum can throttle an entire visit. Check the actual gallery and comparison
+    // components with remote requests blocked and no deployed image cache.
+    await page.route('https://**/*',route=>route.abort());
+    row.fieldPhotos=await page.evaluate(async()=>{
+      const cache=window.ART_IMAGE_CACHE;
+      const box=document.createElement('div');
+      box.style.cssText='width:300px;position:absolute;top:0;left:0';
+      document.body.append(box);
+      window.ART_IMAGE_CACHE={};
+      const problems=[];
+      const ids=[...FIELD_IDS];
+      try{
+        for(let i=0;i<ids.length;i+=5){
+          box.innerHTML=ids.slice(i,i+5).map(id=>{
+            const a=by(id);
+            return '<div class="work-visual">'+imageMarkup(a,true)+'</div>'+articleThumb(a);
+          }).join('');
+          const imgs=[...box.querySelectorAll('img[data-image]')];
+          for(const img of imgs)img.loading='eager';
+          const end=performance.now()+5000;
+          while(imgs.some(img=>img.isConnected&&(!img.complete||!img.naturalWidth))&&performance.now()<end)
+            await new Promise(r=>setTimeout(r,30));
+          await Promise.all(imgs.filter(img=>img.complete&&img.naturalWidth).map(img=>img.decode().catch(()=>problems.push('decode '+img.dataset.image))));
+          if(imgs.length!==2*Math.min(5,ids.length-i))problems.push('missing image in batch '+i);
+          for(const img of imgs){
+            const id=img.dataset.image;
+            const credit=img.closest('.image-shell')?.parentElement.querySelector('[data-credit]');
+            if(!img.isConnected||!img.naturalWidth||img.getAttribute('src')!=='field/'+id+'.jpg'||!credit?.textContent.includes('展場實拍'))
+              problems.push({id,src:img.getAttribute('src'),loaded:img.naturalWidth});
+          }
+        }
+      }finally{window.ART_IMAGE_CACHE=cache;box.remove()}
+      return {count:ids.length,problems};
+    });
+    report.layout.push(row);
     await page.close();
   }
   // External URLs are checked separately; browser UI can still show fallback if an origin denies requests.
@@ -276,4 +310,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==129||x.checkedCompareWorks!==412||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.homeIssues?.length||x.checkedOriginals!==57||(x.checkedViewingTools!==0&&x.checkedViewingTools!==57)||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==129||x.checkedCompareWorks!==412||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.homeIssues?.length||x.checkedOriginals!==57||x.fieldPhotos.count!==49||x.fieldPhotos.problems.length||(x.checkedViewingTools!==0&&x.checkedViewingTools!==57)||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
