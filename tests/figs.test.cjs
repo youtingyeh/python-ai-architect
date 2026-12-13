@@ -60,7 +60,29 @@ test('every [[demo:name]] exists in demos.js and renders on its lesson page',()=
     assert.ok(ctx.window.DEMOS[name],'missing demo '+name);
     const el=window.document.querySelector('[data-demo="'+name+'"]');
     assert.ok(el,id+' has no demo container');
-    if(name==='summary-review'){
+    if(name==='question-check'){
+      assert.equal(el.querySelectorAll('.boundary-line').length,6);
+      const active=()=>el.querySelectorAll('.boundary-line [aria-pressed=true]');
+      assert.equal(active().length,6);
+      el.querySelectorAll('.boundary-choices button')[2].click();
+      assert.match(el.querySelector('[role=status]').textContent,/直接|先作答/);
+      el.querySelectorAll('.boundary-line button')[2].click();
+      assert.match(el.querySelector('.boundary-prompt').textContent,/原始紀錄/);
+    }else if(name==='meaning-spread'){
+      const choices=el.querySelectorAll('button');
+      for(const [i,expected,n] of [[0,'0.000',10],[1,'0.000',0],[2,'0.325',9],[3,'0.325',1],[4,'1.366',3]]){
+        choices[i].click();
+        const status=el.querySelector('[role=status]').textContent;
+        assert.ok(status.includes(expected+' nat')&&status.includes('答對 '+n+' / 10'));
+      }
+    }else if(name==='answer-gate'){
+      const slider=el.querySelector('input[type=range]');
+      for(const [t,risk,cost] of [[0,'40.0%',20],[80,'20.0%',10],[90,'33.3%',12],[100,'無法計算',10]]){
+        slider.value=String(t);slider.dispatchEvent(new window.Event('input'));
+        const result=el.querySelector('[role=status]').textContent;
+        assert.ok(result.includes('錯誤率 '+risk)&&result.includes('總代價 '+cost+' 點'));
+      }
+    }else if(name==='summary-review'){
       const options=el.querySelectorAll('button'),status=el.querySelector('[role=status]');
       assert.equal(options.length,3);
       for(const [i,expected] of [[0,'工單件數'],[1,'答對了'],[2,'不能斷言']]){

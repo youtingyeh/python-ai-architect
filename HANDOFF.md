@@ -3,6 +3,8 @@
 > 這份檔案放在 GitHub 儲存庫根目錄，是**最權威的接手說明**。每個 AI 完成階段性工作後，都要更新這份檔案並推送；雲端硬碟 `Antigravity/python-ai-architect` 資料夾是備份。
 
 ## 進行中的工作（最新狀態寫在這裡）
+- **2026-12-13 新增第 27A 課，AI 的知識邊界與不確定性**。全站 172 課、519 題，AI 板塊 82 課。第 27、37、71、79 課提供延伸入口。原 171 課順序與資料保留。補充課以 supplement 標示，顯示課號請用 study.js 的 lessonLabel，勿直接將陣列索引視為課號。課文在 rewrite/ai-boundaries.txt，六題測驗、來源與 Python 範例在 scripts/ai-boundaries.json，build_rewrite.py 載入後插入 ms-lesson-04 與 ms-lesson-05 之間。維護時勿再把這課加入 study-data.orig.js。
+- 互動在 demos.js，深連結為 study.html#lab-ai-boundaries/question-check、#lab-ai-boundaries/meaning-spread、#lab-ai-boundaries/answer-gate。第一項只用本頁選項生成提問，不保存原文。第二項按人工分組計算經驗熵，第三項使用十筆假資料，調整數字請同步修改 Python 與測試。依序執行 python scripts/build_rewrite.py、python scripts/build_figs.py、npm test。已檢查 Chromium 320、390、768、1024、1366 px 的三項互動、書籤、六題計分與重載。
 - **2026-12-13 第 164–166 課物理教材與實驗**。沿用 phys4、phys5、phys6 的原小節順序，在後方增補變分與辛積分、相對論與接收站時間戳、真空電磁波與取樣反例。三課依 study.js 的字元估算分別約 31、31、32 分鐘，包含程式碼。互動見 demos.js 的 orbit、spacetime、maxwell。第 164、166 課修訂部分題幹與解析，答案位置不變。study.js 僅對 quizCompatibility 列出的新舊版號配對沿用舊答案及成績。其餘 168 課資料與 df7b933 相同。
 - 維護時修改 rewrite/phys4.txt 至 phys6.txt 和 scripts/study-data.orig.js，依序執行 python scripts/build_rewrite.py、python scripts/build_figs.py、npm test 與 python scripts/check_lean.py /path/to/lean。新增的 Lean 4.36.0 驗證限於有理數代數推論。物理章的 Python 程式改由 tests/physics.test.cjs 執行，第 165 課另有一段 Mathlib 示意未編譯。三個實驗以 Chromium 模擬 320、390、768、1024、1366 px。
 - 全站仍有 133 課在目前介面顯示的估計閱讀時間低於 30 分鐘。若按未四捨五入的 9,000 字元門檻則為 141 課。可從篇幅最短的 phys8、phys3、phys7、phys9 開始，保留既有小節索引。估時不能取代實讀測試。

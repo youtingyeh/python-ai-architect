@@ -601,3 +601,30 @@ html:has(dialog[open]){overflow:hidden}
 .academy .lab-presets button{border-color:#c2d1f2;font-size:13px;color:#1746ac;padding:6px 10px;margin:0;min-height:40px}
 .lab-results>div{display:flex;justify-content:space-between;gap:8px}
 #lesson .lab-results p{margin:6px 0 0;color:#374d70;font-size:14px}
+
+/* 27A • answerability checklist and empirical uncertainty */
+.boundary-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.boundary-grid>*{min-width:0}
+.boundary-grid input[type=text]{width:100%;min-height:44px;padding:8px;font:inherit;font-size:16px;background:white;color:#10294e;border:1px solid #aebfde;border-radius:7px;margin-bottom:8px}
+.boundary-line{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:4px;margin:5px 0;font-size:14px;line-height:1.45}
+.boundary-choices{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.academy .demo .boundary-choices button,.academy .demo .boundary-line button,.academy .demo .boundary-result button{font-size:14px;color:#1941a3;padding:6px 8px;min-height:40px;min-width:40px;background:#fff;border:1px solid #b8cbfa;border-radius:8px}
+.academy .demo :is(.boundary-choices,.boundary-line) button[aria-pressed=true]{color:white;background:#1f51dc;border-color:#1f51dc}
+.academy .demo :is(.boundary-choices,.boundary-line) button{margin:0;text-align:center}
+.academy .lesson-toc .boundary-links{display:flex;gap:6px 16px;flex-wrap:wrap}
+.boundary-result{background:white;border:1px solid #d7e4ff;border-radius:10px;padding:14px;font-size:15px;line-height:1.75;overflow-wrap:anywhere;white-space:normal}
+.boundary-result strong{display:block;color:#163da6;margin-bottom:6px}
+.boundary-result small{margin-left:8px}
+.boundary-prompt{white-space:pre-line;line-height:1.65;margin:12px 0;user-select:text}
+.spread-rows,.gate-chart{margin:14px 0;font-variant-numeric:tabular-nums}
+.spread-row{display:grid;grid-template-columns:46px 1fr 42px;gap:10px;align-items:center;font-size:14px}
+.spread-track,.spread-fill{height:12px;border-radius:4px;background:#e0e8f8}
+.spread-fill{background:#3969ce}
+.spread-row:first-child .spread-fill{background:#098375}
+.gate-chart{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.gate-item{display:grid;text-align:center;border-radius:7px;background:#e7ecf4;color:#4c5e79;padding:6px 0;font-size:14px;line-height:1.6}
+.gate-item.hit{color:#046051;background:#d5f4e9}
+.gate-item.miss{color:#a72c14;background:#ffdfd7}
+@media(max-width:1140px){.boundary-grid{grid-template-columns:1fr}.gate-chart{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:620px){.academy .demo .boundary-line button,.academy .demo .boundary-choices button{min-height:44px;min-width:42px;padding:5px}.boundary-line{margin:10px 0}.boundary-result{padding:11px}}
+@media(max-width:385px){.boundary-line{grid-template-columns:repeat(3,1fr)}.boundary-line span{grid-column:1/-1}.spread-row{gap:4px}}

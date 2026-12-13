@@ -1,13 +1,17 @@
 # 自學講堂｜AI、程式設計、量子電腦與 Lean
 
-[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 171 課、513 題情境選擇題。四個板塊能獨立開始，各自顯示進度和測驗，課號依 2026-12-10 加入 Google 證照九課後的順序編號；網址、書籤與成績以課程代號為準，照舊沿用。
+[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 172 課、519 題情境選擇題。四個板塊可獨立開始，各自顯示進度和測驗。新增的第 27A 課排在第 27 與 28 課之間，其餘課號、網址、書籤與成績沿用。
 
 | 板塊 | 課數 | 課號 |
 | --- | ---: | --- |
-| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 81 | 1–81 |
+| [AI](https://youtingyeh.github.io/python-ai-architect/study.html#ext-orientation) | 82 | 1–81，含 27A |
 | [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 38 | 82–119 |
 | [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 27 | 120–146 |
 | [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 147–171 |
+
+## [第 27A 課｜AI 的知識邊界與不確定性](https://youtingyeh.github.io/python-ai-architect/study.html#ai-boundaries)
+
+從申請時間、重複寄信及望遠鏡研究練習找出關鍵問題。可直接開啟[提問檢查表](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-boundaries/question-check)、[語意熵](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-boundaries/meaning-spread)、[回答門檻](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-boundaries/answer-gate)或[六題測驗](https://youtingyeh.github.io/python-ai-architect/study.html#quiz-ai-boundaries)。檢查表依讀者選項組合文字，自填問題不傳出也不寫入學習進度。
 
 ## 選課與進度
 

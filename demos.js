@@ -321,6 +321,117 @@ D.maxwell=function(el){
   ui.controls.append(ui.out);draw();
 };
 
+// No remote inference or storage. All judgments in this checklist come from the learner.
+D['question-check']=function(el){
+  const body=shell(el,'這個問題還缺什麼？','依你的選項產生追問，沒有模型評分。輸入只留在本頁，切換課程後會清除。');
+  body.classList.add('boundary-grid');
+  const checks=[
+    ['缺少特定資料或原始紀錄','列出缺少的原始紀錄與可取得的來源，無法取得的欄位留空。'],
+    ['答案會隨日期或版本變動','先確認適用日期、版本和對象，附上可回查的原文位置。'],
+    ['需要多步推算','列出可重算的公式、單位與邊界測試，分開標示輸入與計算結果。'],
+    ['條件或用語不明確','先問我一個能改變結論的問題，說明不同答案分別會怎麼處理。'],
+    ['牽涉未來或尚待驗證的假說','提出競爭假說或替代方案，分別指出可推翻它的觀察。'],
+    ['難以取得獨立證據','指出目前無法判定的主張與最小驗證步驟，不用模型投票取代外部證據。']
+  ];
+  const examples=[
+    ['收件時間','17:02 收到確認信，算不算遲交？',[2,2,0,2,0,1]],
+    ['研究設計','換量子接收機，望遠鏡能看得更遠嗎？',[2,1,2,2,2,2]],
+    ['時間差','同日同時區，17:02 比 17:00 晚幾分鐘？',[0,0,0,0,0,0]],
+    ['自己出題','',[1,1,1,1,1,1]]
+  ];
+  const left=h('div',{}),right=h('div',{class:'boundary-result'});
+  const question=h('input',{type:'text',maxlength:300,'aria-label':'要檢查的問題',placeholder:'輸入自己的問題',autocomplete:'off'});
+  const status=h('strong',{role:'status'}),prompt=h('div',{class:'boundary-prompt'}),copy=h('button',{type:'button'},'複製提問');
+  const notice=h('small',{role:'status'});
+  let flags=[];
+  function draw(){
+    notice.textContent='';
+    const title=question.value.trim();
+    const first=[3,0,1,4,5,2].find(i=>flags[i]===2)??[3,0,1,4,5,2].find(i=>flags[i]===1);
+    status.textContent=first==null?'可以先作答，再核對結果':'優先檢查 · '+checks[first][0];
+    const steps=['先檢查我的前提，區分已知資料與猜測。'];
+    for(const i of [3,0,1,4,5,2]){
+      if(flags[i]===2)steps.push(checks[i][1]);
+      if(flags[i]===1)steps.push('請判斷是否「'+checks[i][0]+'」。若有，'+checks[i][1]);
+    }
+    steps.push('回答有證據支持的部分，指出我可能漏問的一題和下一步怎麼查。');
+    prompt.textContent=(title||'〔請填入你的問題〕')+'\n\n'+steps.join('\n');
+    copy.disabled=!title;
+    groups.forEach((row,i)=>row.forEach((button,j)=>button.setAttribute('aria-pressed',String(flags[i]===j))));
+  }
+  const choices=h('div',{class:'boundary-choices'}),items=h('div',{});
+  const groups=checks.map(([key],i)=>{
+    const row=h('div',{class:'boundary-line',role:'group','aria-label':key},h('span',{},key));
+    const buttons=['無','待查','有'].map((label,j)=>{
+      const b=h('button',{type:'button'},label);
+      b.onclick=()=>{flags[i]=j;draw();};row.append(b);return b;
+    });
+    items.append(row);return buttons;
+  });
+  function select(i){
+    question.value=examples[i][1];flags=examples[i][2].slice();draw();
+    if(i===3)question.focus?.();
+  }
+  examples.forEach(([name],i)=>{
+    const b=h('button',{type:'button'},name);b.onclick=()=>select(i);choices.append(b);
+  });
+  question.oninput=()=>{flags=Array(6).fill(1);draw();};
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(prompt.textContent);notice.textContent='已複製';}
+    catch{
+      const selection=window.getSelection?.();
+      if(selection){selection.removeAllRanges();selection.selectAllChildren(prompt);}
+      notice.textContent=selection?'已選取文字，請手動複製。':'請選取上方文字複製。';
+    }
+  };
+  left.append(choices,question,items);
+  right.append(status,prompt,copy,notice);body.append(left,right);select(0);
+};
+
+D['meaning-spread']=function(el){
+  const body=shell(el,'同樣的熵，答案可以相反','假設報名於 16:00 截止。色條表示各時間被回答的次數，總和固定為十次。');
+  const chart=h('div',{class:'spread-rows'}),out=h('div',{class:'boundary-result',role:'status'});
+  const choices=h('div',{class:'boundary-choices'});
+  const sets=[['全對',[10,0,0,0]],['全錯',[0,10,0,0]],['九次對',[9,1,0,0]],['九次錯',[1,9,0,0]],['四種答案',[3,3,2,2]]];
+  function pick(i){
+    const counts=sets[i][1];
+    const entropy=counts.reduce((sum,k)=>k?sum-k/10*Math.log(k/10):sum,0);
+    buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+    chart.textContent='';
+    counts.forEach((k,j)=>{
+      const bar=h('div',{class:'spread-fill'});bar.style.width=k*10+'%';
+      chart.append(h('div',{class:'spread-row'},[h('span',{},(16+j)+':00'),h('div',{class:'spread-track'},bar),h('b',{},k+' 次')]));
+    });
+    out.textContent='';
+    out.append(h('strong',{},'語意熵 '+entropy.toFixed(3)+' nat　答對 '+counts[0]+' / 10'),
+      h('div',{},i<2?'比較「全對」與「全錯」。兩組都只出現一個意思。':i<4?'九比一的比例沒變。交換答案，正確次數就會改變。':'分歧增加了。判斷哪一組正確，仍要查公告。'));
+  }
+  const buttons=sets.map(([name],i)=>{
+    const b=h('button',{type:'button'},name);b.onclick=()=>pick(i);choices.append(b);return b;
+  });
+  body.append(choices,chart,out);pick(1);
+};
+
+D['answer-gate']=function(el){
+  const body=shell(el,'該讓系統回答幾題？','十筆模擬資料按分數由高到低排列。分數達到門檻便自動回答。錯答計五點，轉人工計一點。');
+  const scores=[95,90,90,85,80,70,65,60,55,40],wrong=new Set([0,5,7,9]);
+  const chart=h('div',{class:'gate-chart'}),out=h('div',{class:'boundary-result',role:'status'});
+  function draw(t){
+    let errors=0,n=0;chart.textContent='';
+    scores.forEach((score,i)=>{
+      const accepted=score>=t,bad=wrong.has(i);
+      if(accepted){n++;if(bad)errors++;}
+      chart.append(h('div',{class:'gate-item '+(accepted?bad?'miss':'hit':'review')},
+        [h('b',{},String(score)),h('span',{},accepted?bad?'錯答':'答對':'人工')]));
+    });
+    out.textContent='';
+    out.append(h('strong',{},'覆蓋率 '+pct(n/10)+'　已回答錯誤率 '+(n?pct(errors/n):'無法計算')),
+      h('div',{},'自動回答 '+n+' 題，錯 '+errors+' 題。轉人工 '+(10-n)+' 題，總代價 '+(5*errors+10-n)+' 點。'));
+  }
+  const s=slider('回答門檻',0,100,5,80,String,draw);
+  body.append(s.row,chart,out);draw(80);
+};
+
 window.DEMOS=D;
 window.initDemos=function(root){
   root.querySelectorAll('[data-demo]').forEach(el=>{const f=D[el.getAttribute('data-demo')];if(f){try{f(el);}catch(e){el.textContent='';}}});

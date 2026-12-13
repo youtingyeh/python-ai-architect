@@ -88,7 +88,7 @@ function fmt(raw){
   s=s.replace(/\$\$([\s\S]*?)\$\$/g,(_,t)=>`<div class="math-block" role="math">${renderMath(t)}</div>`);
   s=s.replace(/\$([^$\n]+)\$/g,(_,t)=>`<span class="math-inline" role="math">${renderMath(t)}</span>`);
   s=s.replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');
-  s=s.replace(/\[\[demo:([a-z0-9-]+)\]\]/g,(m,k)=>`<div class="demo" data-demo="${k}"></div>`);
+  s=s.replace(/\[\[demo:([a-z0-9-]+)\]\]/g,(m,k)=>`<div class="demo" id="demo-${k}" data-demo="${k}"></div>`);
   s=s.replace(/\[\[fig:([a-z0-9-]+)\]\]/g,(m,k)=>{const f=(window.FIGS||{})[k];return f?`<figure class="fig" role="img" aria-label="${esc(f.alt)}">${f.svg}<figcaption>${esc(f.cap)}</figcaption></figure>`:'';});
   s=s.replace(/\u0000C(\d+)\u0000/g,(_,id)=>codes[Number(id)]);
   s=s.replace(/\u0000B(\d+)\u0000/g,(_,id)=>blocks[Number(id)]);
@@ -100,6 +100,9 @@ const tracks=Array.from(document.querySelectorAll('.subjects a'),a=>({
   rows:lessons.filter(l=>l.track===a.dataset.open)
 }));
 const catalog=tracks.flatMap(t=>t.rows);
+let baseNumber=0;
+const numbers=new Map(lessons.map(l=>[l,l.supplement||String(++baseNumber)]));
+const lessonLabel=l=>numbers.get(l);
 const trackOf=l=>tracks.find(t=>t.id===l.track);
 function neighbors(l){
   const {rows}=trackOf(l),pos=rows.indexOf(l);
@@ -206,22 +209,23 @@ function showPop(el){
 }
 document.addEventListener('click',e=>{const el=e.target.closest?.('.term');if(el){showPop(el);e.stopPropagation();}else if(pop&&!pop.contains(e.target))hidePop();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop();const el=e.target.closest?.('.term');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showPop(el);}});
-const lessonNumber=/^(第 *)?\d+ *(課)?$/;
+const lessonNumber=/^(?:第 *)?0*(\d+|27a) *(?:課)?$/i;
 function list(){
   const term=$('#search').value.trim().toLowerCase(),phase=$('#stage').value;
+  const match=term.match(lessonNumber);
   const filtered=catalog.filter(l=>{
     if(trackFilter!=='all'&&l.track!==trackFilter)return false;
     if(phase&&l.stage!==phase)return false;
     if($('#todo').checked&&passed(l))return false;
     if(!term)return true;
-    if(lessonNumber.test(term))return lessons.indexOf(l)+1===Number(term.match(/\d+/)[0]);
+    if(match)return lessonLabel(l)===match[1].toUpperCase();
     const blob=(l.title+' '+l.stage+' '+(l.source||'')+' '+l.sections.map(s=>s.join(' ')).join(' ')+' '+l.refs.map(r=>r[0]).join(' ')).toLowerCase();
     return blob.includes(term);
   });
   let html='',lastGroup='';
   const showGroups=trackFilter==='all';
   for(const l of filtered){
-    const idx=lessons.indexOf(l)+1;
+    const idx=lessonLabel(l);
     if(showGroups){
       const group=trackOf(l).name;
       if(group!==lastGroup){
@@ -290,7 +294,7 @@ function showCase(l){
     </section>
     <nav class="controls" aria-label="案例換頁">
       ${prev?`<a href="#case-${prev.id}">← ${esc(prev.caseQuiz.label)}</a>`:''}
-      <a href="#${l.id}">閱讀第 ${lessons.indexOf(l)+1} 課全文</a>
+      <a href="#${l.id}">閱讀第 ${lessonLabel(l)} 課全文</a>
       ${next?`<a class="button-link" href="#case-${next.id}">下一段：${esc(next.caseQuiz.label)} →</a>`:'<a href="#quiz">回到自我測驗區</a>'}
     </nav>
     <details class="resources"><summary>本段參考資料（選讀）</summary>
@@ -395,7 +399,7 @@ function setupQuantumLab(kind){
 }
 
 function show(id){
-  if(id?.startsWith('lab-'))id=id.slice(4);
+  if(id?.startsWith('lab-'))id=id.slice(4).split('/')[0];
   const target=lessons.find(l=>l.id===id?.replace(/^(case|quiz)-/,''));
   if(target&&trackFilter!=='all'&&target.track!==trackFilter)setTrack(target.track,true);
   const part=caseLessons.find(l=>'case-'+l.id===id);
@@ -403,14 +407,14 @@ function show(id){
   if(id==='quiz')return showQuizHub();
   if(id&&id.startsWith('quiz-')&&lessons.some(l=>l.id===id.slice(5)))return showQuiz(id.slice(5));
   current=lessons.find(l=>l.id===id)||lessons[0];
-  const l=current,r=record(l),i=lessons.indexOf(l);
+  const l=current,r=record(l);
   state.last=l.id;save();
   const st=readingStats(l),used=new Set();
   const track=trackOf(l),{prev,next}=neighbors(l);
   const badgeClass='track-badge '+l.track;
   const toc=`<nav class="lesson-toc" aria-label="本章小節導覽">
     <strong>本課導覽 <small>${l.sections.length} 節</small></strong>
-    ${l.sections.some(([,p])=>p.includes('[[demo:'))?`<a class="lab-link" href="#lab-${l.id}">跳到互動實驗 ↓</a>`:''}
+    ${l.id==='ai-boundaries'?`<div class="boundary-links">${[['question-check','提問檢查表'],['meaning-spread','語意熵'],['answer-gate','回答門檻']].map(([key,label])=>`<a class="lab-link" data-jump="demo-${key}" href="#lab-${l.id}/${key}">${label} ↓</a>`).join('')}</div>`:l.sections.some(([,p])=>p.includes('[[demo:'))?`<a class="lab-link" href="#lab-${l.id}">跳到互動實驗 ↓</a>`:''}
     <ol>
       ${l.sections.map(([h],k)=>`<li><a href="#" data-sec="${k}">${fmt(h)}</a></li>`).join('')}
       ${l.quantumLab?`<li><a href="#lab-${l.id}" data-jump="quantum-lab">互動實驗：${quantumLabs[l.quantumLab].title}</a></li>`:''}
@@ -421,7 +425,7 @@ function show(id){
   $('#lesson').innerHTML=`
     <div class="lesson-header">
       <div class="meta-row">
-        <span class="${badgeClass}">${esc(track.name)}</span><span class="meta">第 ${i+1} 課　/　${esc(l.stage)}</span>
+        <span class="${badgeClass}">${esc(track.name)}</span><span class="meta">第 ${lessonLabel(l)} 課　/　${esc(l.stage)}</span>
         <a class="take-quiz" href="#quiz-${l.id}">本課測驗 ↗</a>
       </div>
       <h2>${esc(l.title)}</h2>
@@ -433,6 +437,7 @@ function show(id){
     ${GLOSS.size?'<p class="term-tip">文中有<span class="term-demo">虛線底線</span>的詞，點一下可以看白話解釋。</p>':''}
     ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(fmt(p),used)}</div><button type="button" data-bookmark="${k}" class="${r.bookmark===k&&r.marked?'bookmark-active':''}">${r.bookmark===k&&r.marked?'✓ 目前閱讀書籤':'記錄讀到這裡'}</button></section>`).join('')}
     ${l.quantumLab?quantumLabHtml(l.quantumLab):''}
+    ${['ms-lesson-04','ms-lesson-12','gai1','ai-sci3'].includes(l.id)?'<p class="time"><a href="#ai-boundaries">延伸閱讀 · 第 27A 課｜找出沒問到的問題，檢查 AI 回答的依據 →</a></p>':''}
     ${l.caseQuiz?`<p class="time"><a href="#case-${l.id}">錯題導讀｜${esc(l.caseQuiz.label)}：試做本段選擇題，或接著讀跨課案例 →</a></p>`:''}
     ${l.codeNotice?`<p class="code-notice">範例限制：${esc(l.codeNotice)}</p>`:''}
     ${l.proofSteps?`<section class="lesson-section" id="lesson-example">
@@ -464,7 +469,7 @@ function show(id){
     </details>`;
   if(window.initDemos)window.initDemos($('#lesson'));
   document.querySelectorAll('[data-sec]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('sec-'+a.dataset.sec)?.scrollIntoView?.({behavior:'smooth'});});
-  document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView?.({behavior:'smooth'});});
+  document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView?.({behavior:'smooth'});});
   document.querySelectorAll('[data-bookmark]').forEach(b=>b.onclick=()=>{
     r.bookmark=Number(b.dataset.bookmark);r.marked=true;save();updateOverview(lessons.filter(passed).length);
     document.querySelectorAll('[data-bookmark]').forEach(x=>{x.classList.remove('bookmark-active');x.textContent='記錄讀到這裡';});
@@ -494,7 +499,7 @@ function setupProof(l){
 function quizStatus(l){const r=state.lessons[l.id];if(passed(l))return '<span class="qs ok">✓ 已通過</span>';if(r?.graded)return '<span class="qs retry">↻ 再試一次</span>';return '<span class="qs todo">尚未作答</span>';}
 function showQuizHub(){
   current=null;
-  const row=l=>`<li><a href="#quiz-${l.id}"><span>${lessons.indexOf(l)+1}. ${esc(l.title)}</span>${quizStatus(l)}</a></li>`;
+  const row=l=>`<li><a href="#quiz-${l.id}"><span>${lessonLabel(l)}. ${esc(l.title)}</span>${quizStatus(l)}</a></li>`;
   const picked=trackFilter==='all'?'ai':trackFilter;
   $('#lesson').innerHTML=`<div class="lesson-header"><div class="meta-row"><span class="track-badge quiz">自我測驗區</span></div>
     <h2>讀完了？挑一課考考自己</h2>
@@ -508,8 +513,8 @@ function showQuizHub(){
 }
 function showQuiz(lid){
   current=lessons.find(l=>l.id===lid);
-  const l=current,r=record(l),i=lessons.indexOf(l);
-  $('#lesson').innerHTML=`<div class="lesson-header"><div class="meta-row"><span class="track-badge quiz">自我測驗區</span><span class="meta">${trackOf(l).name} · 第 ${i+1} 課 · ${l.quiz.length} 題</span></div>
+  const l=current,r=record(l);
+  $('#lesson').innerHTML=`<div class="lesson-header"><div class="meta-row"><span class="track-badge quiz">自我測驗區</span><span class="meta">${trackOf(l).name} · 第 ${lessonLabel(l)} 課 · ${l.quiz.length} 題</span></div>
     <h2>${esc(l.title)}</h2>
     <p class="quiz-nav"><a href="#${l.id}">← 回到本課閱讀</a> · <a href="#quiz">測驗區總覽</a></p></div>
     <section class="quiz-section">
@@ -623,7 +628,7 @@ function openDialog(panel){
   if(panel.id==='records'){
     const saved=lessons.filter(l=>state.lessons[l.id]?.marked);
     $('#bookmarks').innerHTML='<b>閱讀書籤</b>'+(saved.length?saved.map(l=>
-      `<a href="#${l.id}" data-saved="${l.id}">第 ${lessons.indexOf(l)+1} 課 · ${esc(l.sections[state.lessons[l.id].bookmark][0])}</a>`
+      `<a href="#${l.id}" data-saved="${l.id}">第 ${lessonLabel(l)} 課 · ${esc(l.sections[state.lessons[l.id].bookmark][0])}</a>`
     ).join(''):'<p>在小節末按「記錄讀到這裡」，就能從這裡回到該段。</p>');
     panel.append($('#status'));
   }
@@ -682,7 +687,7 @@ function updateOverview(n){
   $('#ratio').textContent=percent+'%';
   $('.progress-link i').style.setProperty('--done',percent+'%');
   const l=lessons.find(x=>x.id===state.last)||lessons[0];
-  $('#resume span').textContent=state.lessons[l.id]?.marked||l!==lessons[0]||passed(l)?'續讀第 '+(lessons.indexOf(l)+1)+' 課':'開始學習';
+  $('#resume span').textContent=state.lessons[l.id]?.marked||l!==lessons[0]||passed(l)?'續讀第 '+lessonLabel(l)+' 課':'開始學習';
   $('#resume').title=l.title;
   const quiz=location.hash.startsWith('#quiz'),practice=location.hash.startsWith('#case-');
   $('#mobile-quiz').href=current&&!practice&&!quiz?'#quiz-'+current.id:'#quiz';
@@ -776,7 +781,8 @@ $('#import').addEventListener('change',async e=>{
   }catch(err){message('匯入失敗：'+err.message);}finally{e.target.value='';}
 });
 function scrollToLesson(id){
-  const lab=id.startsWith('lab-')&&($('#quantum-lab')||$('#lesson .demo'));
+  const key=id.split('/')[1];
+  const lab=id.startsWith('lab-')&&((key&&document.getElementById('demo-'+key))||$('#quantum-lab')||$('#lesson .demo'));
   (lab||$('#lesson')).scrollIntoView?.({block:'start'});
 }
 window.addEventListener('hashchange',()=>{
@@ -790,7 +796,7 @@ window.addEventListener('hashchange',()=>{
   else scrollToLesson(id);
 });
 const startId=location.hash.slice(1);
-const direct=lessons.find(l=>l.id===startId.replace(/^(case|quiz|lab)-/,''));
+const direct=lessons.find(l=>l.id===startId.split('/')[0].replace(/^(case|quiz|lab)-/,''));
 setTrack(direct?.track||'all');
 show(startId||state.last);
 if(startId)scrollToLesson(startId);

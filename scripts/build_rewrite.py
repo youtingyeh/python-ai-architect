@@ -3,6 +3,11 @@ import pathlib
 root=str(pathlib.Path(__file__).resolve().parent.parent)
 s=open(f'{root}/scripts/study-data.orig.js',encoding='utf8').read()
 L=json.loads(s[s.index('['):s.rstrip().rstrip(';').rindex(']')+1])
+# Supplementary units follow a stable parent without renumbering later lessons.
+extra=json.loads(pathlib.Path(root,'scripts','ai-boundaries.json').read_text(encoding='utf8'))
+parent=next(i for i,l in enumerate(L) if l['id']=='ms-lesson-04')
+assert extra['id'] not in {l['id'] for l in L} and extra['supplement']==f'{parent+1}A'
+L.insert(parent+1,extra)
 # Filter overly generic 1-char or everyday 2-char terms that cause cross-domain false positives in global auto-highlighting
 SKIP_GLOSS_KEYS={
     '秩','鹽','專家','來源','方法','設定','秘密','假設','取捨','命中',
@@ -36,10 +41,14 @@ for f in sorted(glob.glob(f'{root}/rewrite/*.txt')):
 for l in L:
     assert ('caseIndex' in l)==('caseQuiz' in l),f"{l['id']}: pair the case with its practice question"
     l["quizVersion"] = hashlib.sha256(json.dumps(l["quiz"], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
-for i,l in enumerate(L):
+base_number=0
+for l in L:
+    if 'supplement' not in l:
+        base_number+=1
+    label=l.get('supplement',str(base_number))
     deep=sum(len(h)+len(p) for h,p in l['sections'])+len(''.join(l['walkthrough']))
     mark='REWRITTEN' if os.path.exists(f"{root}/rewrite/{l['id']}.txt") else ''
-    if mark: print(f"{i+1:>2} {l['id']:<18} text={deep:>6} ~{deep/300:4.1f}min {'OK' if deep/300>=30 else 'SHORT'}")
+    if mark: print(f"{label:>3} {l['id']:<18} text={deep:>6} ~{deep/300:4.1f}min {'OK' if deep/300>=30 else 'SHORT'}")
 open(f'{root}/study-data.js','w',encoding='utf8',newline='\n').write('window.STUDY = '+json.dumps(L,ensure_ascii=False)+';')
 open(f'{root}/glossary.js','w',encoding='utf8',newline='\n').write('window.GLOSSARY = '+json.dumps(gloss,ensure_ascii=False)+';\n')
 print(len(gloss),'glossary terms')
