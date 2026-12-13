@@ -11,7 +11,7 @@ function slider(label,min,max,step,val,fmtv,on){
 }
 function shell(el,title,note){
   el.textContent='';
-  el.append(h('div',{class:'demo-title'},'🎛 互動：'+title));
+  el.append(h('div',{class:'demo-title'},'互動實驗 · '+title));
   const body=h('div',{class:'demo-body'});el.append(body);
   if(note)el.append(h('div',{class:'demo-note'},note));
   return body;
@@ -138,6 +138,58 @@ D['summary-review']=function(el){
     ['C．連假讓工單減少，因此這次改版沒有效果。','再看一次：連假只是另一種可能解釋。沒有證據證明連假造成下降，也不能斷言改版無效。']
   ];
   choiceFeedback(group,result,choices);
+};
+
+// Teaching scenarios use counts in a fixed observation window and a discrete queue.
+D['service-level']=function(el){
+  const body=shell(el,'晚間未達標次數如何影響全日數字？','白天 9,000 次有 18 次未達標。晚間 1,000 次。達標條件為十秒內顯示完整提示，目標比例為 99%。');
+  const out=h('div',{class:'demo-out',role:'status'});
+  function draw(n){
+    out.textContent='';
+    for(const [label,total,bad] of [['白天',9000,18],['晚間',1000,n],['全日',10000,n+18]]){
+      const rate=(total-bad)*100/total;
+      const bar=h('div',{class:'demo-bar'});
+      bar.style.width=rate+'%';
+      bar.style.background=rate>=99?'#0a9385':'#cf6321';
+      out.append(h('div',{class:'demo-barrow'},[h('span',{class:'demo-lab'},label),h('div',{class:'demo-track'},bar),h('b',{},rate.toFixed(2)+'%')]));
+    }
+    const budget=82-n;
+    out.append(h('strong',{},budget>=0?'全日達標，剩餘 '+budget+' 次額度':'全日未達標，超出 '+(-budget)+' 次額度'),
+      h('div',{},n<=10?'晚間達標':'晚間單獨計算，超出 '+(n-10)+' 次額度'));
+  }
+  body.append(slider('晚間未達標',0,150,1,62,v=>v+' 次',draw).row,out);
+  draw(62);
+};
+D.backlog=function(el){
+  const body=shell(el,'暖機時間與未完成量','每秒進來 8 件。原有 2 個副本，每個每秒完成 2 件。下圖按秒結算前 120 秒，假設每件工作量相同。');
+  const out=h('div',{class:'demo-out',role:'status'});
+  const plot=sv('svg',{viewBox:'0 0 330 145',width:'100%',role:'img','aria-label':'前 120 秒未完成件數'});
+  let copies=6,warm=20;
+  function draw(){
+    const points=[0];
+    for(let t=1;t<=120;t++)points.push(Math.max(0,points[t-1]+8-2*(t<=warm?2:copies)));
+    const scale=Math.max(100,Math.ceil(Math.max(...points)/50)*50);
+    plot.textContent='';
+    function label(x,y,str,anchor='middle'){
+      const t=sv('text',{x,y,'text-anchor':anchor,'font-size':11,fill:'#425475'});
+      t.textContent=str;plot.append(t);
+    }
+    for(const y of [0,scale/2,scale]){
+      const v=119-y/scale*96;
+      plot.append(sv('path',{d:'M33 '+v+'H310',stroke:'#ccdaeb'}));
+      label(27,v+4,String(y),'end');
+    }
+    label(9,11,'件');
+    for(const t of [0,30,60,90,120])label(33+t*2.3,137,t+'秒');
+    plot.append(sv('path',{d:'M'+(33+warm*2.3)+' 17v102',stroke:'#b36112','stroke-dasharray':'4 3'}));
+    plot.append(sv('polyline',{fill:'none',stroke:'#2458e8','stroke-width':2.5,points:points.map((n,t)=>(33+2.3*t)+','+(119-n/scale*96)).join(' ')}));
+    const peak=warm*4,drain=2*copies-8;
+    const message=drain<0?'每秒再增加 '+(-drain)+' 件':!peak?'沒有積壓':!drain?'積壓維持不變':'第 '+(warm+Math.ceil(peak/drain))+' 秒清空';
+    out.textContent='暖機結束時有 '+peak+' 件未完成。'+message+'。第 120 秒剩下 '+points[120]+' 件。';
+  }
+  body.append(slider('總副本數',2,10,1,copies,v=>v+' 個',v=>{copies=v;draw();}).row,
+    slider('暖機時間',0,60,1,warm,v=>v+' 秒',v=>{warm=v;draw();}).row,plot,out);
+  draw();
 };
 
 window.DEMOS=D;

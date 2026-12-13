@@ -230,3 +230,17 @@ test('sidebar filter drawer and collapse controls work without losing lesson fil
   assert.equal(ws.classList.contains('sidebar-collapsed'),false);
   assert.equal(d.querySelector('#sidebar-expand').hidden,true);
 });
+
+test('numeric lookup crosses tracks and explicit first-section bookmarks are stored',()=>{
+  const {window,d,saved}=boot();
+  d.querySelector('button[data-track="lean"]').click();
+  d.querySelector('#search').value='第 50 課';
+  d.querySelector('#search').dispatchEvent(new window.Event('input'));
+  assert.equal(d.querySelectorAll('#units a').length,1);
+  assert.equal(d.querySelector('#units a').getAttribute('href'),'#cloud1');
+  d.querySelector('[data-bookmark="0"]').click();
+  const record=JSON.parse(saved['python-ai-reading-v1']).lessons['ext-orientation'];
+  assert.equal(record.marked,true);
+  assert.equal(record.bookmark,0);
+  assert.equal(d.querySelector('#question-total').textContent,'513');
+});

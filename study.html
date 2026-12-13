@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>自學講堂｜AI、程式設計、量子電腦與 Lean</title>
+<title>Python → AI Architect｜自學講堂</title>
 <meta name="description" content="四個繁體中文自學板塊。從 AI 到數學證明，每課約半小時，附站內講解、實例、書籤與選擇題解析。">
-<meta property="og:title" content="自學講堂｜AI、程式設計、量子電腦與 Lean">
+<meta property="og:title" content="Python → AI Architect｜自學講堂">
 <meta property="og:description" content="選一條學習路線，從零開始讀。可接續上次進度，讀完再做三題自我測驗。">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#f5f7fc">
 <link rel="stylesheet" href="route.css">
 <script defer src="study-data.js"></script>
 <script defer src="glossary.js"></script>
@@ -16,40 +16,60 @@
 <script defer src="demos.js"></script>
 <script defer src="study.js"></script>
 </head>
-<body>
+<body class="academy">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3zM6 3h7l2 2h4"/></symbol><symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 4H5v17h14V4h-4M9 2h6v5H9zM8 14l3 3 5-6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16m7-11-3 3 3 3"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M4 12h.5m7.5 0h.5m7.5 0h.5"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h10m4 0h4M3 17h4m4 0h10M13 5h4v4h-4zM7 15h4v4H7z"/></symbol></svg>
 <header class="site-header">
-  <a class="brand-link" href="study.html"><strong>自學講堂</strong><span>科技與數學 · 互動教材</span></a>
-  <nav class="top-links" aria-label="快速切換">
-    <a href="#ext-orientation" data-open="ai">AI</a>
-    <a href="#w1" data-open="programming">程式設計</a>
-    <a href="#w41" data-open="quantum">量子電腦</a>
-    <a href="#lean1" data-open="lean">Lean</a>
-    <a href="#quiz" class="quiz-link">自我測驗</a>
-  </nav>
+  <div class="bar">
+    <a class="identity" href="study.html" data-home>
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="#2055eb" d="M2 31 17 4h7L9 31z"/><path fill="#13bde2" d="m22 11 4-7 13 27h-8z"/><path fill="#1839ab" d="M12 31h16l-4-7h-8z"/></svg>
+      自學講堂
+    </a>
+    <nav class="desktop-links" aria-label="主選單">
+      <a data-home href="study.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>課程總覽</a>
+      <a href="#case-ext-project-choice"><svg class="ico" aria-hidden="true"><use href="#i-case"/></svg>跨課案例</a>
+      <a href="#quiz" id="quiz-hub-btn"><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg>自我測驗</a>
+      <button data-dialog="guide" type="button"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>教材來源</button>
+    </nav>
+    <button class="progress-link" data-dialog="records" type="button"><i></i><span>學習進度</span><b id="ratio">0%</b><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+  </div>
 </header>
 <main>
-  <div class="course-heading">
-    <div><p class="eyebrow">自主學習 · 每課約 30 分鐘</p><h1>今天想學什麼？</h1></div>
-    <button id="resume" class="primary" type="button">繼續上次進度 →</button>
-  </div>
+  <section class="launch">
+    <div id="processor" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="kicker"><i></i> 互動式自學課程</p>
+      <h1>Python <span>→</span> AI Architect</h1>
+      <p class="hero-info"><span><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><b id="course-total">171</b> 堂課</span><span><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg><b id="question-total">513</b> 道測驗</span><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>每課約 30 分鐘</span></p>
+      <div class="hero-actions">
+        <button class="primary" id="resume" type="button"><span>開始學習</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button type="button" data-catalog><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>課程目錄</button>
+      </div>
+    </div>
+  </section>
   <nav class="subjects" aria-label="四個教學板塊">
-    <a href="#ext-orientation" data-open="ai">
-      <svg viewBox="0 0 48 40" aria-hidden="true"><path d="m8 9 16 11L8 31m0-22 32 22M8 31 40 9M24 20 40 9M24 20l16 11"/><circle cx="8" cy="9" r="4"/><circle cx="8" cy="31" r="4"/><circle cx="24" cy="20" r="5"/><circle cx="40" cy="9" r="4"/><circle cx="40" cy="31" r="4"/></svg>
-      <strong>AI</strong><span>從模型怎麼學，到語言模型、AI 代理人與資安。</span><small></small>
+    <a href="#ext-orientation" data-open="ai" title="機器學習、生成式 AI 與代理人">
+      <div class="subject-icon"><svg viewBox="0 0 40 38" aria-hidden="true"><path d="M7 10 20 4l13 6v15l-13 8-13-8ZM7 10l13 8 13-8M20 18v15M7 25l26-15M7 10l26 15"/><circle cx="7" cy="10" r="3"/><circle cx="20" cy="4" r="2.7"/><circle cx="33" cy="10" r="3"/><circle cx="7" cy="25" r="3"/><circle cx="33" cy="25" r="3"/><circle cx="20" cy="33" r="2.7"/><circle cx="20" cy="18" r="4"/></svg></div>
+      <div class="subject-copy"><strong>AI</strong><small></small></div>
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><div class="rail"><i></i></div>
     </a>
-    <a href="#w1" data-open="programming">
-      <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M14 10 4 20l10 10M34 10l10 10-10 10M28 5l-8 30"/></svg>
-      <strong>程式設計</strong><span>從 Python 開始，學網站、資料庫和系統架構。</span><small></small>
+    <a href="#w1" data-open="programming" title="Python、資料庫與系統架構">
+      <div class="subject-icon"><svg viewBox="0 0 40 38" aria-hidden="true"><path d="m12 10-9 9 9 9m16-18 9 9-9 9M24 5l-8 28" stroke-width="3"/></svg></div>
+      <div class="subject-copy"><strong>程式設計</strong><small></small></div>
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><div class="rail"><i></i></div>
     </a>
-    <a href="#w41" data-open="quantum">
-      <svg viewBox="0 0 48 40" aria-hidden="true"><ellipse cx="24" cy="20" rx="22" ry="8" transform="rotate(-34 24 20)"/><ellipse cx="24" cy="20" rx="22" ry="8" transform="rotate(34 24 20)"/><circle cx="24" cy="20" r="3"/></svg>
-      <strong>量子電腦</strong><span>從一個量子位元，到演算法、錯誤更正與硬體。</span><small></small>
+    <a href="#w41" data-open="quantum" title="量子演算法、硬體與錯誤更正">
+      <div class="subject-icon"><svg viewBox="0 0 40 38" aria-hidden="true"><ellipse cx="20" cy="19" rx="20" ry="7" transform="rotate(-41 20 19)"/><ellipse cx="20" cy="19" rx="20" ry="7" transform="rotate(41 20 19)"/><circle cx="20" cy="19" r="3" style="fill:currentColor"/><circle cx="32" cy="9" r="2"/></svg></div>
+      <div class="subject-copy"><strong>量子電腦</strong><small></small></div>
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><div class="rail"><i></i></div>
     </a>
-    <a href="#lean1" data-open="lean">
-      <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M6 5v30M6 20h15m1 0 7 8L43 10"/></svg>
-      <strong>Lean</strong><span>從數學證明、AI 尋證、量子不可複製定理，到物理定律形式化。</span><small></small>
+    <a href="#lean1" data-open="lean" title="形式邏輯、數學與物理證明">
+      <div class="subject-icon"><svg viewBox="0 0 40 38" aria-hidden="true"><path d="M7 5v29M7 19h13m0 4 6 6L37 9" stroke-width="3"/></svg></div>
+      <div class="subject-copy"><strong>Lean</strong><small></small></div>
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><div class="rail"><i></i></div>
     </a>
   </nav>
+  <dialog id="guide" aria-label="教材來源與使用說明">
+    <div class="dialog-title">教材來源與使用說明<button type="button" data-close aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <section class="intro" aria-label="使用方式與教材來源">
     <div class="case-entry">
       <div><strong>Agent 跨課案例｜AI 解釋得對，學生就學會了嗎？</strong>
@@ -64,7 +84,7 @@
     </details>
     <details class="source-details">
       <summary>教材來源｜五門公開課骨架、其他主要參考與每課連結</summary>
-      <p>本站不是任何一門課的翻譯或搬運：<strong>下表五門公開課是 AI 課程的骨架</strong>，第二張表列出各課另外引用的官方文件、論文與標準。每課底部的「參考資料」列出該課實際使用的連結（全站約 482 筆、364 個不同網址、99 個網域，2026 年 12 月統計）。案例、數據與範例由本站另行設計並實際執行；Lean 片段未在本站編譯。我是依課程頁面、目錄與公開摘要理解這些來源，沒有逐支影片看完，細節請以原課程為準。</p>
+      <p>本站不是任何一門課的翻譯或搬運：<strong>下表五門公開課是 AI 課程的骨架</strong>，第二張表列出各課另外引用的官方文件、論文與標準。每課底部的「參考資料」列出該課實際使用的連結<span id="source-stats"></span>。案例、數據與範例由本站另行設計並實際執行；Lean 片段未在本站編譯。我是依課程頁面、目錄與公開摘要理解這些來源，沒有逐支影片看完，細節請以原課程為準。</p>
       <p><strong>本次補強（第 13、19、38、46、47、53 課）：</strong>回頭檢查上面五門課，把當時遺漏、現在其實需要的內容補成六堂新課，每課約 30 分鐘。既有課也補了小節：第 29 課的 GitHub Models 退役與換供應商準備、第 40 課的流匹配與整流、第 56 課的 OWASP Agentic Top 10 對照、第 16 課的訓練資料管線（FineWeb）、第 20 課的 RLAIF 與 Constitutional AI。另依 Katelyn Lesse〈The new set of problems for engineers to solve〉補了第 46、49、50、56 課的多代理平台工程小節（Agent 執行環境、工作負載身分與代為授權、跨代理追蹤與緊急停止）。檢查後<strong>決定沒有另開課</strong>的內容：D2L 的 RNN、GAN 與推薦系統（與目前課程主線關聯較弱，之後視需要再補）、Karpathy 的 backprop ninja 與 WaveNet（只在第 13 課提及）、李宏毅課程中與本站主線無關的專題。</p>
       <p><strong>一、五門公開課（AI 課程骨架）</strong></p>
       <div class="table-wrap">
@@ -207,7 +227,10 @@
     </details>
   </section>
 
-  <section class="dashboard">
+  </dialog>
+  <dialog id="records" aria-label="學習進度">
+    <div class="dialog-title">學習進度<button type="button" data-close aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <section class="dashboard">
     <div class="progress-box">
       <div class="progress-stats">
         <b id="count">0 / 171 課通過</b>
@@ -215,29 +238,39 @@
       </div>
       <progress id="progress" max="171" value="0"></progress>
     </div>
-    <button id="quiz-hub-btn" type="button">🧠 自我測驗區</button>
+    <div id="bookmarks"></div>
     <button id="export" type="button">備份進度</button>
     <label class="upload">還原進度<input id="import" type="file" accept="application/json,.json"></label>
-    <p id="status" role="status"></p>
-  </section>
+    <p class="local-hint">書籤與成績只保存在此瀏覽器。換裝置前請備份，還原時會取代本機進度。</p>
+    </section>
+  </dialog>
+  <p id="status" role="status"></p>
+  <dialog id="catalog-sheet" aria-label="課程目錄">
+    <div class="dialog-title">課程目錄<button type="button" data-close aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  </dialog>
+  <dialog id="tools" aria-label="更多選項">
+    <div class="dialog-title">更多選項<button type="button" data-close aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <a href="#case-ext-project-choice"><svg class="ico" aria-hidden="true"><use href="#i-case"/></svg> 跨課案例</a>
+    <button type="button" data-dialog="guide"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg> 教材來源與使用說明</button>
+    <button type="button" data-dialog="records"><svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg> 我的書籤與進度備份</button>
+  </dialog>
 
   <div class="workspace" id="workspace">
     <aside class="course-sidebar" id="course-sidebar" aria-label="課程目錄與篩選">
       <div class="sidebar-top">
+        <div class="directory"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>課程目錄 <span id="matches"></span>
+          <button id="sidebar-collapse" class="sidebar-collapse" type="button" aria-label="收合目錄" aria-expanded="true" aria-controls="course-sidebar" title="收合目錄"><svg class="ico" aria-hidden="true"><use href="#i-panel"/></svg></button>
+        </div>
         <div class="track-tabs" role="group" aria-label="課程範圍快速篩選"></div>
         <div class="search-row">
           <label for="search" class="sr-only">搜尋主題、關鍵字或教材來源</label>
-          <input id="search" type="search" placeholder="搜尋課名、關鍵字或來源…">
-          <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">篩選</button>
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" placeholder="搜尋課號、課名或關鍵字">
+          <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel"><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg><span>篩選</span></button>
         </div>
         <div id="filter-panel" class="filter-panel" hidden>
           <label for="stage">學習階段</label>
           <select id="stage"><option value="">全部階段</option></select>
           <label class="checkbox-label"><input type="checkbox" id="todo"> 只看尚未通過</label>
-        </div>
-        <div class="matches-row">
-          <p id="matches"></p>
-          <button id="sidebar-collapse" class="sidebar-collapse" type="button" aria-expanded="true" aria-controls="course-sidebar" title="收合左側目錄以專心閱讀">收合目錄</button>
         </div>
       </div>
       <nav id="units" aria-label="課程列表"></nav>
@@ -248,6 +281,13 @@
     </div>
   </div>
 
+  <nav class="dock" aria-label="行動版導覽">
+    <a href="study.html" data-home><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>首頁</a>
+    <button type="button" data-catalog><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>目錄</button>
+    <button type="button" id="to-reader"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>閱讀</button>
+    <a href="#quiz" id="mobile-quiz"><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg>測驗</a>
+    <button type="button" data-dialog="tools"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg>更多</button>
+  </nav>
   <p class="muted footer-note">你的答案與進度只存在你自己的瀏覽器裡，不會上傳。換電腦或清除瀏覽器資料前，可用「備份進度」存成檔案。各課正文、示範和測驗均在站內，延伸閱讀與參考來源列在章末。</p>
 </main>
 </body>

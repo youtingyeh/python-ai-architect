@@ -120,7 +120,7 @@ function clean(raw){
   const out={last:lessons.some(l=>l.id===raw.last)?raw.last:lessons[0].id,lessons:{}};
   for(const l of lessons){
     const r=raw.lessons[l.id];
-    if(r)out.lessons[l.id]={quizVersion:l.quizVersion,bookmark:Number.isInteger(r.bookmark)&&r.bookmark>=0&&r.bookmark<l.sections.length?r.bookmark:0,answers:l.quiz.map((q,i)=>r.quizVersion===l.quizVersion&&Number.isInteger(r.answers?.[i])&&r.answers[i]>=0&&r.answers[i]<q.options.length?r.answers[i]:null),graded:r.quizVersion===l.quizVersion&&r.graded===true};
+    if(r)out.lessons[l.id]={quizVersion:l.quizVersion,marked:(r.marked===true||r.bookmark>0)&&Number.isInteger(r.bookmark)&&r.bookmark>=0&&r.bookmark<l.sections.length,bookmark:Number.isInteger(r.bookmark)&&r.bookmark>=0&&r.bookmark<l.sections.length?r.bookmark:0,answers:l.quiz.map((q,i)=>r.quizVersion===l.quizVersion&&Number.isInteger(r.answers?.[i])&&r.answers[i]>=0&&r.answers[i]<q.options.length?r.answers[i]:null),graded:r.quizVersion===l.quizVersion&&r.graded===true};
   }
   return out;
 }
@@ -195,13 +195,15 @@ function showPop(el){
 }
 document.addEventListener('click',e=>{const el=e.target.closest?.('.term');if(el){showPop(el);e.stopPropagation();}else if(pop&&!pop.contains(e.target))hidePop();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop();const el=e.target.closest?.('.term');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showPop(el);}});
+const lessonNumber=/^(第 *)?\d+ *(課)?$/;
 function list(){
-  const term=$('#search').value.toLowerCase(),phase=$('#stage').value;
+  const term=$('#search').value.trim().toLowerCase(),phase=$('#stage').value;
   const filtered=catalog.filter(l=>{
     if(trackFilter!=='all'&&l.track!==trackFilter)return false;
     if(phase&&l.stage!==phase)return false;
     if($('#todo').checked&&passed(l))return false;
     if(!term)return true;
+    if(lessonNumber.test(term))return lessons.indexOf(l)+1===Number(term.match(/\d+/)[0]);
     const blob=(l.title+' '+l.stage+' '+(l.source||'')+' '+l.sections.map(s=>s.join(' ')).join(' ')+' '+l.refs.map(r=>r[0]).join(' ')).toLowerCase();
     return blob.includes(term);
   });
@@ -226,7 +228,7 @@ function list(){
   unitsEl.innerHTML=html||'<p class="empty-msg">沒有符合的主題。</p>';
   const activeUnit=unitsEl.querySelector('a.active');
   if(activeUnit&&unitsEl.clientHeight){
-    const top=activeUnit.offsetTop-unitsEl.offsetTop;
+    const top=activeUnit.getBoundingClientRect().top-unitsEl.getBoundingClientRect().top+unitsEl.scrollTop;
     if(top<unitsEl.scrollTop||top+activeUnit.offsetHeight>unitsEl.scrollTop+unitsEl.clientHeight){
       unitsEl.scrollTop=Math.max(0,top-Math.round((unitsEl.clientHeight-activeUnit.offsetHeight)/2));
     }
@@ -235,7 +237,7 @@ function list(){
   if(filterBtn){
     const activeCount=(phase?1:0)+($('#todo').checked?1:0);
     filterBtn.classList.toggle('has-filter',activeCount>0);
-    filterBtn.textContent=activeCount?`篩選 (${activeCount})`:'篩選';
+    filterBtn.querySelector('span').textContent=activeCount?`篩選 (${activeCount})`:'篩選';
   }
   $('#matches').textContent='共 '+filtered.length+' 課';
   const n=lessons.filter(passed).length;
@@ -243,12 +245,14 @@ function list(){
   $('#progress').max=lessons.length;
   $('#track-counts').textContent=tracks.map(t=>t.name+' '+progressText(t)).join(' · ');
   for(const t of tracks){
-    t.card.querySelector('small').textContent='已通過 '+progressText(t)+'  →';
+    t.card.querySelector('small').textContent=progressText(t)+'通過';
+    t.card.querySelector('.rail i').style.width=(100*t.rows.filter(passed).length/t.rows.length)+'%';
     for(const a of document.querySelectorAll('[data-open="'+t.id+'"]')){
       a.classList.toggle('selected',trackFilter===t.id);
     }
   }
   $('#progress').value=n;
+  updateOverview(n);
 }
 // The case reader reuses the six lesson sections. Its practice questions are
 // independent of the graded quizzes, saved reading position and progress export.
@@ -391,32 +395,32 @@ function show(id){
   const l=current,r=record(l),i=lessons.indexOf(l);
   state.last=l.id;save();
   const st=readingStats(l),used=new Set();
-  const track=trackOf(l),{prev,next,pos}=neighbors(l);
-  const badgeText=track.name+' · '+(pos+1)+' / '+track.rows.length;
+  const track=trackOf(l),{prev,next}=neighbors(l);
   const badgeClass='track-badge '+l.track;
   const toc=`<nav class="lesson-toc" aria-label="本章小節導覽">
-    <strong>本章學習導覽 · 正文預估約 ${st.min} 分鐘，選讀程式與拆解另約 ${st.optionalMin} 分鐘（文字 ${st.text.toLocaleString()} 字${st.codeLines?` · 程式碼 ${st.codeLines} 行`:''}）</strong>
+    <strong>本課導覽 <small>${l.sections.length} 節</small></strong>
+    ${l.sections.some(([,p])=>p.includes('[[demo:'))?`<a class="lab-link" href="#lab-${l.id}">跳到互動實驗 ↓</a>`:''}
     <ol>
       ${l.sections.map(([h],k)=>`<li><a href="#" data-sec="${k}">${fmt(h)}</a></li>`).join('')}
       ${l.quantumLab?`<li><a href="#lab-${l.id}" data-jump="quantum-lab">互動實驗：${quantumLabs[l.quantumLab].title}</a></li>`:''}
       ${l.example?`<li><a href="#" data-jump="lesson-example">${l.proofSteps?'互動推演：逐步看證明':'程式碼／量化案例與逐步拆解'}</a></li>`:''}
       ${l.solution?'<li><a href="#" data-jump="lesson-solution">進階完整參考實作與驗證範本</a></li>':''}
     </ol>
-    <p class="toc-quiz">🧠 本課另有 ${l.quiz.length} 題情境選擇題放在<a href="#quiz-${l.id}">自我測驗區</a>，讀完想考考自己再去。</p>
   </nav>`;
   $('#lesson').innerHTML=`
     <div class="lesson-header">
       <div class="meta-row">
-        <span class="${badgeClass}">${esc(badgeText)}</span>
-        <span class="meta">第 ${i+1} / ${lessons.length} 課 · ${esc(l.stage)}${l.source?' · 教材來源：'+esc(l.source):''} · 預估 ${st.min} 分鐘</span>
+        <span class="${badgeClass}">${esc(track.name)}</span><span class="meta">第 ${i+1} 課　/　${esc(l.stage)}</span>
+        <a class="take-quiz" href="#quiz-${l.id}">本課測驗 ↗</a>
       </div>
       <h2>${esc(l.title)}</h2>
+      <div class="reading-stats"><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>正文約 ${st.min} 分鐘</span><span>實作約 ${st.optionalMin} 分鐘</span><span>${l.quiz.length} 道測驗</span></div>
       ${l.proofSteps?`<nav class="lean-nav" aria-label="Lean 章節導覽">${track.rows.filter(c=>c.proofSteps).map((c,k)=>`<a href="#${c.id}" ${c===l?'aria-current="page"':''}>${k+1} · ${esc(c.navName||['型別','邏輯','歸納','Mathlib'][k]||c.title)}</a>`).join('')}</nav>`:''}
       ${toc}
-      <button id="reading-bookmark" type="button">回到本課上次段落${r.bookmark>0?'（第 '+(r.bookmark+1)+' 節）':''}</button>
+      <button id="reading-bookmark" type="button">${r.marked?'回到本課上次段落':'開始閱讀 →'}${r.marked?'（第 '+(r.bookmark+1)+' 節）':''}</button>
     </div>
-    ${GLOSS.size?'<p class="term-tip">💡 文中有<span class="term-demo">虛線底線</span>的詞，點一下可以看白話解釋。</p>':''}
-    ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(fmt(p),used)}</div><button type="button" data-bookmark="${k}" class="${r.bookmark===k&&k>0?'bookmark-active':''}">${r.bookmark===k&&k>0?'✓ 目前閱讀書籤':'記錄讀到這裡'}</button></section>`).join('')}
+    ${GLOSS.size?'<p class="term-tip">文中有<span class="term-demo">虛線底線</span>的詞，點一下可以看白話解釋。</p>':''}
+    ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(fmt(p),used)}</div><button type="button" data-bookmark="${k}" class="${r.bookmark===k&&r.marked?'bookmark-active':''}">${r.bookmark===k&&r.marked?'✓ 目前閱讀書籤':'記錄讀到這裡'}</button></section>`).join('')}
     ${l.quantumLab?quantumLabHtml(l.quantumLab):''}
     ${l.caseQuiz?`<p class="time"><a href="#case-${l.id}">錯題導讀｜${esc(l.caseQuiz.label)}：試做本段選擇題，或接著讀跨課案例 →</a></p>`:''}
     ${l.codeNotice?`<p class="code-notice">範例限制：${esc(l.codeNotice)}</p>`:''}
@@ -435,7 +439,7 @@ function show(id){
     </section>`:l.example?`<section class="lesson-section example-box" id="lesson-example"><h3>範例與逐步解說</h3><p class="section-hint">請先閱讀下方範例並思考每一段的輸入、狀態變化與輸出，再逐條核對下方的拆解說明：</p><pre><code>${esc(l.example)}</code></pre><h4>逐步拆解與關鍵細節</h4><ol class="walkthrough-list">${l.walkthrough.map(t=>'<li>'+fmt(t)+'</li>').join('')}</ol></section>`:''}
     ${l.solution?`<details class="solution-box" id="lesson-solution" open><summary>進一步看完整解法與進階實作範本（不用提交作業）</summary>${l.solutionNote?`<p>${fmt(l.solutionNote)}</p>`:''}<pre><code>${esc(l.solution)}</code></pre></details>`:''}
     <section class="quiz-cta">
-      <div><b>🧠 想考考自己嗎？</b><span>本課有 ${l.quiz.length} 題情境選擇題，答完會顯示詳解。${passed(l)?'<strong class="ok">✓ 你已通過本課測驗</strong>':''}</span></div>
+      <div><b>想考考自己嗎？</b><span>本課有 ${l.quiz.length} 題情境選擇題，答完會顯示詳解。${passed(l)?'<strong class="ok">✓ 你已通過本課測驗</strong>':''}</span></div>
       <a class="button-link" href="#quiz-${l.id}">前往本課測驗 →</a>
     </section>
     <div class="controls">
@@ -444,14 +448,14 @@ function show(id){
     </div>
     <details class="resources" open>
       <summary>對應官方教材與延伸閱讀來源（選讀，不影響本課完成）</summary>
-      <p>本章解說、範例與選擇題已完整整理於站內；若想進一步對照原始課程投影片、影片或官方程式庫，可開啟下列連結：</p>
+      <p>${l.source?'教材來源 · '+esc(l.source):'延伸閱讀'}</p>
       <div class="ref-links">${l.refs.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div>
     </details>`;
   if(window.initDemos)window.initDemos($('#lesson'));
   document.querySelectorAll('[data-sec]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('sec-'+a.dataset.sec)?.scrollIntoView?.({behavior:'smooth'});});
   document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView?.({behavior:'smooth'});});
   document.querySelectorAll('[data-bookmark]').forEach(b=>b.onclick=()=>{
-    r.bookmark=Number(b.dataset.bookmark);save();
+    r.bookmark=Number(b.dataset.bookmark);r.marked=true;save();updateOverview(lessons.filter(passed).length);
     document.querySelectorAll('[data-bookmark]').forEach(x=>{x.classList.remove('bookmark-active');x.textContent='記錄讀到這裡';});
     b.classList.add('bookmark-active');b.textContent='✓ 已記錄閱讀位置';
     const rb=$('#reading-bookmark');if(rb)rb.textContent='回到本課上次段落（第 '+(r.bookmark+1)+' 節）';
@@ -481,7 +485,7 @@ function showQuizHub(){
   current=null;
   const row=l=>`<li><a href="#quiz-${l.id}"><span>${lessons.indexOf(l)+1}. ${esc(l.title)}</span>${quizStatus(l)}</a></li>`;
   const picked=trackFilter==='all'?'ai':trackFilter;
-  $('#lesson').innerHTML=`<div class="lesson-header"><div class="meta-row"><span class="track-badge quiz">🧠 自我測驗區</span></div>
+  $('#lesson').innerHTML=`<div class="lesson-header"><div class="meta-row"><span class="track-badge quiz">自我測驗區</span></div>
     <h2>讀完了？挑一課考考自己</h2>
     <p><a href="#case-ext-project-choice">跨課練習：設計一張有用的錯題複習卡（六段案例，逐題看解析，不計分）</a></p>
     <p>每課 3 題情境選擇題，答完立即顯示正確答案與詳解；全部答對就會在課程列表打勾。測驗是選做的——還沒讀完的課也可以先試試看，答錯了再回去讀。</p>
@@ -494,7 +498,7 @@ function showQuizHub(){
 function showQuiz(lid){
   current=lessons.find(l=>l.id===lid);
   const l=current,r=record(l),i=lessons.indexOf(l);
-  $('#lesson').innerHTML=`<div class="lesson-header"><div class="meta-row"><span class="track-badge quiz">🧠 自我測驗區</span><span class="meta">${trackOf(l).name} · 第 ${i+1} 課 · ${l.quiz.length} 題</span></div>
+  $('#lesson').innerHTML=`<div class="lesson-header"><div class="meta-row"><span class="track-badge quiz">自我測驗區</span><span class="meta">${trackOf(l).name} · 第 ${i+1} 課 · ${l.quiz.length} 題</span></div>
     <h2>${esc(l.title)}</h2>
     <p class="quiz-nav"><a href="#${l.id}">← 回到本課閱讀</a> · <a href="#quiz">測驗區總覽</a></p></div>
     <section class="quiz-section">
@@ -545,7 +549,7 @@ function setTrack(id,clear=false){
   });
 }
 $('.track-tabs').innerHTML=[{id:'all',name:'全部',rows:lessons},...tracks].map(t=>
-  `<button type="button" class="track-btn" data-track="${t.id}">${t.name} (${t.rows.length})</button>`
+  `<button type="button" class="track-btn" title="${t.rows.length} 課" data-track="${t.id}">${t.name}</button>`
 ).join('');
 document.querySelectorAll('.track-btn').forEach(btn=>btn.addEventListener('click',()=>{
   setTrack(btn.dataset.track);
@@ -562,7 +566,16 @@ document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e
 }));
 $('#stage').addEventListener('change',list);
 $('#todo').addEventListener('change',list);
-$('#search').addEventListener('input',list);
+$('#search').addEventListener('input',()=>{
+  if(lessonNumber.test($('#search').value.trim()))setTrack('all');
+  list();
+});
+$('#units').addEventListener('click',e=>{
+  if(e.target.closest?.('a')&&lessonNumber.test($('#search').value.trim())){
+    $('#search').value='';
+    if(e.target.closest('a').hash===location.hash)list();
+  }
+});
 const filterToggle=$('#filter-toggle'),filterPanel=$('#filter-panel');
 if(filterToggle&&filterPanel){
   filterToggle.onclick=()=>{
@@ -581,6 +594,145 @@ if(workspaceEl&&collapseBtn&&expandBtn){
   collapseBtn.onclick=()=>setCollapsed(true);
   expandBtn.onclick=()=>setCollapsed(false);
 }
+// The same catalog moves into a native modal on narrow screens, retaining filters.
+const sheet=$('#catalog-sheet'), sidebar=$('#course-sidebar');
+const compact=window.matchMedia?.('(max-width:960px)');
+function placeCatalog(){
+  if(compact?.matches)sheet.append(sidebar);
+  else if(sheet.contains(sidebar)){
+    sheet.close();
+    workspaceEl.prepend(sidebar);
+  }
+}
+placeCatalog();
+compact?.addEventListener('change',placeCatalog);
+function closeDialogs(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());}
+function openDialog(panel){
+  closeDialogs();
+  if(panel.id==='records'){
+    const saved=lessons.filter(l=>state.lessons[l.id]?.marked);
+    $('#bookmarks').innerHTML='<b>閱讀書籤</b>'+(saved.length?saved.map(l=>
+      `<a href="#${l.id}" data-saved="${l.id}">第 ${lessons.indexOf(l)+1} 課 · ${esc(l.sections[state.lessons[l.id].bookmark][0])}</a>`
+    ).join(''):'<p>在小節末按「記錄讀到這裡」，就能從這裡回到該段。</p>');
+    panel.append($('#status'));
+  }
+  panel.showModal();
+  panel.scrollTop=0;
+}
+$('#records').addEventListener('close',()=>$('#workspace').before($('#status')));
+document.querySelectorAll('[data-dialog]').forEach(b=>b.onclick=()=>openDialog($('#'+b.dataset.dialog)));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{
+  const a=e.target.closest?.('a');
+  if(a?.getAttribute('href')?.startsWith('#'))closeDialogs();
+  if(e.target===d){
+    const r=d.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+  }
+}));
+document.querySelectorAll('[data-catalog]').forEach(b=>b.onclick=()=>{
+  if(compact?.matches)openDialog(sheet);
+  else{
+    if(workspaceEl.classList.contains('sidebar-collapsed'))expandBtn.click();
+    workspaceEl.scrollIntoView({block:'start'});
+    $('#search').focus({preventScroll:true});
+  }
+  list();
+});
+document.querySelectorAll('[data-home]').forEach(a=>a.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  if(location.hash)window.history.pushState(null,'',location.pathname+location.search);
+  setTrack('all',true);
+  show(state.last);
+  window.scrollTo(0,0);
+});
+document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  const href=a.getAttribute('href');
+  if(a.dataset.saved){
+    if(location.hash===href){e.preventDefault();scrollToBookmark();}
+    else resumeId=a.dataset.saved;
+  }else if(href?.length>1&&href===location.hash&&!a.dataset.open&&!a.hasAttribute('data-jump')){
+    e.preventDefault();scrollToLesson(href.slice(1));
+  }
+});
+$('#to-reader').onclick=()=>{
+  if($('.lesson-toc'))scrollToLesson(current.id);
+  else location.hash=current?.id||state.last;
+};
+const refs=lessons.flatMap(l=>l.refs.map(r=>r[1]));
+$('#source-stats').textContent='（共 '+refs.length+' 筆，含 '+new Set(refs).size+' 個不同網址）';
+$('#course-total').textContent=lessons.length;
+$('#question-total').textContent=lessons.reduce((n,l)=>n+l.quiz.length,0);
+function updateOverview(n){
+  const percent=n===lessons.length?100:Math.min(99,Math.round(n*100/lessons.length));
+  $('#ratio').textContent=percent+'%';
+  $('.progress-link i').style.setProperty('--done',percent+'%');
+  const l=lessons.find(x=>x.id===state.last)||lessons[0];
+  $('#resume span').textContent=state.lessons[l.id]?.marked||l!==lessons[0]||passed(l)?'續讀第 '+(lessons.indexOf(l)+1)+' 課':'開始學習';
+  $('#resume').title=l.title;
+  const quiz=location.hash.startsWith('#quiz'),practice=location.hash.startsWith('#case-');
+  $('#mobile-quiz').href=current&&!practice&&!quiz?'#quiz-'+current.id:'#quiz';
+  document.querySelectorAll('.desktop-links a,.dock a').forEach(a=>{
+    const selected=a.hasAttribute('data-home')?!quiz&&!practice:a.getAttribute('href').startsWith('#case-')?practice:quiz;
+    a.classList.toggle('here',selected);
+  });
+  updateDock();
+  document.title=(quiz?'自我測驗':practice?'跨課案例':location.hash&&current?current.title:'Python → AI Architect')+'｜自學講堂';
+}
+
+function updateDock(){
+  if(!compact?.matches)return;
+  const top=window.scrollY<$('.launch').offsetHeight;
+  const quiz=location.hash.startsWith('#quiz');
+  $('.dock [data-home]').classList.toggle('here',top);
+  $('#to-reader').classList.toggle('here',!top&&!quiz);
+  $('#mobile-quiz').classList.toggle('here',!top&&quiz);
+}
+window.addEventListener('scroll',updateDock,{passive:true});
+// Isometric illustration in local SVG. All traces terminate on chip contacts.
+function drawProcessor(){
+  let traces='',contacts='',squares='';
+  for(let i=0;i<17;i++){
+    const x=(i-8)*7;
+    for(const a of [-1,1])for(const b of [-1,1]){
+      const u=400+a*(72+x),v=155+b*(72-x)*.46;
+      const run=22+(i*13%7)*9,dx=run*a,dy=run*.46*b;
+      const end=30+(i*23%11)*18;
+      const data='M'+u+' '+v+' l'+dx+' '+dy+'h'+(end*a);
+      const color=i%4===0?'#5ce9ff':i%3===0?'#5175ff':'#309af9';
+      traces+=`<path d="${data}" stroke="${color}" opacity="${.13+.28*(i%3)}"/><circle cx="${u+dx+end*a}" cy="${v+dy}" r="${i%3===0?2:1.2}" fill="${color}"/>`;
+      contacts+=`<path d="M${u} ${v-5}v5l${9*a} ${4*b}" stroke="${color}" stroke-width="2.5"/>`;
+    }
+  }
+  for(let i=0;i<100;i++)squares+=`<rect x="${(i%10-5)*11+1}" y="${Math.floor(i/10-5)*11+1}" width="9" height="9" fill="#73ecff" opacity="${.04+(i*37%23)*.006}"/>`;
+  const tile=(y,w,d,c)=>`<g transform="translate(400 ${y}) scale(${w/150} 1)">
+    <path d="M-150 0v${d}l150 69 150-69V0" fill="url(#edge)" stroke="${c}"/>
+    <path d="M-150 0 0-69 150 0 0 69Z" fill="url(#face)" stroke="${c}" stroke-width="1.5"/>
+    <path d="M-133 0 0-61 133 0 0 61Z" fill="none" stroke="${c}" opacity=".64"/></g>`;
+  $('#processor').innerHTML=`<svg viewBox="0 0 730 268" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="edge"><stop stop-color="#173891"/><stop offset=".47" stop-color="#178ded"/><stop offset=".5" stop-color="#69faff"/><stop offset=".52" stop-color="#0956d8"/><stop offset="1" stop-color="#101d67"/></linearGradient>
+      <linearGradient id="face" x2=".9" y2=".6"><stop stop-color="#2047c4"/><stop offset=".55" stop-color="#1161cd"/><stop offset="1" stop-color="#111e76"/></linearGradient>
+      <radialGradient id="halo"><stop stop-color="#17eaff" stop-opacity=".85"/><stop offset="1" stop-color="#1751ff" stop-opacity="0"/></radialGradient>
+      <pattern id="grid" width="64" height="30" patternUnits="userSpaceOnUse"><path d="M0 0 64 30M64 0 0 30" stroke="#79adff" stroke-opacity=".12" stroke-width=".7"/><circle r="1" fill="#6ce8ff" opacity=".6"/></pattern>
+    </defs>
+    <rect width="730" height="268" fill="url(#grid)"/><ellipse cx="400" cy="138" rx="327" ry="154" fill="url(#halo)"/>
+    <g fill="none">${traces}</g>
+    ${tile(153,146,13,'#387aff')}${contacts}
+    ${tile(137,146,8,'#63faff')}${tile(122,146,9,'#5fcfff')}
+    <ellipse cx="400" cy="113" rx="170" ry="76" fill="url(#halo)"/>
+    ${tile(94,131,19,'#78faff')}
+    <g transform="matrix(1 .46 -1 .46 400 94)">${squares}</g>
+    <path d="M269 94 400 154 531 94" fill="none" stroke="#a5ffff" stroke-width="2"/>
+    <text x="400" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="78" letter-spacing="-3" transform="translate(400 94) scale(1 .7) rotate(-26) translate(-400 -94)" fill="white">AI</text>
+    <g fill="#c3ffff">${[[269,94],[400,154],[531,94],[400,34],[254,137],[546,137],[400,214]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20" fill="url(#halo)"/><circle cx="${x}" cy="${y}" r="2.8"/>`).join('')}</g>
+  </svg>`;
+}
+drawProcessor();
+
 let resumeId=null;
 function scrollToBookmark(){
   document.getElementById('sec-'+record(current).bookmark)?.scrollIntoView?.({block:'start'});
@@ -609,18 +761,20 @@ $('#import').addEventListener('change',async e=>{
     const raw=JSON.parse(await f.text());
     if(raw.type!==KEY)throw Error('不是新版閱讀進度檔');
     const next=clean(raw);
-        state=next;save();show(state.last);location.hash=state.last;message('進度已匯入。');
+    state=next;save();setTrack('all',true);show(state.last);location.hash=state.last;message('進度已匯入。');
   }catch(err){message('匯入失敗：'+err.message);}finally{e.target.value='';}
 });
 function scrollToLesson(id){
-  const lab=id.startsWith('lab-')&&$('#quantum-lab');
+  const lab=id.startsWith('lab-')&&($('#quantum-lab')||$('#lesson .demo'));
   (lab||$('#lesson')).scrollIntoView?.({block:'start'});
 }
 window.addEventListener('hashchange',()=>{
   const id=location.hash.slice(1);
   const toBookmark=resumeId===id;
   resumeId=null;
-  show(id);
+  closeDialogs();
+  show(id||state.last);
+  if(!id){window.scrollTo?.(0,0);return;}
   if(toBookmark&&current)scrollToBookmark();
   else scrollToLesson(id);
 });

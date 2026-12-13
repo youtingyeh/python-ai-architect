@@ -9,6 +9,12 @@
 | [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 27 | 120–146 |
 | [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 147–171 |
 
+## 選課與進度
+
+電腦版可收合左側目錄。手機與窄視窗請從底部「目錄」選課。輸入課號即可跨領域搜尋。按小節末的「記錄讀到這裡」，從右上「學習進度」開啟書籤或備份。進度存在本機瀏覽器，換裝置可匯出再還原。
+
+[第 49 課的服務目標實驗](https://youtingyeh.github.io/python-ai-architect/study.html#lab-obs1) 可調整晚間未達標次數，核對分時和全日達標率。[第 50 課的容量實驗](https://youtingyeh.github.io/python-ai-architect/study.html#lab-cloud1) 可改變副本數和暖機時間，觀察未完成量。兩個實驗使用假設數據，不計入章末成績。
+
 ## Lean 4：十四章數學證明與應用
 
 依 [Myth 543《How LEAN Works?》](https://www.youtube.com/playlist?list=PLE79RW4azp80) 各集主題與說明，搭配 Lean 官方書、Mathematics in Lean 與 Mathlib 重新編排。第 1–4 集對應型別與證明，第 5–7 集為邏輯與量詞，第 8–10 集為相等、歸納與核心，第 11–14 集為 Mathlib 與名題查核。站內有逐步推演，章末來源選讀。

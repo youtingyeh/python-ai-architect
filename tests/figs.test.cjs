@@ -74,3 +74,27 @@ test('every [[demo:name]] exists in demos.js and renders on its lesson page',()=
     assert.ok(!window.document.querySelector('#lesson').innerHTML.includes('[[demo:'),'leaked marker');
   }
 });
+
+test('service budget and capacity labs match the worked examples and edge cases',()=>{
+  const {parseHTML}=require('linkedom');
+  const {window}=parseHTML('<html><body><div></div></body></html>');
+  const ctx={window,document:window.document};
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync('demos.js','utf8'),ctx);
+  const el=window.document.querySelector('div');
+  const adjust=(n,val)=>{
+    const s=el.querySelectorAll('input')[n];
+    s.value=String(val);s.dispatchEvent(new window.Event('input'));
+    return el.querySelector('.demo-out').textContent;
+  };
+  window.DEMOS['service-level'](el);
+  assert.match(el.textContent,/99.20%/);
+  assert.match(adjust(0,82),/剩餘 0 次/);
+  assert.match(adjust(0,83),/超出 1 次/);
+  window.DEMOS.backlog(el);
+  assert.match(el.textContent,/第 40 秒清空/);
+  assert.match(adjust(0,8),/第 30 秒清空/);
+  assert.match(adjust(0,4),/維持不變/);
+  assert.match(adjust(1,0),/沒有積壓/);
+  assert.match(adjust(0,2),/剩下 480 件/);
+});
