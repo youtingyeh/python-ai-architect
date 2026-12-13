@@ -133,3 +133,11 @@
 #audio #tourArt{margin:.1rem 0 1rem}
 #audio #tourArt .artimg{display:block;object-fit:contain;margin:auto;width:100%;max-height:min(53vh,490px)}
 #audio #tourArt small{font-size:.78rem;line-height:1.5;color:var(--muted)}
+
+/* Explicit testing status on desktop and mobile navigation and page title. */
+.tour-test-badge{display:inline-flex;align-items:center;justify-content:center;background:#a33b25;color:#fff!important;border:1px solid #a33b25;border-radius:4px;font:700 13px/1.25 -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;letter-spacing:.04em;padding:4px 7px;white-space:nowrap;vertical-align:middle;text-shadow:none}
+.mast nav a[data-tour-link] .tour-nav-label{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.mast nav a[data-tour-link] .tour-test-badge{font-size:11px;padding:3px 5px;letter-spacing:0}
+#audio #tourTitle{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+#audio #tourTitle .tour-test-badge{font-size:clamp(15px,1.4vw,20px);padding:6px 11px}
+@media(max-width:819px){.mast nav a[data-tour-link] .tour-nav-label{flex-direction:column;gap:2px;line-height:1.15}.mast nav a[data-tour-link] .tour-test-badge{font-size:10px;padding:2px 4px}.mast nav a[data-tour-link]{gap:2px}}
