@@ -1,4 +1,4 @@
-/* r21：補足塞尚兩個早期階段的館藏原圖及分期分析。 */
+/* r22：塞尚成熟階段新增同題材版本比較 */
 window.ARTIST_PERIODS={
   "2089": {
     "type": "藝術史通行分期與生涯整理（年代可交疊）",
@@ -595,11 +595,13 @@ window.ARTIST_PERIODS={
       {
         "period": "1880年代–1890年代",
         "title": "成熟建構性色彩",
-        "body": "本展1888年林蔭大道與高架橋、靜物皆以色面及筆觸支撐形體，不完全服從單一透視。",
+        "body": "本展1888年林蔭大道與高架橋、靜物皆以色面及筆觸支撐形體，不完全服從單一透視。 同年三幅尚蒂伊林蔭道可進一步比較相近構圖中遠處建築、色筆與景深的變化。",
         "works": [
           "met-cezanne-viaduct",
           "2135",
-          "cezanne-pears"
+          "cezanne-pears",
+          "cezanne-chantilly-london",
+          "cezanne-chantilly-third"
         ]
       },
       {
@@ -623,6 +625,18 @@ window.ARTIST_PERIODS={
       [
         "一盤蘋果｜館藏",
         "https://www.metmuseum.org/art/collection/search/437989"
+      ],
+      [
+        "塞尚學會：三版本比較",
+        "https://www.societe-cezanne.fr/2017/01/10/lallee-a-chantilly-i-ii-et-iii-1888-r616-fwn244-r615-fwn245-r614-fwn246/"
+      ],
+      [
+        "尚蒂伊的林蔭大道（倫敦版本）",
+        "https://www.nationalgallery.org.uk/paintings/paul-cezanne-avenue-at-chantilly"
+      ],
+      [
+        "尚蒂伊的林蔭大道（FWN246）",
+        "https://www.cezannecatalogue.com/catalogue/entry.php?id=596"
       ]
     ]
   },
