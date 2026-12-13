@@ -1,4 +1,4 @@
-/* r13：人物關係、具體技法及影響證據 */
+/* r14：補入館方確認的模特兒、工作室與接待關係 */
 window.ARTIST_RELATIONSHIPS={
   "edges": [
     [
@@ -445,6 +445,12 @@ window.ARTIST_RELATIONSHIPS={
         "夏爾・格萊爾 Charles Gleyre",
         "巴黎畫室訓練。",
         "https://www.metmuseum.org/essays/auguste-renoir-1841-1919"
+      ],
+      [
+        "友人與莊園接待",
+        "保羅・貝拉爾 Paul Bérard",
+        "銀行家及外交官，1879年夏末雷諾瓦作客其瓦爾熱蒙莊園時創作本展風景。",
+        "https://emuseum.toledomuseum.org/objects/54782/road-at-wargemont"
       ]
     ],
     "2110": [
@@ -565,6 +571,20 @@ window.ARTIST_RELATIONSHIPS={
         "亨利－埃德蒙・克羅斯 Henri-Edmond Cross",
         "1904年南法交流，使馬諦斯接觸較大色筆與裝飾性色彩；野獸派其後把大色面轉為獨立形體結構。",
         "https://www.metmuseum.org/de/essays/georges-seurat-1859-1891-and-neo-impressionism"
+      ],
+      [
+        "肖像對象與工作室協作",
+        "莉迪亞・德萊克托斯卡婭 Lydia Delectorskaya",
+        "1940年本展《休憩中的舞者》主角；亦擔任工作室管理、秘書及照護工作，協助馬諦斯晚年創作，至1954年。",
+        "https://emuseum.toledomuseum.org/objects/54789/dancer-resting"
+      ]
+    ],
+    "2138": [
+      [
+        "肖像對象與伴侶",
+        "費爾南德・奧利維耶 Fernande Olivier",
+        "1904年在巴黎相識，曾同住，也是1909年本展《戴黑帽的女子》的主角；她本身從事藝術與模特兒工作，後出版回憶錄。",
+        "https://emuseum.toledomuseum.org/objects/50945/woman-in-a-black-hat"
       ]
     ],
     "2139": [
