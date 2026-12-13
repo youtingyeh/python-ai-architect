@@ -1,0 +1,119 @@
+/* The listening room shares the reading edition's type and paper colours. */
+.mast nav { gap:clamp(.8rem,2vw,2.2rem) }
+@media (min-width:820px) and (max-width:1050px) {
+  .mast nav {gap:1.1vw}
+  .mast nav a {font-size:clamp(12px,1.46vw,14px)}
+  .mast .museum {font-size:.78rem}
+}
+@media (max-width:819px) {
+  .mast nav {grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+  .mast nav a {font-size:clamp(11px,2.8vw,13px)}
+}
+@media (max-width:480px) { .mast nav .long-nav {display:none} }
+#audio {--pine:#203d39; --gold:#f4cf99;max-width:1200px;margin-inline:auto;color:var(--ink)}
+#audio button{color:inherit;cursor:pointer;background:none;border:0;padding:0;min-height:44px;border-radius:0;box-shadow:none;font:inherit}
+#audio button:disabled{opacity:.34;cursor:default}
+#audio :is(button,summary,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#audio .tour-heading{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin:.25rem 0 1.7rem}
+#audio h2{font:600 clamp(1.9rem,3vw,2.8rem)/1.4 var(--display);letter-spacing:.05em;margin:0;display:flex;align-items:center;gap:1rem}
+#audio h2 small{padding:.2rem .6rem;border:1px solid #c9a494;color:var(--accent);font:500 .85rem/1.55 system-ui;letter-spacing:.06em}
+.tour-heading>span{color:var(--muted);font-size:.93rem}
+.tour-stage{display:grid;grid-template-columns:1.28fr 1fr;grid-template-areas:"player list" "reading list";align-items:start;gap:1.3rem clamp(2rem,5vw,5rem);margin-bottom:1.65rem}
+.tour-deck{grid-area:player;min-width:0;background:var(--pine);color:#fffdf6;padding:clamp(1.5rem,3vw,2.6rem) clamp(1.75rem,3.7vw,3.4rem) 1.25rem;box-shadow:0 7px 22px #30230d11}
+.tour-meta,.tour-clock,.tour-controls,.tour-settings{display:flex;align-items:center;justify-content:space-between}
+.tour-meta{font-size:.82rem;color:#c9d4cc;letter-spacing:.05em}
+#tourKind{color:var(--gold);font-weight:600}
+#audio #tourSubject{font:500 clamp(1.75rem,2.8vw,2.5rem)/1.5 var(--display);color:white;letter-spacing:.07em;margin:.64em 0 .14em;text-wrap:balance}
+#tourPiece{line-height:1.55;color:#f6eddb;font-size:1rem}
+.tour-wave{height:63px;margin:1.7rem 0 .3rem;position:relative;--progress:0%}
+.tour-wave svg{fill:#94aaa1;display:block;height:100%;width:100%}
+.tour-wave:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,#ffc581 var(--progress),transparent var(--progress));mix-blend-mode:color-dodge}
+#audio #tourSeek{appearance:none;-webkit-appearance:none;width:100%;margin:0;border:0;padding:0;cursor:pointer;position:absolute;inset:0;z-index:2;background:none;height:100%;touch-action:pan-y}
+#tourSeek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;height:64px;width:4px;background:var(--gold);border:0;box-shadow:0 0 0 2px var(--pine)}
+#tourSeek::-moz-range-thumb{height:64px;width:4px;background:var(--gold);border:none;box-shadow:0 0 0 2px var(--pine)}
+.tour-clock,#audio time{font:500 .9rem/1.6 system-ui;font-variant-numeric:tabular-nums}
+.tour-clock{color:#ede6d8}
+.tour-controls{margin:.38rem auto 1.2rem;max-width:365px}
+#audio .tour-controls button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%}
+.tour-controls svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.tour-controls [data-skip] svg{width:31px;height:31px}
+.tour-controls text{font:600 12px system-ui;text-anchor:middle;fill:currentColor;stroke:none}
+#audio #tourPlay{background:#faebd1;width:68px;height:68px;color:var(--pine)}
+#tourPlay svg{fill:currentColor;stroke:none;width:34px;height:34px}
+#tourPlay:not(.playing) .pause,#tourPlay.playing .go {display:none}
+#audio .tour-deck :focus-visible{outline-color:var(--gold)}
+#audio .tour-controls button:enabled:hover{color:var(--gold)}
+#audio #tourPlay:hover{color:var(--pine);background:var(--gold)}
+.tour-settings{padding-top:.85rem;border-top:1px solid #ffffff3b;font-size:.9rem}
+#tourSpeed{display:flex;align-items:center;gap:3px}
+#audio #tourSpeed button{min-width:50px;border-radius:4px;padding:0 .4rem}
+#audio #tourSpeed [aria-pressed=true]{background:#ffffff21;color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+#audio .tour-settings label{display:flex;align-items:center;gap:.4rem;color:inherit;cursor:pointer;margin:0;min-height:44px;font-size:.9rem}
+#tourChain{accent-color:var(--gold);width:18px;height:18px;padding:0;margin:0}
+#tourMessage:not(:empty){padding:.7rem 0;color:var(--gold);font-size:.88rem}
+.tour-list{grid-area:list;min-width:0}
+.tour-reading{grid-area:reading;min-width:0}
+#audio .tour-list h3,#audio #tourCue{font:600 1.25rem/1.55 var(--display);margin:0 0 .6rem;letter-spacing:.04em}
+#audio #tourCue{color:var(--accent)}
+#tourTracks{border-block:1px solid var(--line)}
+#audio #tourTracks button,#audio #tourChapters button,#audio #tourScript button{display:flex;align-items:center;text-align:left;gap:1.25rem;width:100%;padding:.75rem 1rem}
+#audio #tourTracks button{justify-content:space-between;padding:1.15rem 1.3rem}
+#tourTracks small{display:block;font-size:.82rem;margin-bottom:.3rem;color:var(--muted)}
+#tourTracks strong{font:600 1.25rem/1.5 var(--display);letter-spacing:.035em}
+#audio #tourTracks [aria-current=true]{box-shadow:inset 3px 0 var(--accent);background:#ece6d9}
+#audio [aria-current=true] :is(strong,small,time),#audio #tourChapters [aria-current=true],#audio #tourScript [aria-current=true]{color:var(--accent)}
+#tourChapters{margin-top:1.35rem}
+#audio #tourChapters button{border-bottom:1px solid var(--line);padding:.79rem 0}
+#audio #tourChapters time,#audio #tourScript time{color:var(--muted);min-width:3em}
+#audio #tourChapters [aria-current=true]{font-weight:650}
+#audio #tourChapters [aria-current=true]:after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-radius:50%;background:currentColor}
+#audio #tourText{margin:0;line-height:1.9;font-size:1.04rem;min-height:5.7em;letter-spacing:.02em}
+#tourWorks{display:flex;gap:.2rem 1.25rem;flex-wrap:wrap}
+#audio #tourWorks button{font-size:.92rem;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+#audio #tourWorks button.now{color:var(--accent)}
+#audio .tour-sheet{margin:0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+#audio .tour-sheet summary{font-size:1rem;padding:1rem 0;cursor:pointer;min-height:48px;color:var(--ink)}
+#audio .tour-sheet>div{max-width:52rem;margin:0 auto;padding:0 0 1.3rem}
+#audio #tourScript button{line-height:1.88;align-items:baseline}
+#audio #tourScript button:hover,#audio .tour-list button:hover{background:#efeae0}
+#audio #tourRefs a{display:block;line-height:1.55;padding:.7rem 0}
+.tour-endnote{font-size:.85rem;color:var(--muted)}
+@media(max-width:899px){
+  .tour-stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"player" "reading" "list";gap:1.15rem}
+  #audio{max-width:620px}
+  #audio .tour-heading{margin-bottom:1rem}
+  .tour-list{padding-top:1rem;border-top:1px solid var(--line)}
+  #audio #tourTracks{display:grid;grid-template-columns:1fr 1fr}
+  #audio #tourTracks button{display:block;padding:.75rem .65rem}
+  #tourTracks time{display:block;margin-top:.25rem}
+  #tourTracks small{font-size:.78rem}
+  #tourTracks strong{font-size:1.02rem;letter-spacing:0}
+  #audio #tourScript button{padding:.6rem 0;gap:.7rem}
+}
+@media(max-width:540px){
+  #audio .tour-heading{gap:.3rem}
+  #audio .tour-heading>span{font-size:.83rem}
+  .tour-deck{padding:1.25rem 1.16rem .66rem}
+  .tour-meta{font-size:.76rem}
+  #audio #tourSubject{margin-top:.5em}
+  #tourPiece{font-size:.88rem}
+  .tour-wave{height:47px;margin:1rem 0 .15rem}
+  #tourSeek::-webkit-slider-thumb{height:48px}
+  #tourSeek::-moz-range-thumb{height:48px}
+  .tour-controls{margin:.35rem 0 .8rem}
+  #audio #tourPlay{height:58px;width:58px}
+  #audio .tour-controls button{width:44px;height:44px}
+  #audio #tourSpeed button{min-width:44px;padding:0 .2rem}
+  #audio .tour-settings,#audio .tour-settings label{font-size:.83rem}
+  .tour-settings{padding-top:.45rem}
+  #audio #tourText{font-size:.97rem;line-height:1.75}
+  #tourWorks{column-gap:.55rem}
+  #audio #tourWorks button{font-size:.81rem}
+}
+.tour-line{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.5rem}
+#audio .tour-line #tourCue{margin:0;letter-spacing:.02em}
+#audio #tourSync{flex:none;font:500 .86rem system-ui;color:var(--pine);border-bottom:1px solid currentColor}
+#audio #tourSync[aria-pressed=true]{color:var(--accent)}
+#audio #tourArt{margin:.1rem 0 1rem}
+#audio #tourArt .artimg{display:block;object-fit:contain;margin:auto;width:100%;max-height:min(53vh,490px)}
+#audio #tourArt small{font-size:.78rem;line-height:1.5;color:var(--muted)}

@@ -10,7 +10,17 @@ const server=createServer(async(req,res)=>{
     const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname.replace(/\/$/,'/index.html'));
     if(!path.startsWith(root+'/'))throw Error('invalid path');
     const b=await readFile(path);
-    res.setHeader('Content-Type',extname(path)==='.jpg'?'image/jpeg':extname(path)==='.js'?'text/javascript; charset=utf-8':extname(path)==='.html'?'text/html; charset=utf-8':extname(path)==='.css'?'text/css; charset=utf-8':'application/octet-stream');
+    res.setHeader('Content-Type',extname(path)==='.mp3'?'audio/mpeg':extname(path)==='.jpg'?'image/jpeg':extname(path)==='.js'?'text/javascript; charset=utf-8':extname(path)==='.html'?'text/html; charset=utf-8':extname(path)==='.css'?'text/css; charset=utf-8':'application/octet-stream');
+    if(extname(path)==='.mp3'){
+      res.setHeader('Accept-Ranges','bytes');
+      const m=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+      if(m){
+        const start=Number(m[1]),end=Math.min(b.length-1,m[2]?Number(m[2]):b.length-1);
+        if(start>end){res.writeHead(416,{'Content-Range':'bytes */'+b.length});res.end();return}
+        res.writeHead(206,{'Content-Length':end-start+1,'Content-Range':'bytes '+start+'-'+end+'/'+b.length});
+        res.end(b.subarray(start,end+1));return;
+      }
+    }
     res.end(b);
   }catch{res.statusCode=404;res.end('not found')}
 });
@@ -40,7 +50,7 @@ try{
     await inspect('首頁','#gallery');
     row.homeIssues=await page.evaluate(()=>{
       const errors=[],nav=document.querySelector('.mast nav'),rooms=[...document.querySelectorAll('.room')];
-      if(!nav||nav.querySelectorAll('a').length!==5||nav.scrollWidth>nav.clientWidth+1)errors.push('navigation clipped');
+      if(!nav||nav.querySelectorAll('a').length!==6||nav.scrollWidth>nav.clientWidth+1)errors.push('navigation clipped');
       if((getComputedStyle(nav).position==='fixed')!==(innerWidth<=819))errors.push('wrong navigation mode');
       if(rooms.length!==5||rooms.some(b=>!document.getElementById('room-'+b.dataset.room)))errors.push('chapter links');
       const link=document.querySelector('#plateLink'),next=document.querySelector('[data-turn="1"]');
@@ -270,6 +280,33 @@ try{
       if(typeof initPhotos!=='undefined'||typeof fieldPhoto!=='undefined')problems.push('legacy photo ingestion');
       return problems;
     });
+    row.audioIssues=[];
+    try{
+      const sound=page.locator('#tourSound');
+      const playing=()=>page.waitForFunction(()=>{
+        const a=document.getElementById('tourSound');
+        return !a.paused && a.currentTime>.1 && Number.isFinite(a.duration);
+      },null,{timeout:5500});
+      await page.locator('nav [data-tour-link]').click();
+      await inspect('雙畫導覽','#audio');
+      await page.locator('#tourPlay').click();
+      await playing();
+      const duoDuration=await sound.evaluate(a=>a.duration);
+      if(duoDuration<180||duoDuration>300)row.audioIssues.push('duo duration');
+      await page.locator('#tourSync').click();
+      await page.locator('[data-speed="1.5"]').click();
+      await page.locator('#tourChapters button').nth(3).click();
+      await page.waitForSelector('#tourArt[data-work="2225"]:not([hidden])',{state:'attached',timeout:3000});
+      if(!await sound.evaluate(a=>a.currentTime>80&&a.playbackRate===1.5))row.audioIssues.push('chapter jump');
+      await page.locator('#tourSync').click();
+      await sound.evaluate(a=>a.currentTime=a.duration-.25);
+      await page.waitForFunction(()=>document.getElementById('tourSound').src.endsWith('/solo.mp3'),null,{timeout:5500});
+      await playing();
+      if(!await sound.evaluate(a=>a.duration>=165&&a.duration<=190&&a.playbackRate===1.5))row.audioIssues.push('solo duration or rate');
+      await inspect('單幅導覽','#audio');
+      await page.locator('nav [data-index-return]').click();
+      if(!await sound.evaluate(a=>a.paused))row.audioIssues.push('leaving audio view');
+    }catch(e){row.audioIssues.push(String(e).slice(0,300))}
     report.layout.push(row);
     await page.close();
   }
@@ -285,4 +322,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==129||x.checkedCompareWorks!==412||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.homeIssues?.length||x.checkedOriginals!==57||x.privacyIssues?.length||(x.checkedViewingTools!==0&&x.checkedViewingTools!==57)||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==129||x.checkedCompareWorks!==412||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.homeIssues?.length||x.audioIssues?.length||x.checkedOriginals!==57||x.privacyIssues?.length||(x.checkedViewingTools!==0&&x.checkedViewingTools!==57)||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
