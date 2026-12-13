@@ -37,6 +37,19 @@ try{
       if(!d.exists||d.html<100)row.missing.push(label);
       for(const u of d.images)if(/^https?:/.test(u))urls.add(u);
     }
+    await inspect('首頁','#gallery');
+    row.homeIssues=await page.evaluate(()=>{
+      const errors=[],nav=document.querySelector('.mast nav'),rooms=[...document.querySelectorAll('.room')];
+      if(!nav||nav.querySelectorAll('a').length!==5||nav.scrollWidth>nav.clientWidth+1)errors.push('navigation clipped');
+      if((getComputedStyle(nav).position==='fixed')!==(innerWidth<=819))errors.push('wrong navigation mode');
+      if(rooms.length!==5||rooms.some(b=>!document.getElementById('room-'+b.dataset.room)))errors.push('chapter links');
+      const link=document.querySelector('#plateLink'),next=document.querySelector('[data-turn="1"]');
+      for(const id of ['2130','2089','2097','2130']){
+        if(link?.dataset.jump!==id||!document.querySelector('.cover h1')?.getClientRects().length)errors.push('missing plate '+id);
+        next?.click();
+      }
+      return errors;
+    });
     for(const name of names){
       await page.evaluate(n=>{const b=[...document.querySelectorAll('[data-artist]')].find(x=>x.dataset.artist===n);b.click()},name);
       await inspect(name,'#artistReading');row.checkedArtists++;
@@ -44,6 +57,14 @@ try{
       const statusIssues=await page.locator('#artistReading [data-artwork-id],#artistReading .artwork-reader').evaluateAll(nodes=>nodes.flatMap(el=>{const id=el.dataset.artworkId||el.id.replace(/^art-/,'');const w=by(id),tag=el.matches('.artwork-reader')?el.querySelector('.work-heading>.work-status'):el.querySelector('figcaption>.work-status');const expected=exhibitWork(w)?'exhibited':'external';return !w||!tag||tag.dataset.exhibitStatus!==expected?[{id,expected,actual:tag?.dataset.exhibitStatus}]:[]}));
       row.statusIssues.push(...statusIssues);
 
+      // Check all original-image panels, including entries without a public reproduction.
+      // The optional legacy filters were removed in the research edition.
+      const panels=await page.locator('#artistReading .artwork-reader').evaluateAll(nodes=>nodes.map(el=>{
+        const visual=el.querySelector('.work-visual');
+        return {id:el.id,ok:!!visual?.querySelector('img[data-image],.placeholder')&&!!visual.getClientRects().length&&!!el.querySelector('.work-heading h3')};
+      }));
+      row.checkedOriginals=(row.checkedOriginals||0)+panels.length;
+      row.viewingIssues=(row.viewingIssues||[]).concat(panels.filter(p=>!p.ok));
       const viewing=await page.locator('#artistReading [data-art-view]').evaluateAll(nodes=>nodes.map(el=>{const v=el.closest('.work-visual'),buttons=[...el.querySelectorAll('[data-art-filter]')],issues=[];for(const b of buttons){b.click();if(v.dataset.artFilter!==b.dataset.artFilter||b.getAttribute('aria-pressed')!=='true'||buttons.filter(x=>x.getAttribute('aria-pressed')==='true').length!==1)issues.push(b.dataset.artFilter)}buttons[0]?.click();return {issues,count:buttons.length}}));
       row.checkedViewingTools=(row.checkedViewingTools||0)+viewing.length;
       row.viewingIssues=(row.viewingIssues||[]).concat(viewing.filter(x=>x.issues.length||x.count!==3).map(x=>({name,...x})));
@@ -137,6 +158,9 @@ try{
       for(const el of [svg.parentElement,svg.closest('.network-main'),document.querySelector('#relationships .network-people')])if(['auto','scroll'].includes(getComputedStyle(el).overflowY)||el.scrollWidth>el.clientWidth+2)issues.push('nested scroll or overflow');
       return issues;
     });row.networkIssues.push(...new Set(checks));
+    await page.locator('.people-shortcuts select').selectOption('2089');
+    if(!(await page.locator('.network-main h3').innerText()).includes('畢沙羅'))row.networkIssues.push('quick focus');
+    await page.locator('.people-shortcuts select').selectOption('');
     await page.locator('[data-network-kind="education"]').click();
     if(!await page.locator('#relationships [data-network-edge-record]').count())row.networkIssues.push('education filter');
     await page.locator('[data-network-kind="all"]').click();
@@ -168,4 +192,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==21||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==120||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.checkedViewingTools!==57||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==21||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==120||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.homeIssues?.length||x.checkedOriginals!==57||(x.checkedViewingTools!==0&&x.checkedViewingTools!==57)||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
