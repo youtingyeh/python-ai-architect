@@ -148,11 +148,11 @@ try{
     await page.locator('[data-network-group="all"]').click();
     row.networkNodes=await page.locator('#relationships .network-lineage-svg .network-node').count();
     row.networkEdges=await page.locator('#relationships [data-network-edge-record]').count();
-    if(row.networkNodes!==109||row.networkEdges!==117)row.networkIssues.push('network counts');
+    if(row.networkNodes!==112||row.networkEdges!==120)row.networkIssues.push('network counts');
     const checks=await page.locator('#relationships .network-lineage-svg').evaluate(svg=>{
       const issues=[],nodes=[...svg.querySelectorAll('.network-node')],labels=[...svg.querySelectorAll('.network-edge-caption')],by=new Map(nodes.map(n=>[n.dataset.networkPerson,n.querySelector('rect').getBBox()]));
       const overlap=(a,b)=>a.x<b.x+b.width-.5&&a.x+a.width>b.x+.5&&a.y<b.y+b.height-.5&&a.y+a.height>b.y+.5;
-      if(by.size!==nodes.length||labels.length!==117)issues.push('duplicate node or missing label');
+      if(by.size!==nodes.length||labels.length!==120)issues.push('duplicate node or missing label');
       for(let i=0;i<labels.length;i++){const label=labels[i],box=label.querySelector('rect').getBBox(),t=label.querySelector('text').getBBox();if(t.x<box.x-1||t.x+t.width>box.x+box.width+1)issues.push('caption clipping');if([...by.values()].some(n=>overlap(n,box)))issues.push('label overlaps node');if(labels.slice(0,i).some(n=>overlap(n.querySelector('rect').getBBox(),box)))issues.push('label overlap');}
       for(const e of svg.querySelectorAll('[data-directed="true"]')){const a=by.get(e.dataset.source),b=by.get(e.dataset.target);if(!a||!b||a.y>=b.y||!e.hasAttribute('marker-end'))issues.push('incorrect direction');}
       for(const el of [svg.parentElement,svg.closest('.network-main'),document.querySelector('#relationships .network-people')])if(['auto','scroll'].includes(getComputedStyle(el).overflowY)||el.scrollWidth>el.clientWidth+2)issues.push('nested scroll or overflow');
@@ -169,7 +169,7 @@ try{
     if(await page.locator('#relationships .network-topics [data-article]').count()!==11)row.networkIssues.push('topics');
     await page.locator('.network-picker [data-network-clear]').click();
     const profiles=await page.evaluate(()=>{const {nodes,edges}=networkData();return [...nodes.values()].filter(n=>n.status!=='exhibited').map(n=>({id:n.id,label:n.label,profile:!!n.profile&&networkProfile(n,edges,nodes).includes('與本展的連結')}))});
-    if(profiles.length!==56||profiles.some(n=>!n.profile||/^(Arthur|Burgoyne|David|Design|Dorothy|Edmund|Ernest|Everett|George|Hobart|Isaac|John|Lee|Richard|Wells|William)$/.test(n.label)))row.networkIssues.push('external name or biography missing');
+    if(profiles.length!==59||profiles.some(n=>!n.profile||/^(Arthur|Burgoyne|David|Design|Dorothy|Edmund|Ernest|Everett|George|Hobart|Isaac|John|Lee|Richard|Wells|William)$/.test(n.label)))row.networkIssues.push('external name or biography missing');
     await page.locator('.network-people [data-network-person="ext:Wells Sawyer"]').click();
     const profile=page.locator('.network-profile');
     if(await profile.count()!==1||!(await profile.textContent()).includes('Wells Moses Sawyer'))row.networkIssues.push('external biography display');
@@ -192,4 +192,4 @@ try{
   await browser.close();server.close();
   console.log(JSON.stringify(report,null,2));
 }
-if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==21||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==120||!x.checkedCompareWorks||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.homeIssues?.length||x.checkedOriginals!==57||(x.checkedViewingTools!==0&&x.checkedViewingTools!==57)||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
+if(report.errors.length||report.layout.some(x=>x.artists!==53||x.articles!==22||x.overflow.length||x.missing.length||x.columnIssues.length||x.checkedColumnGroups!==129||x.checkedCompareWorks!==412||x.mapIssues?.length||x.movements!==18||x.checkedMovements!==18||x.movementIssues.length||x.labIssues?.length||x.checkedLabs!==43||x.homeIssues?.length||x.checkedOriginals!==57||(x.checkedViewingTools!==0&&x.checkedViewingTools!==57)||x.viewingIssues?.length||x.statusIssues?.length||x.networkIssues?.length)||report.imageFailures.length)process.exitCode=1;
