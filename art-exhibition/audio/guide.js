@@ -5,7 +5,7 @@ const openTour = (() => {
   const media = ui('Sound'), seek = ui('Seek'), play = ui('Play');
   const programs = TOUR_PROGRAM;
   const clock = v => Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart(2, '0');
-  const artists = {"2227": "雷諾瓦", "dubourg": "杜布爾", "degas": "竇加", "2222": "莫莉索", "2091": "弗斯曼", "2089": "畢沙羅", "2097": "蔡斯", "2099": "蔡斯", "2101": "范．戈爾德", "2105": "華納", "2107": "卡耶博特", "2108": "雷諾瓦", "2110": "希區考克", "2112": "普倫德加斯特", "2128": "梵谷", "2130": "莫內", "2135": "塞尚", "2115": "高更", "2117": "惠斯勒", "2119": "席涅克", "bonnard": "博納爾", "henri": "亨利", "2124": "德勞內", "2127": "莫迪里亞尼", "2138": "畢卡索", "2132": "馬諦斯", "2141": "維亞爾", "2139": "貝克曼", "2144": "德．基里訶", "2231": "布勒東", "2225": "米勒", "2224": "馬內"};
+  const artists = {"2227": "雷諾瓦", "dubourg": "杜布爾", "degas": "竇加", "2222": "莫莉索", "2091": "弗斯曼", "2089": "畢沙羅", "2097": "蔡斯", "2099": "蔡斯", "2101": "范．戈爾德", "2105": "華納", "2107": "卡耶博特", "2108": "雷諾瓦", "2110": "希區考克", "2112": "普倫德加斯特", "2128": "梵谷", "2130": "莫內", "2135": "塞尚", "2115": "高更", "2117": "惠斯勒", "2119": "席涅克", "bonnard": "博納爾", "henri": "亨利", "2124": "德勞內", "2127": "莫迪里亞尼", "2138": "畢卡索", "2132": "馬諦斯", "2141": "維亞爾", "2139": "貝克曼", "2144": "德．基里訶", "2170": "畢沙羅", "2172": "布拉克", "2166": "費寧格", "2168": "莫蘭迪", "2147": "雷捷", "2149": "克利", "2152": "唐吉", "2151": "唐吉", "2154": "弗蘭肯特爾", "2156": "迪本科恩", "2157": "路易斯", "2162": "勞森伯格", "2161": "霍夫曼", "2164": "哈蒂根", "2174": "萊因哈特", "sheeler": "希勒", "crawford": "克勞福德", "2181": "尼科爾森", "2191": "莫霍利－納吉", "2192": "亞伯斯", "bolotowsky": "博洛托夫斯基", "mondrian": "蒙德里安", "greene": "格林", "2184": "佩雷拉", "synchromy": "麥唐納－萊特", "2231": "布勒東", "2225": "米勒", "2224": "馬內"};
   // Each label links to its first cue, including stops inside a shared recording.
   const AUDIO_NO = {"2089": "104", "2091": "105", "2097": "111", "2099": "112", "2101": "113", "2105": "114", "2107": "115", "2108": "116", "2110": "117", "2112": "118", "2115": "123", "2117": "124", "2119": "125", "2124": "129", "2127": "130", "2128": "120", "2130": "121", "2132": "132", "2135": "122", "2138": "131", "2139": "134", "2141": "133", "2144": "135", "2147": "141", "2149": "142", "2151": "143", "2152": "143", "2154": "145", "2156": "146", "2157": "147", "2161": "149", "2162": "148", "2164": "150", "2166": "139", "2168": "140", "2170": "137", "2172": "138", "2174": "151", "2181": "154", "2184": "160", "2191": "155", "2192": "156", "2222": "110", "2224": "107", "2225": "103", "2227": "106", "2231": "102", "dubourg": "108", "degas": "109", "bonnard": "126", "henri": "127", "sheeler": "152", "crawford": "153", "bolotowsky": "157", "mondrian": "158", "greene": "159", "synchromy": "161"};
   const num = id => AUDIO_NO[id]||by(id).number;
@@ -81,7 +81,60 @@ const openTour = (() => {
     smithsonian_chase:["史密森尼雜誌 · 蔡斯第十街畫室的收藏","https://www.smithsonianmag.com/arts-culture/william-merritt-chase-71963962/"],
     wiki_chase:["維基百科 · 蔡斯：婚姻與八個孩子","https://en.wikipedia.org/wiki/William_Merritt_Chase"],
     wiki_fursman:["維基百科 · 弗斯曼：出生、學歷與奧克斯堡學校","https://en.wikipedia.org/wiki/Frederick_F._Fursman"],
-    wisc_oxbow:["威斯康辛大學數位典藏 · 密爾瓦基早期德裔美籍藝術家：奧克斯堡學校","https://search.library.wisc.edu/digital/API3UUO6QQKQPD8V/text/ADDZ7IZ7EZ6RUI8B"]
+    wisc_oxbow:["威斯康辛大學數位典藏 · 密爾瓦基早期德裔美籍藝術家：奧克斯堡學校","https://search.library.wisc.edu/digital/API3UUO6QQKQPD8V/text/ADDZ7IZ7EZ6RUI8B"],
+    aic_caillebotte:["芝加哥藝術博物館 · 卡耶博特從法律轉向繪畫","https://www.artic.edu/articles/1194/gustave-caillebotte-a-man-of-many-hats"],
+    artnet_prendergast:["artnet · 普倫德加斯特年表","https://www.artnet.com/artists/maurice-brazil-prendergast/biography"],
+    avery_vg:["Avery Galleries · 范．戈爾德師從卡羅勒斯－杜朗","https://averygalleries.com/artists/van-gorder-luther-emerson"],
+    caillebotte:["展牌與托雷多美術館 · 《特魯維爾帆船賽》",by('2107').url],
+    cavalier_warner:["Cavalier Galleries · 華納之子撰寫的父親傳記","https://cavaliergalleries.com/artist/Everett_Warner/biography/"],
+    clark_monet:["克拉克藝術中心 · 莫內 1886 年在萊頓附近畫鬱金香田","https://media.clarkart.edu/1955.615_EuroCat.pdf"],
+    fubon103:["富邦美術館數位導覽 · 103《採石工人》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E8JD"],
+    fubon114:["富邦美術館數位導覽 · 114《紐約河岸》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Y8"],
+    fubon115:["富邦美術館數位導覽 · 115《特魯維爾帆船賽》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Y9"],
+    fubon116:["富邦美術館數位導覽 · 116《瓦爾熱蒙之路》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YA"],
+    fubon117:["富邦美術館數位導覽 · 117《萊頓附近的花田》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YB"],
+    fubon118:["富邦美術館數位導覽 · 118《旋轉飛馬》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YC"],
+    fubon120:["富邦美術館數位導覽 · 120《奧維的麥田與收割者》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YE"],
+    fubon121:["富邦美術館數位導覽 · 121《睡蓮》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YF"],
+    fubon124:["富邦美術館數位導覽 · 124《特魯維爾的蛋白石色暮光》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YI"],
+    fubon129:["富邦美術館數位導覽 · 129《巴黎城》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YN"],
+    fubon162:["富邦美術館數位導覽 · 162《梵谷與麥田》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008ECDH"],
+    fubon163:["富邦美術館數位導覽 · 163《托雷多館藏莫內《睡蓮》：巴黎橘園《晨曦》之習作》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008ECDI"],
+    hitchcock:["托雷多美術館 · 《萊頓附近的花田》展覽與捐贈紀錄",by('2110').url],
+    label118:["展牌與托雷多美術館 · 《旋轉飛馬》",by('2112').url],
+    label120:["展牌與托雷多美術館 · 《奧維的麥田與收割者》",by('2128').url],
+    label121:["展牌與托雷多美術館 · 《睡蓮》",by('2130').url],
+    mdig_caillebotte:["吉維尼印象派博物館 · 卡玻特生平與收藏","https://www.mdig.fr/en/discover-the-museum/explore-impressionism/artists/gustave-caillebotte-biography/"],
+    monet:["托雷多美術館 · 《睡蓮》",by('2130').url],
+    nad_hitchcock:["美國國家設計學院 · 希區考克生平、1887 年沙龍與「陽光畫家」","https://nationalacademy.emuseum.com/people/1540/george-hitchcock"],
+    nga_caillebotte:["美國國家藝廊 · 《卡耶博特：畫家之眼》展覽手冊","https://www.nga.gov/sites/default/files/2025-06/caillebotte-brochure.pdf"],
+    nga_caillebotte2:["美國國家藝廊 · 《卡耶博特：畫家之眼》展覽介紹","https://www.nga.gov/exhibitions/gustave-caillebotte-painters-eye.html"],
+    nga_prendergast:["美國國家藝廊 · 普倫德加斯特：巴黎習畫與軍械庫展選件委員","https://www.nga.gov/artists/5270-maurice-prendergast"],
+    orsay_caillebotte:["奧賽美術館 · 卡玻特的收藏、1876 年遺囑與 1897 年展廳","https://www.musee-orsay.fr/fr/articles/gustave-caillebotte-1848-1894-396327"],
+    orsay_legs:["奧賽美術館 · 卡玻特遺贈與遺囑執行人雷諾瓦","https://www.musee-orsay.fr/en/node/281839"],
+    orsay_legs_ex:["奧賽美術館 · 「卡玻特遺贈」展：協商經過、米勒素描與馬內《陽台》","https://www.musee-orsay.fr/fr/programme/agenda/expositions/le-legs-caillebotte"],
+    prendergast:["托雷多美術館 · 《旋轉飛馬》說明與展覽紀錄",by('2112').url],
+    questroyal_vg:["Questroyal Fine Art · 范．戈爾德生平年表","https://www.questroyalfineart.com/artist/luther-emerson-van-gorder/"],
+    renoir_road:["展牌與托雷多美術館 · 《瓦爾熱蒙之路》",by('2108').url],
+    reynolda_prendergast:["雷諾達之家美術館 · 普倫德加斯特在軍械庫展的見聞","https://reynoldahouse.emuseum.com/people/320/maurice-brazil-prendergast"],
+    saam_warner:["史密森尼美國藝術博物館 · 華納年表","https://americanart.si.edu/artist/everett-warner-5239"],
+    si_vg:["史密森尼藝術收藏目錄 · 《巴黎花市》托雷多館藏號 12.916","https://www.si.edu/object/flower-market-paris-painting%3Asiris_ari_53665"],
+    site_vg:["本站畫家資料 · 范．戈爾德生年記載不一、代頓與托雷多的《花堤，巴黎》","https://daytonart.emuseum.com/people/2675/luther-emerson-van-gorder/objects"],
+    smartify_prendergast:["Smartify · 普倫德加斯特與「八人」","https://smartify.org/artists/maurice-prendergast-3"],
+    terra_prendergast:["泰拉美國藝術基金會 · 普倫德加斯特三十歲後赴巴黎","https://collection.terraamericanart.org/people/320/maurice-brazil-prendergast"],
+    tfaoi_vg:["Ohio Impressionists and Post-Impressionists · 范．戈爾德的巴黎街景","https://tfaoi.org/aa/5aa/5aa280c.htm"],
+    vangogh:["托雷多美術館 · 《奧維的麥田與收割者》",by('2128').url],
+    vgl158:["梵谷書信 158 號（1880 年 9 月 24 日）· 庫里耶與布勒東的畫室","https://vangoghletters.org/vg/letters/let158/letter.html"],
+    victorian_hitchcock:["Victorian Web · 希區考克年表","https://victorianweb.org/victorian/painting/hitchcock/chron.html"],
+    warner:["展牌與托雷多美術館 · 華納《紐約河岸》",by('2105').url],
+    warner_record:["托雷多美術館 · 《紐約河岸》展覽與購藏紀錄",by('2105').url],
+    westmoreland_warner:["威斯特摩蘭美國藝術博物館 · 華納與老萊姆的哈山","https://collection.thewestmoreland.org/artist-maker/info/285"],
+    wiki_brooklyn:["維基百科 · 布魯克林大橋：1883 年通車","https://en.wikipedia.org/wiki/Brooklyn_Bridge"],
+    wiki_caillebotte:["維基百科 · 卡耶博特：出生與法律學位","https://en.wikipedia.org/wiki/Gustave_Caillebotte"],
+    wiki_hitchcock:["維基百科 · 希區考克：出生、學歷、朱利安學院與過世","https://en.wikipedia.org/wiki/George_Hitchcock_(artist)"],
+    wiki_prendergast:["維基百科 · 普倫德加斯特：出生、巴黎與威尼斯","https://en.wikipedia.org/wiki/Maurice_Prendergast"],
+    wiki_warner:["維基百科 · 華納：巴黎、老萊姆與海軍迷彩","https://en.wikipedia.org/wiki/Everett_Warner"],
+    yale_caillebotte:["耶魯教師學院 · 卡耶博特 1877 年第三屆聯展的參展作品","https://teachersinstitute.yale.edu/curriculum/units/2001/2/01.02.09/7"]
   };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -171,7 +224,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=59';
+    media.src='audio/'+track.id+'.mp3?v=60';
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
@@ -190,7 +243,7 @@ const openTour = (() => {
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=59" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=60" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
