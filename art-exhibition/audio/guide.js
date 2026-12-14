@@ -250,7 +250,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=63';
+    media.src='audio/'+track.id+'.mp3?v=64';
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
@@ -269,7 +269,7 @@ const openTour = (() => {
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=63" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=64" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
