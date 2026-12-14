@@ -1926,92 +1926,6 @@ window.STUDY.push(...[
 // Additional advanced capability-gap lessons; synthetic examples only.
 window.STUDY.push(...[
   {
-    "id": "decision-state-contract",
-    "title": "狀態機、Safety 與 Liveness：從功能測試走向系統規格",
-    "stage": "進階｜可靠系統與驗證",
-    "source": "跨領域能力進階｜原創案例與公開教材",
-    "track": "decision",
-    "refs": [
-      [
-        "Lamport｜PlusCal: Safety versus Liveness",
-        "https://lamport.azurewebsites.net/tla/tutorial/session9.html"
-      ],
-      [
-        "Learning TLA+",
-        "https://lamport.org/tla/learning.html"
-      ]
-    ],
-    "sections": [
-      [
-        "功能正確與整體正確不同",
-        "一個 Agent 可分別通過讀檔、審核、提交的單元測試，仍可能在兩個 worker 同時運作時重複提交，或讓已取消的工作再次執行。要避免這類錯誤，先將流程轉成狀態機：狀態是某一瞬間相關變數的取值，轉移是允許的變化。例如 draft → submitted → approved → executed。每條轉移都要定義操作者、前置條件、後置條件、資料版本及失敗行為。這比只寫『完成審核功能』更精確。"
-      ],
-      [
-        "Safety、Liveness 和不變量",
-        "Safety 表達不允許的事情不會發生，例如未授權的資料永不被讀取；liveness 表達在適當條件下，某種進展終會發生，例如已接受的任務最終有成功、失敗或取消的明確結果。永遠拒絕所有操作的系統可能滿足某些 safety，卻沒有活性。不變量是所有可達狀態都成立的性質，例如 executed 必須對應有效批准紀錄。活性常依賴公平排程及服務可用性；最終完成不等於保證五分鐘內完成。"
-      ],
-      [
-        "併發與重試的反例",
-        "若兩個 worker 同時讀取 approved，隨後均執行，就可能產生雙重副作用。使用交易、唯一約束、原子 compare-and-set 或冪等鍵保護狀態；外部服務若不提供相應保證，仍可能遇到請求已成功但回覆遺失。不能把本地原子更新當成跨所有系統的 exactly-once。另有批准過期：使用者批准版本 1，Agent 換成版本 2 再執行，即使狀態仍為 approved 也不安全。應將批准綁定具體操作摘要與版本。"
-      ],
-      [
-        "如何與 Lean、Python 及資料庫結合",
-        "有限狀態枚舉能找出某個範圍內的反例；TLA+ 的 TLC 可探索指定模型中的狀態和交錯；Lean 可用數學證明檢查抽象轉移規則下的不變量。這些工具不是對真實產品無條件的保證。模型可能遺漏實際資料庫交易、外部 API、快取或授權設定。應將規格對應到後端約束、整合測試與部署後檢查。有限範圍檢查成功不等於對任意大小的系統完成證明。"
-      ],
-      [
-        "18 分鐘實作：找出 Agent 流程的反例",
-        "建立 submitted、approved、running、succeeded、failed、cancelled 六個狀態；定義 approve、run、retry、cancel、finish。列出三個不變量及兩個活性要求，標示公平性假設。枚舉短事件序列，刻意加入取消後重跑、修改版本後執行、兩個 worker 同時取得任務等情境。交付物是狀態表、最短失敗序列、修正規則與實作驗收對應表。不要把無法重現的錯誤直接視為已修復。"
-      ]
-    ],
-    "example": "from itertools import product\nedges={(\"draft\",\"submit\"):\"submitted\",(\"submitted\",\"approve\"):\"approved\",(\"approved\",\"run\"):\"executed\"}\nfor seq in product((\"submit\",\"approve\",\"run\"),repeat=4):\n    state=\"draft\"\n    approved=False\n    for event in seq:\n        before=state\n        state=edges.get((state,event),state)\n        if before==\"submitted\" and state==\"approved\":\n            approved=True\n        assert state!=\"executed\" or approved\nprint(\"checked\",3**4)",
-    "walkthrough": [
-      "枚舉 81 種長度四的序列。",
-      "approved 記錄是否曾經合法批准。",
-      "模型未包含併發、版本與外部副作用，因此只驗證此模型。"
-    ],
-    "quiz": [
-      {
-        "id": "decision-state-contract-q1",
-        "prompt": "哪一個屬於 safety？",
-        "options": [
-          "任務最終完成",
-          "未批准的操作永不執行",
-          "所有工作都很快",
-          "服務永遠有資源"
-        ],
-        "answer": 1,
-        "explanation": "Safety 約束壞事不能發生。"
-      },
-      {
-        "id": "decision-state-contract-q2",
-        "prompt": "兩個 worker 重複執行同一任務，應優先檢查？",
-        "options": [
-          "按鈕顏色",
-          "Prompt 長度",
-          "原子轉移與外部冪等性",
-          "回覆語氣"
-        ],
-        "answer": 2,
-        "explanation": "併發與重試需要系統層契約。"
-      },
-      {
-        "id": "decision-state-contract-q3",
-        "prompt": "有限模型沒有找到反例，表示？",
-        "options": [
-          "所有實作必定正確",
-          "指定模型和範圍通過檢查",
-          "不再需要測試",
-          "已證明無限狀態"
-        ],
-        "answer": 1,
-        "explanation": "不能將有限模型的結果外推到未建模行為。"
-      }
-    ],
-    "quizVersion": "advanced-gap-v1-20261214",
-    "solution": "def authorized(approved_version,current_version):\n    return approved_version is not None and approved_version==current_version\nassert authorized(1,1)\nassert not authorized(1,2)\nassert not authorized(None,1)",
-    "solutionNote": "只示範版本綁定的核心判斷，實際系統須在可信後端原子執行。"
-  },
-  {
     "id": "decision-conditioning",
     "title": "數值條件數與穩定性：為什麼公式正確、答案仍可能不可靠？",
     "stage": "進階｜科學測量與計算",
@@ -2091,7 +2005,8 @@ window.STUDY.push(...[
     ],
     "quizVersion": "advanced-gap-v1-20261214",
     "solution": "for e in [1,1e-2,1e-4,1e-6,1e-8]:\n    print(e,1e-5/e)",
-    "solutionNote": "此處以解析式算擾動放大率，不是完整的矩陣條件數計算。"
+    "solutionNote": "此處以解析式算擾動放大率，不是完整的矩陣條件數計算。",
+    "practiceMinutes": 15
   },
   {
     "id": "decision-shift",
@@ -2177,7 +2092,8 @@ window.STUDY.push(...[
     ],
     "quizVersion": "advanced-gap-v1-20261214",
     "solution": "for p in (.1,.5,.9):\n    print(p,round((1-p)*.98+p*.60,3))",
-    "solutionNote": "固定類內準確率的組成偏移示例；不能假設現實中類內表現永遠不變。"
+    "solutionNote": "固定類內準確率的組成偏移示例；不能假設現實中類內表現永遠不變。",
+    "practiceMinutes": 18
   },
   {
     "id": "decision-capstone",
@@ -2267,6 +2183,7 @@ window.STUDY.push(...[
     ],
     "quizVersion": "advanced-gap-v1-20261214",
     "solution": "card={\"goal\":\"\",\"known_methods\":[],\"unknowns\":[],\"sources\":[],\"test\":\"\",\"evidence\":\"\",\"stop_rule\":\"\"}\nfor key in card: print(key,card[key])",
-    "solutionNote": "用匿名或公開案例填寫，不上傳私人資料。"
+    "solutionNote": "用匿名或公開案例填寫，不上傳私人資料。",
+    "practiceMinutes": 20
   }
 ]);
