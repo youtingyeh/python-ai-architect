@@ -21,7 +21,8 @@ test('decision and gap files load before the study application; deployment inclu
   assert.ok(decision.length>=44);
   assert.equal(decision[0].id,'decision-first-principles');
   assert.equal(new Set(lessons.map(l=>l.id)).size,lessons.length);
-  const quizIds=lessons.flatMap(l=>l.quiz.map(q=>q.id));
+  // Legacy questions may lack IDs; require uniqueness for present IDs and explicit IDs for all new lessons.
+  const quizIds=lessons.flatMap(l=>l.quiz.map(q=>q.id)).filter(Boolean);
   assert.equal(new Set(quizIds).size,quizIds.length);
   const card=b.d.querySelector('.subjects [data-open="decision"] small');
   assert.ok(card, 'decision card');
@@ -30,7 +31,7 @@ test('decision and gap files load before the study application; deployment inclu
     const l=lessons.find(l=>l.id===id);
     assert.ok(l && l.track==='decision' && l.sections.length>=5 && l.refs.length && l.example && l.walkthrough.length,id);
     assert.equal(l.quiz.length,3,id);
-    assert.ok(l.quiz.every(q=>q.answer>=0&&q.answer<q.options.length&&q.explanation),id);
+    assert.ok(l.quiz.every(q=>q.id&&q.answer>=0&&q.answer<q.options.length&&q.explanation),id);
     assert.ok(html.includes('href="#'+id+'"'),id);
     b.ctx.location.hash='#'+id;
     b.window.dispatchEvent(new b.window.Event('hashchange'));
