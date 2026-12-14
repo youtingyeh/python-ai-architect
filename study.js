@@ -260,8 +260,9 @@ function list(){
   $('#progress').max=lessons.length;
   $('#track-counts').textContent=tracks.map(t=>t.name+' '+progressText(t)).join(' · ');
   for(const t of tracks){
-    t.card.querySelector('small').textContent=progressText(t)+'通過';
-    t.card.querySelector('.rail i').style.width=(100*t.rows.filter(passed).length/t.rows.length)+'%';
+    const total=t.rows.length,done=t.rows.filter(passed).length;
+    t.card.querySelector('small').textContent=total?`共 ${total} 課 · 已通過 ${done}`:'教材未載入（請重新整理）';
+    t.card.querySelector('.rail i').style.width=(total?100*done/total:0)+'%';
     for(const a of document.querySelectorAll('[data-open="'+t.id+'"]')){
       a.classList.toggle('selected',trackFilter===t.id);
     }
