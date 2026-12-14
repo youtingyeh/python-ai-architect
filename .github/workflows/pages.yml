@@ -41,7 +41,7 @@ jobs:
       - name: Package static course
         run: |
           mkdir -p _site
-          cp study.html study.js study-data.js glossary.js figs.js demos.js route.html route.js route.css route-data.js genai.html genai.js index.html styles.css app.js course.js lessons.js progress.js python-worker.js _site/
+          cp study.html study.js study-data.js study-decision.js study-gaps.js glossary.js figs.js demos.js route.html route.js route.css route-data.js genai.html genai.js index.html styles.css app.js course.js lessons.js progress.js python-worker.js _site/
           mkdir -p _site/art-exhibition
           for file in index.html data.js career-works.js artist-bio.js artist-periods.js artist-relationships.js artist-portraits.js study-1.js study-2.js study-3.js analysis-rewrite-1.js analysis-rewrite-2.js comparison-articles.js research-expansion.js movements.js movement-map.js video-research.js image-cache.js edition.js edition.css labs.js labs.css reader-design.css; do
             cp "art-exhibition/$file" "_site/art-exhibition/$file"
@@ -61,6 +61,25 @@ jobs:
           test ! -e _site/art-exhibition/WORKLOG.md
           test -s _site/art-exhibition/index.html
           test -s _site/art-exhibition/data.js
+      - name: Verify packaged study curriculum
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const assert = require('node:assert/strict');
+          const html = fs.readFileSync('_site/study.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(p => !/^(https?:|\/\/)/.test(p));
+          for (const file of scripts) assert.ok(fs.statSync('_site/' + file).size > 0, 'Missing packaged script: ' + file);
+          const ctx = vm.createContext({window: {}});
+          for (const file of scripts.filter(p => /^study-(data|decision|gaps)\.js$/.test(p))) vm.runInContext(fs.readFileSync('_site/' + file, 'utf8'), ctx, {filename: file});
+          const lessons = ctx.window.STUDY;
+          assert.ok(Array.isArray(lessons));
+          assert.equal(new Set(lessons.map(l => l.id)).size, lessons.length, 'Duplicate lesson IDs');
+          const tracks = [...html.matchAll(/data-open="([^"]+)"/g)].map(m => m[1]);
+          for (const track of new Set(tracks)) assert.ok(lessons.some(l => l.track === track), 'Empty track: ' + track);
+          for (const id of ['decision-voi', 'decision-capstone', 'gap-stpa', 'gap-states']) assert.ok(lessons.some(l => l.id === id), 'Missing lesson: ' + id);
+          console.log('Packaged lessons:', lessons.length, 'Decision lessons:', lessons.filter(l => l.track === 'decision').length);
+          NODE
       - name: Cache licensed exhibition images
         run: python art-exhibition/cache_images.py
       - name: Upload course for download
@@ -84,6 +103,27 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify public study curriculum
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          base="${PAGE_URL%/}"
+          for attempt in $(seq 1 8); do
+            if curl -fsSL --max-time 15 "$base/study.html?v=$GITHUB_SHA" -o /tmp/study.html && \
+               curl -fsSL --max-time 15 "$base/study-decision.js?v=$GITHUB_SHA" -o /tmp/study-decision.js && \
+               curl -fsSL --max-time 15 "$base/study-gaps.js?v=$GITHUB_SHA" -o /tmp/study-gaps.js && \
+               grep -q 'study-decision.js' /tmp/study.html && \
+               grep -q 'study-gaps.js' /tmp/study.html && \
+               grep -q 'decision-capstone' /tmp/study-decision.js && \
+               grep -q 'gap-stpa' /tmp/study-gaps.js; then
+              echo "Public decision curriculum verified: $base/study.html"
+              exit 0
+            fi
+            if [ "$attempt" -lt 8 ]; then sleep 8; fi
+          done
+          exit 1
 
       - name: Verify public exhibition URL
         env:
