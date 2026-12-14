@@ -89,7 +89,7 @@ window.STUDY.push(...[
     "refs": [
       [
         "Penn State STAT 414：Bayes' Theorem",
-        "https://online.stat.psu.edu/stat414/lesson/6/6.3"
+        "https://online.stat.psu.edu/stat414/Lesson06"
       ]
     ],
     "sections": [
@@ -99,7 +99,7 @@ window.STUDY.push(...[
       ],
       [
         "從自然頻數到公式",
-        "以 10,000 件產品為例：100 件有瑕疵，其中 99 件真陽性、1 件假陰性。9,900 件無瑕疵，其中 99 件假陽性、9,801 件真陰性。陽性共有 198 件，真正瑕疵僅一半。若事件 D、陽性 T，則 $P(D\\mid T)=\\frac{P(T\\mid D)P(D)}{P(T\\mid D)P(D)+P(T\\mid \\neg D)P(\\neg D)}$。同一檢測方法，母體瑕疵率不同時，陽性預測值也會改變。"
+        "以 10,000 件產品為例：100 件有瑕疵，其中 99 件真陽性、1 件假陰性。9,900 件無瑕疵，其中 99 件假陽性、9,801 件真陰性。陽性共有 198 件，真正瑕疵僅一半。若事件 D、陽性 T，則 $P(D\\mid T)=\\frac{P(T\\mid D)P(D)}{P(T\\mid D)P(D)+P(T\\mid \\bar{D})P(\\bar{D})}$。同一檢測方法，母體瑕疵率不同時，陽性預測值也會改變。"
       ],
       [
         "用似然比更新證據",
@@ -179,11 +179,11 @@ window.STUDY.push(...[
       ],
       [
         "看 Jacobian 的秩，而不是只看曲線擬合",
-        "對連續參數的觀測函數 f，局部靈敏度矩陣 J 的元素是各觀測量對各參數的偏導數。若兩欄完全相同，微小變動可互相抵銷。當 J 在給定點具有滿列秩時，在常見正則條件下可支持局部可識別性，但不保證全域唯一。若誤差為高斯、協方差 Σ 已知且不依參數變動，Fisher 資訊矩陣可寫為 $I=J^T\\Sigma^{-1}J$。極小特徵值代表某方向資訊弱；奇異不必然能單獨證明全域結構不可識別。"
+        "對連續參數的觀測函數 f，局部靈敏度矩陣 J 的元素是各觀測量對各參數的偏導數。若兩欄完全相同，微小變動可互相抵銷。當 J 在給定點具有滿列秩時，在常見正則條件下可支持局部可識別性，但不保證全域唯一。若誤差為高斯、協方差 Σ 已知且不依參數變動，Fisher 資訊矩陣可寫為 $I=J^TΣ^{-1}J$。極小特徵值代表某方向資訊弱；奇異不必然能單獨證明全域結構不可識別。"
       ],
       [
         "量子元件案例：一個 T1 對應多種機制",
-        "假設獨立且近似馬可夫的能量弛豫通道可加總，則 $1/T_1=\\Gamma_{TLS}+\\Gamma_{Purcell}+\\Gamma_{QP}+\\Gamma_{other}$。只量到總衰減率，無法分出各通道。即使做更多次相同條件的 T1 測量，也只改善總量估計。可設計不同頻率、溫度、腔體耦合或幾何的控制實驗，但必須先建立各通道對控制變數的預測，確認新觀測提供獨立約束。這是研究設計範例，並非宣稱所有元件都符合此模型。"
+        "假設獨立且近似馬可夫的能量弛豫通道可加總，則 $1/T_1=Γ_{TLS}+Γ_{Purcell}+Γ_{QP}+Γ_{other}$。只量到總衰減率，無法分出各通道。即使做更多次相同條件的 T1 測量，也只改善總量估計。可設計不同頻率、溫度、腔體耦合或幾何的控制實驗，但必須先建立各通道對控制變數的預測，確認新觀測提供獨立約束。這是研究設計範例，並非宣稱所有元件都符合此模型。"
       ],
       [
         "由簡併到實驗設計",
@@ -909,7 +909,7 @@ window.STUDY.push(...[
     "refs": [
       [
         "MIT OpenCourseWare：Engineering Systems Analysis for Design",
-        "https://ocw.mit.edu/courses/ids-333-engineering-systems-analysis-for-design-fall-2022/"
+        "https://ocw.mit.edu/courses/esd-71-engineering-systems-analysis-for-design-fall-2008/"
       ],
       [
         "ISPOR：Value of Information",
@@ -996,8 +996,8 @@ window.STUDY.push(...[
         "https://www.pon.harvard.edu/daily/business-negotiations/prepare-to-create-value-in-business-negotiations/"
       ],
       [
-        "Nobel Prize：Oliver Williamson",
-        "https://www.nobelprize.org/prizes/economic-sciences/2009/williamson/facts/"
+        "Oliver Williamson：Transaction Cost Economics, Nobel Lecture",
+        "https://www.nobelprize.org/uploads/2018/06/williamson_lecture.pdf"
       ],
       [
         "OpenStax：Comparative Advantage",
