@@ -30,6 +30,23 @@ const browser=await chromium.launch({headless:true});
 const report={layout:[],errors:[],imageUrls:[],imageFailures:[]};
 const urls=new Set();
 try{
+  // A partial mobile page load must still render the logo and all six tabs.
+  const phone=await browser.newPage({viewport:{width:354,height:768},isMobile:true,hasTouch:true});
+  await phone.route('**/*',r=>r.request().resourceType()==='document'?r.continue():r.abort());
+  await phone.goto(base,{waitUntil:'domcontentloaded'});
+  const brokenHeader=await phone.evaluate(()=>{
+    const rect=el=>el.getBoundingClientRect();
+    const logo=rect(document.querySelector('.brand svg')),nav=document.querySelector('.mast nav');
+    const tabs=[...nav.querySelectorAll('a')];
+    return logo.width<20||logo.width>40||logo.height>40||rect(document.querySelector('.mast')).height>70||
+      Math.abs(rect(nav).bottom-innerHeight)>1||tabs.length!==6||tabs.some(a=>{
+        const icon=a.querySelector('svg'),box=rect(icon);
+        return Math.abs(rect(a).top-rect(tabs[0]).top)>1||a.scrollWidth>a.clientWidth+1||
+          box.width<16||box.width>26||box.height>26||getComputedStyle(icon).fill!=='none';
+      });
+  });
+  if(brokenHeader)report.errors.push({viewport:354,error:'Mobile header breaks without external styles'});
+  await phone.close();
   for(const viewport of [{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:1440,height:900}]){
     const page=await browser.newPage({viewport});
     page.on('pageerror',e=>report.errors.push({viewport:viewport.width,error:String(e)}));
