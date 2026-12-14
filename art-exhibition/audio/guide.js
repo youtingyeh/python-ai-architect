@@ -5,12 +5,14 @@ const openTour = (() => {
   const media = ui('Sound'), seek = ui('Seek'), play = ui('Play');
   const programs = TOUR_PROGRAM;
   const clock = v => Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart(2, '0');
-  const artists = {'2231':'布勒東', '2225':'米勒', '2224':'馬內', '2227':'雷諾瓦', 'dubourg':'杜布爾', 'degas':'竇加', '2222':'莫莉索'};
+  const artists = {"2227": "雷諾瓦", "dubourg": "杜布爾", "degas": "竇加", "2222": "莫莉索", "2091": "弗斯曼", "2089": "畢沙羅", "2097": "蔡斯", "2099": "蔡斯", "2101": "范．戈爾德", "2105": "華納", "2107": "卡耶博特", "2108": "雷諾瓦", "2110": "希區考克", "2112": "普倫德加斯特", "2128": "梵谷", "2130": "莫內", "2231": "布勒東", "2225": "米勒", "2224": "馬內"};
   // Each label links to its first cue, including stops inside a shared recording.
+  const AUDIO_NO = {"2089": "104", "2091": "105", "2097": "111", "2099": "112", "2101": "113", "2105": "114", "2107": "115", "2108": "116", "2110": "117", "2112": "118", "2115": "123", "2117": "124", "2119": "125", "2124": "129", "2127": "130", "2128": "120", "2130": "121", "2132": "132", "2135": "122", "2138": "131", "2139": "134", "2141": "133", "2144": "135", "2147": "141", "2149": "142", "2151": "143", "2152": "143", "2154": "145", "2156": "146", "2157": "147", "2161": "149", "2162": "148", "2164": "150", "2166": "139", "2168": "140", "2170": "137", "2172": "138", "2174": "151", "2181": "154", "2184": "160", "2191": "155", "2192": "156", "2222": "110", "2224": "107", "2225": "103", "2227": "106", "2231": "102", "dubourg": "108", "degas": "109", "bonnard": "126", "henri": "127", "sheeler": "152", "crawford": "153", "bolotowsky": "157", "mondrian": "158", "greene": "159", "synchromy": "161"};
+  const num = id => AUDIO_NO[id]||by(id).number;
   const stops = programs.flatMap((p,k)=>p.chapters.flatMap((c,j)=>{
     if(j && c.work===p.chapters[j-1].work)return [];
     const work=by(c.work);
-    return [{k,at:c.at,id:c.work,number:work.number,title:work.title}];
+    return [{k,at:c.at,id:c.work,number:num(c.work),title:work.title}];
   }));
   const sources = {
     breton:['托雷多美術館 · 模特兒身分及館方轉引的 1888 年評論',by('2231').url],
@@ -47,7 +49,14 @@ const openTour = (() => {
     morisot:["托雷多美術館 · 莫莉索生平、人物辨識與水彩般的筆觸",by('2222').url],
     agsa:["南澳美術館 · 托雷多館藏巡展語音導覽第 84 站（莫莉索）","https://www.agsa.sa.gov.au/whats-on/exhibitions/monet-to-matisse-defying-tradition/monet-to-matisse-audio-guide/self-guided-audio/stop/84/"],
     ng_morisot:["英國國家美術館 · 莫莉索生平與參展紀錄","https://www.nationalgallery.org.uk/artists/berthe-morisot"],
-    marmottan:["瑪摩丹美術館 · 1868 年方丹－拉圖在羅浮宮介紹馬內與莫莉索","https://www.marmottan.fr/en/notice/6086"]
+    marmottan:["瑪摩丹美術館 · 1868 年方丹－拉圖在羅浮宮介紹馬內與莫莉索","https://www.marmottan.fr/en/notice/6086"],
+    artuk_pissarro:["Art UK · 畢沙羅：八屆聯展、蓬圖瓦茲與埃拉尼","https://artuk.org/discover/artists/pissarro-camille-18301903"],
+    christies_pissarro:["佳士得 · 于斯曼評 1882 年第七屆印象派展","https://www.christies.com.cn/lot/lot-5289385"],
+    fubon104:["富邦美術館數位導覽 · 104《休憩中的農民》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E8JE"],
+    fubon110:["富邦美術館數位導覽 · 110《在莫爾庫爾的花園中》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Y4"],
+    fubon137:["富邦美術館數位導覽 · 137《靜物》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YV"],
+    pissarro:["托雷多美術館 · 《農民休憩》說明與展覽紀錄",by('2089').url],
+    wh_pissarro:["世界歷史百科 · 畢沙羅：求學、普法戰爭損失、高更與點描","https://www.worldhistory.org/Camille_Pissarro/"]
   };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -90,9 +99,9 @@ const openTour = (() => {
     if(chapter === row.chapter) return;
     chapter = row.chapter;
     const c = track.chapters[chapter], work = by(c.work);
-    ui('Subject').innerHTML='<span>'+esc(work.number)+'</span>'+esc(work.title);
+    ui('Subject').innerHTML='<span>'+esc(num(c.work))+'</span>'+esc(work.title);
     ui('Piece').textContent=artists[c.work]+'　·　'+work.year+' 年';
-    panel.querySelectorAll('[data-stop]').forEach(b=>b.setAttribute('aria-current',b.dataset.stop===work.number));
+    panel.querySelectorAll('[data-stop]').forEach(b=>b.setAttribute('aria-current',b.dataset.stop===num(c.work)));
     if(!panel.hidden && /^#audio-\d+$/.test(location.hash))route();
     ui('Cue').textContent = c.title;
     syncArt();
@@ -137,7 +146,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=56';
+    media.src='audio/'+track.id+'.mp3?v=58';
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
@@ -150,18 +159,18 @@ const openTour = (() => {
     ui('Works').innerHTML=works.map(id=>'<button data-jump="'+id+'">《'+esc(by(id).title)+'》詳解 ↗</button>').join('');
     ui('Script').innerHTML=track.lines.map((l,i)=>{
       const h=track.chapters[l.chapter];
-      return ((i===0||l.chapter!==track.lines[i-1].chapter)?'<h4>'+esc(by(h.work).number)+'　'+esc(h.title)+'</h4>':'')+
+      return ((i===0||l.chapter!==track.lines[i-1].chapter)?'<h4>'+esc(num(h.work))+'　'+esc(h.title)+'</h4>':'')+
         '<button data-at="'+l.at+'"><time>'+clock(l.at)+'</time><span><b>'+esc(l.speaker)+' · '+esc(l.kind)+'</b>'+esc(l.text)+'</span></button>';
     }).join('');
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=56" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=58" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
   function route(){
-    const target='#audio-'+by(track.chapters[chapter].work).number;
+    const target='#audio-'+num(track.chapters[chapter].work);
     if(location.hash!==target)history.replaceState(null,'',target);
   }
   ui('Numbers').innerHTML=stops.map(s=>'<button data-stop="'+s.number+'"><strong>'+s.number+'</strong>'+artists[s.id]+'</button>').join('');
