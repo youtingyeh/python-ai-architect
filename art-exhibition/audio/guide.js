@@ -211,7 +211,34 @@ const openTour = (() => {
     site147:["本站作品介紹 · 路易斯《達列特與泰特》",by('2157').url],
     site148:["本站作品介紹 · 勞森伯格《整數》",by('2162').url],
     site149:["本站作品介紹 · 霍夫曼《夜之魔咒》",by('2161').url],
-    site150:["本站作品介紹 · 哈蒂根《收割者》",by('2164').url]
+    site150:["本站作品介紹 · 哈蒂根《收割者》",by('2164').url],
+    courtauld:["Courtauld Gallery · Mondrian || Nicholson: In Parallel","https://courtauld.ac.uk/?p=46236"],
+    fubon151:["富邦美術館數位導覽 · 151《第一號，1951》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Z9"],
+    fubon152:["富邦美術館數位導覽 · 152《紅色變奏》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9ZA"],
+    fubon153:["富邦美術館數位導覽 · 153《山鳥丸》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008EAX0"],
+    fubon154:["富邦美術館數位導覽 · 154《三月十五日》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008EAX1"],
+    fubon155:["富邦美術館數位導覽 · 155《Am2》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008EAX2"],
+    fubon156:["富邦美術館數位導覽 · 156《向方形致敬：白色配置》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008EAX3"],
+    fubon157:["富邦美術館數位導覽 · 157《無題》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008EAX4"],
+    fubon158:["富邦美術館數位導覽 · 158《紅、藍、黃、黑與灰的構圖》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008EAX5"],
+    fubon159:["富邦美術館數位導覽 · 159《構圖》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008EAX6"],
+    fubon160:["富邦美術館數位導覽 · 160《突出的平面》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008EAX7"],
+    fubon161:["富邦美術館數位導覽 · 161《色彩交響：藍綠》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008EAX8"],
+    label156:["展牌 · 亞伯斯《白色配置》",by('2192').url],
+    site151:["本站作品介紹 · 萊因哈特《第一號，1951》",by('2174').url],
+    site152:["本站作品介紹 · 希勒《紅色變奏》",by('sheeler').url],
+    site153:["本站作品介紹 · 克勞福德《山鳥丸》",by('crawford').url],
+    site154:["本站作品介紹 · 尼科爾森《三月十五日》",by('2181').url],
+    site155:["本站作品介紹 · 莫霍利－納吉《Am2》",by('2191').url],
+    site156:["本站作品介紹 · 亞伯斯《白色配置》",by('2192').url],
+    site157:["本站作品介紹 · 博洛托夫斯基《無題》",by('bolotowsky').url],
+    site158:["本站作品介紹 · 蒙德里安《構圖》",by('mondrian').url],
+    site159:["本站作品介紹 · 格林《構圖》",by('greene').url],
+    site160:["本站作品介紹 · 佩雷拉《突出的平面》",by('2184').url],
+    site161:["本站作品介紹 · 麥唐納－萊特《色彩交響：藍綠》",by('synchromy').url],
+    tate_mondrian:["Tate Etc. · Mondrian in London（2010）","https://tate.org.uk/tate-etc/issue-20-autumn-2010/hello-sleepy"],
+    theartsdesk:["The Arts Desk · Mondrian || Nicholson 展評","https://theartsdesk.com/visual-arts/mondrian-nicholson-parallel-courtauld-gallery"],
+    wiki_nicholson:["Wikipedia · Ben Nicholson","https://en.wikipedia.org/wiki/Ben_Nicholson"]
   };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -301,7 +328,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=69';
+    media.src='audio/'+track.id+'.mp3?v=70';
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
@@ -320,7 +347,7 @@ const openTour = (() => {
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=69" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=70" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
