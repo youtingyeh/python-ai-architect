@@ -2554,3 +2554,902 @@ window.STUDY.push(...[
     "quizVersion": "decision-inference-v1"
   }
 ]);
+
+// Decision foundations and cross-disciplinary advanced methods, 2026-12-14.
+window.STUDY.push(...[
+  {
+    "id": "decision-first-principles",
+    "title": "第一性原理：從基本事實重建問題與決策",
+    "stage": "決策基礎",
+    "source": "NASA · System Design Processes",
+    "track": "decision",
+    "refs": [
+      [
+        "NASA · System Design Processes",
+        "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      ]
+    ],
+    "sections": [
+      [
+        "什麼是第一性原理？",
+        "第一性原理（first-principles reasoning）不是一種保證正確的通用演算法，而是從可辯護的基本前提、物理定律、數學定義、資源限制及可驗證事實出發，重新推導候選解法。類比推理問「別人通常怎麼做」，第一性原理問「要達成結果，哪些條件非滿足不可？為什麼？」兩者可互補：類比提供候選方案，基本模型檢查候選方案是否可行。物理學中的 ab initio 計算有更嚴格的領域意義，不應與商業管理的口號混為一談。"
+      ],
+      [
+        "把目標、事實、假設及慣例分離",
+        "先把問題改寫成可測量的目標與硬限制。例如「我要買最大 GPU」是解法，不是目標；「在指定延遲、品質及記憶體上限內完成推論」才接近需求。將已查證數據、由定義推出的關係、需驗證的經驗參數、政策或設計選擇分欄。光速、能量守恆不能靠開會修改；預算和期限可能協商；某供應商規格則要查證。數學公理的正確性是相對於形式系統而言，物理模型即使推導無誤仍可能在現實中不適用。"
+      ],
+      [
+        "操作流程：拆解、下界、重組、反證",
+        "第一步定義成功與失敗；第二步找守恆律、量綱、資訊與資源約束；第三步寫最小模型及適用條件；第四步算理論上下界與數量級；第五步提出至少兩種不同架構，逐項檢查限制；第六步找能推翻結論的觀測或最便宜的實驗；第七步依新證據更新模型。不要把分解到更小單元等同於完整理解：網路效應、交互作用、熱傳、排隊及相依性可能只在系統層級出現。"
+      ],
+      [
+        "算例一：推論不是只看 GPU 算力",
+        "假設 7B 參數、每參數 4 bit，理想權重大小為 7×10^9×4/8=3.5 GB（十進位），未計量化比例因子、KV cache、活化及執行期記憶體。若一次解碼一個 token 至少需從外部記憶體讀取全部權重，頻寬 350 GB/s，理想權重讀取下界為 0.01 秒/token，相應上界約 100 tokens/s。這不是實測：批次、快取、稀疏性、運算限制、通訊及記憶體效率會改變模型。若真正需求只有 20 tokens/s，不能僅由理想上界斷定方案通過；應固定模型、上下文與品質標準做端到端基準。"
+      ],
+      [
+        "算例二：科研量測與設計替代方案",
+        "假設目標是將三個獨立標準不確定度 0.1、0.3、0.2 降至 0.25 以下。合成值為 √0.14≈0.374。即使重複量測使第一項趨近零，仍有 √0.13≈0.361 的下界，故只增加樣本數不能達標。若校正與溫漂各減半，合成 √(0.01+0.0225+0.01)≈0.206，才可能達標。若存在相關性，須加入共變異項；若校正改善成本過高，還需比較替代量測架構。這個例子展示基本約束如何排除看似合理但無效的方案。"
+      ],
+      [
+        "反例與驗證：不是拒絕專業經驗",
+        "從第一性原理出發不表示從零重做所有知識。工程標準、經驗模型與已驗證的元件是節省研究成本的證據，但須理解適用範圍。當關鍵參數未知、模型誤差大或系統難以辨識時，實驗或統計推論可能比純推導有效。若結論取決於未知的材料性質，不應以自信的算式取代量測。把模型預測、容許偏差、反例及停止規則事先寫下。"
+      ],
+      [
+        "20 分鐘引導實作",
+        "選一個軟體架構或實驗室設備需求，花 4 分鐘重寫目的與硬限制，4 分鐘建立事實／假設／慣例表，4 分鐘推導一個量綱一致的性能上界或成本下界，4 分鐘提出兩種不依賴同一慣例的解法，4 分鐘設計最小驗證實驗。自我核對：是否明示模型的適用條件？有沒有用經驗規格偽裝成自然定律？是否存在推翻方案的結果？可接著讀資訊價值、可識別性、Sobol 敏感度及 Pareto 最佳化。"
+      ]
+    ],
+    "example": "from math import sqrt\nweights_gb = 7e9*4/8/1e9\nprint(weights_gb, 350/weights_gb)\nprint(sqrt(.3**2+.2**2),sqrt(.1**2+.15**2+.1**2))",
+    "walkthrough": [
+      "預期 3.5、100；以及約 0.361、0.206。",
+      "兩個下界都依賴明示的簡化假設。",
+      "練習：改變位元數和頻寬，再估計有額外 30% 時間開銷時的速度。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-first-principles-q1",
+        "prompt": "哪項最符合第一性原理？",
+        "options": [
+          "直接複製業界配置",
+          "分離目標、基本約束與待驗證假設",
+          "拒絕一切經驗",
+          "只追求最便宜"
+        ],
+        "answer": 1,
+        "explanation": "先由可辯護前提重建，而非把慣例當限制。"
+      },
+      {
+        "id": "decision-first-principles-q2",
+        "prompt": "理想頻寬上界 100 tokens/s 表示？",
+        "options": [
+          "實際一定達標",
+          "可以不用測試",
+          "在明示假設下的理想界限",
+          "所有模型都相同"
+        ],
+        "answer": 2,
+        "explanation": "上界不能取代實測。"
+      },
+      {
+        "id": "decision-first-principles-q3",
+        "prompt": "重複量測無法消除獨立校正與溫漂下界時，應？",
+        "options": [
+          "無限增加樣本",
+          "忽略兩者",
+          "重新設計或改善主導誤差並驗證",
+          "把標準降低"
+        ],
+        "answer": 2,
+        "explanation": "主導限制需以新證據及替代架構處理。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  },
+  {
+    "id": "decision-information-theory",
+    "title": "資訊理論：熵、互資訊與量測的資訊上限",
+    "stage": "資訊與控制",
+    "source": "MIT OCW · Information Theory",
+    "track": "decision",
+    "refs": [
+      [
+        "MIT OCW · Information Theory",
+        "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/"
+      ]
+    ],
+    "sections": [
+      [
+        "熵是分布的不確定度",
+        "離散隨機變數的 Shannon 熵 H(X)=-Σp(x)log₂p(x)，以 bit 為單位，0 log 0 定義為 0。公平二元事件為 1 bit，已確定事件為 0。熵不是訊息的真實性、語意價值或科學重要性；一份亂碼也可能高熵。連續變數的微分熵另有尺度問題，不宜直接套用離散直覺。"
+      ],
+      [
+        "互資訊量化觀測帶來的平均不確定度下降",
+        "I(X;Y)=H(X)-H(X|Y)，亦可表示聯合分布對邊際乘積的 KL divergence，因此非負，且獨立時為零。若狀態 X 是公平位元，感測器以 10% 機率翻轉，觀測 Y 仍均勻，條件熵為 h₂(0.1)≈0.469，互資訊約 0.531 bit。錯誤率若降為 1%，互資訊約 0.919 bit。這衡量平均資訊，不等於任何單次觀測的確定性。"
+      ],
+      [
+        "資料處理不等式與 AI 接收鏈",
+        "若 X→Y→Z 為 Markov chain，I(X;Z)≤I(X;Y)。對原始感測資料做不可逆壓縮，無法在不增加額外資訊的前提下憑空創造關於 X 的資訊；但去噪可改善有限模型的任務表現，兩者不矛盾。若另有獨立感測、校正資料或先驗知識，需重新定義隨機變數與資訊流。"
+      ],
+      [
+        "案例：資訊量與決策價值不同",
+        "設兩個量測方案，一個精確讀出與行動無關的狀態細節，另一個只提供是否超過危險閾值的有噪訊號。前者可能互資訊更高，但後者能避免錯誤行動，決策價值反而較高。資訊理論不能替代效用模型；可與 EVSI 連結，分別計算資訊量及行動效益。"
+      ],
+      [
+        "20 分鐘自我推演",
+        "計算翻轉率 0、0.01、0.1、0.25、0.5 的互資訊，畫出關係並解釋 0.5 為何等於獨立。再假設兩次讀值來自同一共通錯誤源，思考為什麼不能直接將兩次互資訊相加。最後為某 AI 分類任務寫出狀態、觀測、決策三個變數；區別互資訊、準確率和錯誤成本。"
+      ]
+    ],
+    "example": "from math import log2\ndef h(p):\n    return -sum(x*log2(x) for x in (p,1-p) if x)\nfor p in (0,.01,.1,.25,.5):\n    print(p,round(1-h(p),3))",
+    "walkthrough": [
+      "結果依序為 1、0.919、0.531、0.189、0。",
+      "假設輸入公平且通道為二元對稱通道。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-information-theory-q1",
+        "prompt": "公平位元的熵？",
+        "options": [
+          "0",
+          "1 bit",
+          "2 bit",
+          "必須知道語意"
+        ],
+        "answer": 1,
+        "explanation": "兩狀態等機率。"
+      },
+      {
+        "id": "decision-information-theory-q2",
+        "prompt": "確定性的後處理能無條件增加對來源的互資訊嗎？",
+        "options": [
+          "可以",
+          "不可以",
+          "必然翻倍",
+          "視字數"
+        ],
+        "answer": 1,
+        "explanation": "在 Markov 條件下受資料處理不等式限制。"
+      },
+      {
+        "id": "decision-information-theory-q3",
+        "prompt": "互資訊最大必然是最佳決策？",
+        "options": [
+          "是",
+          "否，需考量效用及成本",
+          "只在 AI 是",
+          "只在物理是"
+        ],
+        "answer": 1,
+        "explanation": "資訊量與資訊價值不同。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  },
+  {
+    "id": "decision-system-id",
+    "title": "系統辨識：從輸入輸出估計動態模型",
+    "stage": "資訊與控制",
+    "source": "MIT OCW · Identification, Estimation, and Learning",
+    "track": "decision",
+    "refs": [
+      [
+        "MIT OCW · Identification, Estimation, and Learning",
+        "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/"
+      ]
+    ],
+    "sections": [
+      [
+        "辨識的目的",
+        "系統辨識從已知輸入 u、量測輸出 y 與模型類別估計參數，例如離散一階模型 yₖ₊₁=a yₖ+b uₖ+eₖ。參數代表的物理機制須另外驗證；預測準確不必然證明內部機制正確。選擇模型階數、取樣率、量測位置與誤差模型都影響推論。"
+      ],
+      [
+        "最小平方與激發條件",
+        "將所有樣本堆成 Y=Φθ+e，θ=(a,b)，Φ 每列為 (yₖ,uₖ)。滿列秩才能在無噪聲線性模型中唯一辨識；若兩欄近共線，參數雖可能有唯一估計，卻對噪聲很敏感。持續激發描述輸入在時間上提供足夠獨立資訊，不能只增加重複的固定輸入。閉迴路下輸入與噪聲可能相關，簡單最小平方會有偏差。"
+      ],
+      [
+        "算例：兩個實驗提供不同資訊",
+        "假想重置實驗：(y,u)=(2,0) 時下一刻 y=1.6，故 a=0.8；(0,3) 時下一刻 y=1.5，故 b=0.5。若只觀察 (2,2)→2.6，僅得到 a+b=1.3，存在無限組參數。再多量測相同條件也無法解除結構性混淆。"
+      ],
+      [
+        "模型驗證與殘差",
+        "用未參與擬合的獨立激發序列比較一步預測及自由運行的多步預測；殘差若有自相關或與輸入相關，可能代表模型遺漏動態、噪聲假設錯誤或外部擾動。應比較簡單模型和較複雜模型，避免只因訓練殘差下降就採納高階模型。"
+      ],
+      [
+        "20 分鐘引導案例",
+        "設計一個溫控或頻率漂移的小訊號辨識實驗：先定義輸入限制、安全範圍、採樣周期及輸出；比較階躍和多頻激發能否區分時間常數；分離辨識與驗證資料。改變模型參數，預測三步反應，再用假量測核對。列出至少兩個替代機制和可分辨它們的實驗。實際設備操作須遵守既有安全限制。"
+      ]
+    ],
+    "example": "a=1.6/2\nb=1.5/3\ny=0\nfor u in (2,2,0):\n    y=a*y+b*u\n    print(round(y,3))",
+    "walkthrough": [
+      "a=0.8、b=0.5；輸出 1、1.8、1.44。",
+      "重置資料是合成示例；實際需處理量測噪聲與動態耦合。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-system-id-q1",
+        "prompt": "只知道 a+b=1.3 能辨識 a 和 b 嗎？",
+        "options": [
+          "能",
+          "不能",
+          "樣本多就一定能",
+          "增加小數位即可"
+        ],
+        "answer": 1,
+        "explanation": "一條獨立方程不足以求兩參數。"
+      },
+      {
+        "id": "decision-system-id-q2",
+        "prompt": "最小平方擬合好表示？",
+        "options": [
+          "物理機制已證明",
+          "應進行獨立驗證",
+          "無需測殘差",
+          "參數一定無偏"
+        ],
+        "answer": 1,
+        "explanation": "模型需經獨立驗證。"
+      },
+      {
+        "id": "decision-system-id-q3",
+        "prompt": "持續激發的目的？",
+        "options": [
+          "無限制提高功率",
+          "提供可分辨動態的資訊",
+          "只增加檔案大小",
+          "取代安全限制"
+        ],
+        "answer": 1,
+        "explanation": "輸入需在安全範圍內有足夠資訊。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  },
+  {
+    "id": "decision-observability",
+    "title": "可觀測性與可控制性：能看到的狀態與能改變的狀態",
+    "stage": "資訊與控制",
+    "source": "MIT OCW · Identification, Estimation, and Learning",
+    "track": "decision",
+    "refs": [
+      [
+        "MIT OCW · Identification, Estimation, and Learning",
+        "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/"
+      ]
+    ],
+    "sections": [
+      [
+        "狀態空間表達",
+        "對有限維線性時不變系統，xₖ₊₁=A xₖ+B uₖ，yₖ=C xₖ+D uₖ。狀態是足以描述模型後續演化的變數；輸出不必包含全部狀態。可觀測性關注能否由已知輸入及有限輸出序列重建初始狀態；可控制性關注能否用允許的數學輸入將狀態移至目標。"
+      ],
+      [
+        "矩陣秩判準",
+        "n 維線性模型的可觀測矩陣 O=[C;CA;…;CAⁿ⁻¹]，秩 n 則可觀測。可控制矩陣 W=[B,AB,…,Aⁿ⁻¹B]，秩 n 則可控制（此為標準無額外輸入約束的有限維線性模型判準）。秩足夠不保證有噪聲時容易估計，也不保證現實設備能承受所需輸入幅度。"
+      ],
+      [
+        "二維例子：只有位置感測器",
+        "令 x=(位置,速度)，A=[[1,1],[0,1]]，C=[1,0]。兩次位置讀值形成 O=[[1,0],[1,1]]，行列式 1，無輸入時初速可由位置差求出。若 A 是單位矩陣，O 的兩列相同，第二狀態不可觀測。若 B=[0,1]，W=[[0,1],[1,1]] 滿秩；若 B=[1,0]，W 的第二列為零，速度不能被此輸入改變。"
+      ],
+      [
+        "科研映射與限制",
+        "單一共振峰量測可能無法分辨所有漂移來源。可以重新設計感測位置、量測頻率或可控激發，而非盲目加大模型。非線性系統需要不同的局部或全域條件；不應將線性秩判準直接套在所有量子與非線性系統。"
+      ],
+      [
+        "20 分鐘推演",
+        "將 A 的非對角係數設為 0、0.001、1，觀察 O 行列式變化，討論滿秩但接近奇異時的估計誤差。對兩個感測配置及兩個致動配置畫出狀態依賴圖，列出能重建的量與不能直接控制的量。最後將模型秩條件與設備振幅、噪聲及取樣約束分別驗收。"
+      ]
+    ],
+    "example": "def det(M):\n    return M[0][0]*M[1][1]-M[0][1]*M[1][0]\nfor coupling in (0,.001,1):\n    print(det([[1,0],[1,coupling]]))\nprint(det([[0,1],[1,1]]))",
+    "walkthrough": [
+      "輸出 0、0.001、1、-1。",
+      "非零行列式只表示此二維矩陣滿秩，不是噪聲下的精度保證。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-observability-q1",
+        "prompt": "可觀測性主要關心？",
+        "options": [
+          "能否由輸出重建狀態",
+          "是否可任意施加功率",
+          "測量資料大小",
+          "程式語法"
+        ],
+        "answer": 0,
+        "explanation": "區分狀態與輸出。"
+      },
+      {
+        "id": "decision-observability-q2",
+        "prompt": "滿秩是否保證實際可高精度重建？",
+        "options": [
+          "是",
+          "否",
+          "只要兩個狀態就必然",
+          "只要多取樣"
+        ],
+        "answer": 1,
+        "explanation": "條件數、噪聲與模型誤差仍重要。"
+      },
+      {
+        "id": "decision-observability-q3",
+        "prompt": "改變感測器與致動器可能改善？",
+        "options": [
+          "分別改善可觀測與可控制性",
+          "只改檔名",
+          "永遠無效",
+          "只改善 CPU"
+        ],
+        "answer": 0,
+        "explanation": "C 與 B 分別影響相關矩陣。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  },
+  {
+    "id": "decision-kalman",
+    "title": "Kalman 濾波：結合動態模型與有噪量測",
+    "stage": "資訊與控制",
+    "source": "MIT OCW · Identification, Estimation, and Learning",
+    "track": "decision",
+    "refs": [
+      [
+        "MIT OCW · Identification, Estimation, and Learning",
+        "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/"
+      ]
+    ],
+    "sections": [
+      [
+        "狀態估計不是滑動平均",
+        "Kalman filter 在標準線性、Gaussian、已知噪聲統計且噪聲條件符合模型時，遞迴計算條件平均與共變異；非 Gaussian 時仍可在適當二階條件下有線性最小均方誤差意義。預測依靠狀態模型，更新依靠量測。"
+      ],
+      [
+        "純量 random walk 推導",
+        "xₖ=xₖ₋₁+w，zₖ=xₖ+v；過程噪聲變異 Q、量測噪聲變異 R。預測 m⁻=m、P⁻=P+Q；增益 K=P⁻/(P⁻+R)；更新 m=m⁻+K(z−m⁻)，P=(1−K)P⁻。Q 大代表預測較不可信，R 大代表量測較不可信。P 是模型下的估計誤差變異，不等於儀器規格。"
+      ],
+      [
+        "算例：慢漂移追蹤",
+        "起始 m=0、P=1、Q=0.2、R=0.8，量測 z=2。P⁻=1.2、K=0.6，m=1.2、P=0.48。下一個 z=1 時，P⁻=0.68、K≈0.4595，m≈1.1081、P≈0.3676。若直接把 z 當狀態，忽略模型資訊；若只相信模型，則無法追蹤漂移。"
+      ],
+      [
+        "如何發現濾波器不可信",
+        "innovation=z−預測量測，其變異理論為 S=P⁻+R。檢查標準化 innovation 是否近似模型預期、是否有連續偏差或自相關。若存在突變、非白噪聲、離群或模型失配，可比較 robust filtering、變點偵測與重新校正。EKF 線性化不保證收斂；不可把小 P 當真實誤差很小的證明。"
+      ],
+      [
+        "20 分鐘推演",
+        "固定讀值 2、1、1.5、5、1.3，分別比較 Q=0.02 和 Q=2 對突變反應。再提高 R，記錄 K、估計值、P 及 innovation。區分突變是真實狀態改變或感測器異常：僅由單一讀值不一定可判定。提出獨立感測或校正策略及驗收準則。"
+      ]
+    ],
+    "example": "m,P,Q,R=0,1,.2,.8\nfor z in (2,1,1.5,5,1.3):\n    P+=Q\n    K=P/(P+R)\n    m+=K*(z-m)\n    P*=1-K\n    print(round(m,4),round(P,4),round(K,4))",
+    "walkthrough": [
+      "前兩組約 (1.2,0.48,0.6)、(1.1081,0.3676,0.4595)。",
+      "改變 Q、R 並比較追蹤與平滑取捨。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-kalman-q1",
+        "prompt": "R 增大且 P⁻ 固定時 K 如何變？",
+        "options": [
+          "增大",
+          "減小",
+          "不變",
+          "必為一"
+        ],
+        "answer": 1,
+        "explanation": "量測較不可信，權重下降。"
+      },
+      {
+        "id": "decision-kalman-q2",
+        "prompt": "P 很小一定表示真實誤差小嗎？",
+        "options": [
+          "是",
+          "否，取決於模型正確性",
+          "只要用 Python 就是",
+          "只要量測多就是"
+        ],
+        "answer": 1,
+        "explanation": "模型失配可使不確定度過度樂觀。"
+      },
+      {
+        "id": "decision-kalman-q3",
+        "prompt": "innovation 長期偏移時？",
+        "options": [
+          "無視",
+          "檢查模型與校正",
+          "直接宣稱濾波成功",
+          "固定所有狀態"
+        ],
+        "answer": 1,
+        "explanation": "殘差診斷可提示模型失配。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  },
+  {
+    "id": "decision-optimal-control",
+    "title": "最佳控制：在時間、能耗與誤差間求最佳策略",
+    "stage": "資訊與控制",
+    "source": "MIT · Underactuated Robotics: LQR",
+    "track": "decision",
+    "refs": [
+      [
+        "MIT · Underactuated Robotics: LQR",
+        "https://underactuated.mit.edu/lqr.html"
+      ]
+    ],
+    "sections": [
+      [
+        "控制與最佳化的差異",
+        "控制選擇隨時間作用的輸入序列或回饋策略；最佳控制在動態方程、初始狀態與約束下最小化代價。LQR 使用線性動態及二次代價；有限時域動態規劃由終點往前推，無限時域解需滿足可穩定性等條件。實務還有輸入飽和、延遲、安全限制與模型誤差。"
+      ],
+      [
+        "一階有限時域算例",
+        "假設 x₁=x₀+u，代價 J=x₁²+λu²，λ>0。令導數為零：2(x₀+u)+2λu=0，得 u*=−x₀/(1+λ)。x₀=4、λ=1 時 u*=−2，x₁=2，J=8；直接消除誤差 u=−4 時 J=16；不控制時 J=16。最佳不是每一步都把誤差歸零，而是考量整體代價。"
+      ],
+      [
+        "輸入限制與 MPC",
+        "若同一題要求 |u|≤1，無約束最佳解不可行；此凸單步例的最佳可行解為 u=−1，J=10。多步有約束問題可使用 model predictive control：每次求有限視窗的控制序列，實施第一步，再用新量測更新。MPC 的可行性、穩定性與運算時間需要獨立檢查。"
+      ],
+      [
+        "案例：校正不是越頻繁越好",
+        "假想設備漂移會增加量測誤差，但每次校正需中斷服務。控制策略可將預估漂移、重校成本、風險與排程納入；先估計狀態，再比較固定排程與依狀態觸發。若失敗成本不對稱，平方誤差未必是適合的代價。若安全是硬限制，不能僅靠低權重懲罰。"
+      ],
+      [
+        "20 分鐘推演",
+        "令 x₀=4，掃描 λ=0.1、1、10，計算 u、終態及代價；加入 ±1 限制後重新比較。再畫出兩步控制的狀態樹，思考今日控制會如何影響明日的可行選擇。最後為一項校正問題定義狀態、控制、觀測、代價、硬限制及部署失敗判據。"
+      ]
+    ],
+    "example": "x=4\nfor lam in (.1,1,10):\n    u=-x/(1+lam)\n    v=max(-1,min(1,u))\n    print(lam,round(u,3),round(v,3),round((x+v)**2+lam*v*v,3))",
+    "walkthrough": [
+      "λ=1 時無約束 u=-2，有約束 u=-1、J=10。",
+      "截斷只適用此純量凸單步例，不是一般 MPC 解法。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-optimal-control-q1",
+        "prompt": "LQR 的代價通常是？",
+        "options": [
+          "線性動態與二次代價",
+          "任意口號",
+          "只有終點時間",
+          "只有 CPU 價格"
+        ],
+        "answer": 0,
+        "explanation": "線性二次調節器有明確數學假設。"
+      },
+      {
+        "id": "decision-optimal-control-q2",
+        "prompt": "無約束最佳解超過輸入上限？",
+        "options": [
+          "仍執行",
+          "重新求可行最佳解",
+          "取消安全限制",
+          "忽略模型"
+        ],
+        "answer": 1,
+        "explanation": "硬限制不可任意放棄。"
+      },
+      {
+        "id": "decision-optimal-control-q3",
+        "prompt": "MPC 每次通常執行？",
+        "options": [
+          "整條計畫不再修正",
+          "第一步再重算",
+          "永不更新",
+          "隨機輸入"
+        ],
+        "answer": 1,
+        "explanation": "滾動時域利用新觀測。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  },
+  {
+    "id": "decision-sobol",
+    "title": "Sobol 全域敏感度：找出真正主導不確定度的參數",
+    "stage": "模型與最佳化",
+    "source": "SALib · Sobol Sensitivity Analysis",
+    "track": "decision",
+    "refs": [
+      [
+        "SALib · Sobol Sensitivity Analysis",
+        "https://salib.readthedocs.io/en/latest/user_guide/basics.html"
+      ]
+    ],
+    "sections": [
+      [
+        "局部與全域不同",
+        "局部導數在一個點評估小變動影響；全域敏感度在指定輸入分布的範圍內，分配輸出變異給輸入及交互作用。Sobol 指標不是因果效應，也不具備與輸入範圍無關的普遍排名。標準變異分解通常假設輸入獨立且輸出平方可積。"
+      ],
+      [
+        "一階與總效應",
+        "Sᵢ=Var(E[Y|Xᵢ])/Var(Y)，描述單一輸入的主效應；STᵢ=1−Var(E[Y|X₋ᵢ])/Var(Y)，包含該輸入所有交互作用。若 STᵢ 遠大於 Sᵢ，應檢查交互作用，而非只看一因子掃描。若輸出變異為零，比例未定義。"
+      ],
+      [
+        "精確離散算例",
+        "令 X、Z 獨立均勻取 ±1，Y=2X+Z+3XZ。三項均值零且兩兩正交，變異分別 4、1、9，總變異 14。一階 Sx=4/14、Sz=1/14；交互作用 9/14；總效應 STx=13/14、STz=10/14。即使 Z 的主效應小，仍不能固定它，因為它與 X 的交互作用很強。"
+      ],
+      [
+        "估計與工程決策",
+        "對昂貴模型，使用設計好的 Sobol/Saltelli 抽樣與 bootstrap 或其他適當方法報告估計誤差；有限樣本可能出現負估計值。不能把 Monte Carlo 數值誤差當負敏感度。若輸入相關，考慮條件模型或 Shapley effects 等適合相依分布的方法。改善大變異來源是否值得，仍需比較控制成本、風險及決策目標。"
+      ],
+      [
+        "20 分鐘推演",
+        "把交互係數 3 改為 0、1、5，推導各指標並比較主效應和總效應排序。再把 X 的可能範圍縮為 ±0.1，重新算變異分配。為一個製程模擬列出至少三個輸入的分布及依據，明確說明相關性、輸出指標及收斂檢查。"
+      ]
+    ],
+    "example": "for c in (0,1,3,5):\n    V=4+1+c*c\n    print(c,[round(v/V,3) for v in (4,1,c*c,4+c*c,1+c*c)])",
+    "walkthrough": [
+      "c=3 時約 0.286、0.071、0.643、0.929、0.714。",
+      "總效應可加總超過 1，因交互作用被多次計入。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-sobol-q1",
+        "prompt": "ST 遠大於 S 表示？",
+        "options": [
+          "可能有重要交互作用",
+          "模型必定錯",
+          "輸入不重要",
+          "可忽略該參數"
+        ],
+        "answer": 0,
+        "explanation": "總效應包含交互作用。"
+      },
+      {
+        "id": "decision-sobol-q2",
+        "prompt": "標準 Sobol 分解的常見前提？",
+        "options": [
+          "所有輸入獨立",
+          "所有輸出為常數",
+          "不用分布",
+          "輸入一定高斯"
+        ],
+        "answer": 0,
+        "explanation": "獨立性使經典正交變異分解成立。"
+      },
+      {
+        "id": "decision-sobol-q3",
+        "prompt": "改變輸入範圍可能改變排序嗎？",
+        "options": [
+          "否",
+          "是",
+          "只改單位必然",
+          "永遠維持"
+        ],
+        "answer": 1,
+        "explanation": "指標依賴輸入分布。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  },
+  {
+    "id": "decision-surrogate",
+    "title": "代理模型：用便宜模型近似昂貴模擬與實驗",
+    "stage": "模型與最佳化",
+    "source": "Peherstorfer et al. (2018) · Multifidelity Methods",
+    "track": "decision",
+    "refs": [
+      [
+        "Peherstorfer et al. (2018) · Multifidelity Methods",
+        "https://doi.org/10.1137/16M1082469"
+      ]
+    ],
+    "sections": [
+      [
+        "何時需要 surrogate",
+        "若單次高保真 FEM、量子電磁模擬或實驗需數小時，可用較便宜的近似模型探索參數空間。代理模型可以是多項式、Gaussian process、神經網路、降階模型或簡化物理模型；其目的通常是加速特定輸出預測或搜尋，不能自動取代高保真模型。"
+      ],
+      [
+        "訓練、驗證、使用範圍",
+        "先定義輸入域、輸出、容許誤差與最佳化用途；用 space-filling design 或物理知識選訓練點。保留獨立驗證點，特別是邊界、約束附近及候選最佳區。GP 預測變異取決於核函數及模型假設，不是外插正確性的保證。若多輸出具有守恆或幾何約束，需另外測試是否被破壞。"
+      ],
+      [
+        "算例：線性插值的陷阱",
+        "真實合成函數 f(x)=x²，在 x=0、2 訓練的線性插值 g(x)=2x。x=1 時 g=2、f=1，誤差 1；x=3 時 g=6、f=9，誤差 −3。訓練點完全吻合不代表中間或外部可信。新增 x=1 的高保真點可揭露曲率，但是否足夠仍取決於函數類別。"
+      ],
+      [
+        "與決策連結",
+        "若設計限制 f(x)≤1.5，代理誤差可能使候選方案被錯誤排除或接受。可保守使用誤差區間、局部 trust region 與候選確認。平均 RMSE 小不代表關鍵閾值附近正確；還應報告最大誤差、排序錯誤及最終候選實測。"
+      ],
+      [
+        "20 分鐘推演",
+        "在 0、1、2 取樣，分別比較線性與二次代理；用 0.5、1.5 及 3 做獨立檢查。再改真實函數為 x²+0.2 sin(10x)，觀察原先二次模型何時失效。為一個昂貴模擬制定訓練點、驗證點、外插禁區、重新取樣條件及最後確認步驟。"
+      ]
+    ],
+    "example": "for x in (0,.5,1,1.5,2,3):\n    f=x*x\n    g=2*x\n    print(x,round(g-f,3))",
+    "walkthrough": [
+      "x=1 誤差 1，x=3 誤差 -3。",
+      "代理模型的外插誤差應獨立檢查。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-surrogate-q1",
+        "prompt": "訓練點零誤差代表？",
+        "options": [
+          "全域正確",
+          "只證明這些點吻合",
+          "不必驗證",
+          "可任意外插"
+        ],
+        "answer": 1,
+        "explanation": "獨立驗證仍是必要的。"
+      },
+      {
+        "id": "decision-surrogate-q2",
+        "prompt": "最佳化候選來自代理模型，下一步？",
+        "options": [
+          "無條件採用",
+          "高保真確認與約束驗收",
+          "刪除資料",
+          "只報訓練 RMSE"
+        ],
+        "answer": 1,
+        "explanation": "確認決策關鍵區域。"
+      },
+      {
+        "id": "decision-surrogate-q3",
+        "prompt": "GP 不確定度是否絕對可信？",
+        "options": [
+          "是",
+          "否，依模型假設及校準",
+          "只看小數點",
+          "外插必然正確"
+        ],
+        "answer": 1,
+        "explanation": "模型失配可能導致過度自信。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  },
+  {
+    "id": "decision-pareto",
+    "title": "多目標最佳化：Pareto 前緣與真正的取捨",
+    "stage": "模型與最佳化",
+    "source": "pymoo · Constrained Bi-objective Optimization",
+    "track": "decision",
+    "refs": [
+      [
+        "pymoo · Constrained Bi-objective Optimization",
+        "https://pymoo.org/getting_started/part_1.html"
+      ]
+    ],
+    "sections": [
+      [
+        "沒有單一自然最優解",
+        "若同時要最小化成本、延遲、誤差，一個候選可能改善一項卻惡化另一項。若 A 在所有目標不劣於 B 且至少一項更好，A 支配 B。Pareto 最優解不受其他可行解支配；其目標向量構成 Pareto 前緣。前緣不代表每個方案都符合未納入的真實需求。"
+      ],
+      [
+        "例子：成本與延遲都最小化",
+        "A=(2,9)、B=(4,5)、C=(6,4)、D=(5,7)、E=(8,3)。B 支配 D；其餘 A、B、C、E 均不互相支配。若延遲硬限制 ≤5，A 不可行；若成本硬限制 ≤6，E 不可行。留下 B、C，再依效用或風險選擇。"
+      ],
+      [
+        "權重、ε-constraint 與量綱",
+        "加權和需要同尺度或有意義的效用權重，否則改變貨幣單位即可改變排名。非凸前緣的某些解可能無法由任何正權重線性和找到。ε-constraint 將某些目標變為限制、掃描閾值並最小化另一目標。多目標演算法提供候選集合，不替使用者決定偏好。"
+      ],
+      [
+        "案例：科學平台的設計",
+        "比較量測頻寬、噪音、成本、可維修性及使用者等待時間時，先排除不符合硬規格與安全的設計，再檢查支配關係。每個候選的性能是估計值時，需要檢查不確定度是否改變支配；不確定成本與效用不能任意相加。若某設計在不同負載下互有優劣，可明示場景，而不是用單一平均隱藏取捨。"
+      ],
+      [
+        "20 分鐘推演",
+        "畫五個方案的成本—延遲散點圖，手算前緣。先施加成本 ≤6、延遲 ≤5，再加入第三目標錯誤率，觀察原本支配關係是否改變。試兩種正常化與權重，寫出決策翻轉的原因；最後預先指定真正的使用者驗收與不可犧牲的硬限制。"
+      ]
+    ],
+    "example": "pts={'A':(2,9),'B':(4,5),'C':(6,4),'D':(5,7),'E':(8,3)}\ndef dominates(a,b):\n    return all(x<=y for x,y in zip(a,b)) and any(x<y for x,y in zip(a,b))\nprint([k for k,v in pts.items() if not any(dominates(w,v) for w in pts.values())])",
+    "walkthrough": [
+      "前緣為 A、B、C、E。",
+      "加上兩個硬限制後可行的前緣為 B、C。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-pareto-q1",
+        "prompt": "B=(4,5) 和 D=(5,7) 皆最小化，誰支配誰？",
+        "options": [
+          "D 支配 B",
+          "B 支配 D",
+          "兩者互支配",
+          "不可比較"
+        ],
+        "answer": 1,
+        "explanation": "B 兩項都較小。"
+      },
+      {
+        "id": "decision-pareto-q2",
+        "prompt": "Pareto 前緣代表唯一推薦？",
+        "options": [
+          "是",
+          "否，仍須偏好及約束",
+          "只有成本",
+          "只要排序"
+        ],
+        "answer": 1,
+        "explanation": "前緣是一組候選。"
+      },
+      {
+        "id": "decision-pareto-q3",
+        "prompt": "加權和能找到所有非凸前緣解嗎？",
+        "options": [
+          "一定",
+          "不一定",
+          "只要單位相同一定",
+          "不需要模型"
+        ],
+        "answer": 1,
+        "explanation": "線性加權法存在非凸前緣限制。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  },
+  {
+    "id": "decision-multifidelity",
+    "title": "多保真度：如何分配便宜與昂貴的實驗",
+    "stage": "模型與最佳化",
+    "source": "Peherstorfer et al. (2018) · Multifidelity Methods",
+    "track": "decision",
+    "refs": [
+      [
+        "Peherstorfer et al. (2018) · Multifidelity Methods",
+        "https://doi.org/10.1137/16M1082469"
+      ]
+    ],
+    "sections": [
+      [
+        "不只是把模擬和實驗混在一起",
+        "多保真度方法使用描述相同目標量但成本、誤差與精度不同的模型，安排低成本探索與昂貴確認。高保真並不等於真實：它也有網格、邊界、校正及模型誤差；比較時需明示輸出定義、同一輸入點及適用區。"
+      ],
+      [
+        "簡單差值校正",
+        "令低保真 L(x)、高保真 H(x)，以配對樣本估計差值 δ(x)=H(x)−L(x)，預測 H≈L+δ。若差值為常數，可用少量配對修正；若差值隨幾何、頻率或溫度變化，常數修正將失效。更複雜模型可使用共克利金、降階或控制變量等，但其假設與驗證不同。"
+      ],
+      [
+        "算例：成本與偏差",
+        "假想 L(x)=x²，H(x)=x²+0.2x+1；x=0、2 的差值分別 1、1.4。用常數 1.2 修正，在 x=1 恰好準確，在 x=3 則低估 0.4。若 100 次 L 各 1 元、10 次 H 各 20 元，總成本 300 元；100 次 H 則 2000 元。但成本下降不等於精度相同，需要比較獨立高保真誤差及實際決策損失。"
+      ],
+      [
+        "自適應模型管理",
+        "可先用 L 篩選，再在候選邊界與低保真信心不足處分配 H。若低保真和高保真排序不一致，單純篩選可能錯過全域最優；須保留探索點與驗證保證。對統計估計，合適的 control variate 可降低變異，但若低保真均值估計或配對假設不成立，不能宣稱無偏。"
+      ],
+      [
+        "20 分鐘推演",
+        "把差值改成 0.2x²+1，使用兩個配對點比較常數與線性校正，保留 x=1、3 做驗證。用固定 300 元預算分別安排低、高保真樣本，定義哪個決策錯誤比平均誤差更重要。列出高保真失配時停用低保真模型的規則。"
+      ]
+    ],
+    "example": "def L(x): return x*x\ndef H(x): return x*x+.2*x+1\nbias=sum(H(x)-L(x) for x in (0,2))/2\nfor x in (0,1,2,3):\n    print(x,round(L(x)+bias-H(x),3))\nprint(100+10*20,100*20)",
+    "walkthrough": [
+      "偏差 1.2；誤差依序 0.2、0、-0.2、-0.4；成本 300、2000。",
+      "相同成本不代表相同精度。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-multifidelity-q1",
+        "prompt": "多保真度的關鍵？",
+        "options": [
+          "同一目標量的不同成本與誤差模型",
+          "任意拼接不同資料",
+          "只使用最低成本",
+          "高保真等同真理"
+        ],
+        "answer": 0,
+        "explanation": "需對齊模型與輸出定義。"
+      },
+      {
+        "id": "decision-multifidelity-q2",
+        "prompt": "低保真排序失配時？",
+        "options": [
+          "無條件篩掉候選",
+          "保留探索與高保真驗證",
+          "只增大低保真樣本",
+          "忽略偏差"
+        ],
+        "answer": 1,
+        "explanation": "否則可能錯過最佳區。"
+      },
+      {
+        "id": "decision-multifidelity-q3",
+        "prompt": "常數校正何時失效？",
+        "options": [
+          "差值隨參數改變",
+          "永遠不會",
+          "只在成本高時",
+          "只有資料多時"
+        ],
+        "answer": 0,
+        "explanation": "差值模型需要驗證。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  },
+  {
+    "id": "decision-sciml",
+    "title": "科學機器學習 SciML：把物理模型與資料結合",
+    "stage": "模型與最佳化",
+    "source": "Raissi et al. (2019) · Physics-informed neural networks",
+    "track": "decision",
+    "refs": [
+      [
+        "Raissi et al. (2019) · Physics-informed neural networks",
+        "https://doi.org/10.1016/j.jcp.2018.10.045"
+      ],
+      [
+        "MIT OCW · Identification, Estimation, and Learning",
+        "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/"
+      ]
+    ],
+    "sections": [
+      [
+        "SciML 不是單純把公式加到 prompt",
+        "Scientific machine learning 包括物理引導學習、可微分模擬、神經微分方程、資料驅動降階與算子學習等。PINN 是其中一類，使用方程殘差、初始／邊界條件及資料損失來訓練函數近似器；它不等於全部 SciML，也不必然比傳統數值方法更準確或高效。"
+      ],
+      [
+        "正向、反向與混合模型",
+        "正向問題由參數與定律預測觀測；反向問題從觀測估計參數。混合模型可將已知項固定，把未知閉合關係或殘差交給學習器。對 ODE dx/dt=−kx，若 k 已知可解析求解；若 k 未知，可用量測估計。若未知函數和 k 同時自由調整，常存在不可識別問題。"
+      ],
+      [
+        "例子：物理殘差與資料誤差",
+        "對 k=2、初始 x(0)=1，解 x=e^(−2t)。比較候選 g=e^(−t)，在 t=0 兩者完全相同，但殘差 g'+2g=e^(−t)≠0。損失可寫為 L=Ldata+λLphysics+μLinitial。不同項量綱與尺度需正常化；有限配點殘差小不保證整個域的誤差小。若方程本身不正確，強制物理殘差小可能讓預測偏離真實觀測。"
+      ],
+      [
+        "驗收與比較基準",
+        "先用已知解析解或可信數值解驗證程式，與傳統 ODE/PDE solver、純資料模型及混合模型在相同資料、時間預算及測試域下比較。檢查守恆量、邊界、外插、殘差分布、參數回收及計算成本。對反向問題需檢查可識別性與資料不確定度；不能只看訓練 loss。"
+      ],
+      [
+        "20 分鐘推演",
+        "用下方程式比較 k 候選 1、2、3 在 t=0、0.5、1 的資料誤差與殘差；加入假觀測偏差，查看不同物理權重如何改變選擇。再設計一個混合模型：先寫已知物理項、可學習未知項、初始條件、資料來源與傳統基準，說明一種會使模型失效的測試。"
+      ]
+    ],
+    "example": "from math import exp\nT=(0,.5,1)\nfor k in (1,2,3):\n    data=sum((exp(-k*t)-exp(-2*t))**2 for t in T)\n    physics=sum(((2-k)*exp(-k*t))**2 for t in T)\n    print(k,round(data,4),round(physics,4))",
+    "walkthrough": [
+      "k=2 時兩項皆零；其餘非零。",
+      "此為解析候選比較，不是訓練神經網路。"
+    ],
+    "practiceMinutes": 20,
+    "quiz": [
+      {
+        "id": "decision-sciml-q1",
+        "prompt": "PINN 是否等於所有 SciML？",
+        "options": [
+          "是",
+          "否",
+          "只要有 AI 就是",
+          "只有資料庫才是"
+        ],
+        "answer": 1,
+        "explanation": "PINN 是多種 SciML 方法之一。"
+      },
+      {
+        "id": "decision-sciml-q2",
+        "prompt": "配點殘差很小能保證所有位置正確？",
+        "options": [
+          "能",
+          "不能",
+          "只需更多小數位",
+          "不需邊界條件"
+        ],
+        "answer": 1,
+        "explanation": "有限點、模型誤差與穩定性均影響真實誤差。"
+      },
+      {
+        "id": "decision-sciml-q3",
+        "prompt": "SciML 應與什麼比較？",
+        "options": [
+          "傳統可信數值與資料基準",
+          "只比較自己的訓練 loss",
+          "不需基準",
+          "只比較品牌"
+        ],
+        "answer": 0,
+        "explanation": "比較精度、成本、物理約束和泛化。"
+      }
+    ],
+    "quizVersion": "decision-foundations-v1"
+  }
+]);
+// Start the decision track with the conceptual foundation, without changing existing IDs.
+(()=>{const a=window.STUDY;const i=a.findIndex(l=>l.id==='decision-first-principles');const j=a.findIndex(l=>l.track==='decision');if(i>j&&j>=0)a.splice(j,0,a.splice(i,1)[0]);})();
