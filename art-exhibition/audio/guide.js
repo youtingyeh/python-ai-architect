@@ -16,7 +16,8 @@ const openTour = (() => {
   const further = [
     [['蓋蒂博物館 · 米勒生平','https://www.getty.edu/art/collection/person/103JZS'],
      ['奧賽美術館 · 布勒東的拾穗題材','https://www.musee-orsay.fr/fr/oeuvres/le-rappel-des-glaneuses-888']],
-    [['大都會藝術博物館 · 馬內生平','https://www.metmuseum.org/essays/edouard-manet-1832-1883']]
+    [['美國國家藝廊 · 馬內的色塊與筆觸','https://www.nga.gov/artists/1506-edouard-manet'],
+     ['大都會藝術博物館 · 馬內生平','https://www.metmuseum.org/essays/edouard-manet-1832-1883']]
   ];
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -93,10 +94,10 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=51';
+    media.src='audio/'+track.id+'.mp3?v=53';
     media.load();
     changeRate();
-    ui('Kind').textContent=k===0?'畫家對談':'畫家獨白';
+    ui('Kind').textContent=k===0?'102、103 對談':'104 獨白';
     ui('Time').textContent=clock(Math.round(track.duration));
     panel.querySelector('.tour-wave svg').innerHTML=track.bars.map((v,i)=>
       '<rect x="'+(i*4+1)+'" y="'+(50-v/2)+'" rx="1" width="2.3" height="'+v+'"/>').join('');
@@ -110,7 +111,7 @@ const openTour = (() => {
     }).join('');
     const refs=works.map(id=>['托雷多美術館 · '+record(id),by(id).url]).concat(further[k]);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=51" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=53" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }

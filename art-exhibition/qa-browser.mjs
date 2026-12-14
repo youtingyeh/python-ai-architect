@@ -292,11 +292,13 @@ try{
       await page.locator('#tourPlay').click();
       await playing();
       const duoDuration=await sound.evaluate(a=>a.duration);
-      if(duoDuration<180||duoDuration>300)row.audioIssues.push('duo duration');
+      if(duoDuration<300)row.audioIssues.push('duo duration');
       if(await page.locator('#tourSubject span').textContent()!=='102'||await page.locator('#tourSpeaker').textContent()!=='布勒東')row.audioIssues.push('opening label');
       await page.locator('#tourSync').click();
       await page.locator('[data-speed="1.5"]').click();
-      await page.locator('#tourChapters button').nth(3).click();
+      const firstMillet=await page.evaluate(()=>TOUR_PROGRAM[0].chapters.findIndex(c=>c.work==='2225'));
+      if(firstMillet<1)throw Error('Missing chapter for 103');
+      await page.locator('#tourChapters button').nth(firstMillet).click();
       await page.waitForSelector('#tourArt[data-work="2225"]:not([hidden])',{state:'attached',timeout:3000});
       if(await page.locator('#tourSubject span').textContent()!=='103'||await page.locator('#tourSpeaker').textContent()!=='米勒')row.audioIssues.push('second label');
       if(!await sound.evaluate(a=>a.currentTime>80&&a.playbackRate===1.5))row.audioIssues.push('chapter jump');
@@ -304,8 +306,17 @@ try{
       await sound.evaluate(a=>a.currentTime=a.duration-.25);
       await page.waitForFunction(()=>new URL(document.getElementById('tourSound').src).pathname.endsWith('/solo.mp3'),null,{timeout:5500});
       await playing();
-      if(!await sound.evaluate(a=>a.duration>=165&&a.duration<=190&&a.playbackRate===1.5))row.audioIssues.push('solo duration or rate');
+      if(!await sound.evaluate(a=>a.duration>=300&&a.playbackRate===1.5))row.audioIssues.push('solo duration or rate');
       await inspect('單幅導覽','#audio');
+      const cueErrors=await page.evaluate(()=>TOUR_PROGRAM.flatMap(p=>{
+        const issues=[];
+        const badOrder=rows=>rows.some((c,i)=>!Number.isFinite(c.at)||c.at<0||c.at>=p.duration||(i===0?c.at!==0:c.at<=rows[i-1].at));
+        if(badOrder(p.chapters)||badOrder(p.lines))issues.push(p.id+' invalid cue order');
+        if(p.chapters.some((c,i)=>p.lines.find(l=>l.chapter===i)?.at!==c.at))issues.push(p.id+' chapter out of sync');
+        if(p.lines.some(l=>!l.speaker||!l.text||!p.chapters[l.chapter]))issues.push(p.id+' missing transcript');
+        return issues;
+      }));
+      row.audioIssues.push(...cueErrors);
       if(await page.locator('#tourSubject span').textContent()!=='104'||await page.locator('#tourSpeaker').textContent()!=='馬內')row.audioIssues.push('portrait label');
       await page.locator('nav [data-index-return]').click();
       if(!await sound.evaluate(a=>a.paused))row.audioIssues.push('leaving audio view');
