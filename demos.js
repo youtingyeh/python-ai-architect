@@ -432,6 +432,77 @@ D['answer-gate']=function(el){
   body.append(s.row,chart,out);draw(80);
 };
 
+// Chapter links open YouTube only when a reader follows one.
+function dentVideo(){
+  const video='https://www.youtube.com/watch?v=NJ-tnablU7U';
+  const link=(label,t)=>h('a',{target:'_blank',rel:'noopener noreferrer',href:video+(t?'&t='+t+'s':'')},label);
+  const clips=h('div',{class:'dent-chapters'});
+  for(const [time,label,t] of [['01:36','往上問一層',96],['03:01','專家怎麼做',181],['04:12','挑戰目標',252],['05:42','黑板兩題',342]]){
+    clips.append(link(time+' '+label,t));
+  }
+  return h('nav',{class:'dent-guide','aria-label':'Dent 影片與選段'},[
+    link('▶  Dent｜你對 Claude 真的太客氣了？　07:07 ↗',0),clips
+  ]);
+}
+
+D['decision-desk']=function(el){
+  const body=shell(el,'兩家店，半天時間。你會先去哪一家？','模擬資料。兩店的試驗成本相同，假設下月訂單與逾時情形維持不變。比例由你設定，並非實測成效。');
+  el.prepend(dentVideo());
+  const targets=h('div',{class:'boundary-choices',role:'group','aria-label':'選擇比較目標'});
+  const graph=h('div',{class:'desk-graph'});
+  const output=h('div',{class:'boundary-result',role:'status'});
+  const s=slider('南店可避免的逾時比例',0,100,5,50,v=>v+'%',v=>{reduction=v;draw();});
+  let mode=2,reduction=50;
+  const buttons=['逾時件數','逾時率','預計避免件數'].map((name,i)=>{
+    const btn=h('button',{type:'button'},name);
+    btn.onclick=()=>{mode=i;draw();};targets.append(btn);return btn;
+  });
+  function draw(){
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+    s.row.hidden=mode!==2;
+    const rows=[['北店',1000,40,30],['南店',200,16,reduction]];
+    const values=rows.map(([,orders,late,p])=>[late,100*late/orders,late*p/100][mode]);
+    graph.textContent='';
+    const max=Math.max(...values);
+    rows.forEach(([name,orders,late,p],i)=>{
+      const fill=h('div',{class:'desk-fill'});fill.style.width=100*values[i]/max+'%';
+      const formula=[late+' 筆逾時，共 '+orders+' 筆訂單',late+' ÷ '+orders,late+' × '+p+'%'][mode];
+      graph.append(h('div',{class:'desk-item'},[
+        h('b',{},name),h('span',{},formula),h('strong',{},values[i]+(mode===1?'%':' 筆')),
+        h('div',{class:'desk-track','aria-hidden':'true'},fill)
+      ]));
+    });
+    const leader=values[0]===values[1]?'兩店打平':values[0]>values[1]?'北店':'南店';
+    const msg=['若要找逾時總件數最多的店，先看北店。訂單量也比較大，還不能說它每筆更容易逾時。',
+      '若要找逾時比例較高的店，先看南店。這還沒有算進方案能改善多少。',
+      '北店預計避免 12 筆。南店要避免原有 16 筆中的 75% 才能打平。'+(reduction<75?'試著把比例調到 80%。':reduction===75?'兩店預期效益相同，再比較執行難度。':'南店的預期效益已超過北店。實際選擇前，先查這個比例有沒有試驗資料支持。')][mode];
+    output.textContent='';
+    output.append(h('strong',{},leader==='兩店打平'?leader+'，需另訂取捨條件':'依目前目標優先看'+leader),h('div',{},msg));
+  }
+  body.append(targets,graph,s.row,output,h('a',{class:'dent-next',href:'#lab-ext-harness/crash-check'},'下一個案例 · 怎麼驗收 AI 的修正？ →'));
+  draw();
+};
+
+D['crash-check']=function(el){
+  const body=shell(el,'哪一份修正報告足以進入下一輪試用？','自編練習。舊版在相同測試環境可重現失敗。試用前需同時保留正常書籤、成績與可用的回報管道。練習不計入章末成績。');
+  const choices=h('div',{class:'crash-choices'}),feedback=h('div',{class:'boundary-result',role:'status'},'選一份報告，查看下一步應該怎麼做。');
+  const cases=[
+    ['甲','新版沒有當機報告，但工作階段和測試事件也都沒收到。','先查回報管道。','分母與已知事件都消失了。先核對收集流程，不能把沒有資料寫成零當機。'],
+    ['乙','新版通過問題案例，正常書籤及成績保留，測試事件也能收到。','可以進入小規模試用。','驗收涵蓋重現、正常功能與回報管道。仍應限定試用範圍、持續監測並保留回復舊版的方法。'],
+    ['丙','所有人改從第一課開始，沒有再當機，測試事件回報正常。','退回修正。','重設全部書籤讓故障消失，卻破壞原有功能。應只處理失效位置，再測合法的進度是否保留。']
+  ];
+  const buttons=cases.map(([label,report,headline,detail],i)=>{
+    const btn=h('button',{type:'button','aria-pressed':'false'},[h('b',{},label),h('span',{},report)]);
+    btn.onclick=()=>{
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      feedback.textContent='';
+      feedback.append(h('strong',{},headline),h('div',{},detail));
+    };
+    choices.append(btn);return btn;
+  });
+  body.append(choices,feedback,h('a',{class:'dent-next',href:'#lab-ms-lesson-05/decision-desk'},'← 回到第 28 課影片與月報實驗'));
+};
+
 window.DEMOS=D;
 window.initDemos=function(root){
   root.querySelectorAll('[data-demo]').forEach(el=>{const f=D[el.getAttribute('data-demo')];if(f){try{f(el);}catch(e){el.textContent='';}}});

@@ -414,7 +414,7 @@ function show(id){
   const badgeClass='track-badge '+l.track;
   const toc=`<nav class="lesson-toc" aria-label="本章小節導覽">
     <strong>本課導覽 <small>${l.sections.length} 節</small></strong>
-    ${l.id==='ai-boundaries'?`<div class="boundary-links">${[['question-check','提問檢查表'],['meaning-spread','語意熵'],['answer-gate','回答門檻']].map(([key,label])=>`<a class="lab-link" data-jump="demo-${key}" href="#lab-${l.id}/${key}">${label} ↓</a>`).join('')}</div>`:l.sections.some(([,p])=>p.includes('[[demo:'))?`<a class="lab-link" href="#lab-${l.id}">跳到互動實驗 ↓</a>`:''}
+    ${l.id==='ai-boundaries'?`<div class="boundary-links">${[['question-check','提問檢查表'],['meaning-spread','語意熵'],['answer-gate','回答門檻']].map(([key,label])=>`<a class="lab-link" data-jump="demo-${key}" href="#lab-${l.id}/${key}">${label} ↓</a>`).join('')}</div>`:l.sections.some(([,p])=>p.includes('[[demo:'))?`<a class="lab-link" href="#lab-${l.id}">${l.id==='ms-lesson-05'?'影片與月報實驗':l.id==='ext-harness'?'當機修正驗收練習':'跳到互動實驗'} ↓</a>`:''}
     <ol>
       ${l.sections.map(([h],k)=>`<li><a href="#" data-sec="${k}">${fmt(h)}</a></li>`).join('')}
       ${l.quantumLab?`<li><a href="#lab-${l.id}" data-jump="quantum-lab">互動實驗：${quantumLabs[l.quantumLab].title}</a></li>`:''}
@@ -437,6 +437,7 @@ function show(id){
     ${GLOSS.size?'<p class="term-tip">文中有<span class="term-demo">虛線底線</span>的詞，點一下可以看白話解釋。</p>':''}
     ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(fmt(p),used)}</div><button type="button" data-bookmark="${k}" class="${r.bookmark===k&&r.marked?'bookmark-active':''}">${r.bookmark===k&&r.marked?'✓ 目前閱讀書籤':'記錄讀到這裡'}</button></section>`).join('')}
     ${l.quantumLab?quantumLabHtml(l.quantumLab):''}
+    ${l.id==='ms-lesson-04'?'<p class="time"><a href="#lab-ms-lesson-05/decision-desk">影片實作 · 店長只有半天，如何交代 AI 找出該先改善的事？ →</a></p>':''}
     ${['ms-lesson-04','ms-lesson-12','gai1','ai-sci3'].includes(l.id)?'<p class="time"><a href="#ai-boundaries">延伸閱讀 · 第 27A 課｜找出沒問到的問題，檢查 AI 回答的依據 →</a></p>':''}
     ${l.caseQuiz?`<p class="time"><a href="#case-${l.id}">錯題導讀｜${esc(l.caseQuiz.label)}：試做本段選擇題，或接著讀跨課案例 →</a></p>`:''}
     ${l.codeNotice?`<p class="code-notice">範例限制：${esc(l.codeNotice)}</p>`:''}

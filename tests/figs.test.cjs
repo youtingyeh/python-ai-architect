@@ -60,7 +60,28 @@ test('every [[demo:name]] exists in demos.js and renders on its lesson page',()=
     assert.ok(ctx.window.DEMOS[name],'missing demo '+name);
     const el=window.document.querySelector('[data-demo="'+name+'"]');
     assert.ok(el,id+' has no demo container');
-    if(name==='question-check'){
+    if(name==='decision-desk'){
+      const video='https://www.youtube.com/watch?v=NJ-tnablU7U';
+      const clips=Array.from(el.querySelectorAll('.dent-guide a'),a=>a.getAttribute('href'));
+      assert.deepEqual(clips,[video,...[96,181,252,342].map(t=>video+'&t='+t+'s')]);
+      const buttons=el.querySelectorAll('button'),status=()=>el.querySelector('[role=status] strong').textContent;
+      const slider=el.querySelector('input');
+      buttons[0].click();assert.match(status(),/北店/);
+      buttons[1].click();assert.match(status(),/南店/);
+      buttons[2].click();
+      for(const [val,expected,amount] of [[0,'北店','0'],[50,'北店','8'],[75,'打平','12'],[80,'南店','12.8'],[100,'南店','16']]){
+        slider.value=String(val);slider.dispatchEvent(new window.Event('input'));
+        assert.ok(status().includes(expected));
+        assert.equal(el.querySelectorAll('.desk-item strong')[1].textContent,amount+' 筆');
+      }
+    }else if(name==='crash-check'){
+      const buttons=el.querySelectorAll('button');
+      for(const [i,expected] of [[0,'回報管道'],[1,'小規模試用'],[2,'退回修正']]){
+        buttons[i].click();
+        assert.ok(el.querySelector('[role=status]').textContent.includes(expected));
+        assert.equal(el.querySelectorAll('[aria-pressed=true]').length,1);
+      }
+    }else if(name==='question-check'){
       assert.equal(el.querySelectorAll('.boundary-line').length,6);
       const active=()=>el.querySelectorAll('.boundary-line [aria-pressed=true]');
       assert.equal(active().length,6);

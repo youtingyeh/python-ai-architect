@@ -9,6 +9,10 @@
 | [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 27 | 120–146 |
 | [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 147–171 |
 
+## 影片練習｜怎麼把工作交給 AI？
+
+[第 27 課](https://youtingyeh.github.io/python-ai-architect/study.html#ms-lesson-04)先練習把專家角色換成可檢查的方法。[第 28 課的影片與月報實驗](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ms-lesson-05/decision-desk)可切換目標，看兩家店的優先順序如何改變。接著到[第 44 課的當機驗收](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ext-harness/crash-check)判讀三份修正報告。兩個自編練習都提供即時回饋，不計入測驗成績。
+
 ## [第 27A 課｜AI 的知識邊界與不確定性](https://youtingyeh.github.io/python-ai-architect/study.html#ai-boundaries)
 
 從申請時間、重複寄信及望遠鏡研究練習找出關鍵問題。可直接開啟[提問檢查表](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-boundaries/question-check)、[語意熵](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-boundaries/meaning-spread)、[回答門檻](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-boundaries/answer-gate)或[六題測驗](https://youtingyeh.github.io/python-ai-architect/study.html#quiz-ai-boundaries)。檢查表依讀者選項組合文字，自填問題不傳出也不寫入學習進度。

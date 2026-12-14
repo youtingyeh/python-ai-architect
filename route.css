@@ -628,3 +628,36 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:1140px){.boundary-grid{grid-template-columns:1fr}.gate-chart{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:620px){.academy .demo .boundary-line button,.academy .demo .boundary-choices button{min-height:44px;min-width:42px;padding:5px}.boundary-line{margin:10px 0}.boundary-result{padding:11px}}
 @media(max-width:385px){.boundary-line{grid-template-columns:repeat(3,1fr)}.boundary-line span{grid-column:1/-1}.spread-row{gap:4px}}
+
+/* Dent video companion, lessons 28 and 44 */
+.dent-guide{background:#10295a;color:#fff;padding:13px 16px;margin:0 0 16px;border-radius:9px}
+.academy .dent-guide a{display:flex;align-items:center;font-size:14px;line-height:1.5;min-height:40px;color:#dcecff;text-decoration:none}
+.academy .dent-guide>a{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px}
+.academy .dent-guide a:hover,.academy .dent-guide a:focus-visible{text-decoration:underline}
+.dent-chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dent-chapters a{padding:5px 9px;border-radius:6px;background:#224580}
+.desk-graph{background:white;border:1px solid #dae6fa;padding:12px 16px;border-radius:9px;font-size:14px}
+.desk-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;font-variant-numeric:tabular-nums}
+.desk-item+.desk-item{margin-top:12px}
+.desk-track{grid-column:1/-1;background:#ebf1fa;border-radius:3px;height:10px;overflow:hidden}
+.desk-fill{height:100%;background:#285cde}
+.desk-item+.desk-item .desk-fill{background:#078574}
+#demo-decision-desk .demo-row[hidden]{display:none}
+#demo-decision-desk .demo-row{margin:12px 0}
+#demo-decision-desk .boundary-result{margin-top:12px}
+.academy .dent-next{display:inline-block;margin-top:12px;font-weight:600;line-height:1.65;font-size:14px;color:#174cb9}
+.academy .demo .crash-choices button{display:flex;align-items:flex-start;gap:12px;width:100%;color:#132b51;background:#fff;border:1px solid #c7d6f0;border-radius:8px;padding:11px 14px;font-size:15px;margin-bottom:10px}
+.academy .demo .crash-choices button[aria-pressed=true]{background:#e5efff;border-color:#2254e7}
+.crash-choices b{color:#164ac2}
+@media(max-width:1150px){.dent-chapters{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+  .dent-guide{padding:10px}
+  .academy .dent-chapters a{padding:5px 7px;font-size:13px;min-height:44px}
+  .desk-graph{padding:10px}
+  .desk-item{gap:4px 8px}
+  .desk-item span{grid-row:2;grid-column:1/-1}
+  .desk-item strong{grid-column:3}
+  #demo-decision-desk .demo-row{display:grid;grid-template-columns:1fr auto}
+  #demo-decision-desk .demo-row span{grid-column:1/-1}
+  #demo-decision-desk .demo-row input{width:100%;min-width:0}
+}
