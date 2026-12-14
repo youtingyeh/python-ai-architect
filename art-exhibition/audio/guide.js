@@ -5,7 +5,7 @@ const openTour = (() => {
   const media = ui('Sound'), seek = ui('Seek'), play = ui('Play');
   const programs = TOUR_PROGRAM;
   const clock = v => Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart(2, '0');
-  const artists = {"2227": "雷諾瓦", "dubourg": "杜布爾", "degas": "竇加", "2222": "莫莉索", "2091": "弗斯曼", "2089": "畢沙羅", "2097": "蔡斯", "2099": "蔡斯", "2101": "范．戈爾德", "2105": "華納", "2107": "卡耶博特", "2108": "雷諾瓦", "2110": "希區考克", "2112": "普倫德加斯特", "2128": "梵谷", "2130": "莫內", "2231": "布勒東", "2225": "米勒", "2224": "馬內"};
+  const artists = {"2227": "雷諾瓦", "dubourg": "杜布爾", "degas": "竇加", "2222": "莫莉索", "2091": "弗斯曼", "2089": "畢沙羅", "2097": "蔡斯", "2099": "蔡斯", "2101": "范．戈爾德", "2105": "華納", "2107": "卡耶博特", "2108": "雷諾瓦", "2110": "希區考克", "2112": "普倫德加斯特", "2128": "梵谷", "2130": "莫內", "2135": "塞尚", "2115": "高更", "2117": "惠斯勒", "2119": "席涅克", "bonnard": "博納爾", "henri": "亨利", "2124": "德勞內", "2127": "莫迪里亞尼", "2138": "畢卡索", "2132": "馬諦斯", "2141": "維亞爾", "2139": "貝克曼", "2144": "德．基里訶", "2231": "布勒東", "2225": "米勒", "2224": "馬內"};
   // Each label links to its first cue, including stops inside a shared recording.
   const AUDIO_NO = {"2089": "104", "2091": "105", "2097": "111", "2099": "112", "2101": "113", "2105": "114", "2107": "115", "2108": "116", "2110": "117", "2112": "118", "2115": "123", "2117": "124", "2119": "125", "2124": "129", "2127": "130", "2128": "120", "2130": "121", "2132": "132", "2135": "122", "2138": "131", "2139": "134", "2141": "133", "2144": "135", "2147": "141", "2149": "142", "2151": "143", "2152": "143", "2154": "145", "2156": "146", "2157": "147", "2161": "149", "2162": "148", "2164": "150", "2166": "139", "2168": "140", "2170": "137", "2172": "138", "2174": "151", "2181": "154", "2184": "160", "2191": "155", "2192": "156", "2222": "110", "2224": "107", "2225": "103", "2227": "106", "2231": "102", "dubourg": "108", "degas": "109", "bonnard": "126", "henri": "127", "sheeler": "152", "crawford": "153", "bolotowsky": "157", "mondrian": "158", "greene": "159", "synchromy": "161"};
   const num = id => AUDIO_NO[id]||by(id).number;
@@ -56,7 +56,32 @@ const openTour = (() => {
     fubon110:["富邦美術館數位導覽 · 110《在莫爾庫爾的花園中》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Y4"],
     fubon137:["富邦美術館數位導覽 · 137《靜物》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YV"],
     pissarro:["托雷多美術館 · 《農民休憩》說明與展覽紀錄",by('2089').url],
-    wh_pissarro:["世界歷史百科 · 畢沙羅：求學、普法戰爭損失、高更與點描","https://www.worldhistory.org/Camille_Pissarro/"]
+    wh_pissarro:["世界歷史百科 · 畢沙羅：求學、普法戰爭損失、高更與點描","https://www.worldhistory.org/Camille_Pissarro/"],
+    chase111:["托雷多美術館 · 《戶外早餐》人物與道具",by('2097').url],
+    crystal_chase:["水晶橋美國藝術博物館 · 蔡斯的學生風格各異","https://crystalbridges.emuseum.com/people/27/william-merritt-chase"],
+    fubon105:["富邦美術館數位導覽 · 105《在花園裡》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E8JF"],
+    fubon111:["富邦美術館數位導覽 · 111《戶外早餐》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Y5"],
+    fubon112:["富邦美術館數位導覽 · 112《辛納科克海灘附近》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Y6"],
+    fubon113:["富邦美術館數位導覽 · 113《巴黎花市》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Y7"],
+    fursman:["托雷多美術館 · 弗斯曼《在花園裡》展覽與入藏紀錄",by('2091').url],
+    henri:["展牌與托雷多美術館 · 亨利與 1908 年「八人展」",by('henri').url],
+    ilgov_fursman:["伊利諾州長官邸藝術收藏 · 弗斯曼的戶外人物畫與教學","https://governorsmansion.illinois.gov/exhibition/art-of-illinois/fine-arts/art.fursman-maizie-under-the-boughs.html"],
+    illinois_fursman:["伊利諾歷史藝術計畫 · 弗斯曼在朱利安學院的戶外訓練","https://www.illinoisart.org/essays/frederick-frary-fursman"],
+    jhmi_chase:["約翰霍普金斯醫學檔案館 · 蔡斯辛納科克故居列入國家史蹟名錄","https://medicalarchives.jhmi.edu/artist/william-merritt-chase/"],
+    met_chase:["大都會博物館 · 蔡斯：慕尼黑、第十街、馬內、惠斯勒與辛納科克","https://www.metmuseum.org/essays/william-merritt-chase-1849-1916"],
+    met_whistler_chase:["大都會博物館 · 蔡斯《惠斯勒像》（1885）","https://www.metmuseum.org/art/collection/search/10469"],
+    norton_fursman:["Richard Norton Gallery · 1910 年創辦索格塔克夏季繪畫學校","https://richardnortongallery.com/artists/frederick-frary-fursman"],
+    norton_fursman2:["Richard Norton Gallery · 2018 年弗斯曼個展《野獸派的色彩》","https://www.richardnortongallery.com/exhibitions/53-an-exhibition-of"],
+    philbrook_chase:["菲爾布魯克美術館 · 蔡斯在贊助人力勸下開辦辛納科克學校","https://philbrook.emuseum.com/people/2938/william-merritt-chase"],
+    phillips_chase:["菲利普斯收藏館 · 《戶外早餐》畫中人物與背景","https://phillipscollection.org/blog/2016-07-26-whos-who-william-merritt-chases-open-air-breakfast"],
+    phillips_master:["菲利普斯收藏館 · 《蔡斯：現代大師》展覽","https://www.phillipscollection.org/event/2016-06-03-william-merritt-chase-modern-master"],
+    questroyal_chase:["Questroyal Fine Art · 蔡斯接手比爾施塔特的第十街畫室","https://www.questroyalfineart.com/artist/william-merritt-chase/"],
+    saam_chase:["史密森尼美國藝術博物館 · 蔡斯的教學與學生","https://americanart.si.edu/node/72"],
+    schwartz_fursman:["Schwartz Collection · 弗斯曼在布列塔尼海岸寫生","https://schwartzcollection.com/artist/frederick-fursman/"],
+    smithsonian_chase:["史密森尼雜誌 · 蔡斯第十街畫室的收藏","https://www.smithsonianmag.com/arts-culture/william-merritt-chase-71963962/"],
+    wiki_chase:["維基百科 · 蔡斯：婚姻與八個孩子","https://en.wikipedia.org/wiki/William_Merritt_Chase"],
+    wiki_fursman:["維基百科 · 弗斯曼：出生、學歷與奧克斯堡學校","https://en.wikipedia.org/wiki/Frederick_F._Fursman"],
+    wisc_oxbow:["威斯康辛大學數位典藏 · 密爾瓦基早期德裔美籍藝術家：奧克斯堡學校","https://search.library.wisc.edu/digital/API3UUO6QQKQPD8V/text/ADDZ7IZ7EZ6RUI8B"]
   };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -146,7 +171,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=58';
+    media.src='audio/'+track.id+'.mp3?v=59';
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
@@ -165,7 +190,7 @@ const openTour = (() => {
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=58" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=59" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
