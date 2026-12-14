@@ -1922,3 +1922,351 @@ window.STUDY.push(...[
     "quizVersion": "blindspots-v1-20261214"
   }
 ]);
+
+// Additional advanced capability-gap lessons; synthetic examples only.
+window.STUDY.push(...[
+  {
+    "id": "decision-state-contract",
+    "title": "狀態機、Safety 與 Liveness：從功能測試走向系統規格",
+    "stage": "進階｜可靠系統與驗證",
+    "source": "跨領域能力進階｜原創案例與公開教材",
+    "track": "decision",
+    "refs": [
+      [
+        "Lamport｜PlusCal: Safety versus Liveness",
+        "https://lamport.azurewebsites.net/tla/tutorial/session9.html"
+      ],
+      [
+        "Learning TLA+",
+        "https://lamport.org/tla/learning.html"
+      ]
+    ],
+    "sections": [
+      [
+        "功能正確與整體正確不同",
+        "一個 Agent 可分別通過讀檔、審核、提交的單元測試，仍可能在兩個 worker 同時運作時重複提交，或讓已取消的工作再次執行。要避免這類錯誤，先將流程轉成狀態機：狀態是某一瞬間相關變數的取值，轉移是允許的變化。例如 draft → submitted → approved → executed。每條轉移都要定義操作者、前置條件、後置條件、資料版本及失敗行為。這比只寫『完成審核功能』更精確。"
+      ],
+      [
+        "Safety、Liveness 和不變量",
+        "Safety 表達不允許的事情不會發生，例如未授權的資料永不被讀取；liveness 表達在適當條件下，某種進展終會發生，例如已接受的任務最終有成功、失敗或取消的明確結果。永遠拒絕所有操作的系統可能滿足某些 safety，卻沒有活性。不變量是所有可達狀態都成立的性質，例如 executed 必須對應有效批准紀錄。活性常依賴公平排程及服務可用性；最終完成不等於保證五分鐘內完成。"
+      ],
+      [
+        "併發與重試的反例",
+        "若兩個 worker 同時讀取 approved，隨後均執行，就可能產生雙重副作用。使用交易、唯一約束、原子 compare-and-set 或冪等鍵保護狀態；外部服務若不提供相應保證，仍可能遇到請求已成功但回覆遺失。不能把本地原子更新當成跨所有系統的 exactly-once。另有批准過期：使用者批准版本 1，Agent 換成版本 2 再執行，即使狀態仍為 approved 也不安全。應將批准綁定具體操作摘要與版本。"
+      ],
+      [
+        "如何與 Lean、Python 及資料庫結合",
+        "有限狀態枚舉能找出某個範圍內的反例；TLA+ 的 TLC 可探索指定模型中的狀態和交錯；Lean 可用數學證明檢查抽象轉移規則下的不變量。這些工具不是對真實產品無條件的保證。模型可能遺漏實際資料庫交易、外部 API、快取或授權設定。應將規格對應到後端約束、整合測試與部署後檢查。有限範圍檢查成功不等於對任意大小的系統完成證明。"
+      ],
+      [
+        "18 分鐘實作：找出 Agent 流程的反例",
+        "建立 submitted、approved、running、succeeded、failed、cancelled 六個狀態；定義 approve、run、retry、cancel、finish。列出三個不變量及兩個活性要求，標示公平性假設。枚舉短事件序列，刻意加入取消後重跑、修改版本後執行、兩個 worker 同時取得任務等情境。交付物是狀態表、最短失敗序列、修正規則與實作驗收對應表。不要把無法重現的錯誤直接視為已修復。"
+      ]
+    ],
+    "example": "from itertools import product\nedges={(\"draft\",\"submit\"):\"submitted\",(\"submitted\",\"approve\"):\"approved\",(\"approved\",\"run\"):\"executed\"}\nfor seq in product((\"submit\",\"approve\",\"run\"),repeat=4):\n    state=\"draft\"\n    approved=False\n    for event in seq:\n        before=state\n        state=edges.get((state,event),state)\n        if before==\"submitted\" and state==\"approved\":\n            approved=True\n        assert state!=\"executed\" or approved\nprint(\"checked\",3**4)",
+    "walkthrough": [
+      "枚舉 81 種長度四的序列。",
+      "approved 記錄是否曾經合法批准。",
+      "模型未包含併發、版本與外部副作用，因此只驗證此模型。"
+    ],
+    "quiz": [
+      {
+        "id": "decision-state-contract-q1",
+        "prompt": "哪一個屬於 safety？",
+        "options": [
+          "任務最終完成",
+          "未批准的操作永不執行",
+          "所有工作都很快",
+          "服務永遠有資源"
+        ],
+        "answer": 1,
+        "explanation": "Safety 約束壞事不能發生。"
+      },
+      {
+        "id": "decision-state-contract-q2",
+        "prompt": "兩個 worker 重複執行同一任務，應優先檢查？",
+        "options": [
+          "按鈕顏色",
+          "Prompt 長度",
+          "原子轉移與外部冪等性",
+          "回覆語氣"
+        ],
+        "answer": 2,
+        "explanation": "併發與重試需要系統層契約。"
+      },
+      {
+        "id": "decision-state-contract-q3",
+        "prompt": "有限模型沒有找到反例，表示？",
+        "options": [
+          "所有實作必定正確",
+          "指定模型和範圍通過檢查",
+          "不再需要測試",
+          "已證明無限狀態"
+        ],
+        "answer": 1,
+        "explanation": "不能將有限模型的結果外推到未建模行為。"
+      }
+    ],
+    "quizVersion": "advanced-gap-v1-20261214",
+    "solution": "def authorized(approved_version,current_version):\n    return approved_version is not None and approved_version==current_version\nassert authorized(1,1)\nassert not authorized(1,2)\nassert not authorized(None,1)",
+    "solutionNote": "只示範版本綁定的核心判斷，實際系統須在可信後端原子執行。"
+  },
+  {
+    "id": "decision-conditioning",
+    "title": "數值條件數與穩定性：為什麼公式正確、答案仍可能不可靠？",
+    "stage": "進階｜科學測量與計算",
+    "source": "跨領域能力進階｜原創案例與公開教材",
+    "track": "decision",
+    "refs": [
+      [
+        "Nicholas Higham｜Functions of Matrices: Conditioning",
+        "https://epubs.siam.org/doi/10.1137/1.9780898717778.ch3"
+      ]
+    ],
+    "sections": [
+      [
+        "把三種問題分開",
+        "不可識別是不同參數可產生同一觀測；ill-conditioning 是解在數學上唯一，卻對輸入微小變動極敏感；數值不穩定是演算法本身放大捨入或其他計算誤差。前兩者關乎問題，後者關乎求解方法。即使把所有程式改成高精度運算，也不能消除原始觀測的不確定度。對量子參數擬合、微波去嵌入與反問題，這是決定結果是否具有物理意義的必要檢查。"
+      ],
+      [
+        "用近乎平行的方程理解條件數",
+        "考慮 x+y=2，x+(1+ε)y=2+ε，精確解 x=y=1。若第二式右側受 δ 擾動，新的 y=1+δ/ε，x=1−δ/ε。令 ε=10⁻⁶、δ=10⁻⁵，輸入只改變萬分之一以下，解卻由 (1,1) 變成 (−9,11)。矩陣仍可逆，但觀測不足以穩定估計各個參數。一般可逆方陣在指定相容矩陣範數下的條件數 κ(A)=||A||·||A⁻¹||；在二範數下等於最大與最小奇異值之比。條件數依問題與尺度而定。"
+      ],
+      [
+        "殘差小不等於參數誤差小",
+        "計算殘差 r=b−Ax̂，檢查求得的解是否近似滿足方程。但 ill-conditioned 系統中，不同的 x̂ 可能產生接近相同的輸出，小殘差不能獨立保證小的 forward error（前向誤差）。Backward error 問的是：要對輸入做多大改動，才能讓算得的解成為某個鄰近問題的精確解。穩定演算法可能有小後向誤差；若原問題條件數高，前向誤差仍可能大。"
+      ],
+      [
+        "避免錯誤的修復策略",
+        "在最小平方法中，直接建立 normal equations AᵀA 可能將二範數條件數平方（滿列秩時）；可考慮 QR 或 SVD。正則化可限制對噪音的敏感性，但會加入假設或偏差，不能假裝恢復了沒有觀測到的資訊。先檢查量綱與參數尺度、殘差、奇異值及擾動敏感性，再比較替代演算法。若是設計問題，增加不同靈敏度的觀測可能比購買更高精度儀器有效。"
+      ],
+      [
+        "15 分鐘實作：做自己的敏感度報告",
+        "用下方程式改變 ε 與 δ，記錄最大參數誤差與殘差。將 δ 固定為 10⁻⁵，把 ε 從 1 降到 10⁻⁸；觀察為何結果隨 ε 改變。接著構造一個獨立觀測 x−y≈0，思考它是否能解除簡併，以及量測這個新量的成本。報告必須區分輸入雜訊、條件數、演算法精度與物理模型誤差，不能只附一張擬合曲線。"
+      ]
+    ],
+    "example": "for eps in (1,.01,1e-4,1e-6):\n    delta=1e-5\n    y=1+delta/eps\n    x=2-y\n    residual=abs(x+(1+eps)*y-(2+eps+delta))\n    print(eps,round(x,6),round(y,6),residual)",
+    "walkthrough": [
+      "ε 越小，δ/ε 越大。",
+      "在 ε=10⁻⁶ 時得到約 −9、11。",
+      "殘差仍接近浮點捨入尺度；不代表接近原始參數。"
+    ],
+    "quiz": [
+      {
+        "id": "decision-conditioning-q1",
+        "prompt": "解唯一卻對輸入雜訊極敏感稱為？",
+        "options": [
+          "ill-conditioning",
+          "資料加密",
+          "過度授權",
+          "必然不可識別"
+        ],
+        "answer": 0,
+        "explanation": "病態與不可識別需區分。"
+      },
+      {
+        "id": "decision-conditioning-q2",
+        "prompt": "殘差很小足以保證參數準確？",
+        "options": [
+          "是",
+          "只要使用 AI",
+          "否，還須考慮條件數",
+          "只要小數位夠多"
+        ],
+        "answer": 2,
+        "explanation": "病態問題的小殘差未必代表小前向誤差。"
+      },
+      {
+        "id": "decision-conditioning-q3",
+        "prompt": "滿列秩 A 的 normal equations 會如何改變二範數條件數？",
+        "options": [
+          "平方",
+          "必定減半",
+          "保持不變",
+          "變成零"
+        ],
+        "answer": 0,
+        "explanation": "κ₂(AᵀA)=κ₂(A)²。"
+      }
+    ],
+    "quizVersion": "advanced-gap-v1-20261214",
+    "solution": "for e in [1,1e-2,1e-4,1e-6,1e-8]:\n    print(e,1e-5/e)",
+    "solutionNote": "此處以解析式算擾動放大率，不是完整的矩陣條件數計算。"
+  },
+  {
+    "id": "decision-shift",
+    "title": "分布偏移與選擇性預測：模型考試過關，為何上線後失效？",
+    "stage": "進階｜可靠系統與驗證",
+    "source": "跨領域能力進階｜原創案例與公開教材",
+    "track": "decision",
+    "refs": [
+      [
+        "Koh et al. (2021)｜WILDS",
+        "https://proceedings.mlr.press/v139/koh21a.html"
+      ],
+      [
+        "Selective Classification Under Distribution Shifts",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12470254/"
+      ]
+    ],
+    "sections": [
+      [
+        "測試集不是現實世界",
+        "一個 AI 批閱工具在精心整理的題目上達到 95% 正確率，不代表它能處理其他教師、年級、語言、教材版本或錯別字。Distribution shift 是訓練或評估分布與部署分布不同的總稱。Covariate shift 的典型假設是 P(X) 改變但 P(Y|X) 不變；label shift 則是假設 P(Y) 改變而 P(X|Y) 不變；concept shift 涉及條件關係 P(Y|X) 改變。現實中多種偏移可能同時存在，不能只靠輸入直方圖判斷分類。"
+      ],
+      [
+        "用切片揭露平均數的盲區",
+        "假設原測試集 90% 是簡單題、10% 是困難題，準確率分別 98%、60%，總準確率 94.2%。部署後困難題占 50%，假設每類準確率暫不變，總準確率變成 79%。這是純粹組成改變的示例。真實部署也可能使類內表現變差。評估應同時報整體及分組表現，標示每個分組樣本數、信賴區間及切片是否事前定義。不要把最小切片的偶然低分無條件當作真實差異。"
+      ],
+      [
+        "Risk–Coverage 取捨",
+        "選擇性預測允許系統拒答、送人工或要求外部證據。Coverage 是自動處理占全部輸入的比例；selective risk 是被系統接受的樣本中平均損失。以 0/1 損失為例，就是已接受回答的錯誤率。降低 coverage 有時可降低 risk，但前提是排序分數真的能區分錯誤。模型自己的信心分數不是經校準的正確率。要用有標註且代表目標環境的資料選擇門檻，再用獨立資料驗證。"
+      ],
+      [
+        "部署後如何監測",
+        "建立固定黃金集、依時間切分的 holdout、情境切片和匿名化抽樣人工覆核。記錄資料來源版本、模型版本、拒答比例、錯誤嚴重度及覆核成本。若模型自動處理比例下降，可能是風險降低，也可能是大量正常任務被錯誤拒絕。若只有被接受的案例才被標註，就難以估計整體錯誤或拒答品質；需抽樣檢查拒答群。無標註的漂移警報只是線索，不必然表示性能下降。"
+      ],
+      [
+        "18 分鐘實作：設計有代價的拒答路由",
+        "以教學助手為例，模擬十個有分數與正誤標註的回答，計算門檻 0.5、0.7、0.9 的 coverage 和 risk。再設置錯誤代價 10、人工覆核成本 1、正確自動回答成本 0；以每個門檻實際錯誤數與拒答數計算總成本。最後將困難題比例提高，重做比較。交付風險—覆蓋率表、預期失敗切片與待人工處理的規則；數據是教學假設，不是實際模型性能。"
+      ]
+    ],
+    "example": "rows=[(.95,1),(.91,0),(.9,1),(.82,1),(.79,0),(.72,1),(.68,0),(.63,1),(.52,0),(.4,0)]\nfor t in (.5,.7,.9):\n    a=[ok for score,ok in rows if score>=t]\n    risk=1-sum(a)/len(a) if a else None\n    cost=10*(len(a)-sum(a))+len(rows)-len(a)\n    print(t,len(a)/len(rows),round(risk,3),cost)",
+    "walkthrough": [
+      "門檻越高，coverage 在此例下降。",
+      "risk 不保證隨門檻嚴格單調下降。",
+      "本例成本約為 41、24、17；門檻選擇須在獨立資料驗證。"
+    ],
+    "quiz": [
+      {
+        "id": "decision-shift-q1",
+        "prompt": "簡單題占比改變即可讓總準確率改變嗎？",
+        "options": [
+          "可以",
+          "不可能",
+          "只在換模型時",
+          "只在增加參數時"
+        ],
+        "answer": 0,
+        "explanation": "加權平均依組成而改變。"
+      },
+      {
+        "id": "decision-shift-q2",
+        "prompt": "Selective risk 的分母是？",
+        "options": [
+          "全部訓練資料",
+          "被接受的樣本",
+          "拒答樣本",
+          "模型參數"
+        ],
+        "answer": 1,
+        "explanation": "風險在已接受群內衡量。"
+      },
+      {
+        "id": "decision-shift-q3",
+        "prompt": "監測中只標註被接受樣本有何缺點？",
+        "options": [
+          "沒有缺點",
+          "可直接證明校準",
+          "難以衡量拒答品質及整體錯誤",
+          "可保證安全"
+        ],
+        "answer": 2,
+        "explanation": "被拒絕群仍需適當抽樣。"
+      }
+    ],
+    "quizVersion": "advanced-gap-v1-20261214",
+    "solution": "for p in (.1,.5,.9):\n    print(p,round((1-p)*.98+p*.60,3))",
+    "solutionNote": "固定類內準確率的組成偏移示例；不能假設現實中類內表現永遠不變。"
+  },
+  {
+    "id": "decision-capstone",
+    "title": "能力缺口實戰：從未知的未知到可獨立驗證的研究與產品",
+    "stage": "進階｜知識探索與證據工程",
+    "source": "跨領域能力進階｜原創案例與公開教材",
+    "track": "decision",
+    "refs": [
+      [
+        "Marchionini｜Exploratory Search",
+        "https://doi.org/10.1145/1121949.1121979"
+      ],
+      [
+        "NIST｜Engineering Statistics Handbook",
+        "https://www.nist.gov/programs-projects/nistsematech-engineering-statistics-handbook"
+      ],
+      [
+        "W3C｜PROV Primer",
+        "https://www.w3.org/TR/prov-primer/"
+      ]
+    ],
+    "sections": [
+      [
+        "課程完成不是能力完成",
+        "本課串聯前面知識，不以術語記憶或自信評分判定能力。每個能力區分四種證據：能辨識概念、能在新情境應用、能辨認方法不適用的反例、能獨立設計驗證。若某項沒有證據，記錄『尚未驗證』而不是直接認定不會。探索階段先從目標、專家分類、原始文獻與失敗案例發現可能漏掉的變數，再從實際產出確認缺口。"
+      ],
+      [
+        "路線 A：科研與量測",
+        "目標是比較兩種晶片製程，而非只追求一個更大的 T1。先修可識別性與 DOE，接著檢查量測不確定度、漂移、階層樣本、數值條件數及模型 V&V。獨立作業：畫出 wafer/chip/qubit/cooldown 層級，指定主要估計量與控制變數；提出一個使結論翻轉的混淆因素，並設計額外量測。若無法分離製程與 wafer 效應，明確記錄為先導實驗，而非誇大樣本數。"
+      ],
+      [
+        "路線 B：AI 系統建築師",
+        "目標是增加一個功能且不破壞既有功能。串聯規格驅動開發、測試預言機、狀態機、威脅建模、分布偏移與部署驗收。獨立作業：定義權限矩陣、三個不變量、兩個失敗情境、發布版本與瀏覽器驗收清單。故意在測試環境破壞資源或轉移規則，證明測試確實會失敗。最後比較實際使用者路徑是否符合規格。不要用提交數或 AI 回報取代驗收。"
+      ],
+      [
+        "路線 C：知識工作與教育",
+        "目標是讓 AI 整理的教材同時保留證據並產生學習效果。串聯證據血緣、心理計量學、知識遷移、因果推論與 Goodhart 定律。獨立作業：從公開文獻選三個主張，寫出來源定位、限定詞與反例；生成兩種受眾版本並檢查語意漂移。建立一組未見情境的應用題，預先設定評估標準，將學習成效與主觀滿意度分開。若要比較介入效果，再檢查分派單位及選樣。"
+      ],
+      [
+        "20 分鐘實作：建立下個月的能力缺口卡",
+        "選 A/B/C 一條路線，不同領域另建自己的卡。每張卡列目標、目前方法、未知線索、獨立資料來源、可能改變決策的問題、最小測試、完成證據與停止規則。請 AI 提出三個你原本沒寫的問題，逐一查證概念是否存在及與任務是否相關。最後只挑一個影響大且可實作的缺口進行下一輪。不要宣稱已找到所有未知的未知；新證據出現時再更新路線。"
+      ]
+    ],
+    "example": "skills={\"identifiability\":2,\"conditioning\":0,\"release_evidence\":1}\nimpact={\"identifiability\":3,\"conditioning\":3,\"release_evidence\":2}\nfor k in sorted(skills,key=lambda k:(2-skills[k])*impact[k],reverse=True):\n    print(k,(2-skills[k])*impact[k])",
+    "walkthrough": [
+      "示例分數僅為自主排序的啟發式，不是經驗證的能力量表。",
+      "若安全與研究有效性是必要條件，應先視為硬性閘門。",
+      "排序結果應以實際證據及決策影響修正。"
+    ],
+    "quiz": [
+      {
+        "id": "decision-capstone-q1",
+        "prompt": "從未提到某個概念，能判定一個人不懂嗎？",
+        "options": [
+          "能",
+          "不能，只是未取得掌握證據",
+          "必定已懂",
+          "分數為零"
+        ],
+        "answer": 1,
+        "explanation": "缺乏證據不等於缺乏能力。"
+      },
+      {
+        "id": "decision-capstone-q2",
+        "prompt": "哪項最能展示學會狀態機？",
+        "options": [
+          "認出名稱",
+          "複述 AI 答案",
+          "設計不變量與反例並驗證",
+          "完成課程計數"
+        ],
+        "answer": 2,
+        "explanation": "可遷移且可驗證的產出更直接。"
+      },
+      {
+        "id": "decision-capstone-q3",
+        "prompt": "何時暫停探索？",
+        "options": [
+          "找到所有未知",
+          "依決策影響與停止規則已足以採取下一步",
+          "AI 保證完整",
+          "任何時候都不能停"
+        ],
+        "answer": 1,
+        "explanation": "探索有成本，應與決策價值及風險連動。"
+      }
+    ],
+    "quizVersion": "advanced-gap-v1-20261214",
+    "solution": "card={\"goal\":\"\",\"known_methods\":[],\"unknowns\":[],\"sources\":[],\"test\":\"\",\"evidence\":\"\",\"stop_rule\":\"\"}\nfor key in card: print(key,card[key])",
+    "solutionNote": "用匿名或公開案例填寫，不上傳私人資料。"
+  }
+]);
