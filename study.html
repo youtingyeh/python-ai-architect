@@ -19,12 +19,12 @@
 @media(max-width:960px){.academy .subjects a[data-open=decision]{grid-column:1/-1}.academy .subjects a[data-open=decision] .subject-copy strong{font-size:17px}}
 </style>
 <script defer src="study-data.js"></script>
-<script defer src="study-decision.js?v=blindspots2"></script>
+<script defer src="study-decision.js?v=20261214-gap3"></script>
 <script defer src="study-gaps.js?v=20261214-gaps1"></script>
 <script defer src="glossary.js"></script>
 <script defer src="figs.js"></script>
 <script defer src="demos.js"></script>
-<script defer src="study.js?v=20261214-gaps1"></script>
+<script defer src="study.js?v=20261214-gap3"></script>
 </head>
 <body class="academy">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3zM6 3h7l2 2h4"/></symbol><symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 4H5v17h14V4h-4M9 2h6v5H9zM8 14l3 3 5-6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16m7-11-3 3 3 3"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M4 12h.5m7.5 0h.5m7.5 0h.5"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h10m4 0h4M3 17h4m4 0h10M13 5h4v4h-4zM7 15h4v4H7z"/></symbol></svg>
@@ -49,7 +49,7 @@
     <div class="hero-copy">
       <p class="kicker"><i></i> 互動式自學課程</p>
       <h1>Python <span>→</span> AI Architect</h1>
-      <p class="hero-info"><span><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><b id="course-total">201</b> 堂課</span><span><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg><b id="question-total">606</b> 道測驗</span><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>每課約 30 分鐘</span></p>
+      <p class="hero-info"><span><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><b id="course-total">200</b> 堂課</span><span><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg><b id="question-total">603</b> 道測驗</span><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>每課約 30 分鐘</span></p>
       <div class="hero-actions">
         <button class="primary" id="resume" type="button"><span>開始學習</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <button type="button" data-catalog><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>課程目錄</button>
@@ -100,6 +100,7 @@
     <details class="source-details">
       <summary>教材來源｜五門公開課骨架、其他主要參考與每課連結</summary>
       <p><strong>能力缺口深化｜跨領域進階：</strong>決策與系統思維新增「<a href="#gap-adaptive-design">序貫實驗與主動學習</a>」及「<a href="#gap-human-factors">人因工程與任務分析</a>」，程式設計新增「<a href="#gap-states">狀態機、契約與模型檢查</a>」。文獻探索、證據血緣、量測不確定度、階層資料、可信模擬與部署驗收六課補充進階算例及自我核對案例。每個新課含兩組引導案例及三題選擇題；預估時間含自我推演，非純閱讀時間，範例為教學用途。</p>
+      <p><strong>進一步的能力路線：</strong>新增<a href="#decision-conditioning">數值條件數與穩定性</a>、<a href="#decision-shift">分布偏移與選擇性預測</a>，並以<a href="#decision-capstone">能力缺口實戰</a>串聯科研、AI 系統建築師、知識工作與教育三條路線。每課含公開來源、合成案例及三題解析，練習時間為估計。</p>
       <p><strong>進階｜未知盲區與能力進階：</strong>第五板塊新增八課：文獻搜尋覆蓋率、量測不確定度、偽重複與階層模型、模型可信度 V&amp;V、證據血緣、部署後驗收、時間序列與 Allan deviation、量子接收機性能界限。案例均為教學用假設資料，不含私人紀錄；各課附站內推演、三題解析與參考來源，並從 AI、程式設計、量子電腦與 Lean 的相關課程交叉連結。</p>
       <p>本站不是任何一門課的翻譯或搬運：<strong>下表五門公開課是 AI 課程的骨架</strong>，第二張表列出各課另外引用的官方文件、論文與標準。每課底部的「參考資料」列出該課實際使用的連結<span id="source-stats"></span>。案例、數據與範例由本站另行設計並實際執行；Lean 編譯範圍見下方各系列說明。我是依課程頁面、目錄與公開摘要理解這些來源，沒有逐支影片看完，細節請以原課程為準。</p>
       <p><strong>本次補強（第 13、19、38、46、47、53 課）：</strong>回頭檢查上面五門課，把當時遺漏、現在其實需要的內容補成六堂新課，每課約 30 分鐘。既有課也補了小節：第 29 課的 GitHub Models 退役與換供應商準備、第 40 課的流匹配與整流、第 56 課的 OWASP Agentic Top 10 對照、第 16 課的訓練資料管線（FineWeb）、第 20 課的 RLAIF 與 Constitutional AI。另依 Katelyn Lesse〈The new set of problems for engineers to solve〉補了第 46、49、50、56 課的多代理平台工程小節（Agent 執行環境、工作負載身分與代為授權、跨代理追蹤與緊急停止）。檢查後<strong>決定沒有另開課</strong>的內容：D2L 的 RNN、GAN 與推薦系統（與目前課程主線關聯較弱，之後視需要再補）、Karpathy 的 backprop ninja 與 WaveNet（只在第 13 課提及）、李宏毅課程中與本站主線無關的專題。</p>
@@ -253,10 +254,10 @@
     <section class="dashboard">
     <div class="progress-box">
       <div class="progress-stats">
-        <b id="count">0 / 201 課通過</b>
+        <b id="count">0 / 200 課通過</b>
         <span id="track-counts" class="track-stat"></span>
       </div>
-      <progress id="progress" max="201" value="0"></progress>
+      <progress id="progress" max="200" value="0"></progress>
     </div>
     <div id="bookmarks"></div>
     <button id="export" type="button">備份進度</button>
