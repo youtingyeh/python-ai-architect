@@ -6,19 +6,22 @@ const openTour = (() => {
   const programs = TOUR_PROGRAM;
   const clock = v => Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart(2, '0');
   const artists = {'2231':'布勒東', '2225':'米勒', '2224':'馬內'};
-  const record = id => artists[id] + '《' + by(id).title + '》';
   // Each label links to its first cue, including stops inside a shared recording.
   const stops = programs.flatMap((p,k)=>p.chapters.flatMap((c,j)=>{
     if(j && c.work===p.chapters[j-1].work)return [];
     const work=by(c.work);
     return [{k,at:c.at,id:c.work,number:work.number,title:work.title}];
   }));
-  const further = [
-    [['蓋蒂博物館 · 米勒生平','https://www.getty.edu/art/collection/person/103JZS'],
-     ['奧賽美術館 · 布勒東的拾穗題材','https://www.musee-orsay.fr/fr/oeuvres/le-rappel-des-glaneuses-888']],
-    [['美國國家藝廊 · 馬內的色塊與筆觸','https://www.nga.gov/artists/1506-edouard-manet'],
-     ['大都會藝術博物館 · 馬內生平','https://www.metmuseum.org/essays/edouard-manet-1832-1883']]
-  ];
+  const sources = {
+    breton:['托雷多美術館 · 模特兒身分及館方轉引的 1888 年評論',by('2231').url],
+    waller:['Susan Waller（2008）· 米勒與布勒東的鄉間畫室及農民模特兒','https://academic.oup.com/arthistory/article-abstract/31/2/187/7277684'],
+    archive:['布勒東家族檔案 · 作品目錄 P1887-04，創作年份與展覽紀錄','https://julesbreton.com/letoile-du-berger/'],
+    millet:['托雷多美術館 · 鐵路工程、人物面貌與筆觸',by('2225').url],
+    getty:['蓋蒂博物館 · 米勒於 1849 年移居巴比松','https://www.getty.edu/art/collection/person/103JZS'],
+    manet:['托雷多美術館 · 沙龍評論、普魯斯特回憶與畫面裂紋',by('2224').url],
+    zola:['奧賽美術館 · 馬內《左拉》，1868 年（展外比較）','https://www.musee-orsay.fr/en/artworks/emile-zola-713'],
+    nga:['美國國家藝廊 · 馬內與維拉斯奎茲、色塊並置','https://www.nga.gov/artworks/provenance/1506-edouard-manet']
+  };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
   const position = () => pending ?? media.currentTime;
@@ -42,6 +45,18 @@ const openTour = (() => {
     line = next;
     const row = track.lines[line];
     ui('Speaker').textContent = row.speaker;
+    const proof=ui('Evidence');
+    proof.replaceChildren();
+    if(row.source){
+      const [label,url]=sources[row.source];
+      const link=document.createElement('a');
+      link.href=url;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      link.textContent='查看出處 ↗';
+      link.setAttribute('aria-label',label+'（新分頁）');
+      proof.append(link);
+    }else proof.textContent='本站畫面分析';
     ui('Text').textContent = row.text;
     ui('Script').querySelectorAll('button').forEach((b,k) => b.setAttribute('aria-current',k===line));
     if(chapter === row.chapter) return;
@@ -94,10 +109,10 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=53';
+    media.src='audio/'+track.id+'.mp3?v=55';
     media.load();
     changeRate();
-    ui('Kind').textContent=k===0?'102、103 對談':'104 獨白';
+    ui('Kind').textContent=k===0?'102、103 比較導覽':'104 肖像導覽';
     ui('Time').textContent=clock(Math.round(track.duration));
     panel.querySelector('.tour-wave svg').innerHTML=track.bars.map((v,i)=>
       '<rect x="'+(i*4+1)+'" y="'+(50-v/2)+'" rx="1" width="2.3" height="'+v+'"/>').join('');
@@ -109,9 +124,9 @@ const openTour = (() => {
       return ((i===0||l.chapter!==track.lines[i-1].chapter)?'<h4>'+esc(by(h.work).number)+'　'+esc(h.title)+'</h4>':'')+
         '<button data-at="'+l.at+'"><time>'+clock(l.at)+'</time><span><b>'+esc(l.speaker)+'</b>'+esc(l.text)+'</span></button>';
     }).join('');
-    const refs=works.map(id=>['托雷多美術館 · '+record(id),by(id).url]).concat(further[k]);
+    const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=53" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=55" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
@@ -123,7 +138,7 @@ const openTour = (() => {
   ui('Tracks').innerHTML=stops.map((s,i)=>{
     const next=stops[i+1], end=next?.k===s.k?next.at:programs[s.k].duration;
     return '<button data-stop="'+s.number+'"><b>'+s.number+'</b><span><strong>'+esc(s.title)+'</strong><small>'+
-      artists[s.id]+' · '+(s.k===0?'對談':'獨白')+'</small></span><time>'+clock(Math.round(end-s.at))+'</time></button>';
+      artists[s.id]+' · '+(s.k===0?'雙幅比較':'肖像分析')+'</small></span><time>'+clock(Math.round(end-s.at))+'</time></button>';
   }).join('');
   panel.addEventListener('click',e=>{
     const b=e.target.closest('button');
