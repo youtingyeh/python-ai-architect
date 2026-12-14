@@ -306,13 +306,16 @@ try{
       },null,{timeout:5500});
       await page.locator('nav [data-tour-link]').click();
       await inspect('雙畫導覽','#audio');
+      const art=page.locator('#tourArt'), sync=page.locator('#tourSync');
+      const synced=async id=>await art.isVisible() && await art.getAttribute('data-work')===id &&
+        await sync.getAttribute('aria-pressed')==='true' && await sync.textContent()==='收起畫作';
+      if(!await synced('2231'))row.audioIssues.push('artwork not open by default');
       if(!await page.locator('#tourEvidence a[href*="55124"]').count())row.audioIssues.push('missing Breton source');
       await page.locator('#tourPlay').click();
       await playing();
       const duoDuration=await sound.evaluate(a=>a.duration);
       if(duoDuration<300)row.audioIssues.push('duo duration');
       if(await page.locator('#tourSubject span').textContent()!=='102'||await page.locator('#tourSpeaker').textContent()!=='布勒東')row.audioIssues.push('opening label');
-      await page.locator('#tourSync').click();
       await page.locator('[data-speed="1.5"]').click();
       const firstMillet=await page.evaluate(()=>TOUR_PROGRAM[0].chapters.findIndex(c=>c.work==='2225'));
       if(firstMillet<1)throw Error('Missing chapter for 103');
@@ -320,12 +323,17 @@ try{
       await page.waitForSelector('#tourArt[data-work="2225"]:not([hidden])',{state:'attached',timeout:3000});
       if(await page.locator('#tourSubject span').textContent()!=='103'||await page.locator('#tourSpeaker').textContent()!=='米勒')row.audioIssues.push('second label');
       if(!await sound.evaluate(a=>a.currentTime>80&&a.playbackRate===1.5))row.audioIssues.push('chapter jump');
-      await page.locator('#tourSync').click();
+      if(!await synced('2225'))row.audioIssues.push('artwork not synced after jump');
       await sound.evaluate(a=>a.currentTime=a.duration-.25);
       await page.waitForFunction(()=>new URL(document.getElementById('tourSound').src).pathname.endsWith('/solo.mp3'),null,{timeout:5500});
       await playing();
       if(!await sound.evaluate(a=>a.duration>=300&&a.playbackRate===1.5))row.audioIssues.push('solo duration or rate');
       await inspect('單幅導覽','#audio');
+      if(!await synced('2224'))row.audioIssues.push('artwork not synced after autoplay');
+      await sync.click();
+      if(await art.isVisible()||await sync.getAttribute('aria-pressed')!=='false'||await sync.textContent()!=='同步看畫')row.audioIssues.push('collapse artwork');
+      await sync.click();
+      if(!await synced('2224'))row.audioIssues.push('reopen artwork');
       const cueErrors=await page.evaluate(()=>TOUR_PROGRAM.flatMap(p=>{
         const issues=[];
         const badOrder=rows=>rows.some((c,i)=>!Number.isFinite(c.at)||c.at<0||c.at>=p.duration||(i===0?c.at!==0:c.at<=rows[i-1].at));
