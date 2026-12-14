@@ -134,7 +134,33 @@ const openTour = (() => {
     wiki_hitchcock:["維基百科 · 希區考克：出生、學歷、朱利安學院與過世","https://en.wikipedia.org/wiki/George_Hitchcock_(artist)"],
     wiki_prendergast:["維基百科 · 普倫德加斯特：出生、巴黎與威尼斯","https://en.wikipedia.org/wiki/Maurice_Prendergast"],
     wiki_warner:["維基百科 · 華納：巴黎、老萊姆與海軍迷彩","https://en.wikipedia.org/wiki/Everett_Warner"],
-    yale_caillebotte:["耶魯教師學院 · 卡耶博特 1877 年第三屆聯展的參展作品","https://teachersinstitute.yale.edu/curriculum/units/2001/2/01.02.09/7"]
+    yale_caillebotte:["耶魯教師學院 · 卡耶博特 1877 年第三屆聯展的參展作品","https://teachersinstitute.yale.edu/curriculum/units/2001/2/01.02.09/7"],
+    artuk_cezanne:["Art UK · 塞尚：家世、放棄法律、落選者沙龍與蓬圖瓦茲","https://batch.artuk.org/discover/artists/cezanne-paul-18391906"],
+    bonnard:["托雷多美術館 · 《歐羅巴的劫掠》說明與展覽紀錄",by('bonnard').url],
+    cezanne:["托雷多美術館 · 《尚蒂伊的林蔭大道》說明與展覽紀錄",by('2135').url],
+    crystal_cezanne:["水晶橋美國藝術博物館 · 塞尚與左拉在學校相識","https://crystalbridges.emuseum.com/people/1156/paul-cezanne"],
+    fubon122:["富邦美術館數位導覽 · 122《尚蒂伊的林蔭大道》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YG"],
+    fubon123:["富邦美術館數位導覽 · 123《大溪地街道》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YH"],
+    fubon125:["富邦美術館數位導覽 · 125《威尼斯大運河入口》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YJ"],
+    fubon126:["富邦美術館數位導覽 · 126《歐羅巴的劫掠》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YK"],
+    fubon127:["富邦美術館數位導覽 · 127《蒙希根島的大教堂森林》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YL"],
+    fubon133:["富邦美術館數位導覽 · 133《克拉拉克展廳》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YR"],
+    fubon138:["富邦美術館數位導覽 · 138《靜物與魚》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YW"],
+    gauguin:["托雷多美術館 · 《大溪地街道》說明與展覽紀錄",by('2115').url],
+    henri127:["托雷多美術館 · 《蒙希根島的大教堂森林》說明與展覽紀錄",by('henri').url],
+    label122:["展牌與托雷多美術館 · 《尚蒂伊的林蔭大道》",by('2135').url],
+    label125:["展牌與托雷多美術館 · 《威尼斯大運河入口》",by('2119').url],
+    label126:["展牌與托雷多美術館 · 《歐羅巴的劫掠》",by('bonnard').url],
+    nga_henri:["美國國家藝廊 · 亨利《福倫丹街景》研究：老師希區考克與荷蘭之行","https://www.nga.gov/research/publications/online-editions/american-paintings-1900-1945-volendam-street-scene-1910"],
+    signac:["托雷多美術館 · 《威尼斯大運河入口》說明與展覽紀錄",by('2119').url],
+    site_gauguin:["大都會博物館 · 高更：利馬、證券經紀、畢沙羅、亞爾與大溪地","https://www.metmuseum.org/it/essays/paul-gauguin-1848-1903"],
+    site_whistler:["史密森尼美國藝術博物館 · 惠斯勒：西點軍校、格萊爾、羅斯金官司與音樂標題","https://americanart.si.edu/artist/james-mcneill-whistler-5349"],
+    tate_cezanne:["泰特美術館 · 塞尚的故事：蘋果與 1907 年紀念展","https://www.tate.org.uk/art/artists/paul-cezanne-879/the-story-of-cezanne"],
+    thyssen_cezanne:["提森－博內米薩博物館 · 塞尚、左拉《傑作》與 1907 年回顧展","https://www.museothyssen.org/en/node/14449"],
+    whistler:["托雷多美術館 · 《特魯維爾的蛋白石色暮光》說明與展覽紀錄",by('2117').url],
+    wiki_bonnard:["大都會博物館 · 博納爾晚期室內畫與生平","https://www.metmuseum.org/essays/pierre-bonnard-1867-1947-the-late-interiors"],
+    wiki_henri:["本站畫家資料 · 亨利生平","https://emuseum.toledomuseum.org/objects/55725/cathedral-woods-monhegan-island"],
+    wiki_signac:["大都會博物館 · 馬諦斯 1904 年在聖特羅佩與席涅克","https://www.metmuseum.org/fr/essays/henri-matisse-1869-1954"]
   };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -224,7 +250,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=60';
+    media.src='audio/'+track.id+'.mp3?v=61';
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
@@ -243,7 +269,7 @@ const openTour = (() => {
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=60" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=61" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
