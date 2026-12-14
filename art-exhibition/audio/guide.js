@@ -14,9 +14,9 @@ const openTour = (() => {
   }));
   const sources = {
     breton:['托雷多美術館 · 模特兒身分及館方轉引的 1888 年評論',by('2231').url],
-    waller:['Susan Waller（2008）· 米勒與布勒東的鄉間畫室及農民模特兒','https://academic.oup.com/arthistory/article-abstract/31/2/187/7277684'],
+    waller:['延伸閱讀 · Susan Waller（2008） 米勒與布勒東的鄉間畫室及農民模特兒','https://academic.oup.com/arthistory/article-abstract/31/2/187/7277684'],
     archive:['布勒東家族檔案 · 作品目錄 P1887-04，創作年份與展覽紀錄','https://julesbreton.com/letoile-du-berger/'],
-    millet:['托雷多美術館 · 鐵路工程、人物面貌與筆觸',by('2225').url],
+    millet:['托雷多美術館 · 鐵路工程、筆觸及米勒自述',by('2225').url],
     getty:['蓋蒂博物館 · 米勒於 1849 年移居巴比松','https://www.getty.edu/art/collection/person/103JZS'],
     manet:['托雷多美術館 · 沙龍評論、普魯斯特回憶與畫面裂紋',by('2224').url],
     zola:['奧賽美術館 · 馬內《左拉》，1868 年（展外比較）','https://www.musee-orsay.fr/en/artworks/emile-zola-713'],
@@ -45,6 +45,7 @@ const openTour = (() => {
     line = next;
     const row = track.lines[line];
     ui('Speaker').textContent = row.speaker;
+    ui('Category').textContent = row.kind;
     const proof=ui('Evidence');
     proof.replaceChildren();
     if(row.source){
@@ -56,7 +57,7 @@ const openTour = (() => {
       link.textContent='查看出處 ↗';
       link.setAttribute('aria-label',label+'（新分頁）');
       proof.append(link);
-    }else proof.textContent='本站畫面分析';
+    }else proof.textContent='本站分析';
     ui('Text').textContent = row.text;
     ui('Script').querySelectorAll('button').forEach((b,k) => b.setAttribute('aria-current',k===line));
     if(chapter === row.chapter) return;
@@ -109,10 +110,10 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=55';
+    media.src='audio/'+track.id+'.mp3?v=56';
     media.load();
     changeRate();
-    ui('Kind').textContent=k===0?'102、103 比較導覽':'104 肖像導覽';
+    ui('Kind').textContent='畫家第一人稱導覽';
     ui('Time').textContent=clock(Math.round(track.duration));
     panel.querySelector('.tour-wave svg').innerHTML=track.bars.map((v,i)=>
       '<rect x="'+(i*4+1)+'" y="'+(50-v/2)+'" rx="1" width="2.3" height="'+v+'"/>').join('');
@@ -122,11 +123,12 @@ const openTour = (() => {
     ui('Script').innerHTML=track.lines.map((l,i)=>{
       const h=track.chapters[l.chapter];
       return ((i===0||l.chapter!==track.lines[i-1].chapter)?'<h4>'+esc(by(h.work).number)+'　'+esc(h.title)+'</h4>':'')+
-        '<button data-at="'+l.at+'"><time>'+clock(l.at)+'</time><span><b>'+esc(l.speaker)+'</b>'+esc(l.text)+'</span></button>';
+        '<button data-at="'+l.at+'"><time>'+clock(l.at)+'</time><span><b>'+esc(l.speaker)+' · '+esc(l.kind)+'</b>'+esc(l.text)+'</span></button>';
     }).join('');
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
+    if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=55" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=56" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
@@ -138,7 +140,7 @@ const openTour = (() => {
   ui('Tracks').innerHTML=stops.map((s,i)=>{
     const next=stops[i+1], end=next?.k===s.k?next.at:programs[s.k].duration;
     return '<button data-stop="'+s.number+'"><b>'+s.number+'</b><span><strong>'+esc(s.title)+'</strong><small>'+
-      artists[s.id]+' · '+(s.k===0?'雙幅比較':'肖像分析')+'</small></span><time>'+clock(Math.round(end-s.at))+'</time></button>';
+      artists[s.id]+' · '+(s.k===0?'雙幅接力':'單幅導覽')+'</small></span><time>'+clock(Math.round(end-s.at))+'</time></button>';
   }).join('');
   panel.addEventListener('click',e=>{
     const b=e.target.closest('button');

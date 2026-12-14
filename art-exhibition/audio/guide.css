@@ -10,7 +10,7 @@
 .tour-stage{display:grid;grid-template-columns:1.28fr 1fr;grid-template-areas:"player list" "reading list";align-items:start;gap:1.3rem clamp(2rem,5vw,5rem);margin-bottom:1.65rem}
 .tour-deck{grid-area:player;min-width:0;background:var(--pine);color:#fffdf6;padding:clamp(1.5rem,3vw,2.6rem) clamp(1.75rem,3.7vw,3.4rem) 1.25rem;box-shadow:0 7px 22px #30230d11}
 .tour-meta,.tour-clock,.tour-controls,.tour-settings{display:flex;align-items:center;justify-content:space-between}
-.tour-meta{font-size:.82rem;color:#c9d4cc;letter-spacing:.05em}
+.tour-meta{flex-wrap:wrap;gap:.3rem;font-size:.82rem;color:#c9d4cc;letter-spacing:.05em}
 #tourKind{color:var(--gold);font-weight:600}
 #audio #tourSubject{font:500 clamp(1.75rem,2.8vw,2.5rem)/1.5 var(--display);color:white;letter-spacing:.07em;margin:.64em 0 .14em;text-wrap:balance}
 #tourPiece{line-height:1.55;color:#f6eddb;font-size:1rem}
@@ -53,7 +53,7 @@
 #tourNumbers{display:none}
 #audio #tourSubject{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.52em;letter-spacing:.02em;font-size:clamp(1.55rem,2.3vw,2.25rem)}
 #tourSubject span{color:var(--gold);font:500 1.2em/1.2 Georgia,serif;letter-spacing:.02em}
-.tour-voice{display:flex;gap:.65rem;align-items:baseline;margin:.4rem 0}
+.tour-voice{display:flex;flex-wrap:wrap;gap:.2rem .65rem;align-items:baseline;margin:.4rem 0}
 .tour-voice b,#tourScript b{font-weight:600;color:var(--pine);letter-spacing:.05em}
 .tour-voice span{font-size:.78rem;color:var(--muted)}
 #tourScript b{display:block;font-size:.92rem}

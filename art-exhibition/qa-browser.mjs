@@ -311,14 +311,14 @@ try{
       await playing();
       const duoDuration=await sound.evaluate(a=>a.duration);
       if(duoDuration<300)row.audioIssues.push('duo duration');
-      if(await page.locator('#tourSubject span').textContent()!=='102'||await page.locator('#tourSpeaker').textContent()!=='館藏紀錄')row.audioIssues.push('opening label');
+      if(await page.locator('#tourSubject span').textContent()!=='102'||await page.locator('#tourSpeaker').textContent()!=='布勒東')row.audioIssues.push('opening label');
       await page.locator('#tourSync').click();
       await page.locator('[data-speed="1.5"]').click();
       const firstMillet=await page.evaluate(()=>TOUR_PROGRAM[0].chapters.findIndex(c=>c.work==='2225'));
       if(firstMillet<1)throw Error('Missing chapter for 103');
       await page.locator('#tourChapters button').nth(firstMillet).click();
       await page.waitForSelector('#tourArt[data-work="2225"]:not([hidden])',{state:'attached',timeout:3000});
-      if(await page.locator('#tourSubject span').textContent()!=='103'||await page.locator('#tourSpeaker').textContent()!=='館藏紀錄')row.audioIssues.push('second label');
+      if(await page.locator('#tourSubject span').textContent()!=='103'||await page.locator('#tourSpeaker').textContent()!=='米勒')row.audioIssues.push('second label');
       if(!await sound.evaluate(a=>a.currentTime>80&&a.playbackRate===1.5))row.audioIssues.push('chapter jump');
       await page.locator('#tourSync').click();
       await sound.evaluate(a=>a.currentTime=a.duration-.25);
@@ -332,11 +332,17 @@ try{
         if(badOrder(p.chapters)||badOrder(p.lines))issues.push(p.id+' invalid cue order');
         if(p.chapters.some((c,i)=>p.lines.find(l=>l.chapter===i)?.at!==c.at))issues.push(p.id+' chapter out of sync');
         if(p.lines.some(l=>!l.speaker||!l.text||!p.chapters[l.chapter]))issues.push(p.id+' missing transcript');
-        if(p.lines.some(l=>['館藏紀錄','館方解讀','當事人回憶','研究背景','展覽紀錄','生涯背景'].includes(l.speaker)&&!l.source))issues.push('missing evidence');
+        const painters={'2231':'布勒東','2225':'米勒','2224':'馬內'};
+        if(p.lines.some(l=>!l.kind||l.speaker!==painters[p.chapters[l.chapter]?.work]))issues.push('incorrect perspective');
+        if(p.lines.some(l=>!['構圖分析','技法分析','作品分析','作品比較'].includes(l.kind)&&!l.source))issues.push('missing evidence');
+        for(const work of new Set(p.chapters.map(c=>c.work))){
+          const intro=p.lines.find(l=>p.chapters[l.chapter]?.work===work);
+          if(!intro?.text.startsWith('我是'+painters[work]))issues.push('missing artist introduction '+work);
+        }
         return issues;
       }));
       row.audioIssues.push(...cueErrors);
-      if(await page.locator('#tourSubject span').textContent()!=='104'||await page.locator('#tourSpeaker').textContent()!=='展覽紀錄')row.audioIssues.push('portrait label');
+      if(await page.locator('#tourSubject span').textContent()!=='104'||await page.locator('#tourSpeaker').textContent()!=='馬內')row.audioIssues.push('portrait label');
       await page.locator('nav [data-index-return]').click();
       if(!await sound.evaluate(a=>a.paused))row.audioIssues.push('leaving audio view');
     }catch(e){row.audioIssues.push(String(e).slice(0,300))}
