@@ -5,7 +5,7 @@ const openTour = (() => {
   const media = ui('Sound'), seek = ui('Seek'), play = ui('Play');
   const programs = TOUR_PROGRAM;
   const clock = v => Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart(2, '0');
-  const artists = {'2231':'布勒東', '2225':'米勒', '2224':'馬內'};
+  const artists = {'2231':'布勒東', '2225':'米勒', '2224':'馬內', '2227':'雷諾瓦', 'dubourg':'杜布爾', 'degas':'竇加', '2222':'莫莉索'};
   // Each label links to its first cue, including stops inside a shared recording.
   const stops = programs.flatMap((p,k)=>p.chapters.flatMap((c,j)=>{
     if(j && c.work===p.chapters[j-1].work)return [];
@@ -20,7 +20,34 @@ const openTour = (() => {
     getty:['蓋蒂博物館 · 米勒於 1849 年移居巴比松','https://www.getty.edu/art/collection/person/103JZS'],
     manet:['托雷多美術館 · 沙龍評論、普魯斯特回憶與畫面裂紋',by('2224').url],
     zola:['奧賽美術館 · 馬內《左拉》，1868 年（展外比較）','https://www.musee-orsay.fr/en/artworks/emile-zola-713'],
-    nga:['美國國家藝廊 · 馬內與維拉斯奎茲、色塊並置','https://www.nga.gov/artworks/provenance/1506-edouard-manet']
+    nga:['美國國家藝廊 · 馬內與維拉斯奎茲、色塊並置','https://www.nga.gov/artworks/provenance/1506-edouard-manet'],
+    renoir:["托雷多美術館 · 模特兒阿琳、重複使用的畫布與另一版本",by('2227').url],
+    met_renoir:["大都會博物館 · 雷諾瓦：瓷器畫工、格萊爾畫室、羅浮宮臨摹與義大利之旅","https://www.metmuseum.org/essays/auguste-renoir-1841-1919"],
+    frick:["弗里克收藏館 · 雷諾瓦年表 1841–1886","https://www.frick.org/exhibitions/renoir/chronology"],
+    sothebys_renoir:["蘇富比 · 雷諾瓦與阿琳．夏里戈","https://www.sothebys.com/en/articles/21-facts-about-pierre-auguste-renoir"],
+    christies_renoir:["佳士得 · 雷諾瓦 1881–1882 年的旅行與華格納肖像","https://www.christies.com.cn/en/stories/10-things-to-know-about-renoir-a8d8c692ac9d4b01a803854cde63585e"],
+    worldhistory_renoir:["世界歷史百科 · 雷諾瓦的家庭背景","https://www.worldhistory.org/Pierre-Auguste_Renoir/"],
+    smithsonian_renoir:["史密森尼學會講座年表 · 阿琳的家鄉艾索瓦","https://smithsonianassociates.org/ticketing/attachments/257030/pdf/Renoir-Hand-Out"],
+    wiki_renoir:["維基百科 · 雷諾瓦（長子皮耶出生年份）","https://en.wikipedia.org/wiki/Pierre-Auguste_Renoir"],
+    gac_batignolles:["奧賽美術館（Google 藝術與文化）· 方丹－拉圖《巴提紐勒的畫室》","https://artsandculture.google.com/asset/PwGDbjLwp5UCWw"],
+    met_degas:["大都會博物館 · 竇加：訓練、義大利與印象派展覽","https://www.metmuseum.org/essays/edgar-degas-1834-1917-painting-and-drawing"],
+    met_vase:["大都會博物館 · 竇加《坐在花瓶旁的女人》（1865，展外比較）","https://www.metmuseum.org/art/collection/search/436121"],
+    smithsonian_morisot:["史密森尼雜誌 · 馬內與莫莉索：《陽台》與相互影響","https://www.smithsonianmag.com/smart-news/see-how-manet-and-morisots-creative-friendship-influenced-their-artistic-styles-180987574/"],
+    wiki_dubourg:["維基百科 · 杜布爾（方丹－拉圖 1873 年首幅肖像）","https://en.wikipedia.org/wiki/Victoria_Dubourg"],
+    nmwa:["東京國立西洋美術館 · 杜布爾《花卉》（松方收藏）","https://collection.nmwa.go.jp/en/P.1959-0088.html"],
+    culture_morisot:["法國文化部 · 莫莉索生平、署名、回顧展與國家收藏","https://www.culture.gouv.fr/switchToLanguage/263136/fre-FR"],
+    nga_degas:["美國國家藝廊 · 竇加的家族與美國之行","https://www.nga.gov/features/slideshows/edgar-degas.html"],
+    dubourg:["托雷多美術館 · 杜布爾靜物、與方丹－拉圖相識及女畫家處境",by('dubourg').url],
+    culture_dubourg:["法國文化部 · 杜布爾：沙龍、國家委託與收購、婚姻與勳章","https://www.culture.gouv.fr/Sites-thematiques/Musees/Les-musees-en-France/Les-collections-des-musees-de-France/Decouvrir-les-collections/Les-femmes-artistes-sortent-de-leur-reserve/Icones/Dubourg-Victoria"],
+    aware_dubourg:["AWARE 女性藝術家檔案 · 杜布爾：臨摹證、訂婚靜物與作品目錄","https://awarewomenartists.com/en/artiste/victoria-dubourg/"],
+    degas:["托雷多美術館 · 竇加的習作、被覆蓋的畫框與丁香",by('degas').url],
+    cleveland:["克里夫蘭美術館 · 竇加《維多利亞．杜布爾》素描","https://www.clevelandart.org/art/1951.483"],
+    metvisit:["大都會博物館 · 《馬內／竇加》展覽導覽","https://www.metmuseum.org/exhibitions/manet-degas/visiting-guide"],
+    metpod:["大都會博物館 · 《馬內／竇加》Podcast：被割開的肖像","https://www.metmuseum.org/perspectives/manet-degas-audio"],
+    morisot:["托雷多美術館 · 莫莉索生平、人物辨識與水彩般的筆觸",by('2222').url],
+    agsa:["南澳美術館 · 托雷多館藏巡展語音導覽第 84 站（莫莉索）","https://www.agsa.sa.gov.au/whats-on/exhibitions/monet-to-matisse-defying-tradition/monet-to-matisse-audio-guide/self-guided-audio/stop/84/"],
+    ng_morisot:["英國國家美術館 · 莫莉索生平與參展紀錄","https://www.nationalgallery.org.uk/artists/berthe-morisot"],
+    marmottan:["瑪摩丹美術館 · 1868 年方丹－拉圖在羅浮宮介紹馬內與莫莉索","https://www.marmottan.fr/en/notice/6086"]
   };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -66,7 +93,7 @@ const openTour = (() => {
     ui('Subject').innerHTML='<span>'+esc(work.number)+'</span>'+esc(work.title);
     ui('Piece').textContent=artists[c.work]+'　·　'+work.year+' 年';
     panel.querySelectorAll('[data-stop]').forEach(b=>b.setAttribute('aria-current',b.dataset.stop===work.number));
-    if(!panel.hidden && /^#audio-10[234]$/.test(location.hash))route();
+    if(!panel.hidden && /^#audio-\d+$/.test(location.hash))route();
     ui('Cue').textContent = c.title;
     syncArt();
     ui('Chapters').querySelectorAll('button').forEach((b,k) => b.setAttribute('aria-current',k===chapter));
@@ -114,6 +141,7 @@ const openTour = (() => {
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
+    panel.querySelector('.tour-meta span:last-child').textContent=track.voice||'台灣華語 · AI 配音';
     ui('Time').textContent=clock(Math.round(track.duration));
     panel.querySelector('.tour-wave svg').innerHTML=track.bars.map((v,i)=>
       '<rect x="'+(i*4+1)+'" y="'+(50-v/2)+'" rx="1" width="2.3" height="'+v+'"/>').join('');
@@ -140,7 +168,7 @@ const openTour = (() => {
   ui('Tracks').innerHTML=stops.map((s,i)=>{
     const next=stops[i+1], end=next?.k===s.k?next.at:programs[s.k].duration;
     return '<button data-stop="'+s.number+'"><b>'+s.number+'</b><span><strong>'+esc(s.title)+'</strong><small>'+
-      artists[s.id]+' · '+(s.k===0?'雙幅接力':'單幅導覽')+'</small></span><time>'+clock(Math.round(end-s.at))+'</time></button>';
+      artists[s.id]+' · '+(new Set(programs[s.k].chapters.map(c=>c.work)).size>1?'雙幅接力':'單幅導覽')+'</small></span><time>'+clock(Math.round(end-s.at))+'</time></button>';
   }).join('');
   panel.addEventListener('click',e=>{
     const b=e.target.closest('button');
@@ -199,6 +227,6 @@ const openTour = (() => {
   document.querySelector('[data-tour-link]').addEventListener('click',e=>{
     e.preventDefault(); open('#audio');route();
   });
-  window.addEventListener('hashchange',()=>{if(/^#audio(?:-duo|-solo|-10[234])?$/.test(location.hash))open(location.hash)});
+  window.addEventListener('hashchange',()=>{if(/^#audio(?:-\w+)?$/.test(location.hash))open(location.hash)});
   return open;
 })();
