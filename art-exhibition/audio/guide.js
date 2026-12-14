@@ -198,7 +198,20 @@ const openTour = (() => {
     site141:["本站作品介紹 · 雷捷《「城市」習作》",by('2147').url],
     site142:["本站作品介紹 · 克利《木偶別墅》",by('2149').url],
     site143:["本站作品介紹 · 唐吉《微笑的掠影》《原初之石》",by('2151').url],
-    wiki_klee:["Wikipedia · Paul Klee（1914 年突尼西亞日記）","https://en.wikipedia.org/wiki/Paul_Klee"]
+    wiki_klee:["Wikipedia · Paul Klee（1914 年突尼西亞日記）","https://en.wikipedia.org/wiki/Paul_Klee"],
+    fubon145:["富邦美術館數位導覽 · 145《冠藍鴉》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Z3"],
+    fubon146:["富邦美術館數位導覽 · 146《海洋公園第三十二號》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Z4"],
+    fubon147:["富邦美術館數位導覽 · 147《達列特與泰特》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Z5"],
+    fubon148:["富邦美術館數位導覽 · 148《整數》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Z6"],
+    fubon149:["富邦美術館數位導覽 · 149《夜之魔咒》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Z7"],
+    fubon150:["富邦美術館數位導覽 · 150《收割者》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Z8"],
+    sfmoma_md:["SFMOMA · Matisse/Diebenkorn","https://www.sfmoma.org/exhibition/matisse-diebenkorn/"],
+    site145:["本站作品介紹 · 弗蘭肯特爾《冠藍鴉》",by('2154').url],
+    site146:["本站作品介紹 · 迪本科恩《海洋公園第三十二號》",by('2156').url],
+    site147:["本站作品介紹 · 路易斯《達列特與泰特》",by('2157').url],
+    site148:["本站作品介紹 · 勞森伯格《整數》",by('2162').url],
+    site149:["本站作品介紹 · 霍夫曼《夜之魔咒》",by('2161').url],
+    site150:["本站作品介紹 · 哈蒂根《收割者》",by('2164').url]
   };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -288,7 +301,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=67';
+    media.src='audio/'+track.id+'.mp3?v=69';
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
@@ -307,7 +320,7 @@ const openTour = (() => {
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=67" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=69" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
