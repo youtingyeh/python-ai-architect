@@ -177,7 +177,28 @@ const openTour = (() => {
     label134:["展牌與托雷多美術館 · 《空中飛人》",by('2139').url],
     label135:["展牌與托雷多美術館 · 德．基里訶《自畫像》",by('2144').url],
     modigliani:["托雷多美術館 · 《保羅．紀堯姆》說明與展覽紀錄",by('2127').url],
-    vuillard:["展牌與托雷多美術館 · 《克拉拉克展廳》",by('2141').url]
+    vuillard:["展牌與托雷多美術館 · 《克拉拉克展廳》",by('2141').url],
+    fubon136:["富邦美術館數位導覽 · 136《第四章 日常重構》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YU"],
+    fubon139:["富邦美術館數位導覽 · 139《波羅的海：回憶》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YX"],
+    fubon140:["富邦美術館數位導覽 · 140《靜物與瓶子》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YY"],
+    fubon141:["富邦美術館數位導覽 · 141《「城市」習作》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YZ"],
+    fubon142:["富邦美術館數位導覽 · 142《木偶別墅》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Z0"],
+    fubon143:["富邦美術館數位導覽 · 143《原初之石》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9Z1"],
+    label137:["展牌 · 畢沙羅《靜物》",by('2170').url],
+    label141:["展牌 · 雷捷《「城市」習作》",by('2147').url],
+    label142:["展牌 · 克利《木偶別墅》",by('2149').url],
+    label143:["展牌 · 唐吉兩幅作品",by('2152').url],
+    moma_tanguy:["MoMA 1955 展覽圖錄（James Thrall Soby）","https://www.moma.org/documents/moma_catalogue_3325_300190181.pdf"],
+    roditi:["莫蘭迪訪談，Edouard Roditi《Dialogues on Art》（Google Arts & Culture 引錄）","https://artsandculture.google.com/entity/giorgio-morandi/m04rywx"],
+    site108:["本站作品介紹 · 畢沙羅《靜物》比較段",by('2170').url],
+    site137:["本站作品介紹 · 畢沙羅《靜物》",by('2170').url],
+    site138:["本站作品介紹 · 布拉克《靜物與魚》",by('2172').url],
+    site139:["本站作品介紹 · 費寧格《波羅的海：回憶》",by('2166').url],
+    site140:["本站作品介紹 · 莫蘭迪《靜物與瓶子》",by('2168').url],
+    site141:["本站作品介紹 · 雷捷《「城市」習作》",by('2147').url],
+    site142:["本站作品介紹 · 克利《木偶別墅》",by('2149').url],
+    site143:["本站作品介紹 · 唐吉《微笑的掠影》《原初之石》",by('2151').url],
+    wiki_klee:["Wikipedia · Paul Klee（1914 年突尼西亞日記）","https://en.wikipedia.org/wiki/Paul_Klee"]
   };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -267,7 +288,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=66';
+    media.src='audio/'+track.id+'.mp3?v=67';
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
@@ -286,7 +307,7 @@ const openTour = (() => {
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=66" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=67" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
