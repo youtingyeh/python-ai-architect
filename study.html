@@ -17,10 +17,12 @@
 @media(min-width:1250px){.academy .subjects{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.academy .subjects a{padding:15px 12px;gap:8px}.academy .subjects .subject-icon svg{width:34px;height:32px}}
 @media(min-width:961px) and (max-width:1249px){.academy .subjects{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:960px){.academy .subjects a[data-open=decision]{grid-column:1/-1}.academy .subjects a[data-open=decision] .subject-copy strong{font-size:17px}}
+
+.cross-module-roadmap{margin:12px 0 20px}.cross-module-roadmap summary{cursor:pointer}.cross-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.cross-module-card{border:1px solid #d9deea;border-radius:12px;padding:14px;min-width:0;background:rgba(255,255,255,.68)}.cross-module-card h3{font-size:16px;margin:0 0 6px}.cross-module-card .cross-module-meta{font-size:13px;line-height:1.6}.cross-module-card ul{padding-left:1.2rem;margin:8px 0;line-height:1.7}.cross-module-card a{overflow-wrap:anywhere}.cross-module-card li{font-size:14px}@media(max-width:960px){.cross-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.cross-module-grid{grid-template-columns:1fr}.cross-module-card{padding:12px}}
 </style>
 <script defer src="study-data.js"></script>
 <script defer src="study-decision.js?v=8f165569a"></script>
-<script defer src="study-gaps.js?v=20261214-gaps1"></script>
+<script defer src="study-gaps.js?v=20261214-modules1"></script>
 <script defer src="glossary.js"></script>
 <script defer src="figs.js"></script>
 <script defer src="demos.js"></script>
@@ -83,6 +85,23 @@
       <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><div class="rail"><i></i></div>
     </a>
   </nav>
+
+  <section class="cross-module-roadmap" aria-label="六個跨領域能力模組" id="cross-module-roadmap">
+    <details class="source-details">
+      <summary><strong>跨領域能力學習路線｜六個模組、15 項核心知識</strong></summary>
+      <p>這是跨五大板塊的閱讀索引，不另建重複課程。先選能力目標，再進入課程。六個模組合計約 52 小時是原先建議的入門時間預算（含自主練習及延伸閱讀），不是現有課程的實測總時數；重複連結不必重讀。</p>
+      <div class="cross-module-grid">
+        <article class="cross-module-card"><h3>01 認識論與決策科學</h3><p class="cross-module-meta">6 小時入門 · 從未知盲區到有證據的行動。</p><ul><li><a href="#ai-boundaries">AI 知識邊界</a></li><li><a href="#decision-blindspots">探索式搜尋</a></li><li><a href="#decision-search-coverage">搜尋覆蓋率</a></li><li><a href="#decision-bayes">基準率與貝氏更新</a></li><li><a href="#decision-voi">資訊價值</a></li><li><a href="#decision-options">實質選擇權與決策</a></li><li><a href="#decision-capstone">能力缺口實戰</a></li></ul></article>
+        <article class="cross-module-card"><h3>02 因果推論與科學測量</h3><p class="cross-module-meta">12 小時入門 · 從觀測、模型到可辨識的研究結論。</p><ul><li><a href="#decision-ident">可識別性</a></li><li><a href="#decision-causal">因果推論</a></li><li><a href="#decision-doe">實驗設計</a></li><li><a href="#decision-uncertainty-budget">量測不確定度</a></li><li><a href="#decision-hierarchy">階層模型</a></li><li><a href="#decision-multiplicity">多重比較</a></li><li><a href="#decision-transport">外部效度</a></li><li><a href="#gap-adaptive-design">自適應實驗</a></li><li><a href="#gap-missing-data">缺失資料</a></li><li><a href="#gap-equivalence">檢定力與等效性</a></li><li><a href="#decision-drift">Allan deviation</a></li><li><a href="#decision-conditioning">數值條件數</a></li><li><a href="#decision-quantum-receiver">量子接收機性能界限</a></li></ul></article>
+        <article class="cross-module-card"><h3>03 AI 可靠性工程</h3><p class="cross-module-meta">12 小時入門 · 從生成答案到可驗收、可監測、可重現的系統。</p><ul><li><a href="#decision-oracle">測試預言機</a></li><li><a href="#decision-rare-failures">零失敗與校準</a></li><li><a href="#decision-shift">分布偏移</a></li><li><a href="#decision-model-credibility">模型 V&V 與形式化</a></li><li><a href="#decision-provenance">證據溯源</a></li><li><a href="#decision-production">部署驗收</a></li><li><a href="#gap-states">狀態機與模型檢查</a></li><li><a href="#ext-harness">Agent Harness</a></li></ul></article>
+        <article class="cross-module-card"><h3>04 心理計量與教育科學</h3><p class="cross-module-meta">8 小時入門 · 測量潛在特質、評估實際學習與遷移。</p><ul><li><a href="#decision-psych">心理計量、IRT 與 CAT</a></li><li><a href="#decision-learning">知識遷移</a></li><li><a href="#decision-causal">教學因果效果</a></li><li><a href="#decision-hierarchy">受試者階層資料</a></li><li><a href="#decision-transport">跨群體外部效度</a></li><li><a href="#gap-missing-data">學習流失與缺失</a></li><li><a href="#gap-human-factors">人因工程</a></li></ul></article>
+        <article class="cross-module-card"><h3>05 系統工程與資訊安全</h3><p class="cross-module-meta">8 小時入門 · 由功能檢查提升至信任邊界、控制結構及系統風險。</p><ul><li><a href="#decision-threat">威脅建模</a></li><li><a href="#gap-stpa">STPA 與 FMEA</a></li><li><a href="#gap-states">Safety、Liveness 與狀態機</a></li><li><a href="#decision-production">產品驗收</a></li><li><a href="#decision-provenance">資料治理與證據血緣</a></li><li><a href="#gap-human-factors">人因工程</a></li></ul></article>
+        <article class="cross-module-card"><h3>06 管理科學與經濟決策</h3><p class="cross-module-meta">6 小時入門 · 判斷資源、合作、時間與選擇的機會成本。</p><ul><li><a href="#decision-flow">限制理論、Little's Law、參考類別預測</a></li><li><a href="#decision-metrics">Goodhart 定律</a></li><li><a href="#decision-options">實質選擇權與機會成本</a></li><li><a href="#decision-coordination">交易成本、比較利益與 BATNA</a></li><li><a href="#decision-voi">資訊價值與停止規則</a></li></ul></article>
+      </div>
+      <p><strong>15 項核心知識核對：</strong>資訊價值、可識別性、因果推論、測試預言機、心理計量、威脅建模、限制理論、實驗設計、實質選擇權、知識遷移、基準率與貝氏更新、Goodhart 定律、參考類別預測、交易成本、比較利益。已全部對應上述課程，無須另開內容重複的 15 堂課。</p>
+      <p>不知道從何開始？先讀 <a href="#decision-search-coverage">未知的未知與搜尋覆蓋率</a>，再做 <a href="#decision-capstone">能力缺口實戰</a>，以可驗證產出選出下一個學習模組。</p>
+    </details>
+  </section>
   <dialog id="guide" aria-label="教材來源與使用說明">
     <div class="dialog-title">教材來源與使用說明<button type="button" data-close aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <section class="intro" aria-label="使用方式與教材來源">
