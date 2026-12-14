@@ -160,7 +160,24 @@ const openTour = (() => {
     whistler:["托雷多美術館 · 《特魯維爾的蛋白石色暮光》說明與展覽紀錄",by('2117').url],
     wiki_bonnard:["大都會博物館 · 博納爾晚期室內畫與生平","https://www.metmuseum.org/essays/pierre-bonnard-1867-1947-the-late-interiors"],
     wiki_henri:["本站畫家資料 · 亨利生平","https://emuseum.toledomuseum.org/objects/55725/cathedral-woods-monhegan-island"],
-    wiki_signac:["大都會博物館 · 馬諦斯 1904 年在聖特羅佩與席涅克","https://www.metmuseum.org/fr/essays/henri-matisse-1869-1954"]
+    wiki_signac:["大都會博物館 · 馬諦斯 1904 年在聖特羅佩與席涅克","https://www.metmuseum.org/fr/essays/henri-matisse-1869-1954"],
+    beckmann:["托雷多美術館 · 《空中飛人》說明與展覽紀錄",by('2139').url],
+    dechirico:["托雷多美術館 · 德．基里訶《自畫像》",by('2144').url],
+    delaunay:["托雷多美術館 · 《巴黎城》說明與入藏紀錄",by('2124').url],
+    fubon130:["富邦美術館數位導覽 · 130《保羅・紀堯姆》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YO"],
+    fubon131:["富邦美術館數位導覽 · 131《戴黑帽的女子》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YP"],
+    fubon132:["富邦美術館數位導覽 · 132《休憩中的舞者》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YQ"],
+    fubon134:["富邦美術館數位導覽 · 134《空中飛人》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YS"],
+    fubon135:["富邦美術館數位導覽 · 135《自畫像》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E9YT"],
+    fubon164:["富邦美術館數位導覽 · 164《馬諦斯與尼斯》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008ECDJ"],
+    label129:["展牌與托雷多美術館 · 《巴黎城》",by('2124').url],
+    label130:["展牌與托雷多美術館 · 《保羅．紀堯姆》",by('2127').url],
+    label131:["展牌與托雷多美術館 · 《戴黑帽的女子》",by('2138').url],
+    label132:["展牌與托雷多美術館 · 《休憩中的舞者》",by('2132').url],
+    label134:["展牌與托雷多美術館 · 《空中飛人》",by('2139').url],
+    label135:["展牌與托雷多美術館 · 德．基里訶《自畫像》",by('2144').url],
+    modigliani:["托雷多美術館 · 《保羅．紀堯姆》說明與展覽紀錄",by('2127').url],
+    vuillard:["展牌與托雷多美術館 · 《克拉拉克展廳》",by('2141').url]
   };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -250,7 +267,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=65';
+    media.src='audio/'+track.id+'.mp3?v=66';
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
@@ -269,7 +286,7 @@ const openTour = (() => {
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=65" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=66" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
