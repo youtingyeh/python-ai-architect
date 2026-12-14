@@ -51,6 +51,10 @@ jobs:
             test -s "art-exhibition/audio/$file"
             cp "art-exhibition/audio/$file" "_site/art-exhibition/audio/$file"
           done
+          for file in art-exhibition/audio/*.mp3; do
+            test -s "$file"
+            cp "$file" "_site/art-exhibition/audio/"
+          done
           mkdir -p _site/art-exhibition/public-artwork
           cp art-exhibition/public-artwork/projecting-planes.jpg _site/art-exhibition/public-artwork/projecting-planes.jpg
           test ! -d _site/art-exhibition/field
