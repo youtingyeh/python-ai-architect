@@ -125,3 +125,21 @@
 
 #audio #tourTitle{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
 #audio #tourTitle .tour-test-badge{font-size:clamp(15px,1.4vw,20px);padding:6px 11px}
+/* 展區分頁 */
+#tourZones{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin:0 0 1rem;padding-bottom:.15rem;-webkit-overflow-scrolling:touch}
+#tourZones::-webkit-scrollbar{display:none}
+#audio #tourZones button{flex:1 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:.05rem;padding:.5rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:transparent;color:var(--muted);text-align:left;line-height:1.3}
+#tourZones b{font-size:.74rem;font-weight:600;letter-spacing:.06em}
+#tourZones span{font:600 .98rem/1.35 var(--display);color:var(--ink,inherit);white-space:nowrap}
+#tourZones small{font-size:.72rem;font-variant-numeric:tabular-nums}
+#audio #tourZones button[aria-selected=true]{border-color:var(--accent);background:#ece6d9;color:var(--accent)}
+#audio #tourZones button[aria-selected=true] span{color:var(--accent)}
+#tourNumbers [hidden],#tourTracks [hidden]{display:none!important}
+@media(max-width:899px){
+  #tourZones{margin:0 -1rem .75rem;padding:0 1rem .15rem}
+  #audio #tourZones button{flex:0 0 auto;padding:.42rem .7rem}
+  #tourNumbers{grid-template-columns:repeat(4,1fr)!important}
+  #audio #tourNumbers button{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.45rem .15rem}
+  #tourNumbers strong{font-size:1.2rem!important}
+}
+@media(min-width:541px) and (max-width:899px){#tourNumbers{grid-template-columns:repeat(6,1fr)!important}}
