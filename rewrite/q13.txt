@@ -88,7 +88,7 @@ S(x) → W(θ₁) → S(x) → W(θ₂) → S(x) → W(θ₃) → 測量
 2021 年，Schuld、Sweke 與 Meyer 發表論文「Effect of data encoding on the expressive power of variational quantum machine learning models」，證明了一件事：
 
 **當資料用旋轉閘（例如 Rx(x)、Ry(x)）編碼時，量子模型的輸出 f(x) 一定可以寫成一個截斷的傅立葉級數：**
-f(x) = Σ c_ω × e^(iωx)
+f(x) = Σ c_ω × $e^{iωx}$
 
 也就是一堆不同頻率的正弦和餘弦波的加權總和。
 
@@ -106,7 +106,7 @@ f(x) = Σ c_ω × e^(iωx)
 
 @section 梯度計算與訓練實務
 **參數平移規則（複習與延伸）**
-上一課介紹過：對於 e^(−iθP/2) 形式的旋轉閘（P 是泡利矩陣），梯度可以精確地用兩次電路執行計算：
+上一課介紹過：對於 $e^{−iθP/2}$ 形式的旋轉閘（P 是泡利矩陣），梯度可以精確地用兩次電路執行計算：
 ∂f/∂θ = [f(θ + π/2) − f(θ − π/2)] / 2
 
 **成本問題**

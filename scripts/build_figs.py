@@ -474,7 +474,7 @@ reg('grover-rotation', s, 'Grover 搜尋把狀態向量逐步旋轉到正確答�
 
 # ---------- 24. Shor flow
 s = S(640, 190)
-steps = [('古典電腦\n挑一個 a', '#f3f6f9', GR), ('量子電腦\n找週期 r\n（QFT）', OL, O), ('古典電腦\ngcd(a^(r/2)±1, N)', '#f3f6f9', GR), ('得到 N 的\n質因數', GL, G)]
+steps = [('古典電腦\n挑一個 a', '#f3f6f9', GR), ('量子電腦\n找週期 r\n（QFT）', OL, O), ('古典電腦\ngcd(a<tspan dy="-6" font-size="10">r/2</tspan><tspan dy="6"> ± 1, N)</tspan>', '#f3f6f9', GR), ('得到 N 的\n質因數', GL, G)]
 for i, (t, f, c) in enumerate(steps):
     s.box(10 + i * 160, 45, 140, 78, t, f, c, 14, TX, '700')
     if i:

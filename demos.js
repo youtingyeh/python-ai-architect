@@ -58,7 +58,7 @@ D.softmax=function(el){
 
 // 布洛赫球：角度 → 測量機率
 D.bloch=function(el){
-  const body=shell(el,'拖動兩個角度，看狀態和測量機率','狀態 = cos(θ/2)|0⟩ + e^{iφ}·sin(θ/2)|1⟩。θ 是離北極的角度，φ 是繞軸的角度。');
+  const body=shell(el,'拖動兩個角度，看狀態和測量機率','狀態 = cos(θ/2)|0⟩ + exp(iφ)·sin(θ/2)|1⟩。θ 是離北極的角度，φ 是繞軸的角度。');
   let th=Math.PI/2,ph=0;
   const svg=sv('svg',{viewBox:'0 0 220 220',width:'220',height:'220',role:'img','aria-label':'布洛赫球的側視示意'});
   svg.append(sv('circle',{cx:110,cy:110,r:90,fill:'none',stroke:'#8aa',['stroke-width']:1.5}));
