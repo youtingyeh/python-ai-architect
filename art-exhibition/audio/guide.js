@@ -9,6 +9,10 @@ const openTour = (() => {
   // Each label links to its first cue, including stops inside a shared recording.
   const AUDIO_NO = {"2089": "104", "2091": "105", "2097": "111", "2099": "112", "2101": "113", "2105": "114", "2107": "115", "2108": "116", "2110": "117", "2112": "118", "2115": "123", "2117": "124", "2119": "125", "2124": "129", "2127": "130", "2128": "120", "2130": "121", "2132": "132", "2135": "122", "2138": "131", "2139": "134", "2141": "133", "2144": "135", "2147": "141", "2149": "142", "2151": "143", "2152": "143", "2154": "145", "2156": "146", "2157": "147", "2161": "149", "2162": "148", "2164": "150", "2166": "139", "2168": "140", "2170": "137", "2172": "138", "2174": "151", "2181": "154", "2184": "160", "2191": "155", "2192": "156", "2222": "110", "2224": "107", "2225": "103", "2227": "106", "2231": "102", "dubourg": "108", "degas": "109", "bonnard": "126", "henri": "127", "sheeler": "152", "crawford": "153", "bolotowsky": "157", "mondrian": "158", "greene": "159", "synchromy": "161"};
   const num = id => AUDIO_NO[id]||by(id).number;
+  // 展區分頁：依富邦官方導覽的五個章節（101、119、128、136、144 為章節導言）
+  const ZONES=[['第一章','描繪現代生活',101],['第二章','世界新視角',119],['第三章','人物新形象',128],['第四章','日常重構',136],['第五章','抽象匯流',144]];
+  const zoneOf=n=>{let z=0;ZONES.forEach((x,i)=>{if(+n>x[2])z=i});return z;};
+  let zone=-1, zoneBar=null;
   const stops = programs.flatMap((p,k)=>p.chapters.flatMap((c,j)=>{
     if(j && (c.work===p.chapters[j-1].work || num(c.work)===num(p.chapters[j-1].work)))return [];
     const work=by(c.work);
@@ -284,6 +288,7 @@ const openTour = (() => {
     ui('Subject').innerHTML='<span>'+esc(num(c.work))+'</span>'+esc(work.title);
     ui('Piece').textContent=artists[c.work]+'　·　'+work.year+' 年';
     panel.querySelectorAll('[data-stop]').forEach(b=>b.setAttribute('aria-current',b.dataset.stop===num(c.work)));
+    setZone(zoneOf(num(c.work)));
     if(!panel.hidden && /^#audio-\d+$/.test(location.hash))route();
     ui('Cue').textContent = c.title;
     syncArt();
@@ -355,16 +360,31 @@ const openTour = (() => {
     const target='#audio-'+num(track.chapters[chapter].work);
     if(location.hash!==target)history.replaceState(null,'',target);
   }
+  // 展區分頁：依富邦官方導覽的五個章節（101、119、128、136、144 為章節導言）
+  zoneBar=document.createElement('div');
+  zoneBar.id='tourZones';zoneBar.setAttribute('role','tablist');zoneBar.setAttribute('aria-label','展區');
+  zoneBar.innerHTML=ZONES.map((x,i)=>{const own=stops.filter(s=>zoneOf(s.number)===i);
+    return '<button type="button" role="tab" data-zone="'+i+'"><b>'+x[0]+'</b><span>'+x[1]+'</span><small>'+own[0].number+'–'+own[own.length-1].number+'</small></button>';}).join('');
+  ui('Numbers').before(zoneBar);
+  function setZone(z){
+    if(!zoneBar||z===zone)return; zone=z;
+    zoneBar.querySelectorAll('[data-zone]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.zone===z));
+    panel.querySelectorAll('#tourNumbers [data-stop],#tourTracks [data-stop]').forEach(b=>b.hidden=zoneOf(b.dataset.stop)!==z);
+    const head=panel.querySelector('.tour-heading>span'); if(head)head.textContent=ZONES[z][0]+'　'+ZONES[z][1];
+    const tab=zoneBar.querySelector('[aria-selected=true]'); if(tab)zoneBar.scrollLeft=Math.max(0,tab.offsetLeft-zoneBar.offsetLeft-(zoneBar.clientWidth-tab.offsetWidth)/2);
+  }
   ui('Numbers').innerHTML=stops.map(s=>'<button data-stop="'+s.number+'"><strong>'+s.number+'</strong>'+artists[s.id]+'</button>').join('');
   ui('Tracks').innerHTML=stops.map((s,i)=>{
     const next=stops[i+1], end=next?.k===s.k?next.at:programs[s.k].duration;
     return '<button data-stop="'+s.number+'"><b>'+s.number+'</b><span><strong>'+esc(s.title)+'</strong><small>'+
       artists[s.id]+' · '+(new Set(programs[s.k].chapters.map(c=>c.work)).size>1?'雙幅接力':'單幅導覽')+'</small></span><time>'+clock(Math.round(end-s.at))+'</time></button>';
   }).join('');
+  setZone(track&&chapter>=0?zoneOf(num(track.chapters[chapter].work)):0);
   panel.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;
     const d=b.dataset;
+    if(d.zone!==undefined){setZone(+d.zone);return;}
     if(b===play){ if(media.paused||media.ended)start();else media.pause(); }
     else if(b===ui('Sync')){
       ui('Art').hidden=!ui('Art').hidden;
