@@ -242,7 +242,16 @@ const openTour = (() => {
     site161:["本站作品介紹 · 麥唐納－萊特《色彩交響：藍綠》",by('synchromy').url],
     tate_mondrian:["Tate Etc. · Mondrian in London（2010）","https://tate.org.uk/tate-etc/issue-20-autumn-2010/hello-sleepy"],
     theartsdesk:["The Arts Desk · Mondrian || Nicholson 展評","https://theartsdesk.com/visual-arts/mondrian-nicholson-parallel-courtauld-gallery"],
-    wiki_nicholson:["Wikipedia · Ben Nicholson","https://en.wikipedia.org/wiki/Ben_Nicholson"]
+    wiki_nicholson:["Wikipedia · Ben Nicholson","https://en.wikipedia.org/wiki/Ben_Nicholson"],
+    apollo_modi:["Apollo 雜誌 · 莫迪里亞尼與他的畫商","https://www.apollo-magazine.com/amedeo-modigliani-a-painter-and-his-dealer/"],
+    fubon106:["富邦美術館數位導覽 · 106《綠色花盆》","https://www.fubonartmuseum.org/DigiGuideArtwork?Guide_PKNO=X008E0Q6&PKNO=X008E8JG"],
+    gac_aline:["Google 藝術與文化 · 阿琳．夏里戈","https://artsandculture.google.com/entity/m06hjhmb"],
+    gac_novo:["Google 藝術與文化 · 橘園美術館《保羅．紀堯姆，新的舵手》","https://artsandculture.google.com/asset/paul-guillaume-novo-pilota/egGdt6G4tsL9nQ"],
+    npr_boating:["NPR · 《船上的午宴》裡雷諾瓦愛上的人","https://www.npr.org/2017/10/26/559515290/guess-who-renoir-was-in-love-with-in-luncheon-of-the-boating-party"],
+    orangerie_novo:["橘園美術館 · 《保羅．紀堯姆，新的舵手》","https://www.musee-orangerie.fr/en/artworks/paul-guillaume-novo-pilota-196295"],
+    phillips_aline:["菲利普斯收藏館 · 阿琳．夏里戈：雷諾瓦的理想伴侶","https://www.phillipscollection.org/blog/2017-11-20-aline-charigot-renoirs-ideal-partner"],
+    wiki_aline:["維基百科 · 阿琳．夏里戈（子女、逝世與安葬地）","https://en.wikipedia.org/wiki/Aline_Charigot"],
+    wiki_jean:["維基百科 · 尚．雷諾瓦","https://en.wikipedia.org/wiki/Jean_Renoir"]
   };
   let index = -1, track, chapter = -1, line = -1, speed = 1, pending = null, serial = 0;
   const duration = () => Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration;
@@ -333,7 +342,7 @@ const openTour = (() => {
     line=chapter=-1;
     pending=at || null;
     show('');
-    media.src='audio/'+track.id+'.mp3?v=77';
+    media.src='audio/'+track.id+'.mp3?v=78';
     media.load();
     changeRate();
     ui('Kind').textContent='畫家第一人稱導覽';
@@ -352,7 +361,7 @@ const openTour = (() => {
     const refs=[...new Set(track.lines.map(l=>l.source).filter(Boolean))].map(key=>sources[key]);
     if(k===0)refs.push(sources.waller);
     ui('Refs').innerHTML=refs.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+
-      '<a href="audio/'+track.id+'.mp3?v=77" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
+      '<a href="audio/'+track.id+'.mp3?v=78" target="_blank" rel="noopener">開啟本段音檔 ↗</a>';
     refresh(at);state();
     if(resume) start();
   }
