@@ -1,4 +1,5 @@
 (()=>{'use strict';
+if(!Array.isArray(window.STUDY)||!window.STUDY.length){window.__studyFail?.('study-index.js');return;}
 const lessons=window.STUDY,KEY='python-ai-reading-v1',$=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={last:lessons[0].id,lessons:{}},current,trackFilter='all';
 // ---------- 課文按需載入：頁面只先載入 study-index.js，打開某課才下載那課的全文 ----------
@@ -992,4 +993,5 @@ $('#quiz-hub-btn').onclick=()=>{
   if(location.hash==='#quiz')$('#lesson').scrollIntoView?.({block:'start'});
   else location.hash='quiz';
 };
+window.__studyBooted=true;{const w=document.getElementById('load-warning');if(w)w.hidden=true;}
 })();

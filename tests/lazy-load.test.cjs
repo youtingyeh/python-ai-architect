@@ -119,3 +119,16 @@ test('a failed download offers a retry that works',async()=>{
   assert.match(lazy.lesson(),/lesson-section/);
   assert.doesNotMatch(lazy.lesson(),/課文載入中/);
 });
+
+test('a missing data file shows a reload prompt instead of a blank page',()=>{
+  for(const m of html.matchAll(/<script defer src="([^"?]+)[^>]*>/g))assert.ok(m[0].includes(`onerror="__studyFail('${m[1]}')"`),m[1]);
+  assert.match(html,/id="load-warning"[^>]*hidden/);
+  assert.doesNotMatch(html,/id="course-total">\d/,'no stale static lesson count');
+  for(const k of LEAK)delete globalThis[k];
+  const {window}=parseHTML(html),failed=[];
+  window.__studyFail=f=>failed.push(f);
+  const ctx={window,document:window.document,location:{hash:''},localStorage:{getItem:()=>null,setItem:()=>{}},setTimeout:()=>0};
+  vm.createContext(ctx);
+  assert.doesNotThrow(()=>vm.runInContext(fs.readFileSync('study.js','utf8'),ctx));
+  assert.deepEqual(failed,['study-index.js']);
+});

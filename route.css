@@ -712,3 +712,6 @@ html:has(dialog[open]){overflow:hidden}
 .academy a.lesson-ref{color:#1c4ecc;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .lesson-loading{color:#5b6472;margin:1rem 0 0}
 .lesson-loading button{margin-left:.5rem}
+.load-warning{position:sticky;top:0;z-index:60;margin:0;padding:10px 16px;background:#fff4d6;color:#5a4300;border-bottom:1px solid #e8cf86;font-size:15px;text-align:center}
+.load-warning button{margin-left:8px;padding:4px 12px;border:1px solid #b08a1e;border-radius:6px;background:#fff;color:#5a4300;font:inherit;cursor:pointer}
+.load-warning[hidden]{display:none}
