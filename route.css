@@ -709,3 +709,4 @@ html:has(dialog[open]){overflow:hidden}
 .academy .lv-bridge.next{margin:18px 0 8px}
 @media(max-width:640px){.lv-sub dl{grid-template-columns:1fr}.lv-sub dt{margin-top:4px}.lv-strip{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}.lv-plan th,.lv-plan td{padding:6px;white-space:normal}}
 .level-entry{border-left-color:#24569e;background:#eef4fc}.level-entry strong{color:#173f80}
+.academy a.lesson-ref{color:#1c4ecc;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}

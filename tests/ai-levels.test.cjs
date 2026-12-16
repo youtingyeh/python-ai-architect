@@ -144,3 +144,22 @@ test('quiz wording fixes keep old grades through a chain of reviewed versions',(
   assert.equal(state.adv3.answers.length,n);
   assert.equal(state.adv4.graded,false,'unknown versions are not trusted');
 });
+
+test('lesson numbers in prose link to the lesson, but not inside code, links or external course numbers',()=>{
+  const {d,go}=boot();
+  go('w37');
+  const refs=[...d.querySelectorAll('#lesson .lesson-prose a.lesson-ref')];
+  assert.ok(refs.some(a=>a.getAttribute('href')==='#w31'&&/第 112 課/.test(a.textContent)),'第 112 課 links to w31');
+  go('ms-lesson-11');
+  const prose=d.querySelector('#lesson .lesson-prose').innerHTML;
+  assert.match(prose,/Beginners》第 11 課/,'external course number stays plain text');
+  for(const k of ['ext-agent-patterns','adv5','ai-physical1','decision-voi']){
+    go(k);
+    assert.equal(d.querySelectorAll('#lesson a a, #lesson pre a.lesson-ref, #lesson code a.lesson-ref').length,0,k);
+  }
+  go('ai-physical1');
+  const hrefs=[...d.querySelectorAll('#lesson .lesson-prose a.lesson-ref')].map(a=>a.getAttribute('href'));
+  for(const id of ['#ext-orientation','#ext-project-choice','#ai-frontier1'])assert.ok(hrefs.includes(id),id);
+  go('ms-lesson-04');
+  assert.ok([...d.querySelectorAll('#lesson a.lesson-ref')].every(a=>/^#[\w-]+$/.test(a.getAttribute('href'))));
+});

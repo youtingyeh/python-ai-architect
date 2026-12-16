@@ -182,6 +182,32 @@ function lessonCharCount(l){
 const GLOSS=new Map(window.GLOSSARY||[]);
 const GTERMS=[...GLOSS.keys()].sort((a,b)=>b.length-a.length);
 function termKey(t){return t.replace(/（.*?）|\(.*?\)/g,'').trim();}
+// 正文裡的「第 N 課」自動變成連到那一課的連結；程式碼、既有連結與外部課程的編號（例如「Beginners》第 11 課」）不處理。
+const byLabel=new Map(lessons.map(l=>[lessonLabel(l),l]));
+const LESSON_REF=/第(\s?)([1-9]\d*A?)((?:\s?(?:、|，|,|～|~|到第|到|至|-|與|和|及)\s?[1-9]\d*A?)*)(\s?)課/g;
+function linkLessons(html){
+  const parts=String(html).split(/(<[^>]+>)/),stack=[];
+  const link=(n,text)=>{const l=byLabel.get(n.toUpperCase());return l?`<a class="lesson-ref" href="#${l.id}" title="${esc(l.title)}">${text}</a>`:text;};
+  for(let i=0;i<parts.length;i++){
+    const p=parts[i];
+    if(p.startsWith('<')){
+      if(p.startsWith('</')){stack.pop();continue;}
+      if(/^<(br|img|hr|input)\b/.test(p)||p.endsWith('/>'))continue;
+      const parentSkip=stack.length?stack[stack.length-1]:false;
+      stack.push(parentSkip||/^<(pre|code|a|svg|button|script|style|textarea|label|legend|h[1-6])\b/.test(p)||/class="(math|m|prose-code)/.test(p));
+      continue;
+    }
+    if((stack.length&&stack[stack.length-1])||!p.includes('第'))continue;
+    parts[i]=p.replace(LESSON_REF,(m,sp1,first,rest,sp2,at,str)=>{
+      if(/》|課程的?\s?$|原課程|集\s?$/.test(str.slice(Math.max(0,at-6),at)))return m;
+      const nums=[first,...[...rest.matchAll(/[1-9]\d*A?/g)].map(x=>x[0])];
+      if(!nums.every(n=>byLabel.has(n.toUpperCase())))return m;
+      if(nums.length===1)return link(first,m);
+      return '第'+sp1+link(first,first)+rest.replace(/[1-9]\d*A?/g,n=>link(n,n))+sp2+'課';
+    });
+  }
+  return parts.join('');
+}
 function termify(html,used){
   if(!GTERMS.length)return html;
   const parts=html.split(/(<[^>]+>)/),stack=[];
@@ -307,7 +333,7 @@ function showCase(l){
     <nav class="case-nav ref-links" aria-label="錯題導讀案例">
       ${caseLessons.map((c,k)=>`<a href="#case-${c.id}" ${c===l?'aria-current="step"':''}>${k+1}. ${esc(c.caseQuiz.label)}</a>`).join('')}
     </nav>
-    <div class="lesson-prose">${termify(fmt(body),new Set())}</div>
+    <div class="lesson-prose">${termify(linkLessons(fmt(body)),new Set())}</div>
     <section class="quiz" id="case-practice">
       <h3>換個情境試試看</h3>
       <p class="muted">選一項就能看解析，可重選。這題不計入原課成績。</p>
@@ -328,7 +354,7 @@ function showCase(l){
     if(e.target.name!=='case-answer')return;
     const ok=Number(e.target.value)===q.answer,output=$('#case-result');
     output.className='feedback'+(ok?'':' wrong');
-    output.innerHTML=`<b>${ok?'✓ 答對':'再想一下'} · 正確答案：${fmt(q.options[q.answer])}</b><p>${fmt(q.explanation)}</p>`;
+    output.innerHTML=`<b>${ok?'✓ 答對':'再想一下'} · 正確答案：${fmt(q.options[q.answer])}</b><p>${linkLessons(fmt(q.explanation))}</p>`;
   });
   hidePop();list();
 }
@@ -464,7 +490,7 @@ function show(id){
       <button id="reading-bookmark" type="button">${r.marked?'回到本課上次段落':'開始閱讀 →'}${r.marked?'（第 '+(r.bookmark+1)+' 節）':''}</button>
     </div>
     ${GLOSS.size?'<p class="term-tip">文中有<span class="term-demo">虛線底線</span>的詞，點一下可以看白話解釋。</p>':''}
-    ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(fmt(p),used)}</div><button type="button" data-bookmark="${k}" class="${r.bookmark===k&&r.marked?'bookmark-active':''}">${r.bookmark===k&&r.marked?'✓ 目前閱讀書籤':'記錄讀到這裡'}</button></section>`).join('')}
+    ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(linkLessons(fmt(p)),used)}</div><button type="button" data-bookmark="${k}" class="${r.bookmark===k&&r.marked?'bookmark-active':''}">${r.bookmark===k&&r.marked?'✓ 目前閱讀書籤':'記錄讀到這裡'}</button></section>`).join('')}
     ${l.quantumLab?quantumLabHtml(l.quantumLab):''}
     ${l.id==='ms-lesson-04'?'<p class="time"><a href="#lab-ms-lesson-05/decision-desk">影片實作 · 店長只有半天，如何交代 AI 找出該先改善的事？ →</a></p>':''}
     ${['ms-lesson-04','ms-lesson-12','gai1','ai-sci3'].includes(l.id)?'<p class="time"><a href="#ai-boundaries">延伸閱讀 · 第 '+lessonLabel(lessons.find(x=>x.id==='ai-boundaries'))+' 課｜找出沒問到的問題，檢查 AI 回答的依據 →</a></p>':''}
@@ -482,9 +508,9 @@ function show(id){
         </div>
         <div id="proof-view" aria-live="polite" aria-atomic="true"></div>
       </div>
-      <details class="proof-source"><summary>對照完整 Lean 4 程式與逐步說明</summary><pre><code>${esc(l.example)}</code></pre><ol>${l.walkthrough.map(t=>'<li>'+fmt(t)+'</li>').join('')}</ol></details>
-    </section>`:l.example?`<section class="lesson-section example-box" id="lesson-example"><h3>範例與逐步解說</h3><p class="section-hint">請先閱讀下方範例並思考每一段的輸入、狀態變化與輸出，再逐條核對下方的拆解說明：</p><pre><code>${esc(l.example)}</code></pre><h4>逐步拆解與關鍵細節</h4><ol class="walkthrough-list">${l.walkthrough.map(t=>'<li>'+fmt(t)+'</li>').join('')}</ol></section>`:''}
-    ${l.solution?`<details class="solution-box" id="lesson-solution" open><summary>進一步看完整解法與進階實作範本（不用提交作業）</summary>${l.solutionNote?`<p>${fmt(l.solutionNote)}</p>`:''}<pre><code>${esc(l.solution)}</code></pre></details>`:''}
+      <details class="proof-source"><summary>對照完整 Lean 4 程式與逐步說明</summary><pre><code>${esc(l.example)}</code></pre><ol>${l.walkthrough.map(t=>'<li>'+linkLessons(fmt(t))+'</li>').join('')}</ol></details>
+    </section>`:l.example?`<section class="lesson-section example-box" id="lesson-example"><h3>範例與逐步解說</h3><p class="section-hint">請先閱讀下方範例並思考每一段的輸入、狀態變化與輸出，再逐條核對下方的拆解說明：</p><pre><code>${esc(l.example)}</code></pre><h4>逐步拆解與關鍵細節</h4><ol class="walkthrough-list">${l.walkthrough.map(t=>'<li>'+linkLessons(fmt(t))+'</li>').join('')}</ol></section>`:''}
+    ${l.solution?`<details class="solution-box" id="lesson-solution" open><summary>進一步看完整解法與進階實作範本（不用提交作業）</summary>${l.solutionNote?`<p>${linkLessons(fmt(l.solutionNote))}</p>`:''}<pre><code>${esc(l.solution)}</code></pre></details>`:''}
     <section class="quiz-cta">
       <div><b>想考考自己嗎？</b><span>本課有 ${l.quiz.length} 題情境選擇題，答完會顯示詳解。${passed(l)?'<strong class="ok">✓ 你已通過本課測驗</strong>':''}</span></div>
       <a class="button-link" href="#quiz-${l.id}">前往本課測驗 →</a>
@@ -638,7 +664,7 @@ function showQuiz(lid){
       <h3>情境選擇題</h3>
       <p>答題後立即顯示正確答案與深度解析。全部答對即記錄本課通過，可隨時修改選項後重新作答。</p>
       <form id="quiz" class="quiz">
-        ${l.quiz.map((q,j)=>`<fieldset><legend>${j+1}. ${fmt(q.prompt)}</legend>${q.options.map((o,k)=>`<label><input type="radio" name="q${j}" value="${k}" ${r.answers[j]===k?'checked':''} required> <span>${fmt(o)}</span></label>`).join('')}${r.graded?`<div class="feedback ${r.answers[j]===q.answer?'':'wrong'}"><b>${r.answers[j]===q.answer?'✓ 答對':'✕ 答錯'} · 正確答案：${fmt(q.options[q.answer])}</b><p>${fmt(q.explanation)}</p></div>`:''}</fieldset>`).join('')}
+        ${l.quiz.map((q,j)=>`<fieldset><legend>${j+1}. ${fmt(q.prompt)}</legend>${q.options.map((o,k)=>`<label><input type="radio" name="q${j}" value="${k}" ${r.answers[j]===k?'checked':''} required> <span>${fmt(o)}</span></label>`).join('')}${r.graded?`<div class="feedback ${r.answers[j]===q.answer?'':'wrong'}"><b>${r.answers[j]===q.answer?'✓ 答對':'✕ 答錯'} · 正確答案：${fmt(q.options[q.answer])}</b><p>${linkLessons(fmt(q.explanation))}</p></div>`:''}</fieldset>`).join('')}
         <button class="primary" type="submit">檢查答案</button>
         <p class="question-status" id="result" role="status">${r.graded?l.quiz.filter((q,j)=>r.answers[j]===q.answer).length+' / '+l.quiz.length+' 題正確'+(passed(l)?' · 本課已通過':' · 可重新作答'):''}</p>
       </form>
