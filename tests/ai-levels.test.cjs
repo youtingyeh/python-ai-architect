@@ -163,3 +163,11 @@ test('lesson numbers in prose link to the lesson, but not inside code, links or 
   go('ms-lesson-04');
   assert.ok([...d.querySelectorAll('#lesson a.lesson-ref')].every(a=>/^#[\w-]+$/.test(a.getAttribute('href'))));
 });
+
+test('research and frontier quizzes key the option their explanation defends',()=>{
+  const {window}=boot();
+  const key=id=>{for(const l of window.STUDY)for(const q of l.quiz)if(q.id===id)return q.options[q.answer];throw Error(id);};
+  const expect={'ai-sci1-q2':'能被證明','ai-sci1-q3':'模型先推測','ai-sci2-q1':'自動檢查','ai-sci2-q2':'獨立的檢查','ai-sci3-q1':'DOI','ai-sci3-q2':'校正多重比較',
+    'ai-frontier1-q2':'不忘記','ai-frontier1-q3':'追蹤方法','ai-physical1-q1':'長期可靠','ai-physical1-q2':'抽象表示','q-ai1-q1':'載入量子態','q-ai1-q2':'串流'};
+  for(const [id,frag] of Object.entries(expect))assert.ok(key(id).includes(frag),id+' → '+key(id));
+});
