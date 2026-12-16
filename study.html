@@ -9,7 +9,7 @@
 <meta property="og:description" content="選一條學習路線，從零開始讀。可接續上次進度，讀完再做三題自我測驗。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f5f7fc">
-<link rel="stylesheet" href="route.css?v=20261217-read1">
+<link rel="stylesheet" href="route.css?v=20261217-nav1">
 <style>
 .academy [data-open=decision]{--ink:#5c567f;--tint:#eeeaf7}
 .academy .track-badge.decision{background:#eeeaf7;color:#51456e}
@@ -29,14 +29,14 @@ window.__studyFail=function(f){if(files.indexOf(f)<0)files.push(f);warn();};
 window.addEventListener('error',function(e){if(!window.__studyBooted&&e.message){errs.push(e.message);warn();}});
 setTimeout(warn,8000);})()
 </script>
-<script defer src="study-index.js?v=20261217-read1" onerror="__studyFail('study-index.js')"></script>
-<script defer src="study-decision.js?v=20261217-read1" onerror="__studyFail('study-decision.js')"></script>
-<script defer src="study-gaps.js?v=20261217-read1" onerror="__studyFail('study-gaps.js')"></script>
-<script defer src="glossary.js?v=20261217-read1" onerror="__studyFail('glossary.js')"></script>
-<script defer src="ai-levels.js?v=20261217-read1" onerror="__studyFail('ai-levels.js')"></script>
-<script defer src="figs.js?v=20261217-read1" onerror="__studyFail('figs.js')"></script>
-<script defer src="demos.js?v=20261217-read1" onerror="__studyFail('demos.js')"></script>
-<script defer src="study.js?v=20261217-read1" onerror="__studyFail('study.js')"></script>
+<script defer src="study-index.js?v=20261217-nav1" onerror="__studyFail('study-index.js')"></script>
+<script defer src="study-decision.js?v=20261217-nav1" onerror="__studyFail('study-decision.js')"></script>
+<script defer src="study-gaps.js?v=20261217-nav1" onerror="__studyFail('study-gaps.js')"></script>
+<script defer src="glossary.js?v=20261217-nav1" onerror="__studyFail('glossary.js')"></script>
+<script defer src="ai-levels.js?v=20261217-nav1" onerror="__studyFail('ai-levels.js')"></script>
+<script defer src="figs.js?v=20261217-nav1" onerror="__studyFail('figs.js')"></script>
+<script defer src="demos.js?v=20261217-nav1" onerror="__studyFail('demos.js')"></script>
+<script defer src="study.js?v=20261217-nav1" onerror="__studyFail('study.js')"></script>
 </head>
 <body class="academy">
 <div id="load-warning" class="load-warning" role="alert" hidden><span></span> <button type="button" onclick="location.reload()">重新整理</button></div>
@@ -71,7 +71,7 @@ setTimeout(warn,8000);})()
     </div>
   </section>
   <nav class="subjects" aria-label="五個教學板塊">
-    <a href="#ext-orientation" data-open="ai" title="機器學習、生成式 AI 與代理人">
+    <a href="#ai-levels" data-open="ai" title="先看 L0～L7 怎麼區分，再選從哪一級開始">
       <div class="subject-icon"><svg viewBox="0 0 40 38" aria-hidden="true"><path d="M7 10 20 4l13 6v15l-13 8-13-8ZM7 10l13 8 13-8M20 18v15M7 25l26-15M7 10l26 15"/><circle cx="7" cy="10" r="3"/><circle cx="20" cy="4" r="2.7"/><circle cx="33" cy="10" r="3"/><circle cx="7" cy="25" r="3"/><circle cx="33" cy="25" r="3"/><circle cx="20" cy="33" r="2.7"/><circle cx="20" cy="18" r="4"/></svg></div>
       <div class="subject-copy"><strong>AI</strong><small>載入中…</small></div>
       <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><div class="rail"><i></i></div>

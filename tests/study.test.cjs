@@ -145,12 +145,13 @@ test('subject routes keep original numbers and keep both pagers within a subject
   const ids=new Set();
   for(const [track,count,first] of [['ai',82,'ext-orientation'],['programming',38,'w1'],['quantum',27,'w41'],['lean',25,'lean1']]){
     const href=d.querySelector('.subjects [data-open="'+track+'"]').getAttribute('href');
-    assert.equal(href,'#'+first);
+    // AI 板塊的入口先介紹 L0～L7 怎麼區分；其他板塊直接進第一課
+    assert.equal(href,track==='ai'?'#ai-levels':'#'+first);
     d.querySelector('button[data-track="'+track+'"]').click();
-    go(href);
+    go('#'+first);
     const links=[...d.querySelectorAll('#units a')].map(a=>a.getAttribute('href'));
     assert.equal(links.length,count);
-    assert.equal(links[0],href);
+    assert.equal(links[0],'#'+first);
     links.forEach(x=>ids.add(x));
     assert.ok(d.querySelector('#prev').disabled);
     go(links.at(-1));

@@ -724,4 +724,32 @@ html:has(dialog[open]){overflow:hidden}
 #bookmarks a small{color:#5c6f86;font-size:12.5px}
 #bookmarks .read-summary{color:#1d2c44;font-weight:600}
 #bookmarks .read-note{font-size:12.5px;line-height:1.6}
+/* AI 入口：L0～L7 怎麼區分 */
+.lv-ladder{margin:14px 0 8px;padding:16px;border:1px solid #d6e6fa;border-radius:12px;background:#f7faff}
+.lv-ladder-lead{margin:0 0 10px;font-size:15.5px;line-height:1.75}
+.lv-ladder-steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.lv-step{background:#fff;border:1px solid #e1e9f5;border-radius:10px;padding:12px 14px}
+.lv-step-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.lv-step-head b{font-size:16px;color:#14284b}
+.lv-step-head small{color:#5c6f86;font-size:13px}
+.lv-step p{margin:6px 0 0;font-size:14.5px;line-height:1.7}
+.lv-step-roles{display:grid;gap:2px;color:#3b4b62}
+.lv-step-roles b{display:inline-block;min-width:2.4em;color:#2b5fa8}
+.lv-step-go{display:flex;flex-wrap:wrap;gap:6px 16px}
+.lv-step-go a{font-weight:600;text-decoration:none;color:#1d4ec2}
+.lv-step-go a+a{font-weight:400;color:#4a5f7d}
+.lv-step-go.top a{display:inline-block;padding:8px 14px;border-radius:8px;background:#2055eb;color:#fff;font-weight:700}
+.lv-step-go.top a+a{background:#fff;color:#1d4ec2;border:1px solid #b3d0f5}
+.lv-ladder-more{margin:12px 0 0;color:#5c6f86;font-size:13.5px}
+/* 目錄分組 */
+#units details.unit-sub{margin:2px 0;border-radius:8px}
+#units details.unit-sub>summary{list-style:none;cursor:pointer;padding:9px 10px 9px 26px;position:relative;border-radius:8px;font-weight:700;font-size:14px;color:#1f3557;line-height:1.45}
+#units details.unit-sub>summary::-webkit-details-marker{display:none}
+#units details.unit-sub>summary:before{content:"";position:absolute;left:10px;top:15px;border:5px solid transparent;border-left:6px solid #5c6f86;transition:transform .15s}
+#units details.unit-sub[open]>summary:before{transform:rotate(90deg);transform-origin:3px 5px}
+#units details.unit-sub>summary:hover{background:#eef4fd}
+#units details.unit-sub>summary small{display:block;font-weight:400;font-size:12px;color:#5c6f86;margin-top:1px}
+#units details.unit-sub.has-current>summary{color:#1c4ecc}
+#units details.unit-sub>a{margin-left:10px}
+#units .unit-intro{display:block;width:100%;text-align:left;margin:4px 0 6px;padding:9px 12px;border:1px dashed #86b3ec;border-radius:8px;background:#f3f8ff;color:#1d4ec2;font:600 13.5px/1.4 inherit;cursor:pointer}
 

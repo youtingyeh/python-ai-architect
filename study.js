@@ -363,6 +363,24 @@ function showPop(el){
 document.addEventListener('click',e=>{const el=e.target.closest?.('.term');if(el){showPop(el);e.stopPropagation();}else if(pop&&!pop.contains(e.target))hidePop();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop();const el=e.target.closest?.('.term');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showPop(el);}});
 const lessonNumber=/^(?:第 *)?0*(\d+a?) *(?:課)?$/i;
+// ---------- 目錄分組：AI 依 L0～L7，其他板塊依單元；小節可收合，搜尋時自動展開 ----------
+const openGroups=new Set();let autoOpened='',closedCurrent=false;
+function catalogGroups(rows){
+  const runs=[];
+  for(const l of rows){const r=runs[runs.length-1];if(r&&r.stage===l.stage)r.rows.push(l);else runs.push({stage:l.stage,rows:[l]});}
+  if(runs.length>12){  // 單元很零碎的板塊改成每 10 課一組
+    const out=[];
+    for(let i=0;i<rows.length;i+=10){const part=rows.slice(i,i+10);out.push({key:part[0].track+':'+part[0].id,name:`第 ${lessonLabel(part[0])}～${lessonLabel(part[part.length-1])} 課`,note:[...new Set(part.map(l=>l.stage.replace(/^進階｜/,'')))].slice(0,3).join('、'),rows:part});}
+    return out;
+  }
+  const seen=new Map();
+  return runs.map(r=>{const n=(seen.get(r.stage)||0)+1;seen.set(r.stage,n);return {key:r.rows[0].track+':'+r.stage+':'+n,name:r.stage+(n>1?'（續）':''),rows:r.rows};});
+}
+function groupMeta(g){
+  const a=lessonLabel(g.rows[0]),b=lessonLabel(g.rows[g.rows.length-1]);
+  const done=g.rows.filter(l=>readState(l)==='done').length,ok=g.rows.filter(passed).length;
+  return `${a===b?'第 '+a+' 課':'第 '+a+'～'+b+' 課'} · ${g.rows.length} 課${done?' · 讀完 '+done:''}${ok?' · 通過 '+ok:''}`;
+}
 function list(){
   const term=$('#search').value.trim().toLowerCase(),phase=$('#stage').value;
   const match=term.match(lessonNumber);
@@ -376,28 +394,38 @@ function list(){
     const lvb=lessonLevel(l),blob=(l.title+' '+l.stage+' '+(l.source||'')+' '+(lvb?levelTag(lvb)+' '+lvb.name+' ':'')+prose+' '+l.refs.map(r=>r[0]).join(' ')).toLowerCase();
     return blob.includes(term);
   });
-  let html='',lastGroup='';
-  const showGroups=trackFilter==='all';
-  for(const l of filtered){
+  let html='';
+  const showGroups=trackFilter==='all',searching=!!(term||phase||$('#todo').checked);
+  const keep=new Set(filtered);
+  if(current&&current.id!==autoOpened){autoOpened=current.id;closedCurrent=false;}
+  const item=l=>{
     const idx=lessonLabel(l);
-    if(showGroups){
-      const group=trackOf(l).name;
-      if(group!==lastGroup){
-        html+=`<div class="unit-group-header">${esc(group)}</div>`;
-        lastGroup=group;
-      }
-    }
     const meta=l.stage+(l.source?' · '+l.source:''),lv=lessonLevel(l);
-    html+=`<a href="#${l.id}" class="${current?.id===l.id?'active':''}" ${current?.id===l.id?'aria-current="page"':''} title="${idx}. ${esc(l.title)}（${lv?'能力分階 '+esc(levelTag(lv))+' · ':''}${esc(meta)}）">
+    return `<a href="#${l.id}" class="${current?.id===l.id?'active':''}" ${current?.id===l.id?'aria-current="page"':''} title="${idx}. ${esc(l.title)}（${lv?'能力分階 '+esc(levelTag(lv))+' · ':''}${esc(meta)}）">
       <span class="unit-title">${passed(l)?'✓ ':''}${idx}. ${esc(l.title)}</span>${readState(l)==='done'?'<span class="unit-read done">已讀完</span>':readState(l)?`<span class="unit-read" style="--read:${readPercent(l)}%">讀 ${readPercent(l)}%</span>`:''}
-      <small class="unit-meta">${lv?`<b class="lv-tag lv-${lv.lv}">${esc(levelTag(lv))}</b>`:''}${esc(meta)}</small>
+      <small class="unit-meta">${lv?`<b class="lv-tag lv-${lv.lv}">${esc(levelTag(lv))}</b>`:''}${esc(l.source||l.stage)}</small>
     </a>`;
+  };
+  for(const t of tracks){
+    if(!t.rows.some(l=>keep.has(l)))continue;
+    if(showGroups)html+=`<div class="unit-group-header">${esc(t.name)}</div>`;
+    if(t.id==='ai'&&!searching&&AIL)html+=`<button type="button" class="unit-intro" data-goto="ai-levels">先看 L0～L7 怎麼區分 →</button>`;
+    for(const g of catalogGroups(t.rows)){
+      const rows=g.rows.filter(l=>keep.has(l));
+      if(!rows.length)continue;
+      const here=g.rows.includes(current),open=searching||openGroups.has(g.key)||(here&&!closedCurrent);
+      html+=`<details class="unit-sub${here?' has-current':''}" data-group="${esc(g.key)}" data-rendered="${open?1:0}"${open?' open':''}><summary><span class="unit-sub-name">${esc(g.name)}</span><small>${esc(groupMeta(g))}${g.note?' · '+esc(g.note):''}${searching&&rows.length<g.rows.length?' · 符合 '+rows.length:''}</small></summary>${rows.map(item).join('')}</details>`;
+    }
   }
   const waiting=term&&!match&&!window.STUDY_SEARCH&&LAZY.search&&catalog.some(l=>!bodyReady(l));
   if(waiting)loadSearch().then(list,()=>{searchFailed=true;list();});
   const note=waiting?(searchFailed?'<p class="empty-msg">全文搜尋暫時無法載入，目前只比對標題、小節名稱與出處。</p>':'<p class="empty-msg">正在載入全文搜尋…</p>'):'';
   const unitsEl=$('#units');
   unitsEl.innerHTML=note+(html||(note?'':'<p class="empty-msg">沒有符合的主題。</p>'));
+  unitsEl.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.goto;});
+  unitsEl.querySelectorAll('details[data-group]').forEach(d=>d.addEventListener('toggle',()=>{
+    // 瀏覽器在插入已展開的 <details> 時也會發出 toggle；只有狀態真的被讀者改變才記下來
+    const now=d.hasAttribute('open')?'1':'0';if(searching||now===d.dataset.rendered)return;d.dataset.rendered=now;const here=d.classList.contains('has-current');if(d.hasAttribute('open')){openGroups.add(d.dataset.group);if(here)closedCurrent=false;}else{openGroups.delete(d.dataset.group);if(here)closedCurrent=true;}}));
   const activeUnit=unitsEl.querySelector('a.active');
   if(activeUnit&&unitsEl.clientHeight){
     const top=activeUnit.getBoundingClientRect().top-unitsEl.getBoundingClientRect().top+unitsEl.scrollTop;
@@ -724,9 +752,28 @@ function showAiLevels(){
       ${s.cross?.length&&s.cross.some(id=>lessons.some(l=>l.id===id))?`<p class="lv-lessons cross"><b>決策板塊</b>${links(s.cross)}</p>`:''}
     </div>`;
   const firstL1=rows.find(l=>levelOf.get(l.id)?.lv==='L1');
+  // 進入 AI 板塊先看到的「L0～L7 怎麼區分」：每級一列，寫你負責什麼、AI 負責什麼，並可直接跳到該級第一課
+  const lastAi=rows.find(l=>l.id===state.last&&state.lessons[l.id]?.marked);
+  const ladder=AIL.levels.map(v=>{
+    const ls=rows.filter(l=>levelOf.get(l.id)?.lv===v.id);
+    if(!ls.length)return '';
+    const base=ls.filter(l=>!l.supplement),first=base[0]||ls[0],last=base[base.length-1]||first;
+    const done=ls.filter(l=>readState(l)==='done').length;
+    const lead=(v.def.split('。')[0]||v.def)+'。';
+    return `<li class="lv-step"><div class="lv-step-head"><span class="lv-code lv-${v.id}">${v.id}</span><b>${esc(v.name)}</b><small>${first===last?'第 '+lessonLabel(first)+' 課':'第 '+lessonLabel(first)+'～'+lessonLabel(last)+' 課'} · ${ls.length} 課 · 約 ${hours(minutes(ls))} 小時${done?' · 已讀完 '+done:''}</small></div>
+      <p>${esc(lead)}</p>
+      <p class="lv-step-roles"><span><b>你</b>${esc(v.you)}</span><span><b>AI</b>${esc(v.ai)}</span></p>
+      <p class="lv-step-go"><a href="#${first.id}">從第 ${lessonLabel(first)} 課開始 →</a><a href="#ai-levels/${v.id}">看這級的細階與證據</a></p></li>`;
+  }).join('');
   $('#lesson').innerHTML=`<div class="lesson-header">
       <div class="meta-row"><span class="track-badge ai">AI 能力分階</span><span class="meta">對照 ${esc(AIL.source.name)} · ${esc(AIL.source.checked)} 查閱</span></div>
       <h2>讀到哪一課，需要哪一級能力？AI 板塊 L0～L7 細部分階</h2>
+      <section class="lv-ladder" aria-label="L0～L7 怎麼區分">
+        <p class="lv-ladder-lead">AI 板塊 ${rows.length} 課分成八級。<b>差別在於你負責什麼、AI 負責什麼</b>：L0 先打底，弄懂模型怎麼學；L1～L6 從「自己核對 AI 的產出」一路到「替 AI 系統訂判準與邊界」；L7 看研究前線。已經會的等級可以直接跳到下一級。</p>
+        <p class="lv-step-go top">${lastAi?`<a href="#${lastAi.id}" data-resume-ai>接著讀第 ${lessonLabel(lastAi)} 課 →</a>`:''}<a href="#${rows[0]?.id}">從第 1 課開始 →</a></p>
+        <ol class="lv-ladder-steps">${ladder}</ol>
+        <p class="lv-ladder-more">下面是完整說明：每一級拆成的細階、要能做到什麼、拿得出什麼證據，以及每一課的對照。</p>
+      </section>
       <p>AI 板塊從 L0 基礎原理排到 L7 前沿視野，課號越後面，需要的能力等級越高；L1～L6 的定義來自<a href="${esc(AIL.source.url)}" target="_blank" rel="noopener">知識衛星的分級說明 ↗</a>。每一級拆成二到三個細階，寫出要能做到什麼、可以拿出什麼證據，並對照每一課。每課開頭的「承接」說明它和上一課的關係，課末預告下一課。</p>
       <p class="lv-caveat">細階、課程對照與週報例子都是本站自行整理的解讀，不是官方評分表。官方等級是用一段約 10 到 15 分鐘的文字訪談判定：從你最近用 AI 完成的一件工作問起，追問做法與理由，由兩個模型各自評級，少數結果再由人員確認。所以<strong>讀完某一階的課不等於達到那一級</strong>；做過、而且說得出為什麼這樣做，才是評估看的東西。</p>
     </div>
