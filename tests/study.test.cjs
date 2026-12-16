@@ -1,4 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{parseHTML}=require('linkedom');
+const {readTo}=require('./reading-helper.cjs');
 function boot(){const {window}=parseHTML(fs.readFileSync('study.html','utf8')),saved={};for(const id of ['stage','search'])Object.defineProperty(window.document.querySelector('#'+id),'value',{value:'',writable:true});const ctx={window,document:window.document,location:{hash:''},localStorage:{getItem:()=>null,setItem:(k,v)=>saved[k]=v},Blob,URL,setTimeout,confirm:()=>true};vm.createContext(ctx);for(const n of ['study-data.js','glossary.js','study.js'])vm.runInContext(fs.readFileSync(n,'utf8'),ctx);return {window,ctx,saved,d:window.document};}
 test('all 172 reading lessons render with AI-first order, reading sections, examples, and valid questions',()=>{
   const {window,ctx,d}=boot();
@@ -104,7 +105,7 @@ test('case-study practice reuses lesson text and leaves the reading bookmark and
   const {window,ctx,d,saved}=boot();
   const go=hash=>{ctx.location.hash=hash;window.dispatchEvent(new window.Event('hashchange'));};
   const key='python-ai-reading-v1';
-  d.querySelector('[data-bookmark="2"]').click();
+  readTo(window,2);
   const original=window.STUDY[0];
   go('#quiz-'+original.id);
   original.quiz.forEach((q,i)=>{
@@ -239,14 +240,14 @@ test('sidebar filter drawer and collapse controls work without losing lesson fil
   assert.equal(d.querySelector('#sidebar-expand').hidden,true);
 });
 
-test('numeric lookup crosses tracks and explicit first-section bookmarks are stored',()=>{
+test('numeric lookup crosses tracks and a reading position inside the first section is stored automatically',()=>{
   const {window,d,saved}=boot();
   d.querySelector('button[data-track="lean"]').click();
   d.querySelector('#search').value='第 50 課';
   d.querySelector('#search').dispatchEvent(new window.Event('input'));
   assert.equal(d.querySelectorAll('#units a').length,1);
   assert.equal(d.querySelector('#units a').getAttribute('href'),'#ms-lesson-13');
-  d.querySelector('[data-bookmark="0"]').click();
+  readTo(window,0,0.4);
   const record=JSON.parse(saved['python-ai-reading-v1']).lessons['ext-orientation'];
   assert.equal(record.marked,true);
   assert.equal(record.bookmark,0);
@@ -271,7 +272,7 @@ test('22A is searchable and graded independently without renumbering other track
   }
   go('lab-ai-boundaries/answer-gate');
   assert.equal(d.querySelectorAll('.demo').length,3);
-  d.querySelector('[data-bookmark="4"]').click();
+  readTo(window,4);
   go('quiz-ai-boundaries');
   assert.equal(l.quiz.length,6);
   l.quiz.forEach((q,i)=>{

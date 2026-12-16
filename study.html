@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Python → AI Architect｜自學講堂</title>
-<meta name="description" content="五個繁體中文自學板塊。從 AI 到數學證明與決策科學，每課含閱讀與實作，附站內講解、實例、書籤與選擇題解析。">
+<meta name="description" content="五個繁體中文自學板塊。從 AI 到數學證明與決策科學，每課含閱讀與實作，附站內講解、實例、自動閱讀紀錄與選擇題解析。">
 <meta property="og:title" content="Python → AI Architect｜自學講堂">
 <meta property="og:description" content="選一條學習路線，從零開始讀。可接續上次進度，讀完再做三題自我測驗。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f5f7fc">
-<link rel="stylesheet" href="route.css">
+<link rel="stylesheet" href="route.css?v=20261217-read1">
 <style>
 .academy [data-open=decision]{--ink:#5c567f;--tint:#eeeaf7}
 .academy .track-badge.decision{background:#eeeaf7;color:#51456e}
@@ -29,14 +29,14 @@ window.__studyFail=function(f){if(files.indexOf(f)<0)files.push(f);warn();};
 window.addEventListener('error',function(e){if(!window.__studyBooted&&e.message){errs.push(e.message);warn();}});
 setTimeout(warn,8000);})()
 </script>
-<script defer src="study-index.js?v=20261216-fast2" onerror="__studyFail('study-index.js')"></script>
-<script defer src="study-decision.js?v=20261216-fast2" onerror="__studyFail('study-decision.js')"></script>
-<script defer src="study-gaps.js?v=20261216-fast2" onerror="__studyFail('study-gaps.js')"></script>
-<script defer src="glossary.js?v=20261216-fast2" onerror="__studyFail('glossary.js')"></script>
-<script defer src="ai-levels.js?v=20261216-fast2" onerror="__studyFail('ai-levels.js')"></script>
-<script defer src="figs.js?v=20261216-fast2" onerror="__studyFail('figs.js')"></script>
-<script defer src="demos.js?v=20261216-fast2" onerror="__studyFail('demos.js')"></script>
-<script defer src="study.js?v=20261216-fast2" onerror="__studyFail('study.js')"></script>
+<script defer src="study-index.js?v=20261217-read1" onerror="__studyFail('study-index.js')"></script>
+<script defer src="study-decision.js?v=20261217-read1" onerror="__studyFail('study-decision.js')"></script>
+<script defer src="study-gaps.js?v=20261217-read1" onerror="__studyFail('study-gaps.js')"></script>
+<script defer src="glossary.js?v=20261217-read1" onerror="__studyFail('glossary.js')"></script>
+<script defer src="ai-levels.js?v=20261217-read1" onerror="__studyFail('ai-levels.js')"></script>
+<script defer src="figs.js?v=20261217-read1" onerror="__studyFail('figs.js')"></script>
+<script defer src="demos.js?v=20261217-read1" onerror="__studyFail('demos.js')"></script>
+<script defer src="study.js?v=20261217-read1" onerror="__studyFail('study.js')"></script>
 </head>
 <body class="academy">
 <div id="load-warning" class="load-warning" role="alert" hidden><span></span> <button type="button" onclick="location.reload()">重新整理</button></div>
@@ -131,8 +131,8 @@ setTimeout(warn,8000);})()
     </div>
     <details class="source-details">
       <summary>如何閱讀、做測驗與儲存進度？</summary>
-      <p>每個板塊都能獨立開始。點選小節跳到正文，點虛線底線看名詞解釋，讀到一半可按「記錄讀到這裡」。正文以每分鐘 300 字估算，範例、推演與測驗另外計時。課號沿用原編號，下一課會留在同一板塊。</p>
-      <p>每課有 3 題選擇題，送出就能看詳解，全對才標為通過。書籤與成績分開儲存在這台裝置的瀏覽器。換裝置前請先備份進度。</p>
+      <p>每個板塊都能獨立開始。點選小節跳到正文，點虛線底線看名詞解釋，網站會自動記住你讀到哪裡、哪些小節已讀過，下次按「續讀」就回到原位。正文以每分鐘 300 字估算，範例、推演與測驗另外計時。課號沿用原編號，下一課會留在同一板塊。</p>
+      <p>每課有 3 題選擇題，送出就能看詳解，全對才標為通過。閱讀紀錄與成績都只存在這台裝置的瀏覽器，每個人在自己的手機或電腦上各有一份。換裝置前請先備份進度。</p>
     </details>
     <details class="source-details">
       <summary>教材來源｜五門公開課骨架、其他主要參考與每課連結</summary>
@@ -301,7 +301,7 @@ setTimeout(warn,8000);})()
     <div id="bookmarks"></div>
     <button id="export" type="button">備份進度</button>
     <label class="upload">還原進度<input id="import" type="file" accept="application/json,.json"></label>
-    <p class="local-hint">書籤與成績只保存在此瀏覽器。換裝置前請備份，還原時會取代本機進度。</p>
+    <p class="local-hint">閱讀紀錄與成績只保存在此瀏覽器。換裝置前請備份，還原時會取代本機進度。</p>
     </section>
   </dialog>
   <p id="status" role="status"></p>
@@ -313,7 +313,7 @@ setTimeout(warn,8000);})()
     <a href="#case-ext-project-choice"><svg class="ico" aria-hidden="true"><use href="#i-case"/></svg> 跨課案例</a>
     <a href="#ai-levels"><svg class="ico" aria-hidden="true"><use href="#i-level"/></svg> AI 能力分階（L0～L7）</a>
     <button type="button" data-dialog="guide"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg> 教材來源與使用說明</button>
-    <button type="button" data-dialog="records"><svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg> 我的書籤與進度備份</button>
+    <button type="button" data-dialog="records"><svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg> 閱讀紀錄與進度備份</button>
   </dialog>
 
   <div class="workspace" id="workspace">

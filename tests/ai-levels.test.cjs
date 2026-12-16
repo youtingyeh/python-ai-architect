@@ -1,4 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{parseHTML}=require('linkedom');
+const {readTo}=require('./reading-helper.cjs');
 const html=fs.readFileSync('study.html','utf8');
 const FILES=['study-data.js','study-decision.js','study-gaps.js','glossary.js','ai-levels.js','study.js'];
 function boot(hash='',files=FILES){
@@ -138,7 +139,7 @@ test('quiz wording fixes keep old grades through a chain of reviewed versions',(
     adv3:{quizVersion:'v-old',answers,graded:true,bookmark:0},
     adv4:{quizVersion:'v-unknown',answers:window.STUDY.find(x=>x.id==='adv4').quiz.map(q=>q.answer),graded:true,bookmark:0}}});
   vm.runInContext(fs.readFileSync('study.js','utf8'),ctx,{filename:'study.js'});
-  window.document.querySelector('[data-bookmark="0"]')?.click();
+  readTo(window,0,0.4);
   const state=JSON.parse(saved['python-ai-reading-v1']).lessons;
   assert.equal(state.adv3.graded,true,'chained migration keeps the grade');
   assert.equal(state.adv3.answers.length,n);

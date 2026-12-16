@@ -181,9 +181,12 @@ function clean(raw){
     for(let grew=true;grew;){grew=false;for(const m of migrations)if(ok.has(m?.to)&&!ok.has(m.from)){ok.add(m.from);grew=true;}}
     const compatible=ok.has(r.quizVersion);
     const validMark=Number.isInteger(r.bookmark)&&r.bookmark>=0&&r.bookmark<l.sections.length;
+    const n=l.sections.length,read=Array.isArray(r.read)?[...new Set(r.read.filter(i=>Number.isInteger(i)&&i>=0&&i<n))].sort((a,b)=>a-b):[];
     out.lessons[l.id]={
       quizVersion:l.quizVersion,marked:validMark&&(r.marked===true||r.bookmark>0),
       bookmark:validMark?r.bookmark:0,
+      pos:validMark&&typeof r.pos==='number'&&r.pos>=0&&r.pos<=1?r.pos:0,
+      read,seen:Number.isFinite(r.seen)&&r.seen>0?r.seen:0,secs:Number.isFinite(r.secs)&&r.secs>0?Math.round(r.secs):0,
       answers:l.quiz.map((q,i)=>compatible&&Number.isInteger(r.answers?.[i])&&r.answers[i]>=0&&r.answers[i]<q.options.length?r.answers[i]:null),
       graded:compatible&&r.graded===true
     };
@@ -195,11 +198,81 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,...state}
 function record(l){
   const r=state.lessons[l.id];
   if(!r||!Array.isArray(r.answers)||r.answers.length!==l.quiz.length){
-    state.lessons[l.id]={answers:l.quiz.map(()=>null),graded:false,quizVersion:l.quizVersion,bookmark:0};
+    state.lessons[l.id]={bookmark:0,pos:0,read:[],seen:0,secs:0,...(r&&{marked:r.marked,bookmark:r.bookmark||0,pos:r.pos||0,read:r.read||[],seen:r.seen||0,secs:r.secs||0}),answers:l.quiz.map(()=>null),graded:false,quizVersion:l.quizVersion};
   }
   return state.lessons[l.id];
 }
 function passed(l){const r=state.lessons[l.id];return !!r?.graded&&l.quiz.every((q,i)=>r.answers[i]===q.answer);}
+// ---------- 自動閱讀紀錄：捲動時自動記住讀到哪一節的哪個位置，也自動判斷哪些小節已讀過 ----------
+// 閱讀線在畫面高度 30% 處；閱讀線停在同一節超過 2 秒、或離開本課時，就記下位置（課首不算）。
+// 一節要「看到結尾」而且在畫面中停留夠久（約每秒 20 字，最少 10 秒、最多 90 秒）才算讀過。
+const LINE=0.3;let reading=null,saveTimer=null,dirty=false;
+function readCount(l){return state.lessons[l.id]?.read?.length||0;}
+function readState(l){const n=readCount(l),N=l.sections.length;return n>=N&&N?'done':n||state.lessons[l.id]?.marked?'reading':'';}
+function readPercent(l){return l.sections.length?Math.round(100*readCount(l)/l.sections.length):0;}
+function resumeTarget(l){
+  const r=state.lessons[l.id];if(!r)return null;
+  if(r.marked&&(r.bookmark>0||r.pos>0.03))return {k:r.bookmark,f:r.pos||0};
+  const read=new Set(r.read||[]),k=l.sections.findIndex((_,i)=>!read.has(i));
+  return read.size&&k>0?{k,f:0}:null;
+}
+function viewH(){return window.innerHeight||document.documentElement?.clientHeight||800;}
+function scrollToPos(t){
+  const el=t&&document.getElementById('sec-'+t.k);if(!el)return;
+  el.scrollIntoView?.({block:'start'});
+  const b=el.getBoundingClientRect?.();
+  if(b&&t.f>0)window.scrollBy?.(0,b.top+t.f*b.height-viewH()*LINE);
+}
+function queueSave(now){
+  dirty=true;
+  if(now||typeof setTimeout!=='function'){if(saveTimer&&typeof clearTimeout==='function')clearTimeout(saveTimer);saveTimer=null;dirty=false;save();return;}
+  if(!saveTimer)saveTimer=setTimeout(()=>{saveTimer=null;if(dirty){dirty=false;save();}},1000);
+}
+function startReading(l){
+  reading={l,dwell:[],end:[],at:Date.now(),cand:null};
+  try{navigator.storage?.persist?.().catch?.(()=>{});}catch{}
+}
+function trackReading(flush){
+  if(!reading||!document.getElementById('sec-0')){if(flush&&dirty)queueSave(true);return;}
+  const l=reading.l,r=record(l);if(!Array.isArray(r.read))r.read=[];
+  const secs=l.sections.map((_,i)=>document.getElementById('sec-'+i));
+  const rects=secs.map(x=>x?.getBoundingClientRect?.()||{top:0,bottom:0,height:0});
+  if(!rects.some(b=>b.height>0)){if(flush&&dirty)queueSave(true);return;}  // 沒有版面（隱藏或非瀏覽器環境）就不記
+  const H=viewH(),line=H*LINE,now=Date.now(),hidden=document.visibilityState==='hidden';
+  const dt=hidden?0:Math.min(15000,Math.max(0,now-reading.at));reading.at=now;
+  let k=-1;rects.forEach((b,i)=>{if(b.top<=line)k=i;});
+  rects.forEach((b,i)=>{
+    if(b.bottom>H*0.15&&b.top<H*0.85)reading.dwell[i]=(reading.dwell[i]||0)+dt;
+    if(b.bottom>=0&&b.bottom<=H)reading.end[i]=true;
+    const [h,p]=l.sections[i]||['',''],need=1000*Math.min(90,Math.max(10,(h.length+p.length)/20));
+    if(reading.end[i]&&reading.dwell[i]>=need&&!r.read.includes(i)){
+      r.read=[...r.read,i].sort((a,b)=>a-b);dirty=true;
+      document.querySelector(`[data-sec="${i}"]`)?.closest('li')?.classList.add('sec-read');
+      const c=$('#read-count');if(c)c.textContent=`已讀 ${r.read.length} / ${l.sections.length} 節`;
+    }
+  });
+  if(k>=0&&dt){r.secs=(r.secs||0)+dt/1000;dirty=true;}
+  const f=k<0?0:Math.max(0,Math.min(1,(line-rects[k].top)/Math.max(1,rects[k].height)));
+  if(k<0)reading.cand=null;
+  else if(!reading.cand||reading.cand.k!==k)reading.cand={k,f,since:now};
+  else reading.cand.f=f;
+  const c=reading.cand;
+  if(c&&(flush||now-c.since>=2000)&&(r.bookmark!==c.k||Math.abs((r.pos||0)-c.f)>0.02||state.last!==l.id||!r.marked)){
+    r.bookmark=c.k;r.pos=Math.round(c.f*1000)/1000;r.marked=true;r.seen=now;
+    if(state.last!==l.id){state.last=l.id;updateOverview(lessons.filter(passed).length);}
+    dirty=true;
+  }
+  if(dirty)queueSave(flush);
+}
+let rafQueued=false;
+window.addEventListener('scroll',()=>{
+  if(!reading||rafQueued)return;
+  if(window.requestAnimationFrame){rafQueued=true;window.requestAnimationFrame(()=>{rafQueued=false;trackReading(false);});}
+  else trackReading(false);
+},{passive:true});
+if(typeof setInterval==='function')setInterval(()=>trackReading(false),5000);
+window.addEventListener('pagehide',()=>trackReading(true));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')trackReading(true);else if(reading)reading.at=Date.now();});
 function lessonCharCount(l){
   if(l.m)return l.m.t+l.m.e+l.m.w+l.m.s+l.m.q;
   const sec=l.sections.reduce((n,[h,p])=>n+String(h).length+String(p).length,0);
@@ -316,7 +389,7 @@ function list(){
     }
     const meta=l.stage+(l.source?' · '+l.source:''),lv=lessonLevel(l);
     html+=`<a href="#${l.id}" class="${current?.id===l.id?'active':''}" ${current?.id===l.id?'aria-current="page"':''} title="${idx}. ${esc(l.title)}（${lv?'能力分階 '+esc(levelTag(lv))+' · ':''}${esc(meta)}）">
-      <span class="unit-title">${passed(l)?'✓ ':''}${idx}. ${esc(l.title)}</span>
+      <span class="unit-title">${passed(l)?'✓ ':''}${idx}. ${esc(l.title)}</span>${readState(l)==='done'?'<span class="unit-read done">已讀完</span>':readState(l)?`<span class="unit-read" style="--read:${readPercent(l)}%">讀 ${readPercent(l)}%</span>`:''}
       <small class="unit-meta">${lv?`<b class="lv-tag lv-${lv.lv}">${esc(levelTag(lv))}</b>`:''}${esc(meta)}</small>
     </a>`;
   }
@@ -485,6 +558,7 @@ function setupQuantumLab(kind){
 
 function show(id){
   pending=null;
+  trackReading(true);reading=null;
   if(id==='ai-levels'||id?.startsWith('ai-levels/'))return showAiLevels();
   if(id?.startsWith('lab-'))id=id.slice(4).split('/')[0];
   const target=lessons.find(l=>l.id===id?.replace(/^(case|quiz)-/,''));
@@ -497,7 +571,7 @@ function show(id){
   if(!bodyReady(want))return waitBody(want,()=>show(id));
   current=want;
   const l=current,r=record(l);
-  state.last=l.id;save();
+  save();
   const st=readingStats(l),used=new Set();
   const track=trackOf(l),{prev,next}=neighbors(l);
   const badgeClass='track-badge '+l.track,lv=lessonLevel(l),also=lv?levelAlso(l.id):[];
@@ -509,7 +583,7 @@ function show(id){
     <strong>本課導覽 <small>${l.sections.length} 節</small></strong>
     ${l.id==='ai-boundaries'?`<div class="boundary-links">${[['question-check','提問檢查表'],['meaning-spread','語意熵'],['answer-gate','回答門檻']].map(([key,label])=>`<a class="lab-link" data-jump="demo-${key}" href="#lab-${l.id}/${key}">${label} ↓</a>`).join('')}</div>`:l.sections.some(([,p])=>p.includes('[[demo:'))?`<a class="lab-link" href="#lab-${l.id}">${l.id==='ms-lesson-05'?'影片與月報實驗':l.id==='ext-harness'?'當機修正驗收練習':'跳到互動實驗'} ↓</a>`:''}
     <ol>
-      ${l.sections.map(([h],k)=>`<li><a href="#" data-sec="${k}">${fmt(h)}</a></li>`).join('')}
+      ${l.sections.map(([h],k)=>`<li${(r.read||[]).includes(k)?' class="sec-read"':''}><a href="#" data-sec="${k}">${fmt(h)}</a></li>`).join('')}
       ${l.quantumLab?`<li><a href="#lab-${l.id}" data-jump="quantum-lab">互動實驗：${quantumLabs[l.quantumLab].title}</a></li>`:''}
       ${l.example?`<li><a href="#" data-jump="lesson-example">${l.proofSteps?'互動推演：逐步看證明':'程式碼／量化案例與逐步拆解'}</a></li>`:''}
       ${l.solution?'<li><a href="#" data-jump="lesson-solution">進階完整參考實作與驗證範本</a></li>':''}
@@ -522,13 +596,13 @@ function show(id){
         <a class="take-quiz" href="#quiz-${l.id}">本課測驗 ↗</a>
       </div>
       <h2>${esc(l.title)}</h2>${lvNote}${lvBridge}
-      <div class="reading-stats"><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>正文約 ${st.min} 分鐘</span><span>實作約 ${st.optionalMin} 分鐘</span><span>${l.quiz.length} 道測驗</span></div>
+      <div class="reading-stats"><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>正文約 ${st.min} 分鐘</span><span>實作約 ${st.optionalMin} 分鐘</span><span>${l.quiz.length} 道測驗</span><span id="read-count">已讀 ${(r.read||[]).length} / ${l.sections.length} 節</span></div>
       ${l.proofSteps?`<nav class="lean-nav" aria-label="Lean 章節導覽">${track.rows.filter(c=>c.proofSteps).map((c,k)=>`<a href="#${c.id}" ${c===l?'aria-current="page"':''}>${k+1} · ${esc(c.navName||['型別','邏輯','歸納','Mathlib'][k]||c.title)}</a>`).join('')}</nav>`:''}
       ${toc}
-      <button id="reading-bookmark" type="button">${r.marked?'回到本課上次段落':'開始閱讀 →'}${r.marked?'（第 '+(r.bookmark+1)+' 節）':''}</button>
+      <button id="reading-bookmark" type="button">${resumeTarget(l)?`從上次讀到的地方繼續：第 ${resumeTarget(l).k+1} 節〈${esc(l.sections[resumeTarget(l).k][0].replace(/[*`$]/g,''))}〉 →`:readState(l)==='done'?'本課已讀完，從頭複習 →':'開始閱讀 →'}</button>
     </div>
     ${GLOSS.size?'<p class="term-tip">文中有<span class="term-demo">虛線底線</span>的詞，點一下可以看白話解釋。</p>':''}
-    ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(linkLessons(fmt(p)),used)}</div><button type="button" data-bookmark="${k}" class="${r.bookmark===k&&r.marked?'bookmark-active':''}">${r.bookmark===k&&r.marked?'✓ 目前閱讀書籤':'記錄讀到這裡'}</button></section>`).join('')}
+    ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(linkLessons(fmt(p)),used)}</div></section>`).join('')}
     ${l.quantumLab?quantumLabHtml(l.quantumLab):''}
     ${l.id==='ms-lesson-04'?'<p class="time"><a href="#lab-ms-lesson-05/decision-desk">影片實作 · 店長只有半天，如何交代 AI 找出該先改善的事？ →</a></p>':''}
     ${['ms-lesson-04','ms-lesson-12','gai1','ai-sci3'].includes(l.id)?'<p class="time"><a href="#ai-boundaries">延伸閱讀 · 第 '+lessonLabel(lessons.find(x=>x.id==='ai-boundaries'))+' 課｜找出沒問到的問題，檢查 AI 回答的依據 →</a></p>':''}
@@ -566,18 +640,13 @@ function show(id){
   if(window.initDemos)window.initDemos($('#lesson'));
   document.querySelectorAll('[data-sec]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('sec-'+a.dataset.sec)?.scrollIntoView?.({behavior:'smooth'});});
   document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView?.({behavior:'smooth'});});
-  document.querySelectorAll('[data-bookmark]').forEach(b=>b.onclick=()=>{
-    r.bookmark=Number(b.dataset.bookmark);r.marked=true;save();updateOverview(lessons.filter(passed).length);
-    document.querySelectorAll('[data-bookmark]').forEach(x=>{x.classList.remove('bookmark-active');x.textContent='記錄讀到這裡';});
-    b.classList.add('bookmark-active');b.textContent='✓ 已記錄閱讀位置';
-    const rb=$('#reading-bookmark');if(rb)rb.textContent='回到本課上次段落（第 '+(r.bookmark+1)+' 節）';
-  });
-  $('#reading-bookmark').onclick=()=>document.getElementById('sec-'+(r.bookmark||0))?.scrollIntoView?.({behavior:'smooth'});
+  {const t=resumeTarget(l);$('#reading-bookmark').onclick=()=>t?scrollToPos(t):document.getElementById('sec-0')?.scrollIntoView?.({behavior:'smooth'});}
   hidePop();
   configurePager(l);
   if(l.proofSteps)setupProof(l);
   if(l.quantumLab)setupQuantumLab(l.quantumLab);
   list();
+  startReading(l);
   if(next)setTimeout(()=>prefetch(next),800);
 }
 function setupProof(l){
@@ -810,10 +879,16 @@ function closeDialogs(){document.querySelectorAll('dialog[open]').forEach(d=>d.c
 function openDialog(panel){
   closeDialogs();
   if(panel.id==='records'){
-    const saved=lessons.filter(l=>state.lessons[l.id]?.marked);
-    $('#bookmarks').innerHTML='<b>閱讀書籤</b>'+(saved.length?saved.map(l=>
-      `<a href="#${l.id}" data-saved="${l.id}">第 ${lessonLabel(l)} 課 · ${esc(l.sections[state.lessons[l.id].bookmark][0])}</a>`
-    ).join(''):'<p>在小節末按「記錄讀到這裡」，就能從這裡回到該段。</p>');
+    trackReading(true);
+    const recent=lessons.filter(l=>state.lessons[l.id]?.seen).sort((a,b)=>state.lessons[b.id].seen-state.lessons[a.id].seen);
+    const done=lessons.filter(l=>readState(l)==='done').length,going=lessons.filter(l=>readState(l)==='reading').length;
+    const mins=Math.round(lessons.reduce((n,l)=>n+(state.lessons[l.id]?.secs||0),0)/60);
+    const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'剛剛':m<60?m+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前';};
+    $('#bookmarks').innerHTML=`<b>閱讀紀錄</b><p class="read-summary">已讀完 ${done} 課 · 閱讀中 ${going} 課 · 累計閱讀約 ${mins<60?mins+' 分鐘':(mins/60).toFixed(1)+' 小時'}</p>`+
+      (recent.length?'<p class="read-sub">最近讀過（點一下回到上次讀到的位置）</p>'+recent.slice(0,8).map(l=>{const r=state.lessons[l.id],t=resumeTarget(l);
+        return `<a href="#${l.id}" data-saved="${l.id}"><span>第 ${lessonLabel(l)} 課 · ${esc(l.title)}</span><small>${readState(l)==='done'?'已讀完':'讀到第 '+((t?.k??r.bookmark)+1)+' 節'} · ${readPercent(l)}% · ${ago(r.seen)}</small></a>`;}).join('')
+      :'<p>打開任何一課往下讀，網站會自動記住你讀到哪裡，不用手動按。</p>')+
+      '<p class="read-note">紀錄只存在這台裝置的這個瀏覽器，朋友在自己的手機或電腦上看，各自有各自的紀錄。換裝置時，用下面的「備份進度」與「還原進度」搬過去。</p>';
     panel.append($('#status'));
   }
   panel.showModal();
@@ -865,6 +940,7 @@ $('#to-reader').onclick=()=>{
 const refs=lessons.flatMap(l=>l.refs.map(r=>r[1]));
 $('#source-stats').textContent='（共 '+refs.length+' 筆，含 '+new Set(refs).size+' 個不同網址）';
 $('#course-total').textContent=lessons.length;
+$('#progress').max=lessons.length;
 $('#question-total').textContent=lessons.reduce((n,l)=>n+l.quiz.length,0);
 function updateOverview(n){
   const percent=n===lessons.length?100:Math.min(99,Math.round(n*100/lessons.length));
@@ -936,7 +1012,8 @@ drawProcessor();
 
 let resumeId=null;
 function scrollToBookmark(){
-  document.getElementById('sec-'+record(current).bookmark)?.scrollIntoView?.({block:'start'});
+  const t=current&&resumeTarget(current);
+  if(t)scrollToPos(t);else scrollToLesson(current.id);
 }
 $('#resume').onclick=()=>{
   const l=lessons.find(x=>x.id===state.last)||lessons[0];
