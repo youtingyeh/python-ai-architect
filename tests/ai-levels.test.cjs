@@ -14,66 +14,96 @@ function boot(hash='',files=FILES){
   return {window,d:window.document,go};
 }
 
-test('every AI-track lesson has exactly one level home and every referenced lesson exists',()=>{
+test('AI track is ordered by level: every lesson has one home sub-stage and homes never go backwards',()=>{
   const {window}=boot();
   const A=window.AI_LEVELS,S=window.STUDY,byId=new Map(S.map(l=>[l.id,l]));
-  assert.equal(A.levels.map(v=>v.id).join(),'L1,L2,L3,L4,L5,L6');
-  const subs=A.levels.flatMap(v=>v.subs);
-  assert.equal(subs.length,18);
-  assert.deepEqual(Array.from(subs,s=>s.id),Array.from(A.levels).flatMap(v=>[1,2,3].map(k=>v.id+'-'+k)));
-  const core=new Map(),anywhere=new Set();
-  for(const s of subs){
-    for(const k of ['title','can','eg','evidence','check'])assert.ok(String(s[k]||'').length>=(k==='title'?4:12),s.id+' '+k);
+  assert.equal(Array.from(A.levels,v=>v.id).join(),'L0,L1,L2,L3,L4,L5,L6,L7');
+  assert.deepEqual(Array.from(A.levels.filter(v=>v.extra),v=>v.id),['L0','L7']);
+  const subs=Array.from(A.levels).flatMap(v=>Array.from(v.subs));
+  for(const v of A.levels)assert.ok(v.subs.length>=2&&v.subs.every((s,k)=>s.id===v.id+'-'+(k+1)),v.id);
+  const home=new Map();
+  subs.forEach((s,k)=>{
+    for(const key of ['title','can','eg','evidence','check'])assert.ok(String(s[key]||'').length>=(key==='title'?4:12),s.id+' '+key);
     assert.ok(s.core.length>0,s.id+' needs a core lesson');
-    for(const id of s.core){assert.ok(!core.has(id),`${id} is core in ${core.get(id)} and ${s.id}`);core.set(id,s.id);}
     for(const id of [...s.core,...(s.support||[])]){
+      assert.ok(!home.has(id),`${id} is placed in two sub-stages`);
       assert.ok(byId.has(id),'unknown lesson '+id);
       assert.equal(byId.get(id).track,'ai',id+' must be an AI lesson');
-      anywhere.add(id);
+      home.set(id,k);
     }
+    for(const id of s.related||[]){assert.ok(byId.has(id),'unknown related lesson '+id);assert.ok(![...s.core,...(s.support||[])].includes(id),id);}
     for(const id of s.cross||[]){assert.ok(byId.has(id),'unknown cross lesson '+id);assert.equal(byId.get(id).track,'decision',id);}
-  }
-  for(const g of A.groups)for(const id of g.lessons){
-    assert.ok(byId.has(id),'unknown group lesson '+id);
-    assert.ok(!anywhere.has(id),id+' is both in a level and in group '+g.id);
-    anywhere.add(id);
-  }
+  });
   const ai=S.filter(l=>l.track==='ai');
-  for(const l of ai)assert.ok(anywhere.has(l.id),`AI lesson ${l.id} has no level mapping in ai-levels.js`);
-  assert.equal(anywhere.size,ai.length);
+  let last=0;
+  for(const l of ai){
+    assert.ok(home.has(l.id),`AI lesson ${l.id} has no home sub-stage in ai-levels.js`);
+    assert.ok(home.get(l.id)>=last,`${l.id} (${subs[home.get(l.id)].id}) comes after a lesson of ${subs[last].id}; reorder scripts/study-data.orig.js or ai-levels.js`);
+    last=home.get(l.id);
+  }
+  assert.equal(home.size,ai.length);
+  for(const l of ai)assert.ok(l.stage.startsWith(subs[home.get(l.id)].id.slice(0,2)+' '),`${l.id} stage should start with its level`);
 });
 
-test('levels page renders 18 sub-stages, a cell for every AI lesson, and working links',()=>{
-  const {d,go}=boot();
+test('every AI lesson has a bridge whose prev is the actual previous lesson',()=>{
+  const {window}=boot();
+  const ai=window.STUDY.filter(l=>l.track==='ai'),B=window.AI_LEVELS.bridges;
+  assert.equal(Object.keys(B).length,ai.length);
+  ai.forEach((l,i)=>{
+    const b=B[l.id];
+    assert.ok(b,'missing bridge for '+l.id);
+    assert.equal(b.prev||null,i?ai[i-1].id:null,`bridge of ${l.id} was written after ${b.prev}, but the previous lesson is now ${ai[i-1]?.id}; rewrite the bridge`);
+    assert.ok(b.text.length>=30&&b.text.length<=200,l.id+' bridge length '+b.text.length);
+    assert.ok(!/\{(?!prev\}|L1\})[^}]*\}/.test(b.text),l.id+' unknown placeholder');
+  });
+});
+
+test('levels page renders every sub-stage, one cell per AI lesson in order, and working links',()=>{
+  const {window,d,go}=boot();
   go('ai-levels');
   const page=d.querySelector('#lesson');
-  assert.match(page.querySelector('h2').textContent,/L1～L6/);
-  assert.equal(page.querySelectorAll('.lv-sub').length,18);
-  const ai=boot().window.STUDY.filter(l=>l.track==='ai');
+  assert.match(page.querySelector('h2').textContent,/L0～L7/);
+  const subs=Array.from(window.AI_LEVELS.levels).flatMap(v=>Array.from(v.subs));
+  assert.equal(page.querySelectorAll('.lv-sub').length,subs.length);
+  const ai=window.STUDY.filter(l=>l.track==='ai');
   const cells=[...page.querySelectorAll('.lv-strip .lv-cell')];
-  assert.equal(cells.length,ai.length);
   assert.deepEqual(cells.map(a=>a.getAttribute('href').slice(1)),Array.from(ai,l=>l.id));
-  assert.equal(page.querySelectorAll('.lv-plan tbody tr').length,6);
+  const rows=[...page.querySelectorAll('.lv-plan tbody tr')].map(r=>r.textContent);
+  assert.equal(rows.length,8);
+  assert.match(rows[0],/L0.*第 1～20 課/);
+  assert.match(rows[1],/L1.*第 21～25 課（含 22A）/);
+  assert.match(rows[7],/L7.*第 80～81 課/);
   assert.match(page.querySelector('.lv-caveat').textContent,/不等於達到那一級/);
-  const ids=new Set(boot().window.STUDY.map(l=>l.id));
+  const ids=new Set(window.STUDY.map(l=>l.id));
   for(const a of page.querySelectorAll('.lv-lessons a'))assert.ok(ids.has(a.getAttribute('href').slice(1)),a.getAttribute('href'));
-  for(const k of ['L1','L3-2','L6-3','base','frontier'])assert.ok(page.querySelector('#lv-'+k),k);
+  for(const k of ['L0','L0-1','L3-2','L6-3','L7-2'])assert.ok(page.querySelector('#lv-'+k),k);
   go('ai-levels/L3-2');
-  assert.equal(d.querySelectorAll('#lesson .lv-sub').length,18);
-  assert.equal(d.title.startsWith('AI 能力分階'),true);
+  assert.equal(d.querySelectorAll('#lesson .lv-sub').length,subs.length);
+  assert.ok(d.title.startsWith('AI 能力分階'));
 });
 
-test('AI lessons show their sub-stage; other tracks do not; search finds lessons by level code',()=>{
+test('lesson pages show sub-stage, bridge from the previous lesson and a preview of the next one',()=>{
   const {d,go}=boot();
   go('ms-lesson-17');
   assert.match(d.querySelector('#lesson .lv-chip').textContent,/L3-2/);
   assert.match(d.querySelector('#lesson .lv-note').textContent,/核心課/);
+  const [bridge,next]=d.querySelectorAll('#lesson .lv-bridge');
+  assert.match(bridge.textContent,/承接/);
+  assert.equal(next.querySelector('a').getAttribute('href'),'#ext-harness');
+  assert.match(next.textContent,/本課/);
   go('ext-tensor');
-  assert.match(d.querySelector('#lesson .lv-chip').textContent,/原理層/);
+  assert.match(d.querySelector('#lesson .lv-chip').textContent,/L0-1/);
+  assert.equal(d.querySelector('#lesson .lv-bridge a').getAttribute('href'),'#ext-orientation');
+  go('ext-orientation');
+  assert.match(d.querySelector('#lesson .lv-bridge').textContent,/起點/);
+  assert.ok([...d.querySelectorAll('#lesson .lv-bridge a')].some(a=>a.getAttribute('href')==='#ext-project-choice'),'first lesson links to the first L1 lesson');
   go('adv1');
   assert.ok([...d.querySelectorAll('#lesson .lv-note a')].some(a=>a.getAttribute('href')==='#ai-levels/L4-3'),'adv1 also supports L4-3');
+  go('ai-physical1');
+  assert.equal(d.querySelectorAll('#lesson .lv-bridge').length,1,'last AI lesson has no next preview');
   go('w1');
-  assert.ok(d.querySelector('#lesson .lv-chip')===null,'no level chip expected');
+  assert.ok(d.querySelector('#lesson .lv-chip')===null,'no level chip on other tracks');
+  assert.ok(d.querySelector('#lesson .lv-bridge')===null,'no bridge on other tracks');
   assert.ok(d.querySelector('#units .lv-tag'),'catalog shows level tags');
   const search=d.querySelector('#search');search.value='L6-1';search.dispatchEvent(new d.defaultView.Event('input'));
   const hits=[...d.querySelectorAll('#units a')].map(a=>a.getAttribute('href').slice(1));
@@ -84,6 +114,7 @@ test('page degrades gracefully without ai-levels.js and the file is loaded and d
   const {d,go}=boot('',FILES.filter(f=>f!=='ai-levels.js'));
   go('ms-lesson-17');
   assert.ok(d.querySelector('#lesson .lv-chip')===null,'no level chip expected');
+  assert.ok(d.querySelector('#lesson .lv-bridge')===null,'no bridge expected');
   go('ai-levels');
   assert.match(d.querySelector('#lesson').textContent,/沒有載入/);
   const scripts=[...html.matchAll(/<script defer src="([^"?]+)/g)].map(m=>m[1]);

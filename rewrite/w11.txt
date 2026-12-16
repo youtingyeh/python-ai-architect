@@ -141,7 +141,7 @@ EXPLAIN ANALYZE DELETE FROM students WHERE age > 90;
 ROLLBACK;
 ```
 
-這和第 48 課 LLMOps 的精神一樣：**不量測，就不知道改動到底有沒有效。**
+這和第 60 課 LLMOps 的精神一樣：**不量測，就不知道改動到底有沒有效。**
 
 @section 常見陷阱
 **陷阱一：在交易裡呼叫外部服務。**

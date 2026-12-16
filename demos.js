@@ -500,7 +500,7 @@ D['crash-check']=function(el){
     };
     choices.append(btn);return btn;
   });
-  body.append(choices,feedback,h('a',{class:'dent-next',href:'#lab-ms-lesson-05/decision-desk'},'← 回到第 28 課影片與月報實驗'));
+  body.append(choices,feedback,h('a',{class:'dent-next',href:'#lab-ms-lesson-05/decision-desk'},'← 回到第 26 課影片與月報實驗'));
 };
 
 window.DEMOS=D;

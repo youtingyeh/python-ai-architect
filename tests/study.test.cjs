@@ -5,10 +5,10 @@ test('all 172 reading lessons render with AI-first order, reading sections, exam
   assert.equal(window.STUDY.length,172);
   const base=window.STUDY.filter(l=>!l.supplement);
   assert.equal(base.length,171);
-  assert.deepEqual(Array.from(window.STUDY.slice(26,29),l=>l.id),['ms-lesson-04','ai-boundaries','ms-lesson-05']);
-  assert.equal(window.STUDY[27].supplement,'27A');
-  assert.equal(window.STUDY[27].track,'ai');
-  // Order: AI track (65 core + 5 adv + 6 Google AI/Data/Sec + 5 research/frontier = 81) first, then programming (35 core + 3 Google NetSec/PM = 38), quantum (26 + quantum×AI = 27), lean (14) then physics (10) and setup (track lean); numbering follows this order.
+  assert.deepEqual(Array.from(window.STUDY.slice(21,24),l=>l.id),['ms-lesson-04','ai-boundaries','gai1']);
+  assert.equal(window.STUDY[22].supplement,'22A');
+  assert.equal(window.STUDY[22].track,'ai');
+  // Order: AI track (81 lessons, sorted by ability level L0–L7; see ai-levels.js) first, then programming (35 core + 3 Google NetSec/PM = 38), quantum (26 + quantum×AI = 27), lean (14) then physics (10) and setup (track lean); numbering follows this order.
   for(let i=0;i<81;i++)assert.equal(base[i].track,'ai',`Lesson ${i+1} (${base[i].id}) should be AI track`);
   for(let i=81;i<119;i++)assert.equal(base[i].track,'programming',`Lesson ${i+1} (${base[i].id}) should be programming track`);
   for(let i=119;i<146;i++)assert.equal(base[i].track,'quantum',`Lesson ${i+1} (${base[i].id}) should be quantum track`);
@@ -16,10 +16,13 @@ test('all 172 reading lessons render with AI-first order, reading sections, exam
   assert.deepEqual(Array.from(base.slice(160,170),l=>l.id),Array.from({length:10},(_,i)=>'phys'+(i+1)));
   for(let i=160;i<170;i++)assert.equal(base[i].track,'lean');
   assert.equal(base[170].id,'setup1');assert.equal(base[170].track,'lean');
-  assert.deepEqual(Array.from(base.slice(65,70),l=>l.id),Array.from({length:5},(_,i)=>'adv'+(i+1)));
-  assert.deepEqual(Array.from(base.slice(70,76),l=>l.id),['gai1','gda1','gda2','gda3','gsec2','gai2']);
+  assert.deepEqual(['adv1','adv2','adv3','adv4','adv5'].map(id=>base.findIndex(l=>l.id===id)+1),[54,70,72,73,79]);
+  assert.deepEqual(['gai1','gda1','gda2','gda3','gsec2','gai2'].map(id=>base.findIndex(l=>l.id===id)+1),[23,25,69,38,68,39]);
   assert.deepEqual(Array.from(base.slice(116,119),l=>l.id),['gsec1','gpm1','gpm2']);
-  assert.deepEqual(Array.from(base.slice(76,81),l=>l.id),['ai-sci1','ai-sci2','ai-sci3','ai-frontier1','ai-physical1']);
+  assert.deepEqual(Array.from(base.slice(73,76),l=>l.id),['ai-sci1','ai-sci2','ai-sci3']);
+  assert.deepEqual(Array.from(base.slice(79,81),l=>l.id),['ai-frontier1','ai-physical1']);
+  assert.deepEqual(Array.from(base.slice(0,3),l=>l.id),['ext-orientation','ext-tensor','ext-autograd']);
+  assert.equal(base[20].id,'ext-project-choice');
   assert.equal(base[145].id,'q-ai1');
   for(let i=65;i<81;i++)assert.equal(base[i].track,'ai');
   assert.equal(base[0].id,'ext-orientation');
@@ -159,8 +162,8 @@ test('subject routes keep original numbers and keep both pagers within a subject
   assert.equal(ids.size,172);
   go('#w36');
   d.querySelector('#next').click();
-  assert.equal(ctx.location.hash,'loc3');
-  go('#quiz-loc3');
+  assert.equal(ctx.location.hash,'ms-lesson-14');
+  go('#quiz-ms-lesson-14');
   d.querySelector('#prev').click();
   assert.equal(ctx.location.hash,'quiz-w36');
 });
@@ -242,17 +245,17 @@ test('numeric lookup crosses tracks and explicit first-section bookmarks are sto
   d.querySelector('#search').value='第 50 課';
   d.querySelector('#search').dispatchEvent(new window.Event('input'));
   assert.equal(d.querySelectorAll('#units a').length,1);
-  assert.equal(d.querySelector('#units a').getAttribute('href'),'#cloud1');
+  assert.equal(d.querySelector('#units a').getAttribute('href'),'#ms-lesson-13');
   d.querySelector('[data-bookmark="0"]').click();
   const record=JSON.parse(saved['python-ai-reading-v1']).lessons['ext-orientation'];
   assert.equal(record.marked,true);
   assert.equal(record.bookmark,0);
   assert.equal(d.querySelector('#question-total').textContent,'519');
 });
-test('27A is searchable and graded independently without renumbering existing courses',()=>{
+test('22A is searchable and graded independently without renumbering other tracks',()=>{
   const {window,d,ctx,saved}=boot();
   const go=id=>{ctx.location.hash='#'+id;window.dispatchEvent(new window.Event('hashchange'));};
-  for(const [num,id] of [['27','ms-lesson-04'],['27a','ai-boundaries'],['28','ms-lesson-05'],['82','w1'],['166','phys6'],['171','setup1']]){
+  for(const [num,id] of [['22','ms-lesson-04'],['22a','ai-boundaries'],['23','gai1'],['82','w1'],['166','phys6'],['171','setup1']]){
     d.querySelector('#search').value='第 '+num+' 課';
     d.querySelector('#search').dispatchEvent(new window.Event('input'));
     assert.equal(d.querySelectorAll('#units a').length,1,num);

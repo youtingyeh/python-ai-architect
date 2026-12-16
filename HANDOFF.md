@@ -3,6 +3,7 @@
 > 這份檔案放在 GitHub 儲存庫根目錄，是**最權威的接手說明**。每個 AI 完成階段性工作後，都要更新這份檔案並推送；雲端硬碟 `Antigravity/python-ai-architect` 資料夾是備份。
 
 ## 進行中的工作（最新狀態寫在這裡）
+- **2026-12-16（晚）AI 板塊依 L0～L7 重新排序（課號已改！）**。AI 81 課＋補充課現在依能力等級排列：L0 基礎原理 1–20、L1 21–25（補充課 `ai-boundaries` 改為 **22A**）、L2 26–40、L3 41–53、L4 54–59、L5 60–71、L6 72–79、L7 前沿視野 80–81。程式設計、量子、Lean、決策板塊課號不變。**順序的唯一依據是 `ai-levels.js` 的細階**（每課只放在一個細階的 core／support），`tests/ai-levels.test.cjs` 會檢查 AI 板塊順序依細階遞增、每課 `bridges[id].prev` 等於實際上一課。新增或移動 AI 課時，要同時改 `scripts/study-data.orig.js` 的位置、`ai-levels.js` 的細階與前後兩課的 bridges。
 - **2026-12-16 AI 能力分階（L1～L6 細階）**。新頁 study.html#ai-levels（上方選單、手機「更多」、首頁說明區都有入口）。資料在 `ai-levels.js`：六級 × 三細階＝18 個細階，每階有能做到、週報例子、證據、自我檢查、核心課、補強課與決策板塊補強；另有「原理層」（第 3–5、8、11–16 課）與「前沿視野」（第 80、81 課）兩組。以課程 id 對照，課號自動計算。**新增 AI 課必須放進某個細階或分組，否則 tests/ai-levels.test.cjs 會失敗。** 課程頁標題下方顯示細階，目錄顯示代號，搜尋可用代號。部署清單 pages.yml 已加入 ai-levels.js。
 - **2026-12-15 全站指數與科學記號校對**。實際課程需合併 study-data.js、study-decision.js、study-gaps.js，共 217 課、654 題。40 課調整顯示或算例。純數字採用 10⁹、10⁻⁹，複雜次方請用行內公式並以大括號包住完整指數。可執行的 Python、Lean、正規表示式保留原生運算語法。第 1 個決策單元 decision-first-principles 分步計算 7B 權重容量及讀取下限。q5 的平衡函數例題在獨立均勻有放回取樣下，查詢 11 次才降至 1/1024。原 8 課舊題版號以 quizCompatibility 精確對應，正解索引不變。請用 python scripts/build_rewrite.py、python scripts/build_figs.py 重建後跑 npm test，包含 tests/notation.test.cjs。
 - **2026-12-14 加入 Dent 影片 NJ-tnablU7U**。依影片公開說明、章節與 Felix Rieseberg 原文延伸，第 27 課補專家方法，第 28 課用兩店月報比較決策目標，第 44 課練習當機驗收。兩個自編案例可由 study.html#lab-ms-lesson-05/decision-desk 及 study.html#lab-ext-harness/crash-check 互連，不計分。共 172 課、519 題。來源在 scripts/study-data.orig.js，課文在 rewrite/ms-lesson-04.txt、ms-lesson-05.txt 與 ext-harness.txt。依序執行 python scripts/build_rewrite.py、python scripts/build_figs.py 和 npm test。
@@ -230,4 +231,37 @@
 - 改動：study.js（`showAiLevels()`、課程頁 `.lv-chip`／`.lv-note`、目錄 `.lv-tag`、搜尋字串加入代號、`#ai-levels/<細階>` 捲動、選單高亮與頁面標題）、study.html（腳本、選單、更多選單、首頁入口、來源表、說明段落、圖示 i-level；腳本版本改為 20261216-levels1）、route.css（等級色階：L1→L6 同色相由淺到深，原理層灰色加框，前沿紫色）、pages.yml 的 cp 清單、第 70 課（adv5）對照表改成與細階一致並指向新頁、README。
 - 測試注意：linkedom 的 window 找不到屬性時會落到 Node 全域，`window.AI_LEVELS` 會漏到下一次 boot；測試在 boot 前 `delete globalThis.AI_LEVELS`。斷言 DOM 節點時避免 `assert.equal(node,null)`，失敗時印出整個文件會卡住。
 - 已驗證：build_rewrite（adv5 9,267 字）、build_figs、npm test 49 項全過；Chrome 1400px 與 390px 截圖檢查分階頁與課程頁標頭。
+
+### 2026-12-16（晚）：AI 板塊依 L0～L7 重新排序，並加上每課的承接說明（**課號第三次改變**）
+- 使用者要求：把原理課與前沿課分別寫成「L0 基礎原理」與「L7 前沿視野」放在最前與最後，AI 板塊依等級重新排序，並研究怎麼讓重排後的課彼此接續順暢。
+- **研究方法：**抽出 AI 課之間約 1,800 處「第 N 課」引用（882 組課對課關係），比對新順序下哪些「學過／提過／上一課」會變成指向後面的課。據此調整：第 6、7、9、10 課（資料切分、分類指標、過擬合、可重現）與 17–21 課（生成、推論、長上下文、後訓練、自我改進）也放進 L0，否則 L0 內部的原理鏈會斷；`ext-orientation` 留在第 1 課當 L0 起點（第 4、6 課把它當已學過的內容）；`ext-context` 移到 L3-1 末尾，保留原本「上下文工程 → Agent 迴圈」的相鄰；`ext-mcp` 放在 Harness 之後（它把第 46 課的 Agent 當已學過）；資安課拆成 L3-3（注入、OWASP、Agent 權限、Code Review）與 L5-2（ATLAS 紅隊、SOC、事故應變）；`obs1` 放在 `cloud1` 前（cloud1 沿用 obs1 的服務做容量實驗）；`loc3`、`res1` 移到 L6 尾端當結業盤點；跨課案例六段（選目標→交代任務→留下經驗→安排分工→驗證→決定去留）的順序維持不變。
+- **工具：**`/tmp/ro/reorder.py`（id 對照法，支援「第 27A 課」這類補充課號、範圍與列舉，不動 `第 01 課` 這類外部課程編號；驗證每個引用前後指向同一組課），重新對應 rewrite（不含 lean*）、study-data.orig.js、ai-boundaries.json、study.html、README、study-decision.js、demos.js。AI 課的 stage 改為「L0 基礎原理：…」到「L7 前沿視野：…」。
+- **文字修正：**約 30 處「上一課／下一課／第 N 課提過」改寫成符合新順序的說法（例如第 1、21、41 課的開場與結尾、第 22、31、34、37、45、49、50、58、68 課等）；第 54 課（adv1）與第 79 課（adv5）的 L1～L6 對照改成新的課號範圍。
+- **承接說明：**`ai-levels.js` 的 `bridges` 為 82 課各寫一段承接（{prev} 會換成上一課連結），顯示在課程標題下方；課末再預告下一課（同一段文字，{prev} 換成「本課」）。
+- **成績相容：**課號變動只改到兩課的題目文字（adv1 第 3 題詳解、ai-sci1），已加 quizCompatibility，舊成績保留。補充課搜尋改為通用的「第 N A 課」。
+- 舊課號 → 新課號（依細階）：
+  - L0-1：ext-orientation 1→1、ext-tensor 3→2、ext-autograd 4→3、ext-regression 5→4、ext-split 6→5、ext-classification 7→6、ext-training 8→7、ext-overfit 9→8、ext-experiment 10→9
+  - L0-2：ext-micrograd 11→10、ext-makemore 12→11、ext-mlp-lm 13→12、ext-tokenizer 14→13、ext-attention 15→14、ext-tiny-gpt 16→15
+  - L0-3：ms-lesson-01 17→16、ext-inference 18→17、ext-longctx 19→18、ext-post-training 20→19、ext-self-improving 21→20
+  - L1-1：ext-project-choice 2→21、ms-lesson-04 27→22、ai-boundaries 27A→22A
+  - L1-2：gai1 71→23
+  - L1-3：ms-lesson-03 51→24、gda1 72→25
+  - L2-1：ms-lesson-05 28→26
+  - L2-2：ms-lesson-02 22→27、ms-lesson-16 23→28、ms-lesson-20 24→29、ms-lesson-21 25→30、ms-lesson-19 26→31、ms-lesson-08 32→32、ms-lesson-15 33→33、ms-lesson-18 35→34、ext-vision 38→35、ms-lesson-09 40→36、ext-multimodal 39→37、gda3 74→38
+  - L2-3：gai2 76→39、w34 61→40
+  - L3-1：ms-lesson-00 29→41、ms-lesson-06 30→42、ms-lesson-07 31→43、ms-lesson-11 36→44、ext-context 42→45
+  - L3-2：ms-lesson-17 43→46、ext-harness 44→47、ext-mcp 45→48、ext-agent-memory 47→49
+  - L3-3：ms-lesson-13 54→50、w37 55→51、w38 56→52、w35 62→53
+  - L4-1：adv1 66→54、ms-lesson-10 41→55、org1 53→56
+  - L4-2：data1 34→57
+  - L4-3：ext-agent-patterns 46→58、w36 63→59
+  - L5-1：ms-lesson-14 48→60、ms-lesson-12 37→61、obs1 49→62、cloud1 50→63、loc1 59→64、loc2 60→65
+  - L5-2：w39 57→66、w40 58→67、gsec2 75→68
+  - L5-3：gda2 73→69、adv2 67→70、law1 52→71
+  - L6-1：adv3 68→72
+  - L6-2：adv4 69→73
+  - L6-3：ai-sci1 77→74、ai-sci2 78→75、ai-sci3 79→76、loc3 64→77、res1 65→78、adv5 70→79
+  - L7-1：ai-frontier1 80→80
+  - L7-2：ai-physical1 81→81
+- 驗證：build_rewrite、build_figs、npm test 50 項全過；Chrome 1400px、390px 截圖檢查分階頁、第 1 課與第 46 課。
 

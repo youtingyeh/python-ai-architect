@@ -183,7 +183,7 @@ function render(state: LoadState) {
 
 **更好的做法：從後端自動產生。**第 88 課提過，FastAPI 會自動產生 OpenAPI 規格（`/openapi.json`）。有工具可以讀這份規格，**自動產生**前端的 TypeScript 型別。後端一改欄位，重新產生型別，前端所有用到舊欄位的地方立刻冒出紅線。
 
-這就是第 61 課「契約優先」的具體實踐：**一份契約，兩端共用。**
+這就是第 40 課「契約優先」的具體實踐：**一份契約，兩端共用。**
 
 @section 走一遍：升級學生管理頁面
 **第一步：定義型別。**依照後端 `StudentRead`，寫出 `interface Student`。

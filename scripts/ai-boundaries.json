@@ -1,8 +1,8 @@
 {
   "id": "ai-boundaries",
-  "supplement": "27A",
+  "supplement": "22A",
   "title": "AI 的知識邊界與不確定性｜怎麼問出自己沒想到的問題？",
-  "stage": "應用開發：提示、API、RAG 與工具",
+  "stage": "L1 基石：說清楚、給資料、會查核",
   "source": "AI 認識論與可信度工程 · 問題探索、語意熵與選擇性預測",
   "track": "ai",
   "example": "from collections import Counter\nfrom math import log\n\ndef audit(groups, correct):\n    if not groups:\n        raise ValueError('需要至少一筆樣本')\n    freq = Counter(groups)  # 人工判讀後的語意組別\n    n = len(groups)\n    entropy = -sum((k/n)*log(k/n) for k in freq.values())\n    accuracy = None if correct is None else freq[correct]/n\n    return round(abs(entropy), 3), accuracy\n\nfor n in [10, 9, 1, 0]:\n    results = ['16:00']*n + ['17:00']*(10-n)\n    print(n, audit(results, '16:00'))\n\nassert audit(['17:00']*10, '16:00') == (0, 0)\nassert audit(['17:00']*10, None) == (0, None)",
@@ -16,23 +16,113 @@
   "solutionNote": "用和第三個實驗相同的十筆資料，列出每個門檻下的覆蓋率、已回答錯誤率及假設成本。這裡的分數只供排序。可改變錯答代價，再看原本的選擇還合不合理。",
   "solution": "# 分數、是否答對。先離線取得人工複核標籤。\nrows = [(95,False), (90,True), (90,True), (85,True), (80,True),\n        (70,False), (65,True), (60,False), (55,True), (40,False)]\n\ndef evaluate(rows, threshold, error_cost=5, review_cost=1):\n    if not rows:\n        raise ValueError('沒有測試資料')\n    accepted = [ok for score, ok in rows if score >= threshold]\n    n = len(accepted)\n    errors = accepted.count(False)\n    coverage = n / len(rows)\n    risk = errors / n if n else None\n    cost = error_cost * errors + review_cost * (len(rows)-n)\n    return coverage, risk, cost\n\nfor t in range(0, 101, 5):\n    print(t, evaluate(rows, t))\n\nassert evaluate(rows, 80) == (0.5, 0.2, 10)\nassert evaluate(rows, 90) == (0.3, 1/3, 12)\nassert evaluate(rows, 100) == (0, None, 10)\nassert evaluate(rows, 0) == (1, 0.4, 20)",
   "quiz": [
-    {"prompt":"規定以系統收件時間為準，截止時間是 17:00。學生只有一封 17:02 寄出的確認信。哪一項追問最有機會改變判斷？","options":["學生是否記得當時的網路速度？","申請紀錄裡的伺服器收件時間是幾點？","平常收到通知大約需要多少分鐘？","可否找另外三個模型獨立判斷是否準時？"],"answer":1,"explanation":"同一封確認信可能來自準時收件後延遲寄出，也可能來自逾時收件。正式收件欄位能區分這兩種情況，平均延遲或多數決都無法還原這筆事件。"},
-    {"prompt":"你只知道助理偶爾重複寄信，還不知道該搜尋什麼。哪種問法最能發現遺漏的機制？","options":["請窮舉所有可能的模型參數，按常見度依序排序。","請改寫提醒信，並判斷哪些文字容易引起模型重複。","沿寄信流程列出術語與可區分各原因的紀錄。","先假定是生成模型的問題，再比較不同模型的表現。"],"answer":2,"explanation":"重複寄送可能發生在排程、重試或服務端。沿事件鏈找出能檢查的紀錄，才有機會認識原先沒想到的概念，並用觀察排除錯誤路徑。"},
-    {"prompt":"一篇光學干涉研究提出延長基線的構想。有人據此宣稱新的微波接收機一定更靈敏。哪一步最必要？","options":["找出更多引用該篇論文的文章，依引用次數排序。","請不同模型各自摘要論文，保留三份摘要的交集。","將論文提到的基線倍率換算成預期的雜訊改善倍率。","核對頻段、目標量與對照條件，另找靈敏度證據。"],"answer":3,"explanation":"研究的可用範圍受到裝置、觀測模型和指標限制。基線及解析度的理論分析可作為搜尋線索，無法取代目標頻段和相同條件下的靈敏度比較。"},
-    {"prompt":"甲組十次都回答 16:00，乙組十次都回答 17:00。沒有公告原文時，能從樣本確定什麼？","options":["兩組的平均正確率都是一半。","兩組都應取較早的時間作為標準答案。","兩組各自的經驗語意熵都是零。","兩組都具備相同且良好的信心校準。"],"answer":2,"explanation":"兩組各自只出現一個意思，比例是一，因此各組的經驗熵都是零。缺少可查的標準答案，不能據此判斷正確性，更不能用單一題目的重抽樣做整體校準。"},
-    {"prompt":"兩類問題各 50 題，模型每題都估計有八成機率答對。甲類答對 48 題，乙類答對 32 題。哪項解讀恰當？","options":["整體吻合，但分組後可見相反方向的偏差。","合計剛好八成，代表每個題型的機率都可靠。","應把下一題乙類的真實答對機率直接訂為 64%。","只要兩類用同一個模型，就無須分開監測校準。"],"answer":0,"explanation":"甲類觀察值是 96%，乙類是 64%，分組後的偏差在加總時抵銷了。這提供分組檢查的理由，還要評估抽樣誤差和之後題型比例的變動。"},
-    {"prompt":"門檻提高後，自動回答從五題降到三題，兩次都錯一題。再提高後零題自動回答。該怎麼報告已回答錯誤率？","options":["10%、10%、0%，統一以十題為分母。","20%、約 33.3%、0%，零錯答代表完美。","80%、約 66.7%、無法計算，因為要看答對的比例。","20%、約 33.3%、無法計算，另列覆蓋率。"],"answer":3,"explanation":"已回答錯誤率的分母是實際自動回答的題數。第三種設定沒有自動答覆，分母為零。應同時報告覆蓋率 50%、30%、0%，才能看出轉交給人的負擔。"}
+    {
+      "prompt": "規定以系統收件時間為準，截止時間是 17:00。學生只有一封 17:02 寄出的確認信。哪一項追問最有機會改變判斷？",
+      "options": [
+        "學生是否記得當時的網路速度？",
+        "申請紀錄裡的伺服器收件時間是幾點？",
+        "平常收到通知大約需要多少分鐘？",
+        "可否找另外三個模型獨立判斷是否準時？"
+      ],
+      "answer": 1,
+      "explanation": "同一封確認信可能來自準時收件後延遲寄出，也可能來自逾時收件。正式收件欄位能區分這兩種情況，平均延遲或多數決都無法還原這筆事件。"
+    },
+    {
+      "prompt": "你只知道助理偶爾重複寄信，還不知道該搜尋什麼。哪種問法最能發現遺漏的機制？",
+      "options": [
+        "請窮舉所有可能的模型參數，按常見度依序排序。",
+        "請改寫提醒信，並判斷哪些文字容易引起模型重複。",
+        "沿寄信流程列出術語與可區分各原因的紀錄。",
+        "先假定是生成模型的問題，再比較不同模型的表現。"
+      ],
+      "answer": 2,
+      "explanation": "重複寄送可能發生在排程、重試或服務端。沿事件鏈找出能檢查的紀錄，才有機會認識原先沒想到的概念，並用觀察排除錯誤路徑。"
+    },
+    {
+      "prompt": "一篇光學干涉研究提出延長基線的構想。有人據此宣稱新的微波接收機一定更靈敏。哪一步最必要？",
+      "options": [
+        "找出更多引用該篇論文的文章，依引用次數排序。",
+        "請不同模型各自摘要論文，保留三份摘要的交集。",
+        "將論文提到的基線倍率換算成預期的雜訊改善倍率。",
+        "核對頻段、目標量與對照條件，另找靈敏度證據。"
+      ],
+      "answer": 3,
+      "explanation": "研究的可用範圍受到裝置、觀測模型和指標限制。基線及解析度的理論分析可作為搜尋線索，無法取代目標頻段和相同條件下的靈敏度比較。"
+    },
+    {
+      "prompt": "甲組十次都回答 16:00，乙組十次都回答 17:00。沒有公告原文時，能從樣本確定什麼？",
+      "options": [
+        "兩組的平均正確率都是一半。",
+        "兩組都應取較早的時間作為標準答案。",
+        "兩組各自的經驗語意熵都是零。",
+        "兩組都具備相同且良好的信心校準。"
+      ],
+      "answer": 2,
+      "explanation": "兩組各自只出現一個意思，比例是一，因此各組的經驗熵都是零。缺少可查的標準答案，不能據此判斷正確性，更不能用單一題目的重抽樣做整體校準。"
+    },
+    {
+      "prompt": "兩類問題各 50 題，模型每題都估計有八成機率答對。甲類答對 48 題，乙類答對 32 題。哪項解讀恰當？",
+      "options": [
+        "整體吻合，但分組後可見相反方向的偏差。",
+        "合計剛好八成，代表每個題型的機率都可靠。",
+        "應把下一題乙類的真實答對機率直接訂為 64%。",
+        "只要兩類用同一個模型，就無須分開監測校準。"
+      ],
+      "answer": 0,
+      "explanation": "甲類觀察值是 96%，乙類是 64%，分組後的偏差在加總時抵銷了。這提供分組檢查的理由，還要評估抽樣誤差和之後題型比例的變動。"
+    },
+    {
+      "prompt": "門檻提高後，自動回答從五題降到三題，兩次都錯一題。再提高後零題自動回答。該怎麼報告已回答錯誤率？",
+      "options": [
+        "10%、10%、0%，統一以十題為分母。",
+        "20%、約 33.3%、0%，零錯答代表完美。",
+        "80%、約 66.7%、無法計算，因為要看答對的比例。",
+        "20%、約 33.3%、無法計算，另列覆蓋率。"
+      ],
+      "answer": 3,
+      "explanation": "已回答錯誤率的分母是實際自動回答的題數。第三種設定沒有自動答覆，分母為零。應同時報告覆蓋率 50%、30%、0%，才能看出轉交給人的負擔。"
+    }
   ],
   "refs": [
-    ["Hüllermeier 與 Waegeman｜知識與隨機不確定性", "https://arxiv.org/abs/1910.09457"],
-    ["Kadavath 等人｜Language Models (Mostly) Know What They Know", "https://arxiv.org/abs/2207.05221"],
-    ["Farquhar 等人｜語意熵與部分錯誤生成的偵測（Nature，2024）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11186750/"],
-    ["AbstentionBench｜無法回答的問題與保留判斷（NeurIPS，2025）", "https://proceedings.neurips.cc/paper_files/paper/2025/hash/fb122bfc3f0127a94ded048b5b03496f-Abstract-Datasets_and_Benchmarks_Track.html"],
-    ["Huang 等人｜MT-InfoSeek 多輪資訊蒐集研究（預印本）", "https://www.microsoft.com/en-us/research/publication/do-llms-know-what-to-ask-and-when-evaluating-multi-turn-information-seeking/"],
-    ["Gottesman 等人｜量子中繼器與光學干涉基線（PRL，2012）", "https://pubmed.ncbi.nlm.nih.gov/23006349/"],
-    ["AWS Builders’ Library｜重試與冪等性", "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"],
-    ["ASQ｜失效模式與效應分析", "https://asq.org/quality-resources/fmea"],
-    ["Guo 等人｜分類模型的信心校準（ICML，2017）", "https://proceedings.mlr.press/v70/guo17a"],
-    ["Geifman 與 El-Yaniv｜選擇性預測的風險與覆蓋率（ICML，2019）", "https://proceedings.mlr.press/v97/geifman19a.html"]
+    [
+      "Hüllermeier 與 Waegeman｜知識與隨機不確定性",
+      "https://arxiv.org/abs/1910.09457"
+    ],
+    [
+      "Kadavath 等人｜Language Models (Mostly) Know What They Know",
+      "https://arxiv.org/abs/2207.05221"
+    ],
+    [
+      "Farquhar 等人｜語意熵與部分錯誤生成的偵測（Nature，2024）",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11186750/"
+    ],
+    [
+      "AbstentionBench｜無法回答的問題與保留判斷（NeurIPS，2025）",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/fb122bfc3f0127a94ded048b5b03496f-Abstract-Datasets_and_Benchmarks_Track.html"
+    ],
+    [
+      "Huang 等人｜MT-InfoSeek 多輪資訊蒐集研究（預印本）",
+      "https://www.microsoft.com/en-us/research/publication/do-llms-know-what-to-ask-and-when-evaluating-multi-turn-information-seeking/"
+    ],
+    [
+      "Gottesman 等人｜量子中繼器與光學干涉基線（PRL，2012）",
+      "https://pubmed.ncbi.nlm.nih.gov/23006349/"
+    ],
+    [
+      "AWS Builders’ Library｜重試與冪等性",
+      "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+    ],
+    [
+      "ASQ｜失效模式與效應分析",
+      "https://asq.org/quality-resources/fmea"
+    ],
+    [
+      "Guo 等人｜分類模型的信心校準（ICML，2017）",
+      "https://proceedings.mlr.press/v70/guo17a"
+    ],
+    [
+      "Geifman 與 El-Yaniv｜選擇性預測的風險與覆蓋率（ICML，2019）",
+      "https://proceedings.mlr.press/v97/geifman19a.html"
+    ]
   ]
 }
