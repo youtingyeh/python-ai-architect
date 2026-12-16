@@ -18,7 +18,7 @@ test('AI track is ordered by level: every lesson has one home sub-stage and home
   const {window}=boot();
   const A=window.AI_LEVELS,S=window.STUDY,byId=new Map(S.map(l=>[l.id,l]));
   assert.equal(Array.from(A.levels,v=>v.id).join(),'L0,L1,L2,L3,L4,L5,L6,L7');
-  assert.deepEqual(Array.from(A.levels.filter(v=>v.extra),v=>v.id),['L0','L7']);
+  assert.ok(Array.from(A.levels).every(v=>!('extra' in v)),'levels are one continuous path');
   const subs=Array.from(A.levels).flatMap(v=>Array.from(v.subs));
   for(const v of A.levels)assert.ok(v.subs.length>=2&&v.subs.every((s,k)=>s.id===v.id+'-'+(k+1)),v.id);
   const home=new Map();
@@ -96,7 +96,7 @@ test('lesson pages show sub-stage, bridge from the previous lesson and a preview
   assert.equal(d.querySelector('#lesson .lv-bridge a').getAttribute('href'),'#ext-orientation');
   go('ext-orientation');
   assert.match(d.querySelector('#lesson .lv-bridge').textContent,/起點/);
-  assert.ok([...d.querySelectorAll('#lesson .lv-bridge a')].some(a=>a.getAttribute('href')==='#ext-project-choice'),'first lesson links to the first L1 lesson');
+  assert.doesNotMatch(d.querySelector('#lesson').textContent,/可先跳過|直接跳到|本站自訂/);
   go('adv1');
   assert.ok([...d.querySelectorAll('#lesson .lv-note a')].some(a=>a.getAttribute('href')==='#ai-levels/L4-3'),'adv1 also supports L4-3');
   go('ai-physical1');
@@ -122,4 +122,25 @@ test('page degrades gracefully without ai-levels.js and the file is loaded and d
   const copy=fs.readFileSync('.github/workflows/pages.yml','utf8').split('\n').find(l=>l.trim().startsWith('cp study.html'));
   assert.ok(copy.includes('ai-levels.js'));
   assert.ok(html.includes('href="#ai-levels"'));
+});
+
+test('quiz wording fixes keep old grades through a chain of reviewed versions',()=>{
+  delete globalThis.AI_LEVELS;
+  const {window}=parseHTML(html),saved={};
+  for(const id of ['stage','search'])Object.defineProperty(window.document.querySelector('#'+id),'value',{value:'',writable:true});
+  const ctx={window,document:window.document,location:{hash:''},localStorage:{getItem:k=>saved[k]||null,setItem:(k,v)=>saved[k]=v},Blob,URL,setTimeout};
+  vm.createContext(ctx);
+  for(const f of ['study-data.js','study-decision.js','study-gaps.js','glossary.js','ai-levels.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});
+  const l=window.STUDY.find(x=>x.id==='adv3'),n=l.quiz.length;
+  l.quizCompatibility=[{from:'v-old',to:'v-mid'},{from:'v-mid',to:l.quizVersion}];
+  const answers=l.quiz.map(q=>q.answer);
+  saved['python-ai-reading-v1']=JSON.stringify({version:1,last:'adv3',lessons:{
+    adv3:{quizVersion:'v-old',answers,graded:true,bookmark:0},
+    adv4:{quizVersion:'v-unknown',answers:window.STUDY.find(x=>x.id==='adv4').quiz.map(q=>q.answer),graded:true,bookmark:0}}});
+  vm.runInContext(fs.readFileSync('study.js','utf8'),ctx,{filename:'study.js'});
+  window.document.querySelector('[data-bookmark="0"]')?.click();
+  const state=JSON.parse(saved['python-ai-reading-v1']).lessons;
+  assert.equal(state.adv3.graded,true,'chained migration keeps the grade');
+  assert.equal(state.adv3.answers.length,n);
+  assert.equal(state.adv4.graded,false,'unknown versions are not trusted');
 });

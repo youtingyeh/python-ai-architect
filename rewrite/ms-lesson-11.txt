@@ -6,7 +6,7 @@
 
 要讓 AI 能查即時資料、能操作其他系統，需要一個叫做「**函式呼叫**」（Function Calling，也叫 Tool Use，工具使用）的技術。它是 AI 從「聊天機器人」進化成「能做事的助理」的關鍵，也是下幾課 AI 代理人（Agent）的基礎。
 
-這一課對應 Microsoft《Generative AI for Beginners》第 10 課「整合函式呼叫」。但我們要先破除一個非常普遍、也非常危險的誤解：
+這一課對應 Microsoft《Generative AI for Beginners》第 11 課「整合函式呼叫」。但我們要先破除一個非常普遍、也非常危險的誤解：
 
 > **AI 模型本身，從來不會、也不能直接執行你的任何程式。**
 

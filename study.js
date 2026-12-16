@@ -114,8 +114,8 @@ const AIL=window.AI_LEVELS&&Array.isArray(window.AI_LEVELS.levels)?window.AI_LEV
 const levelSubs=AIL?AIL.levels.flatMap(v=>v.subs.map(s=>({...s,level:v}))):[];
 const levelOf=new Map();
 for(const s of levelSubs){
-  for(const id of s.core)levelOf.set(id,{key:s.id,lv:s.level.id,name:s.level.name,title:s.title,role:'核心',extra:!!s.level.extra});
-  for(const id of s.support||[])levelOf.set(id,{key:s.id,lv:s.level.id,name:s.level.name,title:s.title,role:'補強',extra:!!s.level.extra});
+  for(const id of s.core)levelOf.set(id,{key:s.id,lv:s.level.id,name:s.level.name,title:s.title,role:'核心'});
+  for(const id of s.support||[])levelOf.set(id,{key:s.id,lv:s.level.id,name:s.level.name,title:s.title,role:'補強'});
 }
 const lessonLevel=l=>l.track==='ai'?levelOf.get(l.id):undefined;
 const levelAlso=id=>levelSubs.filter(s=>(s.related||[]).includes(id)).map(s=>s.id);
@@ -147,10 +147,10 @@ function clean(raw){
   for(const l of lessons){
     const r=raw.lessons[l.id];
     if(!r)continue;
-    const migration=l.quizCompatibility;
-    // Only honor reviewed wording corrections for this exact pair of versions.
-    const compatible=r.quizVersion===l.quizVersion||
-      (migration?.to===l.quizVersion&&migration.from===r.quizVersion);
+    // Only honor reviewed wording corrections: each {from,to} pair, chained back from the current version.
+    const ok=new Set([l.quizVersion]),migrations=[].concat(l.quizCompatibility||[]);
+    for(let grew=true;grew;){grew=false;for(const m of migrations)if(ok.has(m?.to)&&!ok.has(m.from)){ok.add(m.from);grew=true;}}
+    const compatible=ok.has(r.quizVersion);
     const validMark=Number.isInteger(r.bookmark)&&r.bookmark>=0&&r.bookmark<l.sections.length;
     out.lessons[l.id]={
       quizVersion:l.quizVersion,marked:validMark&&(r.marked===true||r.bookmark>0),
@@ -438,7 +438,7 @@ function show(id){
   const track=trackOf(l),{prev,next}=neighbors(l);
   const badgeClass='track-badge '+l.track,lv=lessonLevel(l),also=lv?levelAlso(l.id):[];
   const lvChip=lv?`<a class="lv-chip lv-${lv.lv}" href="#ai-levels/${lv.key}">能力分階 ${esc(lv.key+' '+lv.name)}｜${esc(lv.role)}</a>`:'';
-  const lvNote=!lv?'':`<p class="lv-note">這課是 <a href="#ai-levels/${lv.key}">${lv.key}「${esc(lv.title)}」</a>的${lv.role==='核心'?'核心課':'補強課'}（${lv.lv} ${esc(lv.name)}${lv.extra?'，本站自訂的延伸等級':''}）${also.length?'，也用於 '+also.map(k=>`<a href="#ai-levels/${k}">${k}</a>`).join('、'):''}。</p>`;
+  const lvNote=!lv?'':`<p class="lv-note">這課是 <a href="#ai-levels/${lv.key}">${lv.key}「${esc(lv.title)}」</a>的${lv.role==='核心'?'核心課':'補強課'}（${lv.lv} ${esc(lv.name)}）${also.length?'，也用於 '+also.map(k=>`<a href="#ai-levels/${k}">${k}</a>`).join('、'):''}。</p>`;
   const lvBridge=lv&&AIL?.bridges?.[l.id]?`<p class="lv-bridge"><b>${AIL.bridges[l.id].prev?'承接':'起點'}</b><span>${bridgeHtml(l)}</span></p>`:'';
   const nextBridge=lv&&next&&next.track==='ai'&&AIL?.bridges?.[next.id]?`<p class="lv-bridge next"><b>下一課</b><span>${lessonRef(next)}：${bridgeHtml(next,true)}</span></p>`:'';
   const toc=`<nav class="lesson-toc" aria-label="本章小節導覽">
@@ -560,7 +560,6 @@ function showAiLevels(){
   const minutes=ls=>ls.reduce((n,l)=>n+readingStats(l).min,0);
   const hours=m=>(Math.round(m/6)/10).toFixed(1);
   const links=ids=>ids.map(levelLink).filter(Boolean).join('');
-  const official=AIL.levels.filter(v=>!v.extra);
   const legend=AIL.levels.map(v=>`<span><i class="lv-swatch lv-${v.id}"></i>${esc(v.id+' '+v.name)}</span>`).join('');
   const strip=rows.map(l=>{
     const v=levelOf.get(l.id);
@@ -571,11 +570,11 @@ function showAiLevels(){
   const plan=AIL.levels.map(v=>{
     const ls=rows.filter(l=>levelOf.get(l.id)?.lv===v.id);
     if(!ls.length)return '';
-    const m=minutes(ls);if(!v.extra)total+=m;
+    const m=minutes(ls);total+=m;
     const sup=ls.filter(l=>l.supplement).map(l=>lessonLabel(l));
     const base=ls.filter(l=>!l.supplement);
     const range=base.length>1?`第 ${lessonLabel(base[0])}～${lessonLabel(base[base.length-1])} 課`:`第 ${lessonLabel(base[0])} 課`;
-    return `<tr><th scope="row"><a href="#ai-levels/${v.id}">${v.id} ${esc(v.name)}</a></th><td>${range}${sup.length?'（含 '+sup.join('、')+'）':''}</td><td>${ls.length} 課</td><td>約 ${hours(m)} 小時</td><td>${v.extra?'選讀':'約 '+hours(total)+' 小時'}</td></tr>`;
+    return `<tr><th scope="row"><a href="#ai-levels/${v.id}">${v.id} ${esc(v.name)}</a></th><td>${range}${sup.length?'（含 '+sup.join('、')+'）':''}</td><td>${ls.length} 課</td><td>約 ${hours(m)} 小時</td><td>約 ${hours(total)} 小時</td></tr>`;
   }).join('');
   const sub=s=>`<div class="lv-sub" id="lv-${s.id}">
       <h4><span class="lv-code lv-${s.level.id}">${s.id}</span>${esc(s.title)}</h4>
@@ -594,37 +593,37 @@ function showAiLevels(){
   $('#lesson').innerHTML=`<div class="lesson-header">
       <div class="meta-row"><span class="track-badge ai">AI 能力分階</span><span class="meta">對照 ${esc(AIL.source.name)} · ${esc(AIL.source.checked)} 查閱</span></div>
       <h2>讀到哪一課，需要哪一級能力？AI 板塊 L0～L7 細部分階</h2>
-      <p>L1～L6 的定義來自<a href="${esc(AIL.source.url)}" target="_blank" rel="noopener">知識衛星的分級說明 ↗</a>；L0 基礎原理與 L7 前沿視野是本站加的。每一級拆成二到三個細階，寫出要能做到什麼、可以拿出什麼證據，並對照 AI 板塊的每一課。AI 板塊已經按這個順序排列，課號越後面，需要的能力等級越高；每課開頭的「承接」說明它和上一課的關係。</p>
+      <p>AI 板塊從 L0 基礎原理排到 L7 前沿視野，課號越後面，需要的能力等級越高；L1～L6 的定義來自<a href="${esc(AIL.source.url)}" target="_blank" rel="noopener">知識衛星的分級說明 ↗</a>。每一級拆成二到三個細階，寫出要能做到什麼、可以拿出什麼證據，並對照每一課。每課開頭的「承接」說明它和上一課的關係，課末預告下一課。</p>
       <p class="lv-caveat">細階、課程對照與週報例子都是本站自行整理的解讀，不是官方評分表。官方等級是用一段約 10 到 15 分鐘的文字訪談判定：從你最近用 AI 完成的一件工作問起，追問做法與理由，由兩個模型各自評級，少數結果再由人員確認。所以<strong>讀完某一階的課不等於達到那一級</strong>；做過、而且說得出為什麼這樣做，才是評估看的東西。</p>
     </div>
     <section class="lesson-section" id="lv-how"><h3>怎麼用這張表</h3>
       <ol class="lv-steps">
-        <li>想先弄懂模型原理，從第 1 課讀起；只想先學會用 AI 做事，可以跳過 L0，直接從${firstL1?lessonRef(firstL1):' L1 '}開始，遇到不懂的原理再回頭查。</li>
-        <li>挑一件你真的在用 AI 做的工作，從 L1-1 開始逐一回答每個細階的「自我檢查」。第一個答不出來的細階，就是你目前的缺口。</li>
+        <li>從第 1 課依序讀：L0 先打好模型原理的地基，L1 起每一級對應一組能力，前一級做得到，下一級才接得上。</li>
+        <li>讀每一級時，挑一件你真的在用 AI 做的工作，逐一回答細階的「自我檢查」。答不出來的細階，就是你目前的缺口。</li>
         <li>讀那一階的核心課，一邊讀一邊做出「拿得出的證據」那一欄的東西；補強課在遇到困難時再讀。證據做出來，再往下一階。</li>
       </ol>
     </section>
     <section class="lesson-section" id="lv-map"><h3>一眼看懂：AI 板塊每一課對應的細階</h3>
-      <p class="section-hint">依課號排列。L1～L6 顏色越深代表等級越高；灰色是 L0 基礎原理，紫色是 L7 前沿視野。點方塊可以直接開那一課。</p>
+      <p class="section-hint">依課號排列，顏色越深代表等級越高。點方塊可以直接開那一課。</p>
       <div class="lv-legend">${legend}</div>
       <div class="lv-strip">${strip}</div>
     </section>
     <section class="lesson-section" id="lv-plan"><h3>每一級的課號與時間</h3>
-      <p class="section-hint">時間只算正文，以每分鐘 300 字估算，不含範例、練習與測驗。累計從 L1 起算；L0 與 L7 列為選讀。</p>
+      <p class="section-hint">時間只算正文，以每分鐘 300 字估算，不含範例、練習與測驗。累計從第 1 課起算。</p>
       <div class="table-wrap"><table class="lv-plan">
-        <thead><tr><th scope="col">等級</th><th scope="col">課號</th><th scope="col">課數</th><th scope="col">正文時間</th><th scope="col">從 L1 累計</th></tr></thead>
+        <thead><tr><th scope="col">等級</th><th scope="col">課號</th><th scope="col">課數</th><th scope="col">正文時間</th><th scope="col">從第 1 課累計</th></tr></thead>
         <tbody>${plan}</tbody>
       </table></div>
     </section>
     ${AIL.levels.map(v=>`<section class="lesson-section lv-block" id="lv-${v.id}">
-      <h3><span class="lv-code lv-${v.id}">${v.id}</span>${esc(v.name)} ${esc(v.en)}${v.extra?'<small class="lv-extra">本站自訂</small>':''}</h3>
+      <h3><span class="lv-code lv-${v.id}">${v.id}</span>${esc(v.name)} ${esc(v.en)}</h3>
       <p class="lv-def">${esc(v.def)}</p>
       <ul class="lv-facts"><li><b>你負責</b>${esc(v.you)}</li><li><b>AI 做到</b>${esc(v.ai)}</li><li><b>往下一級</b>${esc(v.next)}</li></ul>
       ${levelSubs.filter(s=>s.level===v).map(sub).join('')}
     </section>`).join('')}
     <details class="resources">
       <summary>分級來源與本頁的限制</summary>
-      <p>L1～L6 的名稱、定義與「往下一級」的差別，依 <a href="${esc(AIL.source.url)}" target="_blank" rel="noopener">${esc(AIL.source.name)} ↗</a>（${esc(AIL.source.checked)} 查閱）改寫。知識衛星只公開 ${official.length} 級的定義、各級分工與判定方式，沒有公開細項評分表，所以本頁的細階、證據與課程對照都屬於本站的學習建議。L0 與 L7 是本站為了安排原理課與前沿課加的，不對應任何官方等級。</p>
+      <p>L1～L6 的名稱、定義與「往下一級」的差別，依 <a href="${esc(AIL.source.url)}" target="_blank" rel="noopener">${esc(AIL.source.name)} ↗</a>（${esc(AIL.source.checked)} 查閱）改寫。知識衛星公開的是 L1～L6 的定義、各級分工與判定方式，沒有公開細項評分表；L0、L7、各細階、證據與課程對照是本站依課程內容整理的學習路線。</p>
       <p>${levelLink('adv5')}有十二週實作計畫與證據檔案範本，可以和本頁一起用。</p>
     </details>`;
   hidePop();list();

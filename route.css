@@ -662,16 +662,16 @@ html:has(dialog[open]){overflow:hidden}
   #demo-decision-desk .demo-row input{width:100%;min-width:0}
 }
 
-/* AI 能力分階（ai-levels.js）：L1～L6 是順序資料，用同一色相由淺到深；L0 基礎原理用中性灰，L7 前沿視野用紫色區隔 */
-.lv-L1{--lv-bg:#e3eefc;--lv-fg:#123a6b}
-.lv-L2{--lv-bg:#c2dbf7;--lv-fg:#0f3360}
-.lv-L3{--lv-bg:#7aaeea;--lv-fg:#0b2c55}
-.lv-L4{--lv-bg:#3570c4;--lv-fg:#fff}
-.lv-L5{--lv-bg:#24569e;--lv-fg:#fff}
-.lv-L6{--lv-bg:#142f66;--lv-fg:#fff}
-.lv-L0{--lv-bg:#f3f4f7;--lv-fg:#454c5a}
-.lv-cell.lv-L0,.lv-swatch.lv-L0,.lv-code.lv-L0,.lv-chip.lv-L0{box-shadow:inset 0 0 0 1px #aeb5c2}
-.lv-L7{--lv-bg:#ece4fa;--lv-fg:#4a3a8a}
+/* AI 能力分階（ai-levels.js）：L0～L7 是順序資料，用同一色相由淺到深 */
+.lv-L0{--lv-bg:#eef4fd;--lv-fg:#1d3a66}
+.lv-L1{--lv-bg:#d6e6fa;--lv-fg:#163a6a}
+.lv-L2{--lv-bg:#b3d0f5;--lv-fg:#0f3360}
+.lv-L3{--lv-bg:#86b3ec;--lv-fg:#0b2c55}
+.lv-L4{--lv-bg:#3a75c9;--lv-fg:#fff}
+.lv-L5{--lv-bg:#2b5fa8;--lv-fg:#fff}
+.lv-L6{--lv-bg:#1d4583;--lv-fg:#fff}
+.lv-L7{--lv-bg:#132c58;--lv-fg:#fff}
+.lv-cell.lv-L0,.lv-swatch.lv-L0,.lv-code.lv-L0,.lv-chip.lv-L0{box-shadow:inset 0 0 0 1px #c9d8ee}
 .lv-tag,.lv-code,.lv-chip,.lv-cell,.lv-swatch{background:var(--lv-bg,#eceef2);color:var(--lv-fg,#454c5a)}
 .lv-tag{display:inline-block;font:700 11.5px/1.5 Arial,sans-serif;padding:0 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
 .academy .lv-chip{display:inline-block;padding:2px 10px;border-radius:6px;font:700 13px/1.8 Arial,"PingFang TC","Microsoft JhengHei",sans-serif;text-decoration:none}
@@ -704,7 +704,6 @@ html:has(dialog[open]){overflow:hidden}
 .lv-lessons.support a{border-style:dashed}
 .lv-lessons.cross a{border-color:#d9d2ec;color:#51456e}
 .lv-lessons.related a{border-color:#e3e7ee;color:#4a5872;background:#f7f9fc}
-.lv-extra{font:600 12px/1.6 Arial,sans-serif;color:#6b5a9a;background:#f1ecfb;border-radius:4px;padding:1px 7px;margin-left:4px}
 .academy .lv-bridge{display:flex;gap:10px;align-items:baseline;margin:0 0 14px;padding:10px 14px;background:#f6f8fc;border:1px solid #e3e9f3;border-radius:10px;font-size:15px;line-height:1.75;color:#2e3d58}
 .academy .lv-bridge b{flex:none;font-size:13px;color:#24569e;background:#e3eefc;border-radius:4px;padding:0 7px}
 .academy .lv-bridge.next{margin:18px 0 8px}
