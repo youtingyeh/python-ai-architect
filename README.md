@@ -101,7 +101,7 @@ npm test
 - 正文、選讀程式、測驗分開計時；續讀依最後章節與段落書籤。
 - 題目使用穩定ID及內容版本，答案位置重新平衡。舊版未帶題目版本的成績保留在 `python-ai-reading-v1-before-20261127-fix`，修訂題需重新驗收。
 - 安全、RAG及後端範例明確標示教學限制，不能直接視為可部署的安全服務。
-- 課文來源在 `rewrite/*.txt`；程式範例、解法、測驗來源在 `scripts/study-data.orig.js`。修改後執行 `python scripts/build_rewrite.py`，同步產生 `study-data.js` 與 `glossary.js`。CI會檢查生成檔一致性。
+- 課文來源在 `rewrite/*.txt`；程式範例、解法、測驗來源在 `scripts/study-data.orig.js`。修改後執行 `python scripts/build_rewrite.py`，同步產生 `study-data.js` 與 `glossary.js`，並由 `scripts/build_split.py` 拆出網頁實際載入的 `study-index.js`、`lessons/<id>.js` 與 `study-search.js`（打開某課才下載那課全文）。CI會檢查生成檔一致性。
 - 新增針對審查問題的範例執行、越權／偽造核准／巢狀遮罩／引用反例、公式語意、進度遷移與發布資源測試。
 - 修正公式千分位逗點（`{,}` 顯示異常）、正文三反引號程式碼區塊與引用區塊（`> `）渲染、書籤續讀捲動覆蓋、TOC 跳轉、跨課編號誤指、第 16 課來源標示與名詞小辭典跨領域誤判／重複鍵。
 - 增補 4 堂約 30 分鐘新手友善 AI 進階章節（第 17～18、44～45 課：後訓練對齊與推理模型、多模態 VLM 與語音模型、MCP 協議與安全閘道、Self-Improving 與現代訓練工程）並於第 16 課補齊 Flash Attention；同步優化選擇題選項長度平衡。

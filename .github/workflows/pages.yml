@@ -35,13 +35,15 @@ jobs:
         run: |
           python scripts/build_rewrite.py
           python scripts/build_figs.py
-          git diff --exit-code -- study-data.js glossary.js figs.js
+          git diff --exit-code -- study-data.js glossary.js figs.js study-index.js study-search.js lessons
+          test -z "$(git status --porcelain -- study-index.js study-search.js lessons)"
       - name: Validate lessons and learning interactions
         run: npm test
       - name: Package static course
         run: |
           mkdir -p _site
-          cp study.html study.js ai-levels.js study-data.js study-decision.js study-gaps.js glossary.js figs.js demos.js route.html route.js route.css route-data.js genai.html genai.js index.html styles.css app.js course.js lessons.js progress.js python-worker.js _site/
+          cp study.html study.js ai-levels.js study-data.js study-index.js study-search.js study-decision.js study-gaps.js glossary.js figs.js demos.js route.html route.js route.css route-data.js genai.html genai.js index.html styles.css app.js course.js lessons.js progress.js python-worker.js _site/
+          cp -r lessons _site/lessons
           mkdir -p _site/art-exhibition
           for file in index.html data.js career-works.js artist-bio.js artist-periods.js artist-relationships.js artist-portraits.js study-1.js study-2.js study-3.js analysis-rewrite-1.js analysis-rewrite-2.js comparison-articles.js research-expansion.js movements.js movement-map.js video-research.js image-cache.js edition.js edition.css labs.js labs.css reader-design.css; do
             cp "art-exhibition/$file" "_site/art-exhibition/$file"
@@ -71,13 +73,16 @@ jobs:
           const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(p => !/^(https?:|\/\/)/.test(p));
           for (const file of scripts) assert.ok(fs.statSync('_site/' + file).size > 0, 'Missing packaged script: ' + file);
           const ctx = vm.createContext({window: {}});
-          for (const file of scripts.filter(p => /^study-(data|decision|gaps)\.js$/.test(p))) vm.runInContext(fs.readFileSync('_site/' + file, 'utf8'), ctx, {filename: file});
+          for (const file of scripts.filter(p => /^study-(index|data|decision|gaps)\.js$/.test(p))) vm.runInContext(fs.readFileSync('_site/' + file, 'utf8'), ctx, {filename: file});
           const lessons = ctx.window.STUDY;
           assert.ok(Array.isArray(lessons));
           assert.equal(new Set(lessons.map(l => l.id)).size, lessons.length, 'Duplicate lesson IDs');
           const tracks = [...html.matchAll(/data-open="([^"]+)"/g)].map(m => m[1]);
           for (const track of new Set(tracks)) assert.ok(lessons.some(l => l.track === track), 'Empty track: ' + track);
           for (const id of ['decision-voi', 'decision-capstone', 'gap-stpa', 'gap-states']) assert.ok(lessons.some(l => l.id === id), 'Missing lesson: ' + id);
+          const lazy = lessons.filter(l => l.lazy);
+          for (const l of lazy) assert.ok(fs.statSync('_site/lessons/' + l.id + '.js').size > 0, 'Missing lesson body: ' + l.id);
+          if (lazy.length) assert.ok(fs.statSync('_site/' + ctx.window.STUDY_LAZY.search.split('?')[0]).size > 0, 'Missing search text');
           console.log('Packaged lessons:', lessons.length, 'Decision lessons:', lessons.filter(l => l.track === 'decision').length);
           NODE
       - name: Cache licensed exhibition images

@@ -1,6 +1,34 @@
 (()=>{'use strict';
 const lessons=window.STUDY,KEY='python-ai-reading-v1',$=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={last:lessons[0].id,lessons:{}},current,trackFilter='all';
+// ---------- 課文按需載入：頁面只先載入 study-index.js，打開某課才下載那課的全文 ----------
+const LAZY=window.STUDY_LAZY||{},BODY={};let pending=null,searchLoad=null,searchFailed=false;
+function bodyReady(l){return !l||!l.lazy||!!l._full;}
+function loadScript(src){return new Promise((ok,fail)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>ok();s.onerror=()=>{s.remove();fail(Error('無法載入 '+src));};document.head.append(s);});}
+window.__studyBody=(id,b)=>{const l=lessons.find(x=>x.id===id);if(l&&!l._full){Object.assign(l,b);l._full=true;}};
+function loadBody(l){
+  if(bodyReady(l))return Promise.resolve(l);
+  return BODY[l.id]||(BODY[l.id]=loadScript((LAZY.base||'lessons/')+l.id+'.js?v='+l.lazy).then(()=>{if(!l._full)throw Error('課文檔內容不完整');return l;}).catch(err=>{delete BODY[l.id];throw err;}));
+}
+function prefetch(l){if(l&&!bodyReady(l))loadBody(l).catch(()=>{});}
+let waitSeq=0;
+function waitBody(l,again,kind){
+  current=l;const seq=++waitSeq;
+  $('#lesson').innerHTML=`<div class="lesson-header"><div class="meta-row"><span class="track-badge ${kind==='quiz'?'quiz':esc(l.track)}">${kind==='quiz'?'自我測驗區':esc(trackOf(l).name)}</span><span class="meta">第 ${lessonLabel(l)} 課</span></div>
+    <h2>${esc(l.title)}</h2><p class="lesson-loading" role="status">課文載入中…</p></div>`;
+  hidePop();list();
+  pending=loadBody(l).then(()=>{if(seq===waitSeq&&current===l)again();},err=>{
+    if(seq!==waitSeq||current!==l)return;
+    const p=$('#lesson .lesson-loading');if(!p)return;
+    p.innerHTML=`${esc(err.message)}，請確認網路連線後再試。 <button type="button" class="ghost" id="retry-body">重新載入</button>`;
+    $('#retry-body').onclick=()=>again();
+  });
+  return pending;
+}
+function loadSearch(){
+  if(window.STUDY_SEARCH||!LAZY.search)return Promise.resolve();
+  return searchLoad||(searchLoad=loadScript(LAZY.search).catch(err=>{searchLoad=null;throw err;}));
+}
 
 const SYMBOLS={
   '\\alpha':'α','\\beta':'β','\\theta':'θ','\\tau':'τ','\\eta':'η',
@@ -172,6 +200,7 @@ function record(l){
 }
 function passed(l){const r=state.lessons[l.id];return !!r?.graded&&l.quiz.every((q,i)=>r.answers[i]===q.answer);}
 function lessonCharCount(l){
+  if(l.m)return l.m.t+l.m.e+l.m.w+l.m.s+l.m.q;
   const sec=l.sections.reduce((n,[h,p])=>n+String(h).length+String(p).length,0);
   const ex=(l.example||'').length+(l.walkthrough||[]).reduce((n,t)=>n+String(t).length,0)+(l.solution||'').length;
   const qz=l.quiz.reduce((n,q)=>n+String(q.prompt).length+q.options.join('').length+String(q.explanation).length,0);
@@ -237,6 +266,7 @@ function termify(html,used){
   return parts.join('');
 }
 function readingStats(l){
+  if(l.m){const {t,w,q,c}=l.m;return {deep:t+w,quiz:q,codeLines:c,min:Math.round(t/300),optionalMin:Math.round(w/300+c/12)+(Number.isFinite(l.practiceMinutes)?l.practiceMinutes:0),text:t};}
   const deep=l.sections.reduce((n,[h,p])=>n+String(h).length+String(p).length,0)+(l.walkthrough||[]).join('').length;
   const quiz=l.quiz.reduce((n,q)=>n+String(q.prompt).length+q.options.join('').length+String(q.explanation).length,0);
   const codeLines=((l.example||'')+'\n'+(l.solution||'')).split('\n').filter(x=>x.trim()).length;
@@ -268,7 +298,8 @@ function list(){
     if($('#todo').checked&&passed(l))return false;
     if(!term)return true;
     if(match)return lessonLabel(l)===match[1].toUpperCase();
-    const lvb=lessonLevel(l),blob=(l.title+' '+l.stage+' '+(l.source||'')+' '+(lvb?levelTag(lvb)+' '+lvb.name+' ':'')+l.sections.map(s=>s.join(' ')).join(' ')+' '+l.refs.map(r=>r[0]).join(' ')).toLowerCase();
+    const prose=bodyReady(l)?l.sections.map(s=>s.join(' ')).join(' '):window.STUDY_SEARCH?.[l.id]??l.sections.map(s=>s.join(' ')).join(' ');
+    const lvb=lessonLevel(l),blob=(l.title+' '+l.stage+' '+(l.source||'')+' '+(lvb?levelTag(lvb)+' '+lvb.name+' ':'')+prose+' '+l.refs.map(r=>r[0]).join(' ')).toLowerCase();
     return blob.includes(term);
   });
   let html='',lastGroup='';
@@ -288,8 +319,11 @@ function list(){
       <small class="unit-meta">${lv?`<b class="lv-tag lv-${lv.lv}">${esc(levelTag(lv))}</b>`:''}${esc(meta)}</small>
     </a>`;
   }
+  const waiting=term&&!match&&!window.STUDY_SEARCH&&LAZY.search&&catalog.some(l=>!bodyReady(l));
+  if(waiting)loadSearch().then(list,()=>{searchFailed=true;list();});
+  const note=waiting?(searchFailed?'<p class="empty-msg">全文搜尋暫時無法載入，目前只比對標題、小節名稱與出處。</p>':'<p class="empty-msg">正在載入全文搜尋…</p>'):'';
   const unitsEl=$('#units');
-  unitsEl.innerHTML=html||'<p class="empty-msg">沒有符合的主題。</p>';
+  unitsEl.innerHTML=note+(html||(note?'':'<p class="empty-msg">沒有符合的主題。</p>'));
   const activeUnit=unitsEl.querySelector('a.active');
   if(activeUnit&&unitsEl.clientHeight){
     const top=activeUnit.getBoundingClientRect().top-unitsEl.getBoundingClientRect().top+unitsEl.scrollTop;
@@ -449,6 +483,7 @@ function setupQuantumLab(kind){
 }
 
 function show(id){
+  pending=null;
   if(id==='ai-levels'||id?.startsWith('ai-levels/'))return showAiLevels();
   if(id?.startsWith('lab-'))id=id.slice(4).split('/')[0];
   const target=lessons.find(l=>l.id===id?.replace(/^(case|quiz)-/,''));
@@ -457,7 +492,9 @@ function show(id){
   if(part)return showCase(part);
   if(id==='quiz')return showQuizHub();
   if(id&&id.startsWith('quiz-')&&lessons.some(l=>l.id===id.slice(5)))return showQuiz(id.slice(5));
-  current=lessons.find(l=>l.id===id)||lessons[0];
+  const want=lessons.find(l=>l.id===id)||lessons[0];
+  if(!bodyReady(want))return waitBody(want,()=>show(id));
+  current=want;
   const l=current,r=record(l);
   state.last=l.id;save();
   const st=readingStats(l),used=new Set();
@@ -540,6 +577,7 @@ function show(id){
   if(l.proofSteps)setupProof(l);
   if(l.quantumLab)setupQuantumLab(l.quantumLab);
   list();
+  if(next)setTimeout(()=>prefetch(next),800);
 }
 function setupProof(l){
   let step=0;
@@ -655,7 +693,9 @@ function showAiLevels(){
   hidePop();list();
 }
 function showQuiz(lid){
-  current=lessons.find(l=>l.id===lid);
+  const want=lessons.find(l=>l.id===lid);
+  if(!bodyReady(want))return waitBody(want,()=>showQuiz(lid),'quiz');
+  current=want;
   const l=current,r=record(l);
   $('#lesson').innerHTML=`<div class="lesson-header"><div class="meta-row"><span class="track-badge quiz">自我測驗區</span><span class="meta">${trackOf(l).name} · 第 ${lessonLabel(l)} 課 · ${l.quiz.length} 題</span></div>
     <h2>${esc(l.title)}</h2>
@@ -937,14 +977,17 @@ window.addEventListener('hashchange',()=>{
   closeDialogs();
   show(id||state.last);
   if(!id){window.scrollTo?.(0,0);return;}
-  if(toBookmark&&current)scrollToBookmark();
-  else scrollToLesson(id);
+  const go=()=>{if(toBookmark&&current)scrollToBookmark();else scrollToLesson(id);};
+  go();
+  pending?.then(()=>{if(location.hash.slice(1)===id)go();});
 });
 const startId=location.hash.slice(1);
 const direct=lessons.find(l=>l.id===startId.split('/')[0].replace(/^(case|quiz|lab)-/,''));
 setTrack(direct?.track||'all');
 show(startId||state.last);
-if(startId)scrollToLesson(startId);
+if(startId){scrollToLesson(startId);pending?.then(()=>{if(location.hash.slice(1)===startId)scrollToLesson(startId);});}
+document.addEventListener('pointerover',e=>{const a=e.target.closest?.('a[href^="#"]');if(a)prefetch(lessons.find(l=>l.id===a.getAttribute('href').slice(1)));});
+document.addEventListener('touchstart',e=>{const a=e.target.closest?.('a[href^="#"]');if(a)prefetch(lessons.find(l=>l.id===a.getAttribute('href').slice(1)));},{passive:true});
 $('#quiz-hub-btn').onclick=()=>{
   if(location.hash==='#quiz')$('#lesson').scrollIntoView?.({block:'start'});
   else location.hash='quiz';

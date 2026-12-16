@@ -13,7 +13,8 @@ function boot(hash=''){
 }
 test('decision and gap files load before the study application; deployment includes them',()=>{
   const scripts=[...html.matchAll(/<script defer src="([^"?]+)/g)].map(m=>m[1]);
-  for(const f of ['study-data.js','study-decision.js','study-gaps.js']){
+  // 頁面載入精簡索引 study-index.js；完整的 study-data.js 留給測試與工具使用
+  for(const f of ['study-index.js','study-decision.js','study-gaps.js']){
     assert.ok(scripts.indexOf(f)>=0 && scripts.indexOf(f)<scripts.indexOf('study.js'),f);
     assert.ok(fs.readFileSync('.github/workflows/pages.yml','utf8').split('\n').some(line=>line.includes('cp study.html')&&line.includes(f)),f);
   }

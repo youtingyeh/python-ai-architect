@@ -52,3 +52,7 @@ for l in L:
 open(f'{root}/study-data.js','w',encoding='utf8',newline='\n').write('window.STUDY = '+json.dumps(L,ensure_ascii=False)+';')
 open(f'{root}/glossary.js','w',encoding='utf8',newline='\n').write('window.GLOSSARY = '+json.dumps(gloss,ensure_ascii=False)+';\n')
 print(len(gloss),'glossary terms')
+# Page loads a small index and fetches each lesson's body on demand (scripts/build_split.py).
+import importlib.util as _ilu
+_spec=_ilu.spec_from_file_location('build_split',os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_split.py'))
+_split=_ilu.module_from_spec(_spec);_spec.loader.exec_module(_split);_split.main(root)
