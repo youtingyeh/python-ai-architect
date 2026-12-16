@@ -661,3 +661,47 @@ html:has(dialog[open]){overflow:hidden}
   #demo-decision-desk .demo-row span{grid-column:1/-1}
   #demo-decision-desk .demo-row input{width:100%;min-width:0}
 }
+
+/* AI 能力分階（ai-levels.js）：等級是順序資料，用同一色相由淺到深；原理層用中性灰，前沿視野用紫色區隔 */
+.lv-L1{--lv-bg:#e3eefc;--lv-fg:#123a6b}
+.lv-L2{--lv-bg:#c2dbf7;--lv-fg:#0f3360}
+.lv-L3{--lv-bg:#7aaeea;--lv-fg:#0b2c55}
+.lv-L4{--lv-bg:#3570c4;--lv-fg:#fff}
+.lv-L5{--lv-bg:#24569e;--lv-fg:#fff}
+.lv-L6{--lv-bg:#142f66;--lv-fg:#fff}
+.lv-base{--lv-bg:#f3f4f7;--lv-fg:#454c5a}
+.lv-cell.lv-base,.lv-swatch.lv-base,.lv-code.lv-base{box-shadow:inset 0 0 0 1px #aeb5c2}
+.lv-frontier{--lv-bg:#ece4fa;--lv-fg:#4a3a8a}
+.lv-tag,.lv-code,.lv-chip,.lv-cell,.lv-swatch{background:var(--lv-bg,#eceef2);color:var(--lv-fg,#454c5a)}
+.lv-tag{display:inline-block;font:700 11.5px/1.5 Arial,sans-serif;padding:0 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.academy .lv-chip{display:inline-block;padding:2px 10px;border-radius:6px;font:700 13px/1.8 Arial,"PingFang TC","Microsoft JhengHei",sans-serif;text-decoration:none}
+.academy .lv-chip:hover,.academy .lv-chip:focus-visible{outline:2px solid #2458e8;outline-offset:1px}
+.academy .lv-note{margin:-2px 0 12px;font-size:15px;color:#41506b;line-height:1.7}
+.lv-caveat{background:#fff8e6;border-left:4px solid #c08a12;border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px}
+.lv-steps{margin:0;padding-left:1.4em}.lv-steps li+li{margin-top:6px}
+.lv-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 12px;font-size:14px}
+.lv-legend span{display:inline-flex;align-items:center;gap:6px}
+.lv-swatch{display:inline-block;width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1px #0000001a}
+.lv-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px}
+.academy .lv-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;border-radius:6px;text-decoration:none;line-height:1.25;font-variant-numeric:tabular-nums}
+.lv-cell b{font-size:15px}.lv-cell span{font-size:11.5px}
+.academy .lv-cell:hover,.academy .lv-cell:focus-visible{outline:2px solid #e0a100;outline-offset:1px}
+.lv-plan{width:100%;border-collapse:collapse;font-size:15px}
+.lv-plan th,.lv-plan td{padding:8px 10px;border-bottom:1px solid #e6ecf6;text-align:left;white-space:nowrap}
+.lv-plan td{font-variant-numeric:tabular-nums}
+.academy .lv-block h3{display:flex;align-items:center;gap:10px}
+.lv-code{display:inline-block;min-width:2.6em;text-align:center;padding:1px 8px;border-radius:6px;font:700 14px/1.7 Arial,sans-serif}
+.lv-def{font-size:17px;font-weight:600;color:#1d2f52}
+.lv-facts{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:4px;font-size:15px}
+.lv-facts b{display:inline-block;min-width:5.5em;color:#41506b}
+.lv-sub{border:1px solid #e3e9f3;border-radius:12px;padding:16px 18px;margin:14px 0;background:#fbfcfe}
+.lv-sub h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:18px;color:#152b54}
+.lv-sub dl{display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;margin:0 0 10px;font-size:15.5px}
+.lv-sub dt{font-weight:700;color:#41506b}.lv-sub dd{margin:0}
+.lv-lessons{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin:6px 0 0;font-size:14.5px}
+.lv-lessons b{min-width:5em;color:#41506b}
+.lv-lessons a{display:inline-block;padding:1px 9px;border:1px solid #cfdcef;border-radius:999px;background:white;text-decoration:none;line-height:1.7}
+.lv-lessons.support a{border-style:dashed}
+.lv-lessons.cross a{border-color:#d9d2ec;color:#51456e}
+@media(max-width:640px){.lv-sub dl{grid-template-columns:1fr}.lv-sub dt{margin-top:4px}.lv-strip{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}.lv-plan th,.lv-plan td{padding:6px;white-space:normal}}
+.level-entry{border-left-color:#24569e;background:#eef4fc}.level-entry strong{color:#173f80}

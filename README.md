@@ -17,6 +17,10 @@
 
 從申請時間、重複寄信及望遠鏡研究練習找出關鍵問題。可直接開啟[提問檢查表](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-boundaries/question-check)、[語意熵](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-boundaries/meaning-spread)、[回答門檻](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-boundaries/answer-gate)或[六題測驗](https://youtingyeh.github.io/python-ai-architect/study.html#quiz-ai-boundaries)。檢查表依讀者選項組合文字，自填問題不傳出也不寫入學習進度。
 
+## [AI 能力分階：讀到哪一課，需要哪一級能力？](https://youtingyeh.github.io/python-ai-architect/study.html#ai-levels)
+
+以知識衛星公開的 [L1～L6 分級](https://ai.sat.cool/assessment)為骨架，把每一級拆成三個細階（L1-1 到 L6-3），每階寫出要能做到什麼、週報例子、拿得出的證據與自我檢查，並把 AI 板塊每一課標成核心課、補強課、原理層或前沿視野。課程頁標題下方與目錄會顯示該課的細階，搜尋框輸入「L3-2」之類的代號也能篩選。細階與對照是本站自行整理，不是官方評分表；讀完課程不等於達到該級。資料在 `ai-levels.js`（以課程 id 對照，重新編號不必改），測試在 `tests/ai-levels.test.cjs`，新增 AI 課時要把它放進某個細階或分組。
+
 ## 選課與進度
 
 電腦版可收合左側目錄。手機與窄視窗請從底部「目錄」選課。輸入課號即可跨領域搜尋。按小節末的「記錄讀到這裡」，從右上「學習進度」開啟書籤或備份。進度存在本機瀏覽器，換裝置可匯出再還原。

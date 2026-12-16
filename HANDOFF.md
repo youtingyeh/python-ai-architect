@@ -3,6 +3,7 @@
 > 這份檔案放在 GitHub 儲存庫根目錄，是**最權威的接手說明**。每個 AI 完成階段性工作後，都要更新這份檔案並推送；雲端硬碟 `Antigravity/python-ai-architect` 資料夾是備份。
 
 ## 進行中的工作（最新狀態寫在這裡）
+- **2026-12-16 AI 能力分階（L1～L6 細階）**。新頁 study.html#ai-levels（上方選單、手機「更多」、首頁說明區都有入口）。資料在 `ai-levels.js`：六級 × 三細階＝18 個細階，每階有能做到、週報例子、證據、自我檢查、核心課、補強課與決策板塊補強；另有「原理層」（第 3–5、8、11–16 課）與「前沿視野」（第 80、81 課）兩組。以課程 id 對照，課號自動計算。**新增 AI 課必須放進某個細階或分組，否則 tests/ai-levels.test.cjs 會失敗。** 課程頁標題下方顯示細階，目錄顯示代號，搜尋可用代號。部署清單 pages.yml 已加入 ai-levels.js。
 - **2026-12-15 全站指數與科學記號校對**。實際課程需合併 study-data.js、study-decision.js、study-gaps.js，共 217 課、654 題。40 課調整顯示或算例。純數字採用 10⁹、10⁻⁹，複雜次方請用行內公式並以大括號包住完整指數。可執行的 Python、Lean、正規表示式保留原生運算語法。第 1 個決策單元 decision-first-principles 分步計算 7B 權重容量及讀取下限。q5 的平衡函數例題在獨立均勻有放回取樣下，查詢 11 次才降至 1/1024。原 8 課舊題版號以 quizCompatibility 精確對應，正解索引不變。請用 python scripts/build_rewrite.py、python scripts/build_figs.py 重建後跑 npm test，包含 tests/notation.test.cjs。
 - **2026-12-14 加入 Dent 影片 NJ-tnablU7U**。依影片公開說明、章節與 Felix Rieseberg 原文延伸，第 27 課補專家方法，第 28 課用兩店月報比較決策目標，第 44 課練習當機驗收。兩個自編案例可由 study.html#lab-ms-lesson-05/decision-desk 及 study.html#lab-ext-harness/crash-check 互連，不計分。共 172 課、519 題。來源在 scripts/study-data.orig.js，課文在 rewrite/ms-lesson-04.txt、ms-lesson-05.txt 與 ext-harness.txt。依序執行 python scripts/build_rewrite.py、python scripts/build_figs.py 和 npm test。
 - **2026-12-13 新增第 27A 課，AI 的知識邊界與不確定性**。全站 172 課、519 題，AI 板塊 82 課。第 27、37、71、79 課提供延伸入口。原 171 課順序與資料保留。補充課以 supplement 標示，顯示課號請用 study.js 的 lessonLabel，勿直接將陣列索引視為課號。課文在 rewrite/ai-boundaries.txt，六題測驗、來源與 Python 範例在 scripts/ai-boundaries.json，build_rewrite.py 載入後插入 ms-lesson-04 與 ms-lesson-05 之間。維護時勿再把這課加入 study-data.orig.js。
@@ -221,3 +222,12 @@
   - 第 44 課（ext-harness）新增三節：「三層診斷：Harness、Loop、Graph 各管什麼」（症狀對應層、教訓歸檔到負責的層、規則寫兩次）、「證據有強弱：Loop 該相信什麼」（確定性檢查＞可觀察紀錄＞獨立審查＞自我回報、先寫會失敗的測試、成功／預算／停滯三出口、迴圈階梯）、「Harness 會老化」（換模型時的衰退檢查；OpenAI 2026-02 Harness engineering：三人五個月約 1,500 個 PR、無手寫程式碼、文件整理代理）。
   - 第 66 課（adv1）新增「流程圖的四個進階規則」：刪假相依、分岔的匯合規則、副作用放在暫停之後（或冪等）、通過關卡就凍結，以及依撤銷難度放人工核准。
 - 文章本身是觀點整理，嵌入的推文（Karpathy、Hashimoto、Boris Cherny 等）在未登入狀態下看不到，未引用。
+
+### 2026-12-16：依 ai.sat.cool 的 L1～L6 做 AI 板塊細部能力分階（課號不變）
+- 使用者要求：根據 https://ai.sat.cool/ 的 L1～L6，替 AI 板塊做細部能力分階，讓學習者知道讀到哪一課大概需要哪一級能力。
+- 來源：2026-12-16 讀 https://ai.sat.cool/assessment，頁面只公開六級的定義、你負責／AI 做到、與下一級的差別（都用週報當例子）、判定方式（約 10～15 分鐘文字訪談，Claude 與 GPT 各自評級，少數人工確認）；沒有細項評分表。所以 18 個細階、證據欄與課程對照都是本站自行整理，頁面與課文都有標明。
+- 新檔：`ai-levels.js`（資料）、`tests/ai-levels.test.cjs`（4 項：每門 AI 課恰好有一個歸屬且 id 都存在、分階頁渲染 18 細階與 82 個方塊、課程頁與搜尋顯示代號、缺檔時降級且部署清單有列入）。
+- 改動：study.js（`showAiLevels()`、課程頁 `.lv-chip`／`.lv-note`、目錄 `.lv-tag`、搜尋字串加入代號、`#ai-levels/<細階>` 捲動、選單高亮與頁面標題）、study.html（腳本、選單、更多選單、首頁入口、來源表、說明段落、圖示 i-level；腳本版本改為 20261216-levels1）、route.css（等級色階：L1→L6 同色相由淺到深，原理層灰色加框，前沿紫色）、pages.yml 的 cp 清單、第 70 課（adv5）對照表改成與細階一致並指向新頁、README。
+- 測試注意：linkedom 的 window 找不到屬性時會落到 Node 全域，`window.AI_LEVELS` 會漏到下一次 boot；測試在 boot 前 `delete globalThis.AI_LEVELS`。斷言 DOM 節點時避免 `assert.equal(node,null)`，失敗時印出整個文件會卡住。
+- 已驗證：build_rewrite（adv5 9,267 字）、build_figs、npm test 49 項全過；Chrome 1400px 與 390px 截圖檢查分階頁與課程頁標頭。
+

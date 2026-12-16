@@ -109,6 +109,18 @@ function neighbors(l){
   return {prev:rows[pos-1],next:rows[pos+1],pos};
 }
 function progressText(t){return `${t.rows.filter(passed).length} / ${t.rows.length} 課`;}
+// AI 能力分階（ai-levels.js）：課程 id → 細階；資料未載入時整個功能自動隱藏。
+const AIL=window.AI_LEVELS&&Array.isArray(window.AI_LEVELS.levels)?window.AI_LEVELS:null;
+const levelSubs=AIL?AIL.levels.flatMap(v=>v.subs.map(s=>({...s,level:v}))):[];
+const levelOf=new Map();
+if(AIL){
+  for(const s of levelSubs)for(const id of s.core)if(!levelOf.has(id))levelOf.set(id,{key:s.id,lv:s.level.id,name:s.level.name,title:s.title,role:'核心'});
+  for(const s of levelSubs)for(const id of s.support||[])if(!levelOf.has(id))levelOf.set(id,{key:s.id,lv:s.level.id,name:s.level.name,title:s.title,role:'補強'});
+  for(const g of AIL.groups||[])for(const id of g.lessons)if(!levelOf.has(id))levelOf.set(id,{key:g.id,lv:g.id,name:g.name,title:g.short||g.def,role:g.role,group:true});
+}
+const lessonLevel=l=>l.track==='ai'?levelOf.get(l.id):undefined;
+const levelAlso=id=>levelSubs.filter(s=>s.id!==levelOf.get(id)?.key&&(s.core.includes(id)||(s.support||[]).includes(id))).map(s=>s.id);
+const levelTag=v=>v.group?v.role:v.key;
 function configurePager(l,prefix=''){
   const {prev,next}=neighbors(l);
   for(const [id,dest] of [['prev',prev],['next',next]]){
@@ -219,7 +231,7 @@ function list(){
     if($('#todo').checked&&passed(l))return false;
     if(!term)return true;
     if(match)return lessonLabel(l)===match[1].toUpperCase();
-    const blob=(l.title+' '+l.stage+' '+(l.source||'')+' '+l.sections.map(s=>s.join(' ')).join(' ')+' '+l.refs.map(r=>r[0]).join(' ')).toLowerCase();
+    const lvb=lessonLevel(l),blob=(l.title+' '+l.stage+' '+(l.source||'')+' '+(lvb?levelTag(lvb)+' '+lvb.name+' ':'')+l.sections.map(s=>s.join(' ')).join(' ')+' '+l.refs.map(r=>r[0]).join(' ')).toLowerCase();
     return blob.includes(term);
   });
   let html='',lastGroup='';
@@ -233,10 +245,10 @@ function list(){
         lastGroup=group;
       }
     }
-    const meta=l.stage+(l.source?' · '+l.source:'');
-    html+=`<a href="#${l.id}" class="${current?.id===l.id?'active':''}" ${current?.id===l.id?'aria-current="page"':''} title="${idx}. ${esc(l.title)}（${esc(meta)}）">
+    const meta=l.stage+(l.source?' · '+l.source:''),lv=lessonLevel(l);
+    html+=`<a href="#${l.id}" class="${current?.id===l.id?'active':''}" ${current?.id===l.id?'aria-current="page"':''} title="${idx}. ${esc(l.title)}（${lv?'能力分階 '+esc(levelTag(lv))+' · ':''}${esc(meta)}）">
       <span class="unit-title">${passed(l)?'✓ ':''}${idx}. ${esc(l.title)}</span>
-      <small class="unit-meta">${esc(meta)}</small>
+      <small class="unit-meta">${lv?`<b class="lv-tag lv-${lv.lv}">${esc(levelTag(lv))}</b>`:''}${esc(meta)}</small>
     </a>`;
   }
   const unitsEl=$('#units');
@@ -400,6 +412,7 @@ function setupQuantumLab(kind){
 }
 
 function show(id){
+  if(id==='ai-levels'||id?.startsWith('ai-levels/'))return showAiLevels();
   if(id?.startsWith('lab-'))id=id.slice(4).split('/')[0];
   const target=lessons.find(l=>l.id===id?.replace(/^(case|quiz)-/,''));
   if(target&&trackFilter!=='all'&&target.track!==trackFilter)setTrack(target.track,true);
@@ -412,7 +425,10 @@ function show(id){
   state.last=l.id;save();
   const st=readingStats(l),used=new Set();
   const track=trackOf(l),{prev,next}=neighbors(l);
-  const badgeClass='track-badge '+l.track;
+  const badgeClass='track-badge '+l.track,lv=lessonLevel(l),also=lv&&!lv.group?levelAlso(l.id):[];
+  const lvChip=lv?`<a class="lv-chip lv-${lv.lv}" href="#ai-levels/${lv.key}">能力分階 ${esc(lv.group?lv.name:lv.key+' '+lv.name)}｜${esc(lv.role)}</a>`:'';
+  const lvNote=!lv?'':lv.group?`<p class="lv-note">這課屬於<a href="#ai-levels/${lv.key}">「${esc(lv.name)}」</a>：${esc(lv.title)}。</p>`
+    :`<p class="lv-note">這課是 <a href="#ai-levels/${lv.key}">${lv.key}「${esc(lv.title)}」</a>的${lv.role==='核心'?'核心課':'補強課'}（${lv.lv} ${esc(lv.name)}）${also.length?'，也用於 '+also.map(k=>`<a href="#ai-levels/${k}">${k}</a>`).join('、'):''}。</p>`;
   const toc=`<nav class="lesson-toc" aria-label="本章小節導覽">
     <strong>本課導覽 <small>${l.sections.length} 節</small></strong>
     ${l.id==='ai-boundaries'?`<div class="boundary-links">${[['question-check','提問檢查表'],['meaning-spread','語意熵'],['answer-gate','回答門檻']].map(([key,label])=>`<a class="lab-link" data-jump="demo-${key}" href="#lab-${l.id}/${key}">${label} ↓</a>`).join('')}</div>`:l.sections.some(([,p])=>p.includes('[[demo:'))?`<a class="lab-link" href="#lab-${l.id}">${l.id==='ms-lesson-05'?'影片與月報實驗':l.id==='ext-harness'?'當機修正驗收練習':'跳到互動實驗'} ↓</a>`:''}
@@ -426,10 +442,10 @@ function show(id){
   $('#lesson').innerHTML=`
     <div class="lesson-header">
       <div class="meta-row">
-        <span class="${badgeClass}">${esc(track.name)}</span><span class="meta">第 ${lessonLabel(l)} 課　/　${esc(l.stage)}</span>
+        <span class="${badgeClass}">${esc(track.name)}</span><span class="meta">第 ${lessonLabel(l)} 課　/　${esc(l.stage)}</span>${lvChip}
         <a class="take-quiz" href="#quiz-${l.id}">本課測驗 ↗</a>
       </div>
-      <h2>${esc(l.title)}</h2>
+      <h2>${esc(l.title)}</h2>${lvNote}
       <div class="reading-stats"><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>正文約 ${st.min} 分鐘</span><span>實作約 ${st.optionalMin} 分鐘</span><span>${l.quiz.length} 道測驗</span></div>
       ${l.proofSteps?`<nav class="lean-nav" aria-label="Lean 章節導覽">${track.rows.filter(c=>c.proofSteps).map((c,k)=>`<a href="#${c.id}" ${c===l?'aria-current="page"':''}>${k+1} · ${esc(c.navName||['型別','邏輯','歸納','Mathlib'][k]||c.title)}</a>`).join('')}</nav>`:''}
       ${toc}
@@ -512,6 +528,93 @@ function showQuizHub(){
     ${tracks.map(t=>`<details class="resources quiz-track" data-subject="${t.id}" ${picked===t.id?'open':''}>
       <summary>${esc(t.name)} · 已通過 ${progressText(t)}</summary>
       <ol class="quiz-hub">${t.rows.map(row).join('')}</ol></details>`).join('')}`;
+  hidePop();list();
+}
+function levelLink(id){
+  const l=lessons.find(x=>x.id===id);
+  if(!l)return '';
+  const t=l.title.split(/[：:]/)[0];
+  return `<a href="#${l.id}" title="${esc(l.title)}">第 ${lessonLabel(l)} 課 ${esc(t.length>24?t.slice(0,23)+'…':t)}</a>`;
+}
+function showAiLevels(){
+  current=null;
+  if(!AIL){
+    $('#lesson').innerHTML='<div class="lesson-header"><h2>AI 能力分階</h2><p>分階資料沒有載入，請重新整理頁面。</p></div>';
+    hidePop();list();return;
+  }
+  if(trackFilter!=='all'&&trackFilter!=='ai')setTrack('ai',true);
+  const rows=(tracks.find(t=>t.id==='ai')||{rows:[]}).rows;
+  const at=id=>rows.findIndex(l=>l.id===id);
+  const minutes=ids=>ids.map(id=>lessons.find(l=>l.id===id)).filter(Boolean).reduce((n,l)=>n+readingStats(l).min,0);
+  const hours=m=>(Math.round(m/6)/10).toFixed(1);
+  const links=ids=>ids.map(levelLink).filter(Boolean).join('');
+  const legend=[...AIL.levels.map(v=>[v.id,v.id+' '+v.name]),...(AIL.groups||[]).map(g=>[g.id,g.name])]
+    .map(([k,t])=>`<span><i class="lv-swatch lv-${k}"></i>${esc(t)}</span>`).join('');
+  const strip=rows.map(l=>{
+    const v=levelOf.get(l.id);
+    if(!v)return '';
+    return `<a class="lv-cell lv-${v.lv}" href="#${l.id}" title="第 ${lessonLabel(l)} 課｜${esc(v.group?v.name:v.key+' '+v.name+'・'+v.role)}｜${esc(l.title)}"><b>${lessonLabel(l)}</b><span>${esc(levelTag(v))}</span></a>`;
+  }).join('');
+  let total=0;
+  const plan=AIL.levels.map(v=>{
+    const core=[...new Set(v.subs.flatMap(s=>s.core))].filter(id=>at(id)>=0);
+    const m=minutes(core);total+=m;
+    const last=core.reduce((a,id)=>at(id)>at(a)?id:a,core[0]);
+    return `<tr><th scope="row"><a href="#ai-levels/${v.id}">${v.id} ${esc(v.name)}</a></th><td>${core.length} 課</td><td>約 ${hours(m)} 小時</td><td>約 ${hours(total)} 小時</td><td>第 ${lessonLabel(rows[at(last)])} 課</td></tr>`;
+  }).join('');
+  const sub=s=>`<div class="lv-sub" id="lv-${s.id}">
+      <h4><span class="lv-code lv-${s.level.id}">${s.id}</span>${esc(s.title)}</h4>
+      <dl>
+        <dt>能做到</dt><dd>${esc(s.can)}</dd>
+        <dt>${esc(AIL.example||'')}例子</dt><dd>${esc(s.eg)}</dd>
+        <dt>拿得出的證據</dt><dd>${esc(s.evidence)}</dd>
+        <dt>自我檢查</dt><dd>${esc(s.check)}</dd>
+      </dl>
+      <p class="lv-lessons"><b>核心課</b>${links(s.core)}</p>
+      ${s.support?.length?`<p class="lv-lessons support"><b>補強課</b>${links(s.support)}</p>`:''}
+      ${s.cross?.length&&s.cross.some(id=>lessons.some(l=>l.id===id))?`<p class="lv-lessons cross"><b>決策板塊</b>${links(s.cross)}</p>`:''}
+    </div>`;
+  $('#lesson').innerHTML=`<div class="lesson-header">
+      <div class="meta-row"><span class="track-badge ai">AI 能力分階</span><span class="meta">對照 ${esc(AIL.source.name)} · ${esc(AIL.source.checked)} 查閱</span></div>
+      <h2>讀到哪一課，需要哪一級能力？AI 板塊 L1～L6 細部分階</h2>
+      <p>六個等級的定義來自<a href="${esc(AIL.source.url)}" target="_blank" rel="noopener">知識衛星的分級說明 ↗</a>。本站把每一級拆成三個細階，寫出每一階要能做到什麼、可以拿出什麼證據，並對照 AI 板塊的每一課。課程頁標題下方與課程目錄也會顯示這一課屬於哪一階。</p>
+      <p class="lv-caveat">細階、課程對照與週報例子都是本站自行整理的解讀，不是官方評分表。官方等級是用一段約 10 到 15 分鐘的文字訪談判定：從你最近用 AI 完成的一件工作問起，追問做法與理由，由兩個模型各自評級，少數結果再由人員確認。所以<strong>讀完某一階的課不等於達到那一級</strong>；做過、而且說得出為什麼這樣做，才是評估看的東西。</p>
+    </div>
+    <section class="lesson-section" id="lv-how"><h3>怎麼用這張表</h3>
+      <ol class="lv-steps">
+        <li>挑一件你真的在用 AI 做的工作，從 L1-1 開始逐一回答每個細階的「自我檢查」。第一個答不出來的細階，就是你目前的缺口。</li>
+        <li>只讀那一階的核心課，一邊讀一邊做出「拿得出的證據」那一欄的東西；補強課在遇到困難時再讀。</li>
+        <li>證據做出來，再往下一階。AI 板塊的課是依主題排列，不是依等級排列，所以按等級跳著讀，通常比從第 1 課讀到最後一課更快。</li>
+      </ol>
+    </section>
+    <section class="lesson-section" id="lv-map"><h3>一眼看懂：AI 板塊每一課對應的細階</h3>
+      <p class="section-hint">依課號排列。顏色越深代表等級越高；灰色是原理層（不直接對應等級），紫色是 L6 之後的前沿視野。點方塊可以直接開那一課。</p>
+      <div class="lv-legend">${legend}</div>
+      <div class="lv-strip">${strip}</div>
+    </section>
+    <section class="lesson-section" id="lv-plan"><h3>兩種讀法要花多少時間</h3>
+      <p class="section-hint">時間只算各級核心課的正文，以每分鐘 300 字估算，不含範例、練習與測驗。最後一欄是：如果照課號從頭讀，最晚要讀到第幾課，這一級的核心課才會全部讀過。</p>
+      <div class="table-wrap"><table class="lv-plan">
+        <thead><tr><th scope="col">等級</th><th scope="col">核心課</th><th scope="col">本級正文</th><th scope="col">從 L1 累計</th><th scope="col">照課號讀，讀齊於</th></tr></thead>
+        <tbody>${plan}</tbody>
+      </table></div>
+    </section>
+    ${AIL.levels.map(v=>`<section class="lesson-section lv-block" id="lv-${v.id}">
+      <h3><span class="lv-code lv-${v.id}">${v.id}</span>${esc(v.name)} ${esc(v.en)}</h3>
+      <p class="lv-def">${esc(v.def)}</p>
+      <ul class="lv-facts"><li><b>你負責</b>${esc(v.you)}</li><li><b>AI 做到</b>${esc(v.ai)}</li><li><b>往下一級</b>${esc(v.next)}</li></ul>
+      ${levelSubs.filter(s=>s.level===v).map(sub).join('')}
+    </section>`).join('')}
+    ${(AIL.groups||[]).map(g=>`<section class="lesson-section lv-block" id="lv-${g.id}">
+      <h3><span class="lv-code lv-${g.id}">${esc(g.role)}</span>${esc(g.name)}</h3>
+      <p class="lv-def">${esc(g.def)}</p>
+      <p class="lv-lessons"><b>課程</b>${links(g.lessons)}</p>
+    </section>`).join('')}
+    <details class="resources">
+      <summary>分級來源與本頁的限制</summary>
+      <p>等級名稱、定義與「往下一級」的差別，依 <a href="${esc(AIL.source.url)}" target="_blank" rel="noopener">${esc(AIL.source.name)} ↗</a>（${esc(AIL.source.checked)} 查閱）改寫。知識衛星只公開六級的定義、各級分工與判定方式，沒有公開細項評分表，所以本頁的細階、證據與課程對照都屬於本站的學習建議。</p>
+      <p>${levelLink('adv5')}有十二週實作計畫與證據檔案範本，可以和本頁一起用。</p>
+    </details>`;
   hidePop();list();
 }
 function showQuiz(lid){
@@ -692,14 +795,15 @@ function updateOverview(n){
   const l=lessons.find(x=>x.id===state.last)||lessons[0];
   $('#resume span').textContent=state.lessons[l.id]?.marked||l!==lessons[0]||passed(l)?'續讀第 '+lessonLabel(l)+' 課':'開始學習';
   $('#resume').title=l.title;
-  const quiz=location.hash.startsWith('#quiz'),practice=location.hash.startsWith('#case-');
+  const quiz=location.hash.startsWith('#quiz'),practice=location.hash.startsWith('#case-'),levels=location.hash.startsWith('#ai-levels');
   $('#mobile-quiz').href=current&&!practice&&!quiz?'#quiz-'+current.id:'#quiz';
   document.querySelectorAll('.desktop-links a,.dock a').forEach(a=>{
-    const selected=a.hasAttribute('data-home')?!quiz&&!practice:a.getAttribute('href').startsWith('#case-')?practice:quiz;
+    const href=a.getAttribute('href');
+    const selected=a.hasAttribute('data-home')?!quiz&&!practice&&!levels:href.startsWith('#case-')?practice:href.startsWith('#ai-levels')?levels:quiz;
     a.classList.toggle('here',selected);
   });
   updateDock();
-  document.title=(quiz?'自我測驗':practice?'跨課案例':location.hash&&current?current.title:'Python → AI Architect')+'｜自學講堂';
+  document.title=(quiz?'自我測驗':practice?'跨課案例':levels?'AI 能力分階':location.hash&&current?current.title:'Python → AI Architect')+'｜自學講堂';
 }
 
 function updateDock(){
@@ -786,7 +890,8 @@ $('#import').addEventListener('change',async e=>{
 function scrollToLesson(id){
   const key=id.split('/')[1];
   const lab=id.startsWith('lab-')&&((key&&document.getElementById('demo-'+key))||$('#quantum-lab')||$('#lesson .demo'));
-  (lab||$('#lesson')).scrollIntoView?.({block:'start'});
+  const level=id.startsWith('ai-levels/')&&key&&document.getElementById('lv-'+key);
+  (lab||level||$('#lesson')).scrollIntoView?.({block:'start'});
 }
 window.addEventListener('hashchange',()=>{
   const id=location.hash.slice(1);
