@@ -1,6 +1,6 @@
-# 自學講堂｜AI、程式設計、量子電腦與 Lean
+# 自學講堂｜AI、程式設計、量子電腦、Lean 與決策
 
-[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 172 課、519 題情境選擇題。四個板塊可獨立開始，各自顯示進度和測驗。2026-12-16 起 AI 板塊依 L0～L7 能力分階重新排序（課號改變，網址、書籤與成績沿用）；補充課第 22A 課接在第 22 課之後。
+[開啟自學網站](https://youtingyeh.github.io/python-ai-architect/study.html) · 217 課、654 題情境選擇題。五個板塊可獨立開始，各自顯示進度和測驗。2026-12-16 起 AI 板塊依 L0～L7 能力分階重新排序（課號改變，網址、書籤與成績沿用）；補充課第 22A 課接在第 22 課之後。
 
 | 板塊 | 課數 | 課號 |
 | --- | ---: | --- |
@@ -8,6 +8,11 @@
 | [程式設計](https://youtingyeh.github.io/python-ai-architect/study.html#w1) | 38 | 82–119 |
 | [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 27 | 120–146 |
 | [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 147–171 |
+| [決策與系統思維](https://youtingyeh.github.io/python-ai-architect/study.html#decision-first-principles) | 45 | 172–216 |
+
+## 機器人連動實驗
+
+從[相機校正](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ext-vision/robot-cal)開始，將同一組位移與校正偏差帶入[手臂搬運](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-physical1/robot-loop)。先比較三種處理影像的方式，再把位移與偏差都調成 +12 mm，觀察兩個錯誤如何抵消。到[兩步規劃](https://youtingyeh.github.io/python-ai-architect/study.html#lab-decision-optimal-control/robot-mpc)改變杯子的第二次位移，檢查重新規劃的效果。本節規劃假設已校正。三個實驗皆為平面教學模擬，未接實機或執行 AI 模型，練習不計分。
 
 ## JEPA 互動選讀
 

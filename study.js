@@ -584,6 +584,16 @@ function setupQuantumLab(kind){
   draw();
 }
 
+function lessonLabLinks(l){
+  const labels={'question-check':'提問檢查表','meaning-spread':'語意熵','answer-gate':'回答門檻',
+    'decision-desk':'影片與月報實驗','crash-check':'當機修正驗收練習','jepa-probe':'JEPA · 辨認表徵坍縮',
+    'jepa-language':'VL-JEPA · 估算解碼成本','jepa-plan':'V-JEPA · 比較兩個抓取方案',
+    'robot-loop':'機器人 · 手臂搬運','robot-cal':'機器人 · 相機校正','robot-mpc':'機器人 · 兩步規劃'};
+  const keys=l.sections.flatMap(([,p])=>Array.from(p.matchAll(/\[\[demo:([a-z0-9-]+)\]\]/g),m=>m[1]));
+  const links=keys.map(key=>`<a class="lab-link" data-jump="demo-${key}" href="#lab-${l.id}/${key}">${labels[key]||'跳到互動實驗'} ↓</a>`);
+  if(l.id==='ext-multimodal')links.push('<a class="lab-link" href="#lab-ai-physical1/robot-loop">機器人 · 搬運任務 →</a>');
+  return links.length>1?'<div class="boundary-links">'+links.join('')+'</div>':links.join('');
+}
 function show(id){
   pending=null;
   trackReading(true);reading=null;
@@ -609,7 +619,7 @@ function show(id){
   const nextBridge=lv&&next&&next.track==='ai'&&AIL?.bridges?.[next.id]?`<p class="lv-bridge next"><b>下一課</b><span>${lessonRef(next)}：${bridgeHtml(next,true)}</span></p>`:'';
   const toc=`<nav class="lesson-toc" aria-label="本章小節導覽">
     <strong>本課導覽 <small>${l.sections.length} 節</small></strong>
-    ${l.id==='ai-boundaries'?`<div class="boundary-links">${[['question-check','提問檢查表'],['meaning-spread','語意熵'],['answer-gate','回答門檻']].map(([key,label])=>`<a class="lab-link" data-jump="demo-${key}" href="#lab-${l.id}/${key}">${label} ↓</a>`).join('')}</div>`:l.sections.some(([,p])=>p.includes('[[demo:'))?`<a class="lab-link" href="#lab-${l.id}">${l.id==='ms-lesson-05'?'影片與月報實驗':l.id==='ext-harness'?'當機修正驗收練習':({'ext-vision':'JEPA · 辨認表徵坍縮','ext-multimodal':'VL-JEPA · 估算解碼成本','ai-physical1':'V-JEPA · 比較兩個抓取方案'}[l.id]||'跳到互動實驗')} ↓</a>`:''}
+    ${lessonLabLinks(l)}
     <ol>
       ${l.sections.map(([h],k)=>`<li${(r.read||[]).includes(k)?' class="sec-read"':''}><a href="#" data-sec="${k}">${fmt(h)}</a></li>`).join('')}
       ${l.quantumLab?`<li><a href="#lab-${l.id}" data-jump="quantum-lab">互動實驗：${quantumLabs[l.quantumLab].title}</a></li>`:''}
@@ -1090,7 +1100,7 @@ $('#import').addEventListener('change',async e=>{
   }catch(err){message('匯入失敗：'+err.message);}finally{e.target.value='';}
 });
 function scrollToLesson(id){
-  const key=id.split('/')[1];
+  const key=id.split('/')[1]||(id==='lab-ai-physical1'?'jepa-plan':'');
   const lab=id.startsWith('lab-')&&((key&&document.getElementById('demo-'+key))||$('#quantum-lab')||$('#lesson .demo'));
   const level=id.startsWith('ai-levels/')&&key&&document.getElementById('lv-'+key);
   (lab||level||$('#lesson')).scrollIntoView?.({block:'start'});

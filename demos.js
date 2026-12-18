@@ -520,6 +520,9 @@ function jepaLab(el,index,title,brief){
   });
   el.prepend(h('div',{class:'jp-top'},[nav,start]));
   body.append(h('div',{class:'jp-brief'},brief));
+  const robotLinks=[['ext-vision/robot-cal','相機校正'],['ai-physical1/robot-loop','指令與搬運'],['ai-physical1/robot-loop','機械手臂搬運']];
+  const [route,label]=robotLinks[index];
+  el.append(h('a',{class:'dent-next',href:'#lab-'+route},'機器人實驗 · '+label+' →'));
   return body;
 }
 function jepaCheck(body,prompt,answers){
@@ -628,6 +631,242 @@ D['jepa-plan']=function(el){
   jepaCheck(body,'如果模型只輸出夾爪位置，還能靠調權重解決嗎？',[
     ['把杯子權重調到最大即可','沒有杯子的位置，就算不出杯子這一項的代價。滑桿示範假設兩個位置都已知。'],
     ['先取得杯子位置或抓握狀態','正確。分清楚資訊缺失和評分權重過小。可另做位置估測或加入抓握感測，並用真實任務驗證。']
+  ]);
+};
+
+// Shared simulated bench. Hash links carry only bounded integer distances (mm).
+const robotPages=[
+  ['ext-vision','robot-cal','相機校正'],
+  ['ai-physical1','robot-loop','手臂搬運'],
+  ['decision-optimal-control','robot-mpc','兩步規劃']
+];
+const mm=n=>(n>0?'+':'')+n+' mm';
+function robotLab(el,index,title){
+  const body=shell(el,title,'平面教學模擬，未接實機或 AI 模型。數值為自編，練習不計分。');
+  el.classList.add('robot-lab');
+  const parts=(window.location?.hash||'').split('/');
+  const read=(i,min,max,def)=>{
+    const v=Number(parts[i]);
+    return parts[1]===robotPages[index][1]&&Number.isInteger(v)&&v%2===0&&v>=min&&v<=max?v:def;
+  };
+  const state={d:read(2,-40,60,40),b:read(3,-20,20,0)};
+  const nav=h('nav',{class:'rb-nav','aria-label':'機器人實驗'});
+  const tabs=robotPages.map(([,key,label],i)=>{
+    const tab=h('a',i===index?{'aria-current':'step'}:{},label);
+    nav.append(tab);return tab;
+  });
+  const lesson=h('button',{type:'button',class:'rb-intro'},'讀原理 ↑');
+  lesson.onclick=()=>el.closest('section')?.scrollIntoView({block:'start'});
+  nav.append(lesson);el.prepend(nav);
+  function sync(){
+    tabs.forEach((a,i)=>{
+      const [id,key]=robotPages[i];
+      a.setAttribute('href','#lab-'+id+'/'+key+'/'+state.d+'/'+state.b);
+    });
+  }
+  sync();
+  const out=h('div',{class:'boundary-result',role:'status','aria-atomic':'true'});
+  const say=(title,desc)=>{out.textContent='';out.append(h('strong',{},title),h('div',{},desc));};
+  return {body,state,sync,out,say};
+}
+D['robot-cal']=function(el){
+  const {body,state,sync,out,say}=robotLab(el,0,'相機看對了，手臂怎麼還會偏？');
+  const plot=h('div',{class:'rb-scale'});
+  const bias=slider('座標零點偏差',-20,20,2,state.b,mm,v=>{state.b=v;draw();});
+  function draw(){
+    const b=state.b;
+    sync();plot.textContent='';
+    for(const [label,x] of [['真實杯心',100],['換算位置',100+b]]){
+      const pin=h('span',{});pin.style.left=((x-60)/80*100)+'%';
+      plot.append(h('div',{class:'rb-label'},[label,h('b',{},x+' mm')]),h('div',{class:'rb-ruler'},pin));
+    }
+    plot.append(h('div',{class:'rb-label'},['60',h('span',{},'100'),h('span',{},'140 mm')]));
+    say('200 px × 0.5 mm/px '+(b<0?'−':'+')+' '+Math.abs(b)+' mm = '+(100+b)+' mm',
+      (Math.abs(b)<=8?'在本例的 ±8 mm 容許範圍內。':'已超出本例的 ±8 mm 容許範圍。')+'選「手臂搬運」會帶入這個偏差，看看重新觀測能否補救。');
+  }
+  body.append(h('div',{},'杯心在 200 px，比例為每像素 0.5 mm。試著把偏差調到 +12 mm。'),bias.row,plot,out);
+  draw();
+};
+function robotScene(){
+  const svg=sv('svg',{viewBox:'0 -32 400 248',class:'rb-stage',role:'img','aria-label':'俯視模型，橘色杯子、藍色夾爪與右側綠色托盤。'});
+  function add(parent,tag,attrs){
+    const node=sv(tag,attrs);parent.append(node);return node;
+  }
+  const grid=add(add(svg,'defs',{}),'pattern',{id:'rbGrid',width:20,height:20,patternUnits:'userSpaceOnUse'});
+  add(grid,'path',{d:'M20 0H0V20',fill:'none',stroke:'#294969','stroke-width':1});
+  for(const fill of ['#0c223d','url(#rbGrid)'])add(svg,'rect',{x:0,y:-32,width:400,height:248,fill});
+  const label=(x,y,s,color='#b1cef3')=>{
+    add(svg,'text',{x,y,fill:color,'font-size':15,'text-anchor':'middle'}).textContent=s;
+  };
+  add(svg,'rect',{x:282,y:122,width:76,height:66,rx:10,stroke:'#56daba','stroke-width':2,fill:'#123f4b'});
+  add(svg,'path',{d:'M310 160H330 M320 150V170',stroke:'#56daba','stroke-width':2});
+  label(320,206,'托盤 320','#8bf6d7');
+  add(svg,'path',{d:'M40 160H265',stroke:'#6896c4','stroke-dasharray':'4 5',fill:'none'});
+  add(svg,'circle',{cx:100,cy:160,r:18,stroke:'#95b8e8','stroke-dasharray':'3 3',fill:'none'});
+  label(100,206,'原位 100');
+  label(47,-7,'俯視 · mm');
+  const cup=add(svg,'g',{});
+  for(const [r,fill] of [[13,'#ffb84d'],[9,'#fff0ce'],[7,'#b95017']])add(cup,'circle',{r,fill});
+  const links=['#061728','#8caed6','#e3efff','#499afa'].map((stroke,i)=>add(svg,'path',{fill:'none',stroke,'stroke-width':[22,18,13,3][i],'stroke-linejoin':'round','stroke-linecap':'round'}));
+  const joints=[0,1,2].map(i=>{
+    const g=add(svg,'g',{});
+    for(const [r,fill] of [[i===0?21:14,'#688bba'],[i===0?17:11,'#162e50'],[6,'#87d6ff']])add(g,'circle',{r,fill});
+    return g;
+  });
+  const grip=add(svg,'path',{fill:'none',stroke:'#64d4ff','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'});
+  function render(x,c,gap){
+    // Wrist is 35 mm above the jaw line in this top view. Use one elbow branch.
+    const dx=x-200,dy=125,r=Math.hypot(dx,dy);
+    if(r<10||r>280)throw Error('超過模擬手臂可達範圍');
+    const a=(145*145-135*135+r*r)/(2*r),h=Math.sqrt(Math.max(0,145*145-a*a));
+    const ex=200+(dx*a+dy*h)/r,ey=(dy*a-dx*h)/r;
+    const coords=[[200,0],[ex,ey],[x,dy]];
+    links.forEach(p=>p.setAttribute('d','M'+coords.map(pt=>pt.join(' ')).join(' L')));
+    joints.forEach((j,i)=>j.setAttribute('transform','translate('+coords[i].join(' ')+')'));
+    const center=gap===30?0:(c-x)*(30-gap)/14;
+    grip.setAttribute('transform','translate('+x+' 160)');
+    grip.setAttribute('d','M0 -34V-21 M'+(center-gap)+' 8V-21H'+(center+gap)+'V8');
+    cup.setAttribute('transform','translate('+c+' 160)');
+  }
+  return {svg,render};
+}
+D['robot-loop']=function(el){
+  const {body,state,sync,out,say}=robotLab(el,1,'把橘色杯子送到綠色托盤');
+  const scene=robotScene(),choices=h('div',{class:'boundary-choices',role:'group','aria-label':'抓取策略'});
+  const meters=['杯心','夾爪','杯到托盤'].map(name=>h('div',{},[h('span',{},name),h('b',{},'')]));
+  const btn=(title,fn)=>{const b=h('button',{type:'button'},title);b.onclick=fn;return b;};
+  let mode=0,phase=0,playing=false,frame=0,elapsed=0,poses=[];
+  const modes=['照原計畫','重新觀測','影像過期'].map((name,i)=>{
+    const b=btn(name,()=>{mode=i;reset();});choices.append(b);return b;
+  });
+  const delta=slider('杯子途中位移',-40,60,2,state.d,mm,v=>{state.d=v;reset();});
+  const bias=slider('相機校正偏差',-20,20,2,state.b,mm,v=>{state.b=v;reset();});
+  function build(){
+    const {b,d}=state,first=100+b,real=100+d,target=mode===1?real+b:first;
+    const err=target-real,hit=Math.abs(err)<=8;
+    const path=[
+      [200,100,30,'觀測','相機第一次回報 '+first+' mm。手臂從 200 mm 出發。'],
+      [first,real,30,'接近','手臂到了原定位置。杯子已移至 '+real+' mm。']
+    ];
+    if(mode===2){
+      path.push([first,real,30,'暫停抓取','新影像未到。這個策略要求新觀測才允許閉合，請切換策略重試。']);
+      return path;
+    }
+    path.push([target,real,30,mode===1?'修正':'沿用',
+      (mode===1?'新影像回報 '+target+' mm，已重新定位。':'仍採用第一張影像的位置。')+'抓取偏差 '+Math.abs(err)+' mm。']);
+    if(!hit){
+      path.push([target,real,30,'夾取失敗','偏差超過 8 mm，模擬抓握確認失敗，杯子留在原處。'+(mode===0?'試試重新觀測。':'檢查相機零點偏差。')]);
+      return path;
+    }
+    path.push([target,real,16,'已夾取','偏差在 8 mm 以內。模擬夾爪已抓住杯子，接著水平搬運。'],
+      [320,320-err,16,'移至托盤','手臂到位。杯子還在夾爪上，任務尚未驗收。'],
+      [320,320-err,30,'放開','杯子已放開，等待夾爪退回後再確認。'],
+      [200,320-err,30,'搬運成功','夾爪退回，杯子留在 '+(320-err)+' mm，距托盤中心 '+Math.abs(err)+' mm。']);
+    return path;
+  }
+  function paint(x,c,gap){
+    scene.render(x,c,gap);
+    [c,x,Math.abs(c-320)].forEach((n,i)=>meters[i].lastChild.textContent=Math.round(n)+' mm');
+  }
+  function settle(){
+    elapsed=0;
+    const [x,c,gap,label,desc]=poses[phase];
+    paint(x,c,gap);
+    const last=phase===poses.length-1;
+    if(last)playing=false;
+    say('步驟 '+(phase+1)+' · '+label,desc);
+    next.disabled=last;
+    prev.disabled=!phase;
+    play.textContent=playing?'暫停':last?'重播':phase?'繼續播放':'播放';
+  }
+  function stop(){
+    playing=false;
+    if(frame)window.cancelAnimationFrame(frame);
+    frame=0;
+  }
+  function reset(){
+    stop();phase=0;sync();poses=build();
+    modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+    settle();
+  }
+  function run(){
+    const src=poses[phase],dst=poses[phase+1];
+    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let start;
+    function tick(t){
+      if(!playing||!el.isConnected){stop();return;}
+      start??=t-elapsed;
+      elapsed=t-start;
+      const f=Math.max(0,Math.min(1,(elapsed-650)/850));
+      const s=f*f*(3-2*f);
+      if(!reduced&&f>0)paint(...src.slice(0,3).map((v,i)=>v+(dst[i]-v)*s));
+      if(f<1)frame=window.requestAnimationFrame(tick);
+      else{frame=0;phase++;settle();if(playing)run();}
+    }
+    frame=window.requestAnimationFrame(tick);
+  }
+  const play=btn('播放',()=>{
+    if(playing){stop();play.textContent='繼續播放';return;}
+    if(phase===poses.length-1){phase=0;settle();}
+    playing=true;play.textContent='暫停';run();
+  });
+  const next=btn('下一步',()=>{stop();phase=Math.min(phase+1,poses.length-1);settle();});
+  const prev=btn('上一步',()=>{stop();phase=Math.max(0,phase-1);settle();});
+  body.append(choices,scene.svg,h('div',{class:'rb-meters'},meters),
+    h('div',{class:'rb-buttons'},[play,prev,next,btn('重設',reset)]),out,delta.row,bias.row,
+    h('div',{class:'rb-caption'},'切換策略或移動滑桿，會從第一步開始。重設保留本組條件。'));
+  reset();
+  jepaCheck(body,'杯子和校正偏差都向右 12 mm，哪一種會夾到？',[
+    ['照原計畫','正確。原本就多估了 12 mm，杯子恰好移到那裡。這次成功掩蓋了校正錯誤。'],
+    ['重新觀測','第二次會把 112 mm 誤讀成 124 mm，仍偏了 12 mm，超過 8 mm 的容許值。']
+  ]);
+  body.append(h('a',{class:'dent-next',href:'#lab-ai-physical1/jepa-plan'},'接著比較 JEPA 的兩個候選動作 →'));
+};
+function robotPlans(e,lambda){
+  const rows=[];
+  for(const a of [0,-20,20])for(const b of [0,-20,20]){
+    const x=e-a,y=x-b;
+    rows.push({a,b,loss:x*x+y*y+lambda*(a*a+b*b)});
+  }
+  return rows.sort((u,v)=>u.loss-v.loss);
+}
+D['robot-mpc']=function(el){
+  const {body,state,sync,out,say}=robotLab(el,2,'規劃兩步，先做一步');
+  let lambda=0.5,drift=-20;
+  const e=slider('初始位移',-40,60,2,state.d,mm,n=>{state.d=n;draw();});
+  const w=slider('移動代價 λ',0,3,0.25,lambda,n=>n.toFixed(2),n=>{lambda=n;draw();});
+  const moved=slider('第一步後杯子再移動',-40,40,2,drift,mm,n=>{drift=n;draw();});
+  const board=h('div',{class:'rb-board'}),matrix=h('div',{class:'rb-matrix'});
+  function draw(){
+    sync();
+    const plans=robotPlans(state.d,lambda),opt=plans[0],after=state.d-opt.a+drift;
+    const now=robotPlans(after,lambda)[0];
+    const planned=Math.abs(after-opt.b),fresh=Math.abs(after-now.a);
+    matrix.textContent='';
+    for(const x of ['步一 ↓','−20','0','+20'])matrix.append(h('b',{},x));
+    for(const a of [-20,0,20]){
+      matrix.append(h('b',{},a>0?'+'+a:String(a)));
+      for(const b of [-20,0,20]){
+        const p=plans.find(r=>r.a===a&&r.b===b);
+        matrix.append(h('span',{class:p===opt?'chosen':''},String(p.loss)));
+      }
+    }
+    board.textContent='';
+    for(const [title,move,error] of [['沿用第二步',opt.b,planned],['重算後的第一步',now.a,fresh]]){
+      board.append(h('div',{},[h('span',{},title),h('b',{},mm(move)),h('span',{},'剩餘誤差 '+error+' mm')]));
+    }
+    const effect=fresh===planned?'兩者當下的誤差相同。':fresh<planned?'重算後更接近杯心。':'重算後此刻的誤差較大。移動代價也會影響決策。';
+    say('原計畫 '+mm(opt.a)+' → '+mm(opt.b)+'，代價 '+opt.loss,
+      '第一步後量得誤差 '+mm(after)+'。'+effect+(fresh<=8?'重算後落在 8 mm 以內。':'重算後仍超過 8 mm。'));
+  }
+  body.append(h('div',{},'沿用搬運實驗的杯子位移，本題假設相機已校正。右移為正，每步可選 −20、0、+20 mm。'),
+    e.row,w.row,h('div',{class:'rb-caption'},'第一步看左欄，第二步看上列。藍格為選中的最低代價。'),
+    matrix,moved.row,board,out,
+    h('div',{class:'rb-caption'},'代價相同時，每步依 0、−20、+20 的順序先取第一組。回到搬運實驗會還原先前的校正偏差。'));
+  draw();
+  jepaCheck(body,'誤差恰為 10 mm，杯子靜止。只靠原有三種動作能對準到 8 mm 內嗎？',[
+    ['多規劃幾步就可以','每一步位移都是 20 mm 的整數倍，反覆重算仍無法落入容許範圍。'],
+    ['需要更細的動作','正確。每次移動 20 mm 時，離目標最近只能到 ±10 mm。加入 10 mm 的選項即可解這一例。']
   ]);
 };
 
