@@ -172,3 +172,36 @@ test('research and frontier quizzes key the option their explanation defends',()
     'ai-frontier1-q2':'不忘記','ai-frontier1-q3':'追蹤方法','ai-physical1-q1':'長期可靠','ai-physical1-q2':'抽象表示','q-ai1-q1':'載入量子態','q-ai1-q2':'串流'};
   for(const [id,frag] of Object.entries(expect))assert.ok(key(id).includes(frag),id+' → '+key(id));
 });
+
+test('engineering map has 20 practical tasks, valid cross-track links and ungraded feedback',()=>{
+  const {window,d,go}=boot('ai-levels/map');
+  const groups=window.AI_LEVELS.engineering;
+  assert.deepEqual(Array.from(groups,g=>g.skills.length),[6,5,5,4]);
+  const ids=new Set(Array.from(window.STUDY,l=>l.id));
+  const tracks=new Set();
+  for(const [i,g] of groups.entries()){
+    go('ai-levels/map/'+(i+1));
+    assert.equal(d.querySelector('.em-areas [aria-current]').textContent.includes(g.title),true);
+    assert.equal(d.querySelectorAll('.em-skill').length,g.skills.length);
+    assert.equal(d.querySelectorAll('.em-skill a').length,2*g.skills.length);
+    for(const [,task,check,links] of g.skills){
+      assert.ok(task&&check);
+      for(const id of links){
+        assert.ok(ids.has(id),id);
+        tracks.add(window.STUDY.find(l=>l.id===id).track);
+      }
+    }
+    for(const [k,b] of [...d.querySelectorAll('.em-options button')].entries()){
+      b.click();
+      assert.ok(d.querySelector('.em-answer').textContent.includes(g.choices[k][1]));
+      assert.equal(d.querySelector('.em-answer').classList.contains('em-ok'),k===g.answer);
+      assert.equal(d.querySelectorAll('.em-options [aria-pressed=true]').length,1);
+    }
+  }
+  assert.equal(tracks.size,3);
+  assert.equal(d.querySelector('#ratio').textContent,'0%');
+  go('ai-levels/map/999');
+  assert.equal(d.querySelector('.em-skill summary span').textContent,'1.1');
+  go('ai-physical1');
+  assert.ok(d.querySelector('#lesson a[href="#ai-levels/map/1"]'));
+});

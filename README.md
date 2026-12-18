@@ -10,6 +10,10 @@
 | [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 147–171 |
 | [決策與系統思維](https://youtingyeh.github.io/python-ai-architect/study.html#decision-first-principles) | 45 | 172–216 |
 
+## AI 工程技能地圖
+
+[開啟技能地圖](https://youtingyeh.github.io/python-ai-architect/study.html#ai-levels/map)。同一座機械手臂工作站串連 AI 評估、軟體工程、程式代理與產品決策。依 [Andrew Ng 的文章](https://www.deeplearning.ai/the-batch/the-ai-engineering-skills-map/) 和 [DeepLearning.AI 的分類](https://ai-dev.deeplearning.ai/) 整理成 20 項技能，對應 40 課。四個情境的數據與解析為本站自編，不影響成績。
+
 ## 機器人連動實驗
 
 從[相機校正](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ext-vision/robot-cal)開始，將同一組位移與校正偏差帶入[手臂搬運](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-physical1/robot-loop)。先比較三種處理影像的方式，再把位移與偏差都調成 +12 mm，觀察兩個錯誤如何抵消。到[兩步規劃](https://youtingyeh.github.io/python-ai-architect/study.html#lab-decision-optimal-control/robot-mpc)改變杯子的第二次位移，檢查重新規劃的效果。本節規劃假設已校正。三個實驗皆為平面教學模擬，未接實機或執行 AI 模型，練習不計分。

@@ -409,7 +409,7 @@ function list(){
   for(const t of tracks){
     if(!t.rows.some(l=>keep.has(l)))continue;
     if(showGroups)html+=`<div class="unit-group-header">${esc(t.name)}</div>`;
-    if(t.id==='ai'&&!searching&&AIL)html+=`<button type="button" class="unit-intro" data-goto="ai-levels">先看 L0～L7 怎麼區分 →</button>`;
+    if(t.id==='ai'&&!searching&&AIL)html+=`<button type="button" class="unit-intro" data-goto="ai-levels">先看 L0～L7 怎麼區分 →</button>${AIL.engineering?'<button type="button" class="unit-intro" data-goto="ai-levels/map">AI 工程技能地圖 · 20 項實作 →</button>':''}`;
     for(const g of catalogGroups(t.rows)){
       const rows=g.rows.filter(l=>keep.has(l));
       if(!rows.length)continue;
@@ -597,6 +597,7 @@ function lessonLabLinks(l){
 function show(id){
   pending=null;
   trackReading(true);reading=null;
+  if(AIL?.engineering&&(id==='ai-levels/map'||id?.startsWith('ai-levels/map/')))return showEngineering(id.split('/')[2]);
   if(id==='ai-levels'||id?.startsWith('ai-levels/'))return showAiLevels();
   if(id?.startsWith('lab-'))id=id.slice(4).split('/')[0];
   const target=lessons.find(l=>l.id===id?.replace(/^(case|quiz)-/,''));
@@ -642,6 +643,7 @@ function show(id){
     ${GLOSS.size?'<p class="term-tip">文中有<span class="term-demo">虛線底線</span>的詞，點一下可以看白話解釋。</p>':''}
     ${l.sections.map(([h,p],k)=>`<section class="lesson-section" id="sec-${k}"><h3>${fmt(h)}</h3><div class="lesson-prose">${termify(linkLessons(fmt(p)),used)}</div></section>`).join('')}
     ${l.quantumLab?quantumLabHtml(l.quantumLab):''}
+    ${engineeringLink(l.id)}
     ${l.id==='ms-lesson-04'?'<p class="time"><a href="#lab-ms-lesson-05/decision-desk">影片實作 · 店長只有半天，如何交代 AI 找出該先改善的事？ →</a></p>':''}
     ${['ms-lesson-04','ms-lesson-12','gai1','ai-sci3'].includes(l.id)?'<p class="time"><a href="#ai-boundaries">延伸閱讀 · 第 '+lessonLabel(lessons.find(x=>x.id==='ai-boundaries'))+' 課｜找出沒問到的問題，檢查 AI 回答的依據 →</a></p>':''}
     ${({"ai-boundaries":["decision-voi","decision-bayes","decision-ident","decision-blindspots","decision-search-coverage","decision-provenance","gap-adaptive-design","gap-human-factors","decision-capstone","decision-shift","decision-multiplicity","decision-rare-failures","decision-transport","gap-missing-data","gap-equivalence","gap-stpa"],"ai-sci3":["decision-ident","decision-causal","decision-doe","decision-blindspots","decision-search-coverage","decision-hierarchy","decision-model-credibility","decision-uncertainty-budget","gap-adaptive-design","decision-conditioning","decision-capstone"],"gda2":["decision-bayes","decision-causal","decision-doe"],"ext-harness":["decision-oracle","decision-metrics","gap-states","decision-production","decision-shift","decision-capstone","decision-rare-failures","decision-multiplicity"],"w18":["decision-oracle","decision-production"],"w32":["decision-threat"],"w25":["decision-threat"],"gpm1":["decision-flow","decision-options","decision-coordination"],"gpm2":["decision-flow","decision-metrics"],"decision-voi":["ai-boundaries","decision-bayes","decision-blindspots","gap-adaptive-design"],"decision-ident":["ai-sci3","decision-doe","decision-model-credibility","decision-quantum-receiver","gap-adaptive-design","decision-conditioning","decision-capstone"],"decision-causal":["gda2","decision-doe","decision-psych","decision-transport","gap-missing-data","gap-equivalence"],"decision-doe":["decision-ident","gda2","decision-hierarchy","decision-uncertainty-budget","decision-drift","gap-adaptive-design","decision-multiplicity","decision-transport","gap-equivalence","gap-missing-data"],"decision-oracle":["ext-harness","w18","decision-threat","decision-production","decision-model-credibility","gap-states","gap-human-factors","gap-stpa","gap-equivalence"],"decision-threat":["w32","w25","gap-stpa"],"decision-psych":["decision-causal","decision-learning","gap-equivalence","gap-missing-data"],"decision-learning":["decision-psych","gap-human-factors","gap-missing-data"],"decision-flow":["gpm1","gpm2"],"decision-metrics":["decision-oracle","decision-flow"],"decision-options":["decision-voi","decision-coordination"],"decision-coordination":["decision-options","decision-flow"],"decision-blindspots":["ai-boundaries","decision-voi","ai-sci3","decision-ident","decision-search-coverage","decision-provenance","gap-human-factors","gap-adaptive-design","decision-capstone"],"data1":["decision-provenance"],"w22":["decision-production"],"w13":["decision-production","gap-human-factors"],"obs1":["decision-production","decision-drift"],"phys1":["decision-model-credibility","decision-uncertainty-budget"],"lean12":["decision-model-credibility"],"q18":["decision-drift","decision-quantum-receiver","decision-uncertainty-budget","gap-adaptive-design","decision-conditioning"],"q9":["decision-quantum-receiver","decision-drift","gap-adaptive-design"],"decision-search-coverage":["decision-blindspots","ai-boundaries","decision-voi","decision-provenance","gap-adaptive-design","decision-capstone"],"decision-uncertainty-budget":["decision-ident","decision-hierarchy","decision-drift","decision-quantum-receiver","gap-adaptive-design","decision-conditioning"],"decision-hierarchy":["decision-doe","decision-causal","decision-psych","gap-adaptive-design","gap-missing-data","gap-equivalence"],"decision-model-credibility":["phys1","lean12","decision-ident","decision-uncertainty-budget","decision-conditioning"],"decision-provenance":["data1","decision-search-coverage","decision-production","decision-threat"],"decision-production":["w18","w22","obs1","decision-oracle","decision-provenance","gap-states","gap-human-factors","decision-shift","decision-capstone"],"decision-drift":["q18","decision-uncertainty-budget","decision-hierarchy"],"decision-quantum-receiver":["q9","q18","decision-ident","decision-uncertainty-budget"],"w17":["gap-states"],"w23":["gap-states","gap-human-factors"],"w26":["gap-states"],"w29":["gap-states"],"w33":["gap-states"],"ms-lesson-12":["gap-human-factors"],"gap-adaptive-design":["decision-voi","decision-ident","decision-doe","decision-hierarchy","decision-uncertainty-budget","q18"],"gap-states":["w17","w26","w29","ext-harness","decision-production","decision-oracle","decision-capstone","gap-stpa"],"gap-human-factors":["decision-learning","decision-production","decision-metrics","ms-lesson-12","w13"],"decision-conditioning":["decision-ident","decision-model-credibility","decision-uncertainty-budget","decision-capstone"],"decision-shift":["ai-boundaries","decision-bayes","decision-production","decision-capstone","decision-rare-failures","decision-transport"],"decision-capstone":["decision-search-coverage","decision-conditioning","decision-shift","gap-states","gap-adaptive-design","gap-human-factors","decision-provenance","decision-multiplicity","decision-rare-failures","decision-transport","gap-missing-data","gap-equivalence","gap-stpa"],"decision-multiplicity":["decision-doe","decision-hierarchy","decision-rare-failures","gap-equivalence"],"decision-rare-failures":["decision-shift","decision-oracle","decision-hierarchy"],"decision-transport":["decision-causal","decision-doe","decision-shift"],"gap-missing-data":["decision-causal","decision-hierarchy","decision-transport"],"gap-equivalence":["decision-multiplicity","decision-doe","decision-rare-failures"],"gap-stpa":["decision-threat","gap-states","decision-production"]}[l.id]||[]).map(id=>lessons.find(x=>x.id===id)).filter(Boolean).map(x=>`<p class="time"><a href="#${esc(x.id)}">相關課程 · 第 ${lessonLabel(x)} 課｜${esc(x.title)} →</a></p>`).join('')}
@@ -721,6 +723,55 @@ function levelLink(id){
   const t=l.title.split(/[：:｜]/)[0];
   return `<a href="#${l.id}" title="${esc(l.title)}">第 ${lessonLabel(l)} 課 ${esc(t.length>24?t.slice(0,23)+'…':t)}</a>`;
 }
+function engineeringLink(id){
+  if(!AIL?.engineering)return '';
+  const n=AIL.engineering.findIndex(p=>p.skills.some(s=>s[3].includes(id)));
+  if(n<0&&!['ai-physical1','loc3','adv5'].includes(id))return '';
+  return `<p class="time"><a href="#ai-levels/map/${n<0?1:n+1}">AI 工程技能地圖 · ${n<0?'用機械手臂練習四種工程決策':esc(AIL.engineering[n].focus)} →</a></p>`;
+}
+function showEngineering(id){
+  current=null;
+  const groups=AIL.engineering;
+  const n=groups.findIndex((_,i)=>String(i+1)===id)+1||1;
+  const group=groups[n-1],total=groups.reduce((a,b)=>a+b.skills.length,0);
+  const tabs=groups.map((p,i)=>`<a href="#ai-levels/map/${i+1}" ${n===i+1?'aria-current="page"':''}>
+    <b><span>0${i+1}</span> ${esc(p.title)}</b><small>${esc(p.focus)}</small></a>`).join('');
+  const grid=group.table?`<table><thead><tr>${group.table[0].map(label=>`<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>
+    <tbody>${group.table.slice(1).map(([label,...v])=>`<tr><th scope="row">${esc(label)}</th>${v.map(t=>`<td>${esc(t)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';
+  const rows=group.skills.map(([name,task,check,ids],i)=>`<details class="em-skill">
+    <summary><span>${n}.${i+1}</span><strong>${esc(name)}</strong><small>${esc(task)}</small></summary>
+    <div>${esc(check)}</div><nav aria-label="${esc(name)}相關課程">${ids.map(levelLink).join('')}</nav>
+  </details>`).join('');
+  $('#lesson').innerHTML=`<div class="lesson-header em-page">
+    <div class="em-kicker"><a href="#ai-levels">← AI 能力分階</a><span>4 個面向 · ${total} 項技能</span></div>
+    <h2>AI 工程技能地圖</h2>
+    <p class="em-lead">同一座機械手臂工作站，從測試到試行。選一個問題，先做決定，再展開下方技能看做法和對應課程。</p>
+    <nav class="em-areas" aria-label="切換工程問題">${tabs}</nav>
+    <section class="em-case" aria-label="機械手臂情境練習">
+      <small>情境 0${n}　／　模擬資料 · 不計分</small>
+      <h3>${esc(group.question)}</h3>
+      <p>${esc(group.brief)}</p>${grid}
+      <div class="em-options">${group.choices.map(([a],i)=>`<button type="button" aria-pressed="false"><b>${'ABC'[i]}</b>${esc(a)}</button>`).join('')}</div>
+      <div class="em-answer" role="status" aria-live="polite"></div>
+    </section>
+    <h3 class="em-guide">${esc(group.title)} · ${group.skills.length} 項技能</h3>
+    ${rows}
+    <nav class="em-next"><a href="#lab-ai-physical1/robot-loop">操作手臂模擬器 ↗</a>
+      ${n<groups.length?`<a href="#ai-levels/map/${n+1}">下一題 · ${esc(groups[n].title)} →</a>`:'<a href="#ai-levels/map/1">回到第一題 →</a>'}</nav>
+    <div class="em-source">四個面向取自 <a href="https://www.deeplearning.ai/the-batch/the-ai-engineering-skills-map/" target="_blank" rel="noopener">Andrew Ng 的文章 ↗</a>，細項依 <a href="https://ai-dev.deeplearning.ai/" target="_blank" rel="noopener">DeepLearning.AI 技能地圖 ↗</a> 排列。編號用來分類，沒有難度順序。中文題目、數字、解法與課程對照由本站編寫。閱讀進度與作答結果不代表技能認證。</div>
+  </div>`;
+  const buttons=[...document.querySelectorAll('.em-options button')];
+  const feedback=$('.em-answer');
+  buttons.forEach((b,i)=>b.onclick=()=>{
+    buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    const ok=i===group.answer;
+    feedback.classList.toggle('em-ok',ok);
+    feedback.innerHTML=`<strong>${ok?'判斷正確':'再想一想'}</strong>　${esc(group.choices[i][1])}`;
+    if(feedback.getBoundingClientRect().bottom>window.innerHeight-80)
+      feedback.scrollIntoView?.({block:'nearest'});
+  });
+  hidePop();list();
+}
 function showAiLevels(){
   current=null;
   if(!AIL){
@@ -780,7 +831,7 @@ function showAiLevels(){
       <h2>讀到哪一課，需要哪一級能力？AI 板塊 L0～L7 細部分階</h2>
       <section class="lv-ladder" aria-label="L0～L7 怎麼區分">
         <p class="lv-ladder-lead">AI 板塊 ${rows.length} 課分成八級。<b>差別在於你負責什麼、AI 負責什麼</b>：L0 先打底，弄懂模型怎麼學；L1～L6 從「自己核對 AI 的產出」一路到「替 AI 系統訂判準與邊界」；L7 看研究前線。已經會的等級可以直接跳到下一級。</p>
-        <p class="lv-step-go top">${lastAi?`<a href="#${lastAi.id}" data-resume-ai>接著讀第 ${lessonLabel(lastAi)} 課 →</a>`:''}<a href="#${rows[0]?.id}">從第 1 課開始 →</a></p>
+        <p class="lv-step-go top">${lastAi?`<a href="#${lastAi.id}" data-resume-ai>接著讀第 ${lessonLabel(lastAi)} 課 →</a>`:''}<a href="#${rows[0]?.id}">從第 1 課開始 →</a>${AIL.engineering?'<a href="#ai-levels/map">AI 工程技能地圖 · 20 項實作 →</a>':''}</p>
         <ol class="lv-ladder-steps">${ladder}</ol>
         <p class="lv-ladder-more">下面是完整說明：每一級拆成的細階、要能做到什麼、拿得出什麼證據，以及每一課的對照。</p>
       </section>
@@ -1014,7 +1065,7 @@ function updateOverview(n){
     a.classList.toggle('here',selected);
   });
   updateDock();
-  document.title=(quiz?'自我測驗':practice?'跨課案例':levels?'AI 能力分階':location.hash&&current?current.title:'Python → AI Architect')+'｜自學講堂';
+  document.title=(quiz?'自我測驗':practice?'跨課案例':levels?(location.hash.startsWith('#ai-levels/map')?'AI 工程技能地圖':'AI 能力分階'):location.hash&&current?current.title:'Python → AI Architect')+'｜自學講堂';
 }
 
 function updateDock(){

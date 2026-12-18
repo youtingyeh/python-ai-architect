@@ -838,3 +838,58 @@ html:has(dialog[open]){overflow:hidden}
   .robot-lab .boundary-choices{gap:4px}
   .academy .robot-lab .boundary-choices button{padding:4px;font-size:13px}
 }
+
+/* Engineering skills map */
+.em-page{font-size:16px;line-height:1.7;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.em-kicker,.em-next{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;color:#526680;font-size:14px;margin:0 0 12px}
+.em-page nav a,.em-kicker a{font-weight:650;color:#1d4ec2;text-decoration:none}
+.em-page nav a:hover,.em-kicker a:hover{text-decoration:underline}
+#lesson .em-lead{color:#435670;margin:0 0 18px}
+.em-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.em-areas a{display:grid;align-content:start;background:#f5f8ff;border:1px solid #d2def2;border-radius:10px;padding:12px 16px;line-height:1.5}
+.em-areas span{font:600 13px ui-monospace,monospace;margin-right:6px}
+.em-areas small{color:#4a607f;font-size:14px;font-weight:400}
+.em-areas a[aria-current]{background:#10305d;color:white;border-color:#10305d;box-shadow:inset 4px 0 #1cd5e7}
+.em-areas [aria-current] span{color:#65e7f7}
+.em-areas [aria-current] small{color:#e4f3ff}
+.em-case{border:1px solid #c6d8f5;border-radius:14px;padding:22px;background:linear-gradient(155deg,#f1f7ff,#fafcff)}
+.em-case small{color:#2855aa;font-size:14px;font-weight:650}
+.em-case h3,#lesson .em-guide{margin:5px 0 10px;font-size:20px;line-height:1.5;color:#152f56}
+#lesson .em-case p{margin:8px 0 12px}
+.em-case table{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 16px;text-align:right;background:white}
+.em-case th,.em-case td{padding:7px 12px;border-bottom:1px solid #dbe4f1}
+.em-case th{text-align:left;font-weight:600}
+.em-case thead{background:#e2edff;color:#22417a}
+.em-case thead th:not(:first-child){text-align:right}
+.em-options{display:grid;gap:7px}
+.em-options button{display:flex;align-items:center;gap:10px;min-height:46px;height:auto;padding:9px 12px;border:1px solid #bdcfea;background:white;border-radius:9px;text-align:left;color:#163967;font:inherit;line-height:1.5;white-space:normal;cursor:pointer;box-shadow:none}
+.em-options button b{font:700 14px monospace;color:#2858be}
+.em-options button:hover,.em-options button[aria-pressed=true]{background:#e6f0ff;border-color:#285fe6}
+.em-answer:not(:empty){margin-top:12px;padding:12px 14px;background:#fff2db;color:#703a0b;border-radius:8px;scroll-margin-block:100px}
+.em-answer.em-ok{background:#ddf6ee;color:#095244}
+#lesson .em-guide{margin:30px 0 10px}
+.em-skill{border-bottom:1px solid #dae2ed}
+.em-skill summary{cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;list-style:none;padding:15px 0}
+.em-skill summary::-webkit-details-marker{display:none}
+.em-skill summary:after{content:'＋';color:#2155ba;grid-column:3;grid-row:1}
+.em-skill[open] summary:after{content:'−'}
+.em-skill summary span{background:#eaf1ff;color:#1d4ec2;padding:5px 7px;font:600 14px ui-monospace,monospace;border-radius:6px}
+.em-skill summary small{grid-column:2/-1;color:#465b78;font-size:15px}
+.em-skill nav{display:grid;gap:6px;font-size:15px;padding:10px 0 18px}
+.em-next{margin:25px 0 18px;font-size:15px}
+.em-source{font-size:14px;color:#4a5c78}
+@media(max-width:600px){
+ .em-page{font-size:15px}
+ .em-kicker{font-size:13px}
+ .em-areas{gap:6px;margin-bottom:16px}
+ .em-areas a{padding:10px;font-size:14px}
+ .em-areas span{font-size:12px;margin:0}
+ .em-areas small{font-size:13px}
+ .em-case{padding:13px}
+ .em-case h3,#lesson .em-guide{font-size:18px}
+ .em-case table{font-size:13px}
+ .em-case th,.em-case td{padding:6px 4px}
+ .em-options button{padding:9px;gap:8px}
+ .em-skill summary small{grid-column:1/-1}
+}
+@media(max-width:370px){.em-areas span{display:none}.em-areas a{padding:9px 7px}}

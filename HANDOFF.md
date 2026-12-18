@@ -3,6 +3,7 @@
 > 這份檔案放在 GitHub 儲存庫根目錄，是**最權威的接手說明**。每個 AI 完成階段性工作後，都要更新這份檔案並推送；雲端硬碟 `Antigravity/python-ai-architect` 資料夾是備份。
 
 ## 進行中的工作（最新狀態寫在這裡）
+- **2026-12-18 AI 工程技能地圖**。study.html#ai-levels/map/1 到 /4，依 Andrew Ng 的 The Batch 與 AI Dev NYC 2026 官網整理四個面向。ai-levels.js 的 engineering 陣列含 20 項技能、40 個課程 ID、四個自編機械手臂情境。study.js 用 showEngineering 顯示並從對應課程連回，入口也在目錄、AI 能力分階、手機更多選單。題目不計分，既有分階、217 課與 654 題不變。測試見 tests/ai-levels.test.cjs。
 - **2026-12-18 機器人連動實驗**。第 35 課相機校正、第 37 課 VLA 與動作序列、第 81 課手臂搬運與 ROS 2、決策第 205 課兩步滾動規劃。三個實驗的網址見 README，demos.js 的分頁連結以 /位移/偏差（mm）傳值，規劃實驗使用無偏量測。第 81 課未指定實驗的舊網址仍指向 jepa-plan。無實機連線或模型推論。課文來源為 rewrite/、scripts/study-data.orig.js 及 study-decision.js。217 課的 ID、654 題與 quizVersion 維持不變。npm test 通過 75 項，Chromium 檢查 320、390、768、1024、1366 px。
 - **2026-12-18 JEPA 教材與互動實驗**。第 35 課 ext-vision、37 課 ext-multimodal 在原文後追加，第 81 課 ai-physical1 擴寫原本評讀研究的小節。三個實驗由 demos.js 與 route.css 提供，從 study.html#lab-ext-vision/jepa-probe 可切換，皆為自編計算與不計分選擇題。原題庫和閱讀小節順序保留。參考文獻維護於 scripts/study-data.orig.js，課文維護於 rewrite，依序執行 python scripts/build_rewrite.py、python scripts/build_figs.py 與 npm test，提交生成的索引、搜尋、詞彙與三份按需載入課文。
 - **2026-12-17 目錄分組與 AI 入口。**目錄依單元分組並可收合（`catalogGroups()`）：AI 依 L0～L7（就是各課的 stage），程式設計、量子、Lean 依連續的單元（同名單元再出現時標「（續）」），單元太零碎的板塊（決策，超過 12 段）改成每 10 課一組；預設只展開目前這課所在的組，讀者手動開關會記住（重繪目錄不會跑掉），搜尋或篩選時自動展開符合的組。所有課程連結仍在 DOM 裡（收合只是不顯示），所以 `#units a` 的數量不變。首頁 AI 卡片改連到 `#ai-levels`，該頁最上面新增「L0～L7 怎麼區分」：每級一張卡，寫課號範圍、課數、時間、你負責什麼、AI 負責什麼，並可直接跳到該級第一課；AI 目錄最上面也有「先看 L0～L7 怎麼區分」按鈕。測試：tests/catalog-groups.test.cjs。
