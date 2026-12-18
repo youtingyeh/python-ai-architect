@@ -753,3 +753,46 @@ html:has(dialog[open]){overflow:hidden}
 #units details.unit-sub>a{margin-left:10px}
 #units .unit-intro{display:block;width:100%;text-align:left;margin:4px 0 6px;padding:9px 12px;border:1px dashed #86b3ec;border-radius:8px;background:#f3f8ff;color:#1d4ec2;font:600 13.5px/1.4 inherit;cursor:pointer}
 
+
+/* JEPA lesson experiments */
+.academy .demo.jepa{font-size:15px;line-height:1.65;color:#20385b;--jp-blue:#2455d4;--jp-green:#087767}
+.jp-top,.jp-nav,.jp-label,.jp-key,.jp-track{display:flex;align-items:center}
+.jp-top,.jp-label{justify-content:space-between;gap:4px;flex-wrap:wrap}
+.jp-top{margin-bottom:10px;border-bottom:1px solid #d4e1f6;padding-bottom:6px}
+.jp-nav{gap:2px}
+.jp-nav a,.academy .demo .jp-start{line-height:1.4;font-family:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:44px;background:none;border:0;margin:0;color:#174cb9;padding:5px 7px;text-decoration:underline;text-underline-offset:3px}
+.jp-nav a[aria-current]{background:#173974;color:white;border-radius:7px;text-decoration:none}
+.jp-nav a:hover,.academy .demo .jp-start:hover{background:#d9e7ff;color:#142f6b;border-radius:7px}
+.jp-brief,.jp-rule,.jp-grid,.jp-bars{margin-bottom:12px}
+.jp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.jp-tile{background:white;border:1px solid #d5e1f4;border-radius:8px;overflow:hidden;text-align:center;display:grid;padding-bottom:6px;font-size:14px}
+.jp-photo{position:relative;height:44px;background:linear-gradient(126deg,#3b506d,#8093ac 70%,#526881);margin-bottom:6px}
+.jp-photo.bright{background:linear-gradient(126deg,#92b4ca,#edeff5 70%,#9bb2cc)}
+.jp-photo.mark:after{content:"";position:absolute;width:32px;height:2px;background:#15243e;box-shadow:0 1px white;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-37deg)}
+.jp-tile strong{color:var(--jp-green)}
+.jp-tile strong.miss{color:#b13b14}
+.jp-prompt{font-weight:700;margin:15px 0 6px}
+.jp-feedback:not(:empty){border-left:3px solid var(--jp-green);margin:8px 0}
+.academy .jepa .demo-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+.academy .jepa .demo-row input[type=range]{min-width:0;width:100%;height:44px;margin:0}
+.jp-label,.jepa .demo-row,.jp-tile{font-variant-numeric:tabular-nums}
+.jp-label{font-size:14px;margin:10px 0 5px}
+.jp-key{gap:16px;font-size:13px}
+.jp-key span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px}
+.jp-key span:first-child:before,.jp-track div:first-child{background:var(--jp-blue)}
+.jp-key span:last-child:before,.jp-track div:last-child{background:var(--jp-green)}
+.jp-track{height:13px;background:#dfebfa;border-radius:4px;overflow:hidden}
+.jp-track div{height:100%}
+.jp-lane{margin:4px 18px;position:relative;height:55px;background:repeating-linear-gradient(90deg,#b6cbe9 0 1px,transparent 1px 10%),linear-gradient(transparent 49%,#b6cbe9 49% 51%,transparent 51%);border-right:1px solid #6681a4}
+.jp-lane span{position:absolute;transform:translateX(-50%);font-size:14px;line-height:25px;width:30px;text-align:center;font-weight:700;border-radius:6px;background:var(--jp-blue);color:white}
+.jp-lane span+span{background:var(--jp-green);bottom:0}
+.jp-rule{background:white;border-radius:7px;padding:8px 10px;font-weight:600;color:#1b478a}
+@media(max-width:600px){
+  .jp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jp-tile{grid-template-columns:1fr 1fr;font-size:13px}
+  .jp-tile :is(.jp-photo,b,strong){grid-column:1/-1}
+  .jp-photo{height:32px}
+  .academy .jepa .demo-row{grid-template-columns:minmax(0,1fr) auto;gap:2px}
+  .jepa .demo-row span{grid-column:1/-1}
+  .jp-nav a,.academy .demo .jp-start{font-size:13px;padding-inline:4px}
+}

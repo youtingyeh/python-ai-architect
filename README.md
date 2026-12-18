@@ -9,6 +9,10 @@
 | [量子電腦](https://youtingyeh.github.io/python-ai-architect/study.html#w41) | 27 | 120–146 |
 | [Lean（含物理定律形式化）](https://youtingyeh.github.io/python-ai-architect/study.html#lean1) | 25 | 147–171 |
 
+## JEPA 互動選讀
+
+[第 35 課的影像特徵](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ext-vision/jepa-probe)、[第 37 課的文字解碼](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ext-multimodal/jepa-language)、[第 81 課的機械手臂規劃](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ai-physical1/jepa-plan)為三個可切換的自編數值實驗。按「讀本節原理」回看推導，論文及公開實作列於各課末。情境題只提供即時解析。
+
 ## 影片練習｜怎麼把工作交給 AI？
 
 [第 22 課](https://youtingyeh.github.io/python-ai-architect/study.html#ms-lesson-04)先練習把專家角色換成可檢查的方法。[第 26 課的影片與月報實驗](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ms-lesson-05/decision-desk)可切換目標，看兩家店的優先順序如何改變。接著到[第 47 課的當機驗收](https://youtingyeh.github.io/python-ai-architect/study.html#lab-ext-harness/crash-check)判讀三份修正報告。兩個自編練習都提供即時回饋，不計入測驗成績。

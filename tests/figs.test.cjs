@@ -60,7 +60,13 @@ test('every [[demo:name]] exists in demos.js and renders on its lesson page',()=
     assert.ok(ctx.window.DEMOS[name],'missing demo '+name);
     const el=window.document.querySelector('[data-demo="'+name+'"]');
     assert.ok(el,id+' has no demo container');
-    if(name==='decision-desk'){
+    if(name==='jepa-probe'){
+      const modes=el.querySelectorAll('.boundary-choices button');
+      assert.equal(modes.length,3);
+      modes[2].click();
+      assert.equal(el.querySelectorAll('.jp-tile').length,4);
+      assert.match(el.querySelector('.boundary-result').textContent,/0\.00.*2 \/ 4/);
+    }else if(name==='decision-desk'){
       const video='https://www.youtube.com/watch?v=NJ-tnablU7U';
       const clips=Array.from(el.querySelectorAll('.dent-guide a'),a=>a.getAttribute('href'));
       assert.deepEqual(clips,[video,...[96,181,252,342].map(t=>video+'&t='+t+'s')]);

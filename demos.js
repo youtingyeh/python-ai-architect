@@ -503,6 +503,134 @@ D['crash-check']=function(el){
   body.append(choices,feedback,h('a',{class:'dent-next',href:'#lab-ms-lesson-05/decision-desk'},'← 回到第 26 課影片與月報實驗'));
 };
 
+// These small counterexamples use deterministic numbers, never downloaded weights.
+const jepaPath=[
+  ['ext-vision','jepa-probe','影像'],
+  ['ext-multimodal','jepa-language','語言'],
+  ['ai-physical1','jepa-plan','規劃']
+];
+function jepaLab(el,index,title,brief){
+  const body=shell(el,['I-JEPA','VL-JEPA','V-JEPA 2-AC'][index]+'｜'+title,'自編數值示範，沒有執行研究模型。可重試，不計入章末成績。');
+  el.classList.add('jepa');
+  const start=h('button',{type:'button',class:'jp-start'},'↑ 讀本節原理');
+  start.onclick=()=>el.closest('section')?.scrollIntoView({block:'start'});
+  const nav=h('nav',{'aria-label':'JEPA 三個實驗',class:'jp-nav'});
+  jepaPath.forEach(([id,key,name],i)=>{
+    nav.append(h('a',{href:'#lab-'+id+'/'+key,...(i===index?{'aria-current':'step'}:{})},(i+1)+' '+name));
+  });
+  el.prepend(h('div',{class:'jp-top'},[nav,start]));
+  body.append(h('div',{class:'jp-brief'},brief));
+  return body;
+}
+function jepaCheck(body,prompt,answers){
+  const choices=h('div',{class:'crash-choices',role:'group','aria-label':prompt});
+  const result=h('div',{class:'jp-feedback',role:'status'});
+  const buttons=answers.map(([answer,why],i)=>{
+    const button=h('button',{type:'button','aria-pressed':'false'},[h('b',{},'甲乙丙'[i]),h('span',{},answer)]);
+    button.onclick=()=>{
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      result.textContent=why;
+    };
+    choices.append(button);return button;
+  });
+  body.append(h('div',{class:'jp-prompt'},prompt),choices,result);
+}
+D['jepa-probe']=function(el){
+  const body=jepaLab(el,0,'誤差最低的模型，看得見刮痕嗎？','四張照片的真實標籤依序是完好、完好、有痕、有痕。切換編碼方式，看看特徵值 ≥ 0.5 就判為有痕的規則能答對幾張。');
+  const modes=[
+    ['刮痕',[0,0,1,1],[0.1,0.1,0.9,0.9],'預測有微小偏差，特徵仍能分開兩類。'],
+    ['光線',[0,1,0,1],[0,1,0,1],'特徵隨光線變化，沒有坍縮，卻把兩張照片分錯。'],
+    ['固定值',[0,0,0,0],[0,0,0,0],'所有照片都變成 0。預測完全吻合，卻無法靠這個特徵分辨刮痕。']
+  ];
+  const choices=h('div',{class:'boundary-choices',role:'group','aria-label':'編碼方式'});
+  const grid=h('div',{class:'jp-grid'}),out=h('div',{class:'boundary-result',role:'status'});
+  const buttons=modes.map(([name],i)=>{
+    const b=h('button',{type:'button'},name);
+    b.onclick=()=>draw(i);choices.append(b);return b;
+  });
+  function draw(i){
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    const [,z,pred,detail]=modes[i];
+    let errors=0,hits=0;
+    grid.textContent='';
+    z.forEach((v,k)=>{
+      const correct=(v>=0.5)===(k>=2);
+      hits+=Number(correct);errors+=(v-pred[k])**2;
+      grid.append(h('div',{class:'jp-tile'},[
+        h('div',{class:'jp-photo'+(k%2?' bright':'')+(k>=2?' mark':''),'aria-hidden':'true'}),
+        h('b',{},(k%2?'亮':'暗')+' · '+(k>=2?'有痕':'完好')),
+        h('span',{},'特徵 '+v),h('span',{},'預測 '+pred[k]),
+        h('strong',{class:correct?'':'miss'},correct?'✓ 判對':'× 判錯')
+      ]));
+    });
+    out.textContent='';
+    out.append(h('strong',{},'平均平方誤差 '+(errors/4).toFixed(2)+'　判對 '+hits+' / 4'),h('div',{},detail));
+  }
+  body.append(choices,grid,out);
+  draw(0);
+  jepaCheck(body,'哪個結果足以排除「全部輸出同一個值」？',[
+    ['平均平方誤差為零','再想想。固定值模式也能做到零誤差。'],
+    ['同一批照片有不同特徵值','正確。這排除了完全坍縮。再切到光線模式，看看為什麼仍要做下游測試。']
+  ]);
+};
+D['jepa-language']=function(el){
+  const body=jepaLab(el,1,'少解碼 95%，總耗時少多少？','每分鐘做 60 次視覺處理，每次 8 毫秒。固定策略解碼 60 次，選擇性策略只解碼 3 次。兩者都按序執行，忽略額外開銷。');
+  const out=h('div',{class:'boundary-result',role:'status'});
+  const bars=h('div',{class:'jp-bars'});
+  function draw(cost){
+    bars.textContent='';
+    const visual=60*8,base=visual+60*cost,selective=visual+3*cost;
+    for(const [label,total] of [['每秒解碼',base],['選擇性解碼',selective]]){
+      const v=h('div',{}),d=h('div',{});
+      v.style.width=visual/base*100+'%';d.style.width=(total-visual)/base*100+'%';
+      bars.append(h('div',{class:'jp-label'},[label,h('b',{},total+' 毫秒')]),
+        h('div',{class:'jp-track','aria-hidden':'true'},[v,d]));
+    }
+    out.textContent='';
+    out.append(h('strong',{},'總耗時減少 '+(100*(base-selective)/base).toFixed(1)+'%'),
+      h('div',{},'兩者都要花 480 毫秒處理影像。文字解碼由 '+60*cost+' 降到 '+3*cost+' 毫秒。'));
+  }
+  const s=slider('每次文字解碼',0,40,1,12,v=>v+' 毫秒',draw);
+  body.append(s.row,h('div',{class:'jp-key'},[h('span',{},'視覺處理'),h('span',{},'文字解碼')]),bars,out);
+  draw(12);
+  jepaCheck(body,'成本下降後，還需驗證哪一項才能調高門檻？',[
+    ['短暫事件的漏報率和延遲','正確。調高門檻可能使關鍵事件沒有觸發解碼。請用帶時間戳的事件逐一核對。'],
+    ['輸出的句子是否變短','句長能影響成本，但無法證明系統有捕捉短暫事件。']
+  ]);
+};
+D['jepa-plan']=function(el){
+  const body=jepaLab(el,2,'夾爪到了，杯子也到了嗎？','目標是把杯子移到位置 1。甲的夾爪到 1，杯子留在 0。乙的夾爪與杯子都到 0.8。兩者都是模型推算的終點。');
+  const tracks=h('div',{class:'jp-bars'});
+  const out=h('div',{class:'boundary-result',role:'status'});
+  const candidates=[['甲',1,0],['乙',0.8,0.8]];
+  function draw(weight){
+    tracks.textContent='';
+    const scores=candidates.map(([label,hand,cup])=>{
+      const score=Math.abs(1-hand)+weight*Math.abs(1-cup);
+      const lane=h('div',{class:'jp-lane','aria-hidden':'true'});
+      for(const [value,sym] of [[hand,'爪'],[cup,'杯']]){
+        const point=h('span',{},sym);
+        point.style.left=value*100+'%';lane.append(point);
+      }
+      tracks.append(h('div',{class:'jp-label'},[label+'　爪 '+hand+' · 杯 '+cup,h('b',{},'代價 '+score.toFixed(2))]),lane);
+      return score;
+    });
+    const delta=scores[0]-scores[1];
+    const [pick,why]=Math.abs(delta)<1e-8?['兩案打平','兩案代價都為 0.25。若必須移動杯子，可另設杯子位置的合格門檻。']:
+      delta<0?['選甲','位置評分偏向夾爪，甲雖然勝出，杯子卻完全沒動。']:
+      ['選乙','乙的杯子更接近目標。還需實際觀測杯子有沒有跟上，才能決定下一步。'];
+    out.textContent='';
+    out.append(h('strong',{},pick+'　·　代價越小越好'),h('div',{},why));
+  }
+  const s=slider('杯子位置的權重',0,1,0.05,0,v=>v.toFixed(2),draw);
+  body.append(h('div',{class:'jp-rule'},'代價 = 夾爪離目標的距離 + 權重 × 杯子離目標的距離'),s.row,tracks,out);
+  draw(0);
+  jepaCheck(body,'如果模型只輸出夾爪位置，還能靠調權重解決嗎？',[
+    ['把杯子權重調到最大即可','沒有杯子的位置，就算不出杯子這一項的代價。滑桿示範假設兩個位置都已知。'],
+    ['先取得杯子位置或抓握狀態','正確。分清楚資訊缺失和評分權重過小。可另做位置估測或加入抓握感測，並用真實任務驗證。']
+  ]);
+};
+
 window.DEMOS=D;
 window.initDemos=function(root){
   root.querySelectorAll('[data-demo]').forEach(el=>{const f=D[el.getAttribute('data-demo')];if(f){try{f(el);}catch(e){el.textContent='';}}});
